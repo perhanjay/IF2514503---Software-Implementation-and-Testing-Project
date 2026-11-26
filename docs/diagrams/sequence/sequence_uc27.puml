@@ -1,0 +1,109 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.5
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontSize 14
+skinparam titleFontStyle bold
+
+skinparam sequence {
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ActorBorderColor #000000
+    ActorBackgroundColor #FFFFFF
+    LifeLineBorderColor #000000
+    LifeLineBackgroundColor #FFFFFF
+    ParticipantBorderColor #000000
+    ParticipantBackgroundColor #FFFFFF
+    BoxBorderColor #000000
+    BoxBackgroundColor #FFFFFF
+    GroupBorderColor #000000
+    GroupHeaderFontColor #000000
+    GroupBackgroundColor #FFFFFF
+    DividerBorderColor #000000
+    DividerBackgroundColor #FFFFFF
+    DividerFontColor #000000
+    DividerFontSize 12
+    DividerFontStyle bold
+}
+
+title Sequence Diagram: Mengekspor & Mengunduh Hasil Workbench Multi-Format (UC-27)
+
+actor "Audio Engineer" as User
+
+box "Presentation Layer (Frontend)"
+boundary "AudioWorkbenchView &\nuseWorkbenchStore" as UI
+end box
+
+box "Application Layer (Backend API)"
+control "WorkbenchController &\nAuth Guard" as Ctrl
+entity "WorkbenchService" as Svc
+end box
+
+box "Worker Layer (Python)"
+control "worker.py (--export-stdin)\naudio_exporter.py" as Worker
+end box
+
+box "Persistence & Storage"
+database "Redis\n(job / split manifest)" as Redis
+database "MinIO S3\n(workbench/)" as S3
+end box
+
+autonumber 1 "[00]"
+
+User -> UI : Pilih format target (auto / flac24 / wav24 / mp3_320) dan klik Unduh Satuan atau Unduh ZIP
+activate User
+activate UI
+
+alt [Jalur 1: Unduh Semua Stem atau Semua Aset (.ZIP)]
+  UI -> Ctrl : GET /api/v1/workbench/jobs/{jobId}/download-zip?format=...\n(atau /splits/{splitId}/download-zip?format=...)
+  activate Ctrl
+  Ctrl -> Ctrl : Validasi JWT (authenticate & requireAudioEngineer)
+  Ctrl -> Svc : downloadJobZip(...) / downloadSplitZip(...)
+  activate Svc
+  Svc -> Redis : GET workbench:job:{jobId} atau workbench:split:{splitId}
+  activate Redis
+  Redis --> Svc : ManifestRecord
+  deactivate Redis
+  Svc -> Svc : Validasi kepemilikan (userId == req.user.id, Anti-IDOR) & resolveExportSpec(format)
+
+else [Jalur 2: Unduh Satuan Stem atau Aset Split]
+  UI -> Ctrl : GET /api/v1/workbench/jobs/{jobId}/stems/{stemName}/download?format=...\n(atau /export?storageKey=...&format=...)
+  Ctrl -> Svc : downloadJobStem(...) / exportStorageObject(...)
+  Svc -> Svc : Validasi kepemilikan job atau prefiks S3 workbench/{userId}/ (Anti-IDOR)
+end
+
+Svc -> Worker : spawn python3 -m worker.src.worker --export-stdin (items, targetFormat)
+activate Worker
+
+loop [Untuk setiap item audio]
+  Worker -> S3 : get_object(sourceStorageKey)
+  activate S3
+  S3 --> Worker : RawWavBytes
+  deactivate S3
+  Worker -> Worker : transcode_audio_bytes() -> WAV 24-bit / FLAC 24-bit / MP3 320 kbps (FFmpeg)
+end
+
+Worker --> Svc : JSON { items: [outputPath, ext, mime] }
+deactivate Worker
+
+alt [Permintaan Unduh ZIP]
+  Svc -> Svc : Kemas berkas tertranskode ke arsip ZIP (AdmZip)
+  Svc --> Ctrl : { filename: "...zip", buffer }
+else [Permintaan Unduh Satuan]
+  Svc --> Ctrl : { filename, mimeType, buffer }
+end
+deactivate Svc
+
+Ctrl --> UI : 200 OK (Stream Binary + Content-Disposition)
+deactivate Ctrl
+UI --> User : Picu unduhan berkas audio / arsip .ZIP di peramban
+deactivate UI
+deactivate User
+
+@enduml

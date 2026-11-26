@@ -1,0 +1,70 @@
+@startuml
+skinparam {
+    DefaultFontName Arial
+    DefaultFontSize 12
+    DefaultTextAlignment center
+    ActivityBackgroundColor #FFFFFF
+    ActivityBorderColor #000000
+    ActivityBorderThickness 1.2
+    ActivityDiamondBackgroundColor #FFFFFF
+    ActivityDiamondBorderColor #000000
+    ActivityDiamondBorderThickness 1.2
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ArrowFontSize 11
+    SwimlaneBorderColor #000000
+    SwimlaneBorderThickness 1.5
+    SwimlaneTitleBackgroundColor #F8F9FA
+    SwimlaneTitleFontName Arial
+    SwimlaneTitleFontSize 13
+    SwimlaneTitleFontStyle bold
+    TitleBorderColor #000000
+    TitleBorderThickness 1.5
+    TitleBorderRoundCorner 0
+    TitleBackgroundColor #FFFFFF
+    TitleFontSize 13
+    TitleFontStyle bold
+    Shadowing false
+}
+
+title Mengirim Hasil Stem ke Studio Workspace atau Asset Splitter (UC-25)
+
+|Audio Engineer|
+|Polaris Audio|
+
+|Audio Engineer|
+start
+:Meninjau 4 kartu stem hasil separasi AI\npada tab "01 AI Stem Separator";
+
+if () then ([Pilih Bridge ke Asset Splitter])
+  :Menekan tombol "Pecah di Asset Splitter"\npada salah satu kartu stem;
+  |Polaris Audio|
+  :Muat sumber stem (jobId, stemName, audioUrl)\nke store Asset Splitter & aktifkan tab "02 Asset Splitter";
+  |Audio Engineer|
+  :Melanjutkan deteksi & pemecahan region\npada kanvas Asset Splitter (UC-26);
+  stop
+else ([Pilih Bridge ke Studio Workspace])
+  |Audio Engineer|
+  :Menekan tombol "Kirim ke Studio Workspace"\n(opsional memilih subset stem & judul sesi);
+  |Polaris Audio|
+  :Validasi kepemilikan job (Anti-IDOR)\ndan status job == COMPLETED;
+  if () then ([Akses Ditolak / Job Belum Selesai])
+    :Tolak permintaan (HTTP 403 / 400);
+    stop
+  else ([Job Valid])
+    :Periksa keselarasan durasi antar-stem terpilih\n(maksimal deviasi <= 0,1 detik);
+    if () then ([Selisih Durasi > 0,1 Detik])
+      :Batalkan pembuatan sesi (HTTP 400)\ndan tampilkan peringatan durasi tidak sinkron;
+      stop
+    else ([Durasi Sinkron])
+      :Salin objek stem terpilih di MinIO S3\ndari workbench/ ke sessions/{sessionId}/raw/;
+      :Buat entitas Session (status READY) & Track\nsecara atomik di PostgreSQL;
+      :Arahkan pengguna ke Studio Workspace (/dashboard);
+      |Audio Engineer|
+      :Melihat sesi multitrack baru siap\ndiklasifikasi dan diaudit di Studio Workspace;
+      stop
+    endif
+  endif
+endif
+
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+skinparam {
+    DefaultFontName Arial
+    DefaultFontSize 12
+    DefaultTextAlignment center
+    ActivityBackgroundColor #FFFFFF
+    ActivityBorderColor #000000
+    ActivityBorderThickness 1.2
+    ActivityDiamondBackgroundColor #FFFFFF
+    ActivityDiamondBorderColor #000000
+    ActivityDiamondBorderThickness 1.2
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ArrowFontSize 11
+    SwimlaneBorderColor #000000
+    SwimlaneBorderThickness 1.5
+    SwimlaneTitleBackgroundColor #F8F9FA
+    SwimlaneTitleFontName Arial
+    SwimlaneTitleFontSize 13
+    SwimlaneTitleFontStyle bold
+    TitleBorderColor #000000
+    TitleBorderThickness 1.5
+    TitleBorderRoundCorner 0
+    TitleBackgroundColor #FFFFFF
+    TitleFontSize 13
+    TitleFontStyle bold
+    Shadowing false
+}
+
+title Mengekspor & Mengunduh Hasil Workbench Multi-Format (UC-27)
+
+|Audio Engineer|
+|Polaris Audio|
+
+|Audio Engineer|
+start
+:Memilih format keluaran pada pemilih format\n(Sesuai File Asli, FLAC 24-bit, WAV 24-bit PCM, atau MP3 320 kbps);
+:Menekan tombol unduh satuan pada stem/aset\natau menekan tombol "Unduh Semua (ZIP)";
+
+|Polaris Audio|
+:Validasi token JWT, format UUID job/split,\ndan kepemilikan objek S3 (Anti-IDOR);
+if () then ([Bukan Pemilik / Retensi Redis 24 Jam Habis])
+  :Tolak permintaan (HTTP 403 / 404);
+  |Audio Engineer|
+  :Melihat pesan akses ditolak atau manifest kedaluwarsa;
+  stop
+else ([Terotorisasi & Tersedia])
+  |Polaris Audio|
+  :Tentukan spesifikasi format target\n(resolve format "auto" sesuai metadata sumber);
+  :Worker Python (audio_exporter.py) melakukan transcoding\naudio dari MinIO S3 ke WAV/FLAC atau MP3 320 kbps (FFmpeg);
+  if () then ([Unduh Massal (.ZIP)])
+    :Kemas seluruh berkas tertranskode ke dalam 1 arsip .ZIP\n(AdmZip) beserta penamaan aset terstruktur;
+  else ([Unduh Satuan])
+    :Siapkan stream berkas audio tunggal hasil transcoding;
+  endif
+  :Kirimkan stream file ke peramban web\n(tanpa pemotongan token tambahan);
+  |Audio Engineer|
+  :Menyimpan berkas audio atau arsip .ZIP\nke penyimpanan lokal;
+  stop
+endif
+
+@enduml

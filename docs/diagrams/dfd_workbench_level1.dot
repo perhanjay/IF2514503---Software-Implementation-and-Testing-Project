@@ -1,0 +1,37 @@
+digraph DFD_Level1_Workbench {
+    graph [rankdir=TB, fontname="Arial", fontsize=11, splines=polyline, nodesep=1.1, ranksep=1.1, bgcolor="white", pad=0.45];
+    node [fontname="Arial", fontsize=10];
+    edge [fontname="Arial", fontsize=9, color="#111111", penwidth=1.2];
+
+    labelloc="t";
+    label="Data Flow Diagram Level 1: Sub-Proses Modul Audio Workbench (7.0)";
+    fontsize=13;
+
+    // External Entity
+    AE [label="Audio Engineer", shape=box, style="filled", fillcolor="#1e293b", fontcolor="white", color="#111111", penwidth=1.5, width=2.0, height=0.6];
+
+    // Main Process
+    P7 [label="7.0\nAudio Workbench\n(Stem Separator,\nAsset Splitter &\nExporter)", shape=circle, style="filled", fillcolor="#1f5c99", fontcolor="white", color="#111111", penwidth=1.5, width=2.0, fixedsize=true];
+
+    // Data Stores
+    D2 [label="D2: Token &\nTransaksi\n(PostgreSQL)", shape=cylinder, style="filled", fillcolor="#0f766e", fontcolor="white", color="#111111", penwidth=1.3, width=1.8, height=0.85];
+    D3 [label="D3: Sesi &\nTrek Multitrack\n(PostgreSQL)", shape=cylinder, style="filled", fillcolor="#0f766e", fontcolor="white", color="#111111", penwidth=1.3, width=1.8, height=0.85];
+    D4 [label="D4: Cloud Object\nStorage\n(MinIO S3)", shape=cylinder, style="filled", fillcolor="#c2410c", fontcolor="white", color="#111111", penwidth=1.3, width=1.8, height=0.85];
+    D5 [label="D5: Job & Split\nManifest\n(Redis TTL 24j)", shape=cylinder, style="filled", fillcolor="#0f766e", fontcolor="white", color="#111111", penwidth=1.3, width=1.8, height=0.85];
+
+    // Flows AE <-> P7
+    AE -> P7 [label=" Unggah Audio (.wav/.flac/.mp3)\n & Parameter Region/Format"];
+    P7 -> AE [label=" Progres Job, Pratinjau Stem/Aset,\n & Unduhan (WAV/FLAC/MP3/ZIP)"];
+
+    // Flows P7 <-> Data Stores
+    P7 -> D2 [label=" Validasi, Debit (5/3 Token)\n & Auto-Refund jika Gagal"];
+    D2 -> P7 [label=" Saldo & Ledger"];
+
+    P7 -> D3 [label=" Buat Session & Track\n (Workflow Bridge)"];
+
+    P7 -> D4 [label=" Simpan Sumber, 4 Stem,\n Aset & CopyObject"];
+    D4 -> P7 [label=" Baca Audio &\n Presigned URL"];
+
+    P7 -> D5 [label=" Simpan Status Job\n & Split Manifest"];
+    D5 -> P7 [label=" Baca Status &\n Manifest"];
+}

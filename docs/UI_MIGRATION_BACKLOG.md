@@ -60,10 +60,10 @@ Panel Admin merupakan area dengan komponen v1 terbanyak (121 baris terdeteksi me
 
 ## Prioritas 3: Shared Navigation & Pembersihan Sistem Desain
 
-- [ ] **Navbar Aplikasi** — [`AppNavbar.vue`](../frontend/src/components/AppNavbar.vue)
-  - [ ] Perbarui menu dropdown `#navbar-account-menu` dari `rounded-none` + `#c1c0bc` menjadi radius `16px` dengan *hairline* `#111111`/15.
-  - [ ] Perbarui *badge* `Admin Operator`, tombol CTA `Daftar Akun` (`rounded-none bg-black`), tombol menu mobile, serta tautan di *mobile drawer* agar memakai radius `10px`–`12px` dan varian `.btn-keycap*` yang seragam dengan seluruh aplikasi.
-  - [ ] Verifikasi modal Pengaturan Akun & Ubah Kata Sandi di dalam [`AppNavbar.vue`](../frontend/src/components/AppNavbar.vue) terhadap aturan kontras & fokus v2.
+- [x] **Navbar Aplikasi** — [`AppNavbar.vue`](../frontend/src/components/AppNavbar.vue)
+  - [x] Perbarui menu dropdown `#navbar-account-menu` menjadi `bg-white rounded-[16px] border-2 border-[#111111] shadow-[4px_5px_0_#111111]` agar konten di belakangnya tidak tembus, dengan *hairline* `#111111`/12.
+  - [x] Perbarui *badge* `Admin Operator`, tombol CTA `Daftar Akun`, tombol menu mobile, serta tautan di *mobile drawer* ke radius `10px`–`12px` & varian `.btn-keycap*`, dan urutkan menu menjadi `Beranda` → `Audio Workbench` → `Studio Workspace` → `Dompet & Kuota`.
+  - [x] Verifikasi modal Pengaturan Akun & Ubah Kata Sandi di dalam [`AppNavbar.vue`](../frontend/src/components/AppNavbar.vue) terhadap aturan kontras & fokus v2.
 - [ ] **Pembersihan Akhir (Cleanup)**
   - [ ] Hapus atau migrasikan [`SectionBadge.vue`](../frontend/src/components/SectionBadge.vue) (terdeteksi memakai `rounded-none bg-[#f1f0eb] border-[#c1c0bc]` dan saat ini belum terpakai).
   - [ ] Setelah seluruh grep kelas legasi (`bg-bone`, `border-stone`, `rounded-none`, `btn-ink-stamp`, `btn-bone-secondary`, `editorial-card`, `font-mono-accent`) bernilai `0` di `views/` dan `components/`, hapus blok `@deprecated` alias di [`frontend/src/style.css`](../frontend/src/style.css).

@@ -1,0 +1,142 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.5
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontSize 14
+skinparam titleFontStyle bold
+
+skinparam sequence {
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ActorBorderColor #000000
+    ActorBackgroundColor #FFFFFF
+    LifeLineBorderColor #000000
+    LifeLineBackgroundColor #FFFFFF
+    ParticipantBorderColor #000000
+    ParticipantBackgroundColor #FFFFFF
+    BoxBorderColor #000000
+    BoxBackgroundColor #FFFFFF
+    GroupBorderColor #000000
+    GroupHeaderFontColor #000000
+    GroupBackgroundColor #FFFFFF
+    DividerBorderColor #000000
+    DividerBackgroundColor #FFFFFF
+    DividerFontColor #000000
+    DividerFontSize 12
+    DividerFontStyle bold
+}
+
+title Sequence Diagram: Memecah Audio Menjadi Banyak Aset Secara Visual (UC-26)
+
+actor "Audio Engineer" as User
+
+box "Presentation Layer (Frontend)"
+boundary "AssetSplitterTab &\nWaveformSplitterCanvas" as UI
+end box
+
+box "Application Layer (Backend API)"
+control "WorkbenchController &\nAuth Guard" as Ctrl
+entity "WorkbenchService &\nWalletService" as Svc
+end box
+
+box "Worker Layer (Python)"
+control "worker.py (--split-stdin)\nsilence_trimmer.py" as Worker
+end box
+
+box "Persistence & Storage"
+database "PostgreSQL\n(Wallet & Ledger)" as DB
+database "Redis\n(workbench:split)" as Redis
+database "MinIO S3\n(workbench/)" as S3
+end box
+
+autonumber 1 "[00]"
+
+== Fase 1: Deteksi Lokal Real-Time & Manual Override di Kanvas ==
+
+User -> UI : Unggah audio lokal atau muat stem dari UC-25
+activate User
+activate UI
+
+UI -> UI : decodeAudioData() via Web Audio API & hitung amplop 10 ms
+UI -> UI : Hitung region aktif awal & render WaveformSplitterCanvas
+UI --> User : Tampilkan kanvas waveform & daftar region terdeteksi
+
+User -> UI : Geser slider parameter & lakukan manual override\n(handle IN/OUT, Split/Belah di Playhead, Merge, Delete, Batch Prefix Rename)
+UI -> UI : Perbarui regions[] lokal (< 10 ms) & validasi anti-overlap
+
+== Fase 2: Eksekusi Pemotongan Batch & Raised-Cosine Fade ==
+
+User -> UI : Pilih Micro-Fade (5/15/30 ms) dan klik eksekusi pemecahan aset
+UI -> Ctrl : POST /api/v1/workbench/split (file atau jobId+stemName, regions, fadeMs)
+activate Ctrl
+Ctrl -> Ctrl : Validasi JWT (authenticate & requireAudioEngineer)
+Ctrl -> Svc : splitAudio({ userId, file, jobId, stemName, regions, fadeMs })
+activate Svc
+
+Svc -> Svc : Validasi 1-100 region, startSec < endSec, durasi >= 0.01s
+Svc -> DB : ensureSufficientBalance(userId, 3 Token)
+activate DB
+DB --> Svc : Saldo mencukupi
+deactivate DB
+
+opt [Sumber berasal dari unggahan file lokal]
+  Svc -> S3 : PutObjectCommand(workbench/{userId}/split-{splitId}/source_{fileName})
+  activate S3
+  S3 --> Svc : UploadSuccess
+  deactivate S3
+end
+
+Svc -> DB : ACID Transaction: Wallet.balance -= 3 & TokenTransaction(DEDUCTION)
+activate DB
+DB --> Svc : DebitSuccess (walletBalance)
+deactivate DB
+
+Svc -> Worker : spawn python3 -m worker.src.worker --split-stdin
+activate Worker
+Worker -> S3 : get_object(sourceStorageKey)
+activate S3
+S3 --> Worker : RawAudioBytes
+deactivate S3
+
+Worker -> Worker : decode_audio_bytes() (48 kHz) & split_audio_by_regions() (PCM_24 + Hann fade)
+
+alt [Pemecahan Berhasil]
+  Worker -> S3 : put_object N berkas WAV aset potongan
+  activate S3
+  S3 --> Worker : OK
+  deactivate S3
+  Worker --> Svc : JSON { splitId, durationSec, assets }
+  deactivate Worker
+
+  Svc -> Redis : SET workbench:split:{splitId} (manifest, TTL=86400s)
+  activate Redis
+  Redis --> Svc : OK
+  deactivate Redis
+
+  Svc -> S3 : getSignedUrl() untuk setiap aset
+  S3 --> Svc : PresignedURLs
+  Svc --> Ctrl : { splitId, totalAssets, assets, tokensCharged: 3, walletBalance }
+  Ctrl --> UI : 200 OK
+  UI --> User : Tampilkan daftar aset potongan lengkap dengan pratinjau audio & tombol unduh
+else [Pemecahan Worker Gagal]
+  Svc -> DB : autoRefundWorkbenchTokens(userId, 3, REFUND)
+  activate DB
+  DB --> Svc : RefundSuccess
+  deactivate DB
+  Svc --> Ctrl : Error 500
+  deactivate Svc
+  Ctrl --> UI : Error Response (Auto-Refund)
+  deactivate Ctrl
+  UI --> User : Tampilkan pesan gagal beserta info auto-refund 3 Token
+end
+
+deactivate UI
+deactivate User
+
+@enduml

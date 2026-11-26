@@ -1,0 +1,82 @@
+@startuml
+skinparam {
+    DefaultFontName Arial
+    DefaultFontSize 12
+    DefaultTextAlignment center
+    ActivityBackgroundColor #FFFFFF
+    ActivityBorderColor #000000
+    ActivityBorderThickness 1.2
+    ActivityDiamondBackgroundColor #FFFFFF
+    ActivityDiamondBorderColor #000000
+    ActivityDiamondBorderThickness 1.2
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ArrowFontSize 11
+    SwimlaneBorderColor #000000
+    SwimlaneBorderThickness 1.5
+    SwimlaneTitleBackgroundColor #F8F9FA
+    SwimlaneTitleFontName Arial
+    SwimlaneTitleFontSize 13
+    SwimlaneTitleFontStyle bold
+    TitleBorderColor #000000
+    TitleBorderThickness 1.5
+    TitleBorderRoundCorner 0
+    TitleBackgroundColor #FFFFFF
+    TitleFontSize 13
+    TitleFontStyle bold
+    Shadowing false
+}
+
+title Memisahkan Audio Menjadi 4 Stem Menggunakan AI (UC-24)
+
+|Audio Engineer|
+|Polaris Audio|
+
+|Audio Engineer|
+start
+:Membuka menu "Audio Workbench"\ndan memilih tab "01 AI Stem Separator";
+
+|Polaris Audio|
+:Menampilkan dropzone unggah berkas\ndan informasi biaya kuota (5 Token);
+
+|Audio Engineer|
+:Memilih atau menarik berkas audio\n(.wav, .flac, atau .mp3, maks 100 MB);
+:Menekan tombol "Mulai Pemisahan Stem";
+
+|Polaris Audio|
+:Validasi ekstensi, MIME, durasi audio, & ukuran <= 100 MB;
+if () then ([Berkas Tidak Valid / Korup])
+  :Tampilkan pesan kesalahan validasi berkas\n(tanpa memotong token);
+  |Audio Engineer|
+  :Melihat pesan error dan memilih ulang berkas;
+  stop
+else ([Berkas Valid])
+  |Polaris Audio|
+  :Validasi kecukupan saldo dompet (>= 5 Token);
+  if () then ([Saldo < 5 Token])
+    :Tolak permintaan (HTTP 402)\ndan tampilkan tautan Top-Up Token;
+    |Audio Engineer|
+    :Melihat peringatan saldo kurang;
+    stop
+  else ([Saldo Mencukupi])
+    |Polaris Audio|
+    :Unggah berkas sumber ke MinIO S3\n(workbench/{userId}/{jobId}/source/...);
+    :Potong 5 Token secara atomik (Wallet & TokenTransaction)\ndan buat record job Redis (status QUEUED, TTL 24 jam);
+    :Masukkan tugas ke antrean FIFO\n(enqueueSeparationTask, konkurensi = 1);
+    :Worker Python memisahkan 4 stem 48 kHz\n(Vocals, Drums, Bass, Other) via Meta Demucs htdemucs\nsambil memperbarui progres ke Redis;
+    if () then ([Pemrosesan Worker Gagal])
+      :Ubah status job menjadi FAILED\ndan eksekusi auto-refund 5 Token ke Wallet;
+      |Audio Engineer|
+      :Melihat notifikasi gagal beserta info auto-refund;
+      stop
+    else ([Pemrosesan Selesai (COMPLETED)])
+      |Polaris Audio|
+      :Simpan 4 berkas stem WAV ke S3\ndan tampilkan kartu stem dengan pemutar sinkron (Mute/Solo);
+      |Audio Engineer|
+      :Memutar dan mengaudit keempat stem\nsecara sinkron menggunakan tombol Mute/Solo;
+      stop
+    endif
+  endif
+endif
+
+@enduml

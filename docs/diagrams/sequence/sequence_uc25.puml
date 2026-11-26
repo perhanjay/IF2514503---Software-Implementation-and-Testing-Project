@@ -1,0 +1,110 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.5
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontSize 14
+skinparam titleFontStyle bold
+
+skinparam sequence {
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ActorBorderColor #000000
+    ActorBackgroundColor #FFFFFF
+    LifeLineBorderColor #000000
+    LifeLineBackgroundColor #FFFFFF
+    ParticipantBorderColor #000000
+    ParticipantBackgroundColor #FFFFFF
+    BoxBorderColor #000000
+    BoxBackgroundColor #FFFFFF
+    GroupBorderColor #000000
+    GroupHeaderFontColor #000000
+    GroupBackgroundColor #FFFFFF
+    DividerBorderColor #000000
+    DividerBackgroundColor #FFFFFF
+    DividerFontColor #000000
+    DividerFontSize 12
+    DividerFontStyle bold
+}
+
+title Sequence Diagram: Mengirim Hasil Stem ke Studio Workspace atau Asset Splitter (UC-25)
+
+actor "Audio Engineer" as User
+
+box "Presentation Layer (Frontend)"
+boundary "StemSeparatorTab &\nuseWorkbenchStore" as UI
+end box
+
+box "Application Layer (Backend API)"
+control "WorkbenchController &\nAuth Guard" as Ctrl
+entity "WorkbenchService" as Svc
+end box
+
+box "Persistence & Storage"
+database "Redis\n(workbench:job)" as Redis
+database "MinIO S3\n(Object Storage)" as S3
+database "PostgreSQL\n(Session & Track)" as DB
+end box
+
+autonumber 1 "[00]"
+
+alt [Alur Utama: Kirim ke Studio Workspace (Workflow Bridge)]
+  == Bridge ke Studio Workspace ==
+  User -> UI : Klik "Kirim ke Studio Workspace" (opsional judul sesi / subset stemNames)
+  activate User
+  activate UI
+
+  UI -> Ctrl : POST /api/v1/workbench/jobs/{jobId}/send-to-session
+  activate Ctrl
+  Ctrl -> Ctrl : Validasi JWT (authenticate & requireAudioEngineer)
+  Ctrl -> Svc : sendJobToSession(jobId, userId, { title, stemNames })
+  activate Svc
+
+  Svc -> Redis : GET workbench:job:{jobId}
+  activate Redis
+  Redis --> Svc : JobPayload
+  deactivate Redis
+
+  Svc -> Svc : Validasi job.userId == userId (Anti-IDOR) & status == COMPLETED
+  Svc -> Svc : Validasi selisih durasi antar-stem terpilih <= 0,1 detik
+
+  loop [Untuk setiap stem terpilih]
+    Svc -> S3 : CopyObjectCommand(workbench/{userId}/{jobId}/stems/{stem}.wav -> sessions/{sessionId}/raw/{stem}.wav)
+    activate S3
+    S3 --> Svc : CopySuccess
+    deactivate S3
+  end
+
+  Svc -> DB : prisma.$transaction: CREATE Session (READY, 48kHz/24-bit) + Track[]
+  activate DB
+  DB --> Svc : CreatedSessionWithTracks
+  deactivate DB
+
+  Svc --> Ctrl : { session, message }
+  deactivate Svc
+  Ctrl --> UI : 201 Created
+  deactivate Ctrl
+
+  UI -> UI : router.push('/dashboard')
+  UI --> User : Tampilkan sesi baru di Studio Workspace
+  deactivate UI
+  deactivate User
+
+else [Alur Alternatif: Meneruskan Satu Stem ke Tab Asset Splitter]
+  == Bridge ke Asset Splitter ==
+  User -> UI : Klik "Pecah di Asset Splitter" pada kartu stem terpilih
+  activate User
+  activate UI
+  UI -> UI : openStemInSplitter(stem) -> set splitterSource(jobId, stemName, audioUrl)
+  UI -> UI : setActiveTab('splitter')
+  UI --> User : Tab 02 Asset Splitter aktif & kanvas memuat stem terpilih
+  deactivate UI
+  deactivate User
+end
+
+@enduml

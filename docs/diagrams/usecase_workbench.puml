@@ -1,0 +1,44 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam titleFontSize 13
+skinparam titleFontStyle bold
+
+skinparam actorStyle stick
+skinparam packageStyle rectangle
+
+title Diagram Use Case: Modul Audio Workbench (UC-24 - UC-27)
+
+actor "Audio Engineer" as AE
+
+rectangle "Polaris Audio - Modul Audio Workbench" {
+  usecase "UC-24\nMemisahkan Audio Menjadi 4 Stem\nMenggunakan AI (AI Stem Separator)" as UC24
+  usecase "UC-25\nMengirim Hasil Stem ke\nStudio Workspace atau Asset Splitter" as UC25
+  usecase "UC-26\nMemecah Audio Menjadi Banyak Aset\nSecara Visual (Asset Splitter)" as UC26
+  usecase "UC-27\nMengekspor & Mengunduh Hasil\nWorkbench dalam Multi-Format" as UC27
+}
+
+AE --> UC24
+AE --> UC25
+AE --> UC26
+AE --> UC27
+
+UC25 .> UC24 : <<extend>>
+UC26 .> UC25 : <<extend>>
+UC27 .> UC26 : <<extend>>
+UC27 .> UC24 : <<extend>>
+
+note bottom of AE
+  Aturan Token & Retensi Workbench:
+  - AI Stem Separation: 5 Token (auto-refund jika gagal)
+  - Asset Split: 3 Token (auto-refund jika gagal)
+  - Unduh & Workflow Bridge: 0 Token tambahan
+  - Metadata job & split Redis TTL 24 jam
+end note
+
+@enduml

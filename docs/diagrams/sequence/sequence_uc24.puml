@@ -1,0 +1,152 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.5
+skinparam titleBackgroundColor #FFFFFF
+skinparam titleFontSize 14
+skinparam titleFontStyle bold
+
+skinparam sequence {
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ActorBorderColor #000000
+    ActorBackgroundColor #FFFFFF
+    LifeLineBorderColor #000000
+    LifeLineBackgroundColor #FFFFFF
+    ParticipantBorderColor #000000
+    ParticipantBackgroundColor #FFFFFF
+    BoxBorderColor #000000
+    BoxBackgroundColor #FFFFFF
+    GroupBorderColor #000000
+    GroupHeaderFontColor #000000
+    GroupBackgroundColor #FFFFFF
+    DividerBorderColor #000000
+    DividerBackgroundColor #FFFFFF
+    DividerFontColor #000000
+    DividerFontSize 12
+    DividerFontStyle bold
+}
+
+title Sequence Diagram: Memisahkan Audio Menjadi 4 Stem Menggunakan AI (UC-24)
+
+actor "Audio Engineer" as User
+
+box "Presentation Layer (Frontend)"
+boundary "StemSeparatorTab &\nuseWorkbenchStore" as UI
+end box
+
+box "Application Layer (Backend API)"
+control "WorkbenchController &\nAuth Guard" as Ctrl
+entity "WorkbenchService &\nWalletService" as Svc
+end box
+
+box "Worker Layer (Python)"
+control "worker.py (--separate-stdin)\nMeta Demucs (htdemucs)" as Worker
+end box
+
+box "Persistence & Storage"
+database "PostgreSQL\n(Wallet & Ledger)" as DB
+database "Redis\n(workbench:job)" as Redis
+database "MinIO S3\n(workbench/)" as S3
+end box
+
+autonumber 1 "[00]"
+
+== Fase 1: Unggah Audio, Debit Token, & Antrean Job ==
+
+User -> UI : Unggah berkas audio (.wav/.flac/.mp3 <= 100 MB) dan klik "Mulai Pemisahan Stem"
+activate User
+activate UI
+
+UI -> Ctrl : POST /api/v1/workbench/separate (multipart/form-data + Bearer JWT)
+activate Ctrl
+Ctrl -> Ctrl : Validasi JWT (authenticate & requireAudioEngineer)
+Ctrl -> Svc : startSeparation(userId, file)
+activate Svc
+
+Svc -> Svc : validateUploadedAudio(file) (ekstensi, MIME, music-metadata)
+Svc -> DB : ensureSufficientBalance(userId, 5 Token)
+activate DB
+DB --> Svc : Saldo mencukupi
+deactivate DB
+
+Svc -> S3 : PutObjectCommand(workbench/{userId}/{jobId}/source/{fileName})
+activate S3
+S3 --> Svc : UploadSuccess
+deactivate S3
+
+Svc -> Redis : SET workbench:job:{jobId} (status=QUEUED, TTL=86400s)
+activate Redis
+Redis --> Svc : OK
+deactivate Redis
+
+Svc -> DB : ACID Transaction: Wallet.balance -= 5 & TokenTransaction(DEDUCTION)
+activate DB
+DB --> Svc : DebitSuccess (walletBalance)
+deactivate DB
+
+Svc -> Svc : enqueueSeparationTask(...) (FIFO concurrency=1)
+Svc --> Ctrl : { jobId, status: "QUEUED", tokensCharged: 5, walletBalance }
+Ctrl --> UI : 202 Accepted
+deactivate Ctrl
+UI --> User : Tampilkan status antrean & mulai polling
+
+== Fase 2: Pemrosesan Demucs Asinkron & Polling Progres ==
+
+Svc -> Redis : SET status=PROCESSING, progress=5
+Svc -> Worker : spawn python3 -m worker.src.worker --separate-stdin
+activate Worker
+Worker -> S3 : get_object(sourceStorageKey)
+activate S3
+S3 --> Worker : AudioBytes
+deactivate S3
+
+Worker -> Worker : separate_audio_stems() -> htdemucs (atau fallback POLARIS_FAST_STEM_MODE)
+Worker -> Redis : Update progress (15%, 35%, 80%) ke workbench:job:{jobId}
+activate Redis
+Redis --> Worker : OK
+deactivate Redis
+
+alt [Pemisahan Berhasil]
+  Worker -> S3 : put_object 4 stem WAV 48 kHz (vocals, drums, bass, other)
+  activate S3
+  S3 --> Worker : OK
+  deactivate S3
+  Worker --> Svc : JSON { status: "COMPLETED", durationSec, stems }
+  Svc -> Redis : SET status=COMPLETED, progress=100, stems
+else [Pemrosesan Worker Gagal]
+  Worker --> Svc : Exit non-zero / Error
+  deactivate Worker
+  Svc -> DB : autoRefundWorkbenchTokens(userId, 5, REFUND)
+  activate DB
+  DB --> Svc : RefundSuccess
+  deactivate DB
+  Svc -> Redis : SET status=FAILED, tokenRefunded=true
+end
+deactivate Svc
+
+loop [Polling setiap 1500 ms hingga COMPLETED / FAILED]
+  UI -> Ctrl : GET /api/v1/workbench/jobs/{jobId}
+  activate Ctrl
+  Ctrl -> Svc : getJobStatus(jobId, userId) (Anti-IDOR)
+  activate Svc
+  Svc -> Redis : GET workbench:job:{jobId}
+  Redis --> Svc : JobPayload
+  Svc -> S3 : getSignedUrl() untuk 4 stem
+  S3 --> Svc : PresignedURLs
+  Svc --> Ctrl : JobStatus + stems
+  deactivate Svc
+  Ctrl --> UI : 200 OK
+  deactivate Ctrl
+end
+
+UI --> User : Render 4 kartu stem + pemutar audio Web Audio API (Play/Mute/Solo)
+deactivate UI
+deactivate User
+
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+skinparam {
+    DefaultFontName Arial
+    DefaultFontSize 12
+    DefaultTextAlignment center
+    ActivityBackgroundColor #FFFFFF
+    ActivityBorderColor #000000
+    ActivityBorderThickness 1.2
+    ActivityDiamondBackgroundColor #FFFFFF
+    ActivityDiamondBorderColor #000000
+    ActivityDiamondBorderThickness 1.2
+    ArrowColor #000000
+    ArrowThickness 1.2
+    ArrowFontSize 11
+    SwimlaneBorderColor #000000
+    SwimlaneBorderThickness 1.5
+    SwimlaneTitleBackgroundColor #F8F9FA
+    SwimlaneTitleFontName Arial
+    SwimlaneTitleFontSize 13
+    SwimlaneTitleFontStyle bold
+    TitleBorderColor #000000
+    TitleBorderThickness 1.5
+    TitleBorderRoundCorner 0
+    TitleBackgroundColor #FFFFFF
+    TitleFontSize 13
+    TitleFontStyle bold
+    Shadowing false
+}
+
+title Memecah Audio Menjadi Banyak Aset Secara Visual (UC-26)
+
+|Audio Engineer|
+|Polaris Audio|
+
+|Audio Engineer|
+start
+:Membuka tab "02 Asset Splitter"\ndan mengunggah berkas audio lokal\n(atau menerima stem dari UC-25);
+
+|Polaris Audio|
+:Dekode audio via Web Audio API di peramban,\nhitung amplop puncak 10 ms lokal,\ndan tampilkan region aktif terdeteksi di kanvas;
+
+|Audio Engineer|
+:Menyesuaikan slider Silence Threshold (dB),\nJeda Pemisah Minimal (ms), Durasi Aset Minimal (ms),\ndan Margin/Pad (ms);
+
+|Polaris Audio|
+:Hitung ulang region secara real-time di kanvas\n(tanpa memanggil server);
+
+|Audio Engineer|
+:Melakukan manual override bila diperlukan\n(geser handle IN/OUT, Split/Belah di Playhead,\nMerge, Delete, ubah nama / Batch Prefix Rename);
+:Memilih durasi Micro-Fade (5, 15, atau 30 ms)\ndan menekan tombol eksekusi pemecahan aset;
+
+|Polaris Audio|
+:Validasi jumlah region (1-100) & batas waktu valid\n(startSec < endSec, durasi >= 10 ms);
+if () then ([Region Tidak Valid / Audio Hening])
+  :Tolak permintaan (HTTP 400)\n(tanpa memotong token);
+  stop
+else ([Region Valid])
+  :Validasi saldo >= 3 Token & potong 3 Token atomik;
+  if () then ([Saldo < 3 Token])
+    :Tolak permintaan (HTTP 402)\ndan tampilkan tautan Top-Up Token;
+    stop
+  else ([Saldo Terpotong])
+    :Worker Python (--split-stdin) memotong tiap region\nke WAV PCM 24-bit 48 kHz dengan raised-cosine fade\ndan mengunggah aset ke MinIO S3;
+    if () then ([Worker Gagal])
+      :Eksekusi auto-refund 3 Token ke Wallet\ndan tampilkan pesan kesalahan;
+      stop
+    else ([Berhasil])
+      :Simpan manifest split di Redis (TTL 24 jam)\ndan tampilkan daftar aset hasil beserta pratinjau audio;
+      |Audio Engineer|
+      :Memutar pratinjau tiap potongan aset\ndan siap mengunduh (UC-27);
+      stop
+    endif
+  endif
+endif
+
+@enduml
