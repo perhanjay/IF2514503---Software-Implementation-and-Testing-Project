@@ -14,13 +14,17 @@ import {
   Coins,
   UserPlus,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Layers,
+  Scissors
 } from 'lucide-vue-next'
 import AppNavbar from '../components/AppNavbar.vue'
 import { useAuthStore } from '../stores/auth'
+import { useWorkbenchStore } from '../stores/workbench'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const workbenchStore = useWorkbenchStore()
 
 const isLaunching = ref(false)
 
@@ -38,8 +42,12 @@ const faqs = ref([
     a: 'Standar ITU-R BS.1770-4 menggunakan oversampling minimal 4x untuk mengidentifikasi inter-sample clipping (ISP) yang tidak terdeteksi oleh peak meter konvensional. Kami memastikan headroom staging target stabil di -3.0 dBFS Peak untuk mencegah distorsi inter-sample pada konversi digital-ke-analog (DAC).'
   },
   {
+    q: 'Apa perbedaan AI Stem Separator dan Asset Splitter di Audio Workbench?',
+    a: 'AI Stem Separator memisahkan satu berkas lagu stereo mixdown menjadi empat stem terisolasi secara otomatis: Vocals, Drums, Bass, dan Other. Sementara Asset Splitter mendeteksi segmen aktif berdasar ambang hening pada satu berkas audio atau stem, lalu memotongnya menjadi banyak aset rapi lengkap dengan micro-fade anti-klik dan ekspor ZIP.'
+  },
+  {
     q: 'Bagaimana sistem token dan top-up kuota bekerja?',
-    a: 'Setiap perbaikan stem multitrack membutuhkan konsumsi token sesuai ukuran dan kompleksitas pemrosesan. Anda dapat menambah token kapan saja melalui integrasi Midtrans otomatis dengan metode pembayaran QRIS, Virtual Account, maupun Kartu Kredit.'
+    a: 'Setiap perbaikan stem multitrack maupun pemisahan AI membutuhkan konsumsi token sesuai kompleksitas pemrosesan. Anda dapat menambah token kapan saja melalui integrasi Midtrans otomatis dengan metode pembayaran QRIS, Virtual Account, maupun Kartu Kredit.'
   }
 ])
 
@@ -91,8 +99,10 @@ const heroKeys = [
 const featureStamps = [
   { id: 'phase', label: 'Deteksi Fasa 180°', glassBg: 'rgba(255, 218, 64, 0.82)', icon: Zap },
   { id: 'mic', label: 'Mic Pairing AI', glassBg: 'rgba(90, 211, 99, 0.78)', icon: Mic },
+  { id: 'separator', label: 'AI Stem Separator', glassBg: 'rgba(32, 175, 255, 0.78)', icon: Layers },
+  { id: 'splitter', label: 'Asset Splitter', glassBg: 'rgba(255, 130, 194, 0.80)', icon: Scissors },
   { id: 'comb', label: 'Zero Comb Filtering', glassBg: 'rgba(255, 130, 194, 0.80)', icon: Activity },
-  { id: 's3', label: 'Non-Destructive S3', glassBg: 'rgba(32, 175, 255, 0.78)', icon: ShieldCheck }
+  { id: 's3', label: 'Non-Destructive S3', glassBg: 'rgba(255, 218, 64, 0.82)', icon: ShieldCheck }
 ]
 
 const activeModuleIndex = ref(0)
@@ -108,6 +118,7 @@ const diagnosticModules = [
       'Memindai korelasi stereo dari -1.0 hingga +1.0 serta menyelaraskan waktu mikrofon berpasangan dalam skala sub-milidetik untuk mencegah vokal dan bass terdengar tipis.',
     hex: '#20afff',
     glassBg: 'rgba(32, 175, 255, 0.74)',
+    ctaLabel: 'Uji Modul di Studio',
     previewTag: 'Correlation +0.94',
     previewMetrics: [
       { label: 'Delta Delay', value: '+1.8 ms' },
@@ -125,6 +136,7 @@ const diagnosticModules = [
       'Mengidentifikasi manipulasi Haas effect artifisial dan mikrodifusi yang merusak kompatibilitas mono. Kembalikan ke format mono sejati tanpa degradasi frekuensi.',
     hex: '#ffda40',
     glassBg: 'rgba(255, 218, 64, 0.80)',
+    ctaLabel: 'Uji Modul di Studio',
     previewTag: 'Haas Leak Detected',
     previewMetrics: [
       { label: 'L/R Drift', value: '14.2 ms' },
@@ -143,12 +155,51 @@ const diagnosticModules = [
       'Kalkulasi 4x oversampling untuk menangkal inter-sample peaks (ISP), memotong rumble subsonik di bawah 25Hz (Butterworth), dan menstabilkan headroom DAW.',
     hex: '#5ad363',
     glassBg: 'rgba(90, 211, 99, 0.74)',
+    ctaLabel: 'Uji Modul di Studio',
     previewTag: '4x Oversampling',
     previewMetrics: [
       { label: 'Peak Target', value: '-3.0 dBFS' },
       { label: 'HPF Cutoff', value: '25 Hz' }
     ],
     previewCaption: 'DC Offset 0.00% • Siap untuk mixing'
+  },
+  {
+    id: 'stem-separator',
+    num: '04',
+    layout: 'text-left',
+    shortLabel: 'AI Stem Separator',
+    title: 'AI Stem Separator (4-Stem)',
+    description:
+      'Ekstrak lagu stereo mixdown menjadi empat stem terisolasi: Vocals, Drums, Bass, dan Other. Dengarkan pratinjau tersinkronisasi per stem lalu kirim langsung ke Studio Workspace atau Asset Splitter.',
+    hex: '#ff82c2',
+    glassBg: 'rgba(255, 130, 194, 0.78)',
+    workbenchTab: 'separator',
+    ctaLabel: 'Buka Stem Separator',
+    previewTag: '4-Stem AI',
+    previewMetrics: [
+      { label: 'Output Stem', value: 'Vocals · Drums · Bass · Other' },
+      { label: 'Ekspor Audio', value: 'WAV / FLAC / ZIP' }
+    ],
+    previewCaption: 'Isolasi 4 stem dengan pratinjau Solo/Mute real-time'
+  },
+  {
+    id: 'asset-splitter',
+    num: '05',
+    layout: 'visual-left',
+    shortLabel: 'Asset Splitter',
+    title: 'Asset Splitter Multi-Region',
+    description:
+      'Deteksi segmen aktif otomatis berdasarkan ambang hening, atur titik potong langsung di kanvas waveform interaktif, terapkan micro-fade anti-klik, dan ekspor serentak sebagai arsip ZIP.',
+    hex: '#ff7849',
+    glassBg: 'rgba(255, 120, 73, 0.78)',
+    workbenchTab: 'splitter',
+    ctaLabel: 'Buka Asset Splitter',
+    previewTag: 'Auto-Slice + Fade',
+    previewMetrics: [
+      { label: 'Micro-Fade', value: '5–30 ms Anti-Klik' },
+      { label: 'Ekspor Batch', value: 'ZIP Archive' }
+    ],
+    previewCaption: 'Deteksi segmen aktif otomatis & pemangkasan presisi'
   }
 ]
 
@@ -188,7 +239,8 @@ const posterCards = [
   { id: 'spektrum', tag: '48 kHz · 4x ISP', title: 'Audit Spektrum Deterministik', footer: 'Zero Coloration' },
   { id: 'precision', tag: '32-Bit FP', title: 'Proses 32-Bit FP', footer: '/03' },
   { id: 'ceiling', tag: '-3.0 dBFS', title: 'Terverifikasi Matematis', footer: 'DC Offset 0.00%' },
-  { id: 'archive', tag: 'Non-Destructive', title: 'Arsip S3 Utuh', footer: 'FIXED_ Prefix' }
+  { id: 'archive', tag: 'Non-Destructive', title: 'Arsip S3 Utuh', footer: 'FIXED_ Prefix' },
+  { id: 'workbench', tag: 'Audio Workbench', title: 'Stem AI & Splitter', footer: '4-Stem · Multi-Region' }
 ]
 
 const activePosterIndex = ref(0)
@@ -244,7 +296,7 @@ function getPosterCardStyle(idx) {
 
   const dragShift = isPosterDragging.value ? posterDragDeltaX.value / 240 : 0
   const continuous = offset + dragShift
-  const angleDeg = continuous * 38
+  const angleDeg = continuous * 34
   const rad = (angleDeg * Math.PI) / 180
 
   const radiusX = viewportWidth.value < 640 ? 215 : viewportWidth.value < 1024 ? 335 : 435
@@ -281,6 +333,31 @@ async function launchStudioInstantly() {
     router.push('/dashboard')
   } finally {
     isLaunching.value = false
+  }
+}
+
+async function launchWorkbenchInstantly(tab = 'separator') {
+  isLaunching.value = true
+  try {
+    workbenchStore.setActiveTab(tab)
+    if (!authStore.isAuthenticated) {
+      const res = await axios.post('/api/v1/auth/guest-session')
+      authStore.setAuth(res.data.user, res.data.token, res.data.wallet.balance)
+    }
+    router.push({ path: '/workbench', query: { tab } })
+  } catch (err) {
+    console.error('Failed to launch audio workbench', err)
+    router.push({ path: '/workbench', query: { tab } })
+  } finally {
+    isLaunching.value = false
+  }
+}
+
+function launchModuleTarget(mod) {
+  if (mod?.workbenchTab) {
+    launchWorkbenchInstantly(mod.workbenchTab)
+  } else {
+    launchStudioInstantly()
   }
 }
 
@@ -404,18 +481,27 @@ onUnmounted(() => {
         </div>
 
         <!-- Concise Supporting Copy -->
-        <p class="text-sm sm:text-base text-[#111111]/75 leading-relaxed max-w-xl font-normal mb-7">
-          Otomatisasi pembersihan multitrack mixing berbasis hybrid DSP deterministik dan AI. Deteksi fasa terbalik, fake stereo, DC offset, dan normalisasi headroom studio secara instan.
+        <p class="text-sm sm:text-base text-[#111111]/75 leading-relaxed max-w-2xl font-normal mb-7">
+          Otomatisasi persiapan audio berbasis hybrid DSP deterministik dan AI. Pisahkan mixdown menjadi 4 stem terisolasi, potong aset multi-region, hingga deteksi fasa terbalik dan normalisasi headroom studio secara instan.
         </p>
 
         <!-- Tactile 3D Keycap CTAs (Matches D · S · P · Wave keycap styling) -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-9">
+        <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-9">
           <button
             @click="launchStudioInstantly"
             :disabled="isLaunching"
             class="btn-keycap btn-keycap-blue px-6 py-2.5 text-xs disabled:opacity-50"
           >
             {{ isLaunching ? 'Menyiapkan Studio...' : 'Buka Studio Instan' }}
+          </button>
+
+          <button
+            type="button"
+            @click="launchWorkbenchInstantly('separator')"
+            :disabled="isLaunching"
+            class="btn-keycap btn-keycap-yellow px-5 py-2.5 text-xs disabled:opacity-50"
+          >
+            Audio Workbench
           </button>
 
           <router-link
@@ -589,10 +675,10 @@ onUnmounted(() => {
       <div class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-5 md:px-6 space-y-10">
         <div class="text-center max-w-2xl mx-auto space-y-2 px-3">
           <span class="block text-xs font-medium tracking-wide text-[#60605e]">
-            Arsitektur Diagnostik Audio
+            Arsitektur Studio &amp; Audio Workbench
           </span>
           <h2 class="font-editorial text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-black">
-            Standar audit audio studio tanpa tebak-tebakan.
+            Audit DSP presisi &amp; pemecah stem tanpa tebak-tebakan.
           </h2>
         </div>
 
@@ -604,11 +690,11 @@ onUnmounted(() => {
           <div aria-hidden="true" class="hidden sm:block mx-4 h-3 rounded-t-[10px] bg-[#ffda40]/60 backdrop-blur-sm border-t border-x border-white/60"></div>
           <div aria-hidden="true" class="hidden sm:block mx-6 h-1.5 bg-white/85 backdrop-blur-xs"></div>
 
-          <!-- Seamless Number-Only Die-Cut Folder Tabs (01 · 02 · 03) -->
+          <!-- Seamless Number-Only Die-Cut Folder Tabs (01 · 02 · 03 · 04 · 05) -->
           <div
             role="tablist"
-            aria-label="Modul Diagnostik Audio"
-            class="relative z-30 flex items-end pl-3 sm:pl-6"
+            aria-label="Modul Studio & Audio Workbench"
+            class="relative z-30 flex items-end pl-2 sm:pl-6 overflow-x-auto"
           >
             <button
               v-for="(mod, idx) in diagnosticModules"
@@ -622,10 +708,10 @@ onUnmounted(() => {
               @click="selectModule(idx)"
               @keydown="handleFolderTabKeyDown($event, idx)"
               :class="[
-                idx > 0 ? '-ml-2.5' : '',
+                idx > 0 ? '-ml-2 sm:-ml-2.5' : '',
                 activeModuleIndex === idx ? 'z-30 h-10 opacity-100' : 'z-10 h-9 opacity-80 hover:opacity-100'
               ]"
-              class="group relative w-20 sm:w-24 flex items-center justify-center pr-3 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all"
+              class="group relative w-16 sm:w-20 md:w-24 flex items-center justify-center pr-2.5 sm:pr-3 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all"
             >
               <!-- Single Seamless SVG Tab Shape (Zero internal vertical seam, zero black outline) -->
               <svg
@@ -686,15 +772,15 @@ onUnmounted(() => {
                       {{ currentModule.description }}
                     </p>
 
-                    <!-- Inline CTA for split layouts (01 & 03) -->
+                    <!-- Inline CTA for split layouts (01, 03, 04 & 05) -->
                     <button
                       v-if="currentModule.layout !== 'centered'"
                       type="button"
-                      @click="launchStudioInstantly"
+                      @click="launchModuleTarget(currentModule)"
                       class="w-full max-w-md flex items-center gap-4 pt-3 group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
                     >
                       <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] whitespace-nowrap group-hover:underline">
-                        <span>Uji Modul di Studio</span>
+                        <span>{{ currentModule.ctaLabel || 'Uji Modul di Studio' }}</span>
                         <ArrowUpRight class="w-3.5 h-3.5" :stroke-width="2" />
                       </span>
                       <span class="flex-1 h-px bg-[#111111]/30"></span>
@@ -762,7 +848,7 @@ onUnmounted(() => {
                             <text x="130" y="42" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="800" fill="#111111">TRUE MONO</text>
                           </svg>
 
-                          <svg v-else viewBox="0 0 260 76" class="w-full h-18" fill="none" aria-hidden="true">
+                          <svg v-else-if="currentModule.id === 'true-peak'" viewBox="0 0 260 76" class="w-full h-18" fill="none" aria-hidden="true">
                             <line x1="0" y1="18" x2="260" y2="18" stroke="#ff82c2" stroke-width="1" stroke-dasharray="4 3" />
                             <text x="256" y="13" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="600" fill="#ff82c2">-3.0 dBFS Ceiling</text>
                             <rect x="18" y="28" width="14" height="40" fill="#5ad363" />
@@ -775,6 +861,48 @@ onUnmounted(() => {
                             <rect x="186" y="30" width="14" height="38" fill="#5ad363" />
                             <rect x="210" y="21" width="14" height="47" fill="#ffda40" />
                             <rect x="234" y="36" width="14" height="32" fill="#5ad363" />
+                          </svg>
+
+                          <svg v-else-if="currentModule.id === 'stem-separator'" viewBox="0 0 260 76" class="w-full h-18" fill="none" aria-hidden="true">
+                            <!-- Left stereo mixdown block -->
+                            <rect x="6" y="22" width="54" height="32" rx="4" fill="#27272a" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1" />
+                            <text x="33" y="41" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="700" fill="#ffffff">MIX.WAV</text>
+                            <!-- Branching lines to 4 stems -->
+                            <path d="M60 38 H84 M84 11 V65 M84 11 H102 M84 29 H102 M84 47 H102 M84 65 H102" stroke="#ff82c2" stroke-width="1.5" />
+                            <!-- 4 Isolated Stem Lanes -->
+                            <rect x="102" y="4" width="150" height="13" rx="2" fill="#20afff" fill-opacity="0.22" stroke="#20afff" stroke-width="1" />
+                            <text x="110" y="13" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="700" fill="#87d7ff">VOCALS</text>
+                            <path d="M158 10 Q170 6 182 10 T206 10 T230 10 T246 10" stroke="#87d7ff" stroke-width="1.4" />
+
+                            <rect x="102" y="22" width="150" height="13" rx="2" fill="#ffda40" fill-opacity="0.22" stroke="#ffda40" stroke-width="1" />
+                            <text x="110" y="31" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="700" fill="#ffda40">DRUMS</text>
+                            <path d="M158 29 L166 25 L170 32 L182 25 L186 32 L202 25 L206 32 L222 25 L226 32 L244 29" stroke="#ffda40" stroke-width="1.4" />
+
+                            <rect x="102" y="40" width="150" height="13" rx="2" fill="#5ad363" fill-opacity="0.22" stroke="#5ad363" stroke-width="1" />
+                            <text x="110" y="49" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="700" fill="#5ad363">BASS</text>
+                            <path d="M158 47 C174 42, 188 52, 204 47 C220 42, 232 52, 246 47" stroke="#5ad363" stroke-width="1.5" />
+
+                            <rect x="102" y="58" width="150" height="13" rx="2" fill="#ff82c2" fill-opacity="0.22" stroke="#ff82c2" stroke-width="1" />
+                            <text x="110" y="67" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="700" fill="#ff82c2">OTHER</text>
+                            <path d="M158 65 Q176 60 194 65 T230 65 T246 65" stroke="#ff82c2" stroke-width="1.4" />
+                          </svg>
+
+                          <svg v-else viewBox="0 0 260 76" class="w-full h-18" fill="none" aria-hidden="true">
+                            <!-- Silence Gate Threshold -->
+                            <line x1="0" y1="54" x2="260" y2="54" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 3" />
+                            <!-- Active Region 1 -->
+                            <rect x="12" y="10" width="62" height="54" rx="3" fill="#ffda40" fill-opacity="0.24" stroke="#ffda40" stroke-width="1.3" />
+                            <text x="43" y="21" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="800" fill="#ffda40">ASSET 01</text>
+                            <path d="M18 46 L26 32 L34 50 L42 28 L50 48 L58 34 L68 46" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                            <!-- Active Region 2 -->
+                            <rect x="96" y="10" width="70" height="54" rx="3" fill="#20afff" fill-opacity="0.24" stroke="#20afff" stroke-width="1.3" />
+                            <text x="131" y="21" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="800" fill="#87d7ff">ASSET 02</text>
+                            <path d="M102 46 L112 26 L122 50 L132 30 L142 46 L152 34 L160 46" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                            <!-- Active Region 3 -->
+                            <rect x="188" y="10" width="60" height="54" rx="3" fill="#ff82c2" fill-opacity="0.24" stroke="#ff82c2" stroke-width="1.3" />
+                            <text x="218" y="21" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="800" fill="#ff82c2">ASSET 03</text>
+                            <path d="M194 46 L204 30 L214 50 L224 28 L234 44 L242 46" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+                            <text x="256" y="72" text-anchor="end" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" font-weight="600" fill="#a1a1aa">Micro-fade 15 ms · Silence Trimmed</text>
                           </svg>
                         </div>
 
@@ -984,7 +1112,7 @@ onUnmounted(() => {
 
               <!-- Card 4: Frosted Leaf Green -->
               <div
-                v-else
+                v-else-if="card.id === 'archive'"
                 class="w-full h-full bg-[#5ad363]/80 backdrop-blur-md border border-white/60 p-6 flex flex-col justify-between text-[#111111] shadow-[0_18px_40px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.75)]"
               >
                 <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.12em]">
@@ -1004,6 +1132,31 @@ onUnmounted(() => {
                       <span>File Hasil</span>
                       <span>FIXED_stem.wav</span>
                     </div>
+                  </div>
+                </div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#111111]/80">
+                  {{ card.footer }}
+                </div>
+              </div>
+
+              <!-- Card 5: Frosted Hot Pink (Audio Workbench: Stem AI & Asset Splitter) -->
+              <div
+                v-else
+                class="w-full h-full bg-[#ff82c2]/85 backdrop-blur-md border border-white/60 p-6 flex flex-col justify-between text-[#111111] shadow-[0_18px_40px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.75)]"
+              >
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.12em]">
+                  <span>06</span>
+                  <span class="bg-[#18181b] text-white px-2 py-0.5">{{ card.tag }}</span>
+                </div>
+                <div class="space-y-3">
+                  <h3 class="font-editorial text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.03em] leading-[0.98]">
+                    Stem AI &amp; Splitter
+                  </h3>
+                  <div class="grid grid-cols-2 gap-1.5 text-[10px] font-bold">
+                    <span class="bg-white/85 px-2 py-1.5 text-center">Vocals</span>
+                    <span class="bg-white/85 px-2 py-1.5 text-center">Drums</span>
+                    <span class="bg-white/85 px-2 py-1.5 text-center">Bass</span>
+                    <span class="bg-[#ffda40] px-2 py-1.5 text-center">Multi-Region</span>
                   </div>
                 </div>
                 <div class="text-[10px] font-bold uppercase tracking-wider text-[#111111]/80">
@@ -1194,22 +1347,30 @@ onUnmounted(() => {
             <div class="mt-5 inline-flex items-center divide-x divide-[#111111]/10 bg-white/75 backdrop-blur-lg border border-white/85 rounded-[12px] shadow-[0_10px_28px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] px-2 py-2">
               <button
                 type="button"
+                @click="launchWorkbenchInstantly('separator')"
+                class="px-3.5 sm:px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                <Scissors class="w-3.5 h-3.5" :stroke-width="2" />
+                <span class="text-[10px] font-bold uppercase tracking-wider">Workbench</span>
+              </button>
+              <button
+                type="button"
                 @click="launchStudioInstantly"
-                class="px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity cursor-pointer"
+                class="px-3.5 sm:px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity cursor-pointer"
               >
                 <Play class="w-3.5 h-3.5" :stroke-width="2" />
                 <span class="text-[10px] font-bold uppercase tracking-wider">Studio</span>
               </button>
               <router-link
                 to="/billing"
-                class="px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity"
+                class="px-3.5 sm:px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity"
               >
                 <Coins class="w-3.5 h-3.5" :stroke-width="2" />
                 <span class="text-[10px] font-bold uppercase tracking-wider">Kuota</span>
               </router-link>
               <router-link
                 to="/register"
-                class="px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity"
+                class="px-3.5 sm:px-4 py-1.5 flex flex-col items-center gap-1 text-[#111111] hover:opacity-70 transition-opacity"
               >
                 <UserPlus class="w-3.5 h-3.5" :stroke-width="2" />
                 <span class="text-[10px] font-bold uppercase tracking-wider">Daftar</span>
@@ -1270,6 +1431,11 @@ onUnmounted(() => {
                 <button type="button" @click="scrollToTop" class="hover:text-[#ffda40] transition-colors cursor-pointer">
                   Beranda
                 </button>
+              </li>
+              <li>
+                <router-link to="/workbench" class="hover:text-[#ffda40] transition-colors">
+                  Audio Workbench
+                </router-link>
               </li>
               <li>
                 <router-link to="/dashboard" class="hover:text-[#ffda40] transition-colors">

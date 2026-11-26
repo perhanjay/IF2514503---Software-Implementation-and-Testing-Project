@@ -489,6 +489,7 @@ async function handleDownloadReport(session) {
     link.click()
     link.remove()
     window.URL.revokeObjectURL(url)
+    await loadWallet()
     notify('Dokumen laporan audit PDF resmi berhasil diunduh.', 'success')
   } catch (err) {
     let errorMsg = 'Gagal mengunduh laporan audit PDF'
@@ -640,7 +641,7 @@ function getSessionHealthData(session) {
     clean_tracks: cleanCount,
     warning_tracks: warningCount,
     critical_tracks: criticalCount,
-    estimated_tokens: session.estimatedTokens || 1
+    estimated_tokens: session.estimatedTokens || 5
   }
 }
 
@@ -1320,10 +1321,10 @@ onUnmounted(() => {
                   @click="handleDownloadReport(s)"
                   :disabled="downloadingPdfId === s.id"
                   class="btn-keycap btn-keycap-sm btn-keycap-white px-4 py-2 text-xs"
-                  title="Unduh ringkasan audit audio DSP dalam format dokumen PDF"
+                  title="Unduh ringkasan audit audio DSP dalam format dokumen PDF (2 Token)"
                 >
                   <FileText class="w-3.5 h-3.5 text-rose-700" :stroke-width="2" />
-                  <span>{{ downloadingPdfId === s.id ? 'Membuat PDF...' : 'Unduh Laporan PDF' }}</span>
+                  <span>{{ downloadingPdfId === s.id ? 'Membuat PDF...' : 'Unduh Laporan PDF (2 Token)' }}</span>
                 </button>
 
                 <button

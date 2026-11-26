@@ -2,9 +2,11 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import axios from 'axios'
 import { useMultitrackPlayer } from '../../composables/useMultitrackPlayer'
+import { mixWaveformPeaks } from '../../utils/waveformPeaks'
 import GoniometerVisualizer from './GoniometerVisualizer.vue'
 import LedPeakMeter from './LedPeakMeter.vue'
 import TrackTallyButtons from './TrackTallyButtons.vue'
+import WaveformPlayerCanvas from './WaveformPlayerCanvas.vue'
 
 const props = defineProps({
   session: {
@@ -49,6 +51,25 @@ const fetchError = ref(null)
 const hasAnyRepairedAudio = computed(() => {
   return player.tracks.value.some(t => t.hasRepairedAudio)
 })
+
+const hasAnySolo = computed(() => {
+  return player.tracks.value.some(t => Boolean(t.isSolo))
+})
+
+const masterPeaks = computed(() => {
+  return mixWaveformPeaks(player.tracks.value, player.playbackMode.value, 360)
+})
+
+function isTrackDimmed(track) {
+  return Boolean(track.isMuted || (hasAnySolo.value && !track.isSolo))
+}
+
+function getTrackPeaks(track) {
+  if (player.playbackMode.value === 'B') {
+    return track.repairedPeaks || track.rawPeaks || []
+  }
+  return track.rawPeaks || track.repairedPeaks || []
+}
 
 // Format waktu mm:ss.ms
 function formatTime(sec) {
@@ -290,14 +311,14 @@ onUnmounted(() => {
               </div>
 
               <div>
-                <input 
-                  type="range"
-                  min="0"
-                  :max="player.duration.value || 1"
-                  step="0.05"
-                  :value="player.currentTime.value"
-                  @input="player.seek(parseFloat($event.target.value))"
-                  class="w-full h-2 cursor-pointer"
+                <WaveformPlayerCanvas
+                  variant="master"
+                  :peaks="masterPeaks"
+                  :duration-sec="player.duration.value"
+                  :current-time-sec="player.currentTime.value"
+                  :is-playing="player.isPlaying.value"
+                  aria-label="Waveform master pemutar audio multitrack"
+                  @seek="player.seek"
                 />
               </div>
 
@@ -364,12 +385,12 @@ onUnmounted(() => {
           <div 
             v-for="t in player.tracks.value" 
             :key="t.id"
-            class="py-3 px-3 sm:px-4 rounded-[10px] flex flex-col md:flex-row items-start md:items-center justify-between gap-3 hover:bg-[#fcfcfb] transition-colors">
+            class="py-3 px-3 sm:px-4 rounded-[10px] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 hover:bg-[#fcfcfb] transition-colors">
             
             <!-- Stem Identity: Filename & Duration Pill -->
-            <div class="min-w-[200px]">
+            <div class="lg:w-48 xl:w-52 shrink-0 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h5 class="font-editorial text-sm font-bold text-[#111111] truncate max-w-xs sm:max-w-md" :title="t.name || t.fileName">
+                <h5 class="font-editorial text-sm font-bold text-[#111111] truncate max-w-full" :title="t.name || t.fileName">
                   {{ t.name || t.fileName || 'Trek Audio' }}
                 </h5>
                 <span class="inline-flex items-center rounded-full bg-[#f5f3eb] border-[1.5px] border-[#111111] shadow-[1px_1.5px_0_#111111] px-2 py-0.5 text-[11px] font-bold text-[#111111] font-telemetry leading-none">
@@ -378,8 +399,22 @@ onUnmounted(() => {
               </div>
             </div>
 
+            <!-- Synchronized Mini Stem Waveform Strip -->
+            <div class="w-full lg:flex-1 lg:min-w-[160px]">
+              <WaveformPlayerCanvas
+                variant="mini"
+                :peaks="getTrackPeaks(t)"
+                :duration-sec="player.duration.value"
+                :current-time-sec="player.currentTime.value"
+                :is-playing="player.isPlaying.value"
+                :dimmed="isTrackDimmed(t)"
+                :aria-label="`Waveform stem ${t.name || t.fileName || 'audio'}`"
+                @seek="player.seek"
+              />
+            </div>
+
             <!-- Channel Controls: Mute, Solo, Pan, Volume -->
-            <div class="flex flex-wrap items-center gap-4 w-full md:w-auto">
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 w-full lg:w-auto shrink-0">
               <TrackTallyButtons 
                 :track-id="t.id"
                 :initial-muted="t.isMuted"

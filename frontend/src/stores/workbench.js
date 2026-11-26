@@ -1,5 +1,11 @@
 import { defineStore } from 'pinia';
 import axios from 'axios';
+import { useAuthStore } from './auth';
+
+export const WORKBENCH_TOKEN_COSTS = Object.freeze({
+  separation: 5,
+  split: 3,
+});
 
 const POLL_INTERVAL_MS = 1500;
 const MAX_CONSECUTIVE_POLL_ERRORS = 5;
@@ -92,6 +98,7 @@ export const useWorkbenchStore = defineStore('workbench', {
     isSendingToStudio: false,
     downloadFormat: 'auto',
     error: null,
+    errorStatus: null,
     splitterSource: createEmptySplitterSource(),
     splitResult: null,
   }),
@@ -111,6 +118,7 @@ export const useWorkbenchStore = defineStore('workbench', {
 
     clearError() {
       this.error = null;
+      this.errorStatus = null;
     },
 
     stopPolling() {
@@ -133,6 +141,7 @@ export const useWorkbenchStore = defineStore('workbench', {
 
       this.stopPolling();
       this.error = null;
+      this.errorStatus = null;
       this.isUploading = true;
 
       try {
@@ -140,7 +149,11 @@ export const useWorkbenchStore = defineStore('workbench', {
         formData.append('audio', file);
 
         const res = await axios.post('/api/v1/workbench/separate', formData);
-        const { jobId, status, fileName } = res.data;
+        const { jobId, status, fileName, walletBalance } = res.data;
+
+        if (walletBalance !== undefined && walletBalance !== null) {
+          useAuthStore().updateBalance(walletBalance);
+        }
 
         this.job = {
           jobId,
@@ -157,6 +170,7 @@ export const useWorkbenchStore = defineStore('workbench', {
       } catch (err) {
         const msg = err.response?.data?.error || err.message || 'Gagal memulai pemisahan stem audio';
         this.error = msg;
+        this.errorStatus = err.response?.status || null;
         throw err;
       } finally {
         this.isUploading = false;
@@ -189,8 +203,13 @@ export const useWorkbenchStore = defineStore('workbench', {
 
         if (data.status === 'COMPLETED' || data.status === 'FAILED') {
           this.stopPolling();
-          if (data.status === 'FAILED' && data.error) {
-            this.error = data.error;
+          if (data.status === 'FAILED') {
+            if (data.error) {
+              this.error = data.tokenRefunded
+                ? `${data.error} (Token telah dikembalikan otomatis)`
+                : data.error;
+            }
+            void useAuthStore().fetchMe();
           }
         }
 
@@ -288,6 +307,7 @@ export const useWorkbenchStore = defineStore('workbench', {
 
       this.isSplitting = true;
       this.error = null;
+      this.errorStatus = null;
 
       try {
         let res;
@@ -308,6 +328,9 @@ export const useWorkbenchStore = defineStore('workbench', {
         }
 
         const data = res.data;
+        if (data.walletBalance !== undefined && data.walletBalance !== null) {
+          useAuthStore().updateBalance(data.walletBalance);
+        }
         this.splitResult = {
           splitId: data.splitId,
           sourceFileName: data.sourceFileName || this.splitterSource.fileName || '',
@@ -321,6 +344,7 @@ export const useWorkbenchStore = defineStore('workbench', {
       } catch (err) {
         const msg = err.response?.data?.error || err.message || 'Gagal memecah segmen audio';
         this.error = msg;
+        this.errorStatus = err.response?.status || null;
         throw err;
       } finally {
         this.isSplitting = false;

@@ -17,7 +17,7 @@ import {
   X
 } from 'lucide-vue-next'
 import RetroSelect from '../ui/RetroSelect.vue'
-import { useWorkbenchStore, WORKBENCH_EXPORT_FORMATS } from '../../stores/workbench'
+import { useWorkbenchStore, WORKBENCH_EXPORT_FORMATS, WORKBENCH_TOKEN_COSTS } from '../../stores/workbench'
 
 const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024
 const ALLOWED_EXT_REGEX = /\.(wav|flac|mp3)$/i
@@ -505,9 +505,6 @@ defineExpose({
         <p class="text-sm font-bold text-[#111111]">
           Tarik &amp; jatuhkan berkas audio ke sini, atau <span class="underline decoration-[#20afff] decoration-2 underline-offset-4">pilih dari perangkat</span>
         </p>
-        <p class="text-xs text-[#60605e] mt-1">
-          Mendukung berkas stereo 16/24/32-bit hingga <span class="font-telemetry font-semibold text-[#111111]">100 MB</span>
-        </p>
       </div>
 
       <!-- Selected File Telemetry Strip & Trigger CTA -->
@@ -534,10 +531,11 @@ defineExpose({
           </button>
         </div>
         <div v-else class="text-xs text-[#60605e]">
-          Belum ada berkas audio dipilih.
+          Belum ada berkas audio dipilih · Tarif pemisahan stem AI: <span class="font-bold text-[#111111] tabular-nums">{{ WORKBENCH_TOKEN_COSTS.separation }} Token</span>
         </div>
 
         <button
+          v-if="selectedFile || isBusy"
           type="button"
           @click="handleStartSeparation"
           :disabled="!selectedFile || isBusy"
@@ -545,7 +543,7 @@ defineExpose({
         >
           <Loader2 v-if="isBusy" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
           <Music2 v-else class="w-4 h-4" :stroke-width="2.2" />
-          <span>{{ workbenchStore.isUploading ? 'Mengunggah Audio...' : workbenchStore.isJobRunning ? 'Memisahkan Stem...' : 'Mulai Pemisahan Stem' }}</span>
+          <span>{{ workbenchStore.isUploading ? 'Mengunggah Audio...' : workbenchStore.isJobRunning ? 'Memisahkan Stem...' : `Mulai Pemisahan Stem (${WORKBENCH_TOKEN_COSTS.separation} Token)` }}</span>
         </button>
       </div>
 

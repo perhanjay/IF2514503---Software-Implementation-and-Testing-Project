@@ -1,4 +1,5 @@
 import { ref, reactive, computed, onUnmounted } from 'vue'
+import { extractAlignedWaveformPeaks } from '../utils/waveformPeaks'
 
 /**
  * Composable useMultitrackPlayer
@@ -189,6 +190,14 @@ export function useMultitrackPlayer() {
           isSolo: false,
           nodes: null
         })
+      }
+
+      for (const nt of newTracks) {
+        nt.rawPeaks = extractAlignedWaveformPeaks(nt.rawBuffer, maxDur, 360)
+        nt.repairedPeaks =
+          nt.repairedBuffer === nt.rawBuffer
+            ? nt.rawPeaks
+            : extractAlignedWaveformPeaks(nt.repairedBuffer, maxDur, 360)
       }
 
       tracks.value = newTracks

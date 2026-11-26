@@ -106,19 +106,19 @@ const ledgerSummary = computed(() => {
           <span class="text-sm font-bold text-[#60605e]">Token</span>
         </div>
         <p class="text-xs text-[#60605e] font-medium">
-          Tersedia untuk pemrosesan perbaikan DSP
+          Tersedia untuk perbaikan DSP, AI Workbench, dan ekspor laporan
         </p>
       </div>
 
       <!-- Studio Quota Context Plate -->
       <div class="sm:col-span-7 rounded-[14px] border-[1.5px] border-[#111111]/20 bg-[#fcfcfb] px-4 py-3 sm:px-5 sm:py-4 flex flex-col justify-center divide-y divide-[#111111]/10 text-xs">
         <div class="py-2.5 flex items-center justify-between gap-3">
-          <span class="text-[#60605e] font-medium">Nilai Tukar Studio</span>
-          <span class="font-bold text-[#111111] tabular-nums">1 Token = 1 Perbaikan Sesi</span>
+          <span class="text-[#60605e] font-medium">Tarif Layanan Studio</span>
+          <span class="font-bold text-[#111111] tabular-nums text-right">Perbaikan / Stem AI: 5 &middot; Splitter: 3 &middot; PDF: 2 Token</span>
         </div>
         <div class="py-2.5 flex items-center justify-between gap-3">
           <span class="text-[#60605e] font-medium">Kapasitas Saat Ini</span>
-          <span class="font-bold text-[#111111] tabular-nums">{{ balance }} Sesi Multitrack</span>
+          <span class="font-bold text-[#111111] tabular-nums text-right">{{ Math.floor(balance / 5) }}x Sesi/Stem &middot; {{ Math.floor(balance / 3) }}x Split &middot; {{ Math.floor(balance / 2) }}x PDF</span>
         </div>
         <div class="py-2.5 flex items-center justify-between gap-3">
           <span class="text-[#60605e] font-medium">Ringkasan Mutasi Terbaru</span>

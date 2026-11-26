@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import axios from 'axios'
 import { AlertTriangle, ArrowRight, X } from 'lucide-vue-next'
 import AppNavbar from '../components/AppNavbar.vue'
@@ -8,6 +9,7 @@ import AssetSplitterTab from '../components/workbench/AssetSplitterTab.vue'
 import { useAuthStore } from '../stores/auth'
 import { useWorkbenchStore } from '../stores/workbench'
 
+const route = useRoute()
 const authStore = useAuthStore()
 const workbenchStore = useWorkbenchStore()
 
@@ -75,6 +77,9 @@ function handleTabKeyDown(e, currentId) {
 }
 
 onMounted(async () => {
+  if (route.query.tab === 'separator' || route.query.tab === 'splitter') {
+    workbenchStore.setActiveTab(route.query.tab)
+  }
   if (authStore.isAuthenticated) {
     await authStore.fetchMe()
   }
@@ -135,14 +140,23 @@ onUnmounted(() => {
           <AlertTriangle class="w-4 h-4 text-rose-700 shrink-0" :stroke-width="2.2" />
           <span class="leading-relaxed">{{ workbenchStore.error }}</span>
         </div>
-        <button
-          type="button"
-          @click="workbenchStore.clearError()"
-          class="btn-keycap btn-keycap-mini btn-keycap-white w-7 h-7 shrink-0"
-          aria-label="Tutup pesan kesalahan"
-        >
-          <X class="w-3.5 h-3.5 text-[#111111]" :stroke-width="2.2" />
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <router-link
+            v-if="workbenchStore.errorStatus === 402"
+            to="/billing"
+            class="btn-keycap btn-keycap-mini btn-keycap-yellow px-3 py-1.5 text-[11px] whitespace-nowrap"
+          >
+            Top Up Token
+          </router-link>
+          <button
+            type="button"
+            @click="workbenchStore.clearError()"
+            class="btn-keycap btn-keycap-mini btn-keycap-white w-7 h-7 shrink-0"
+            aria-label="Tutup pesan kesalahan"
+          >
+            <X class="w-3.5 h-3.5 text-[#111111]" :stroke-width="2.2" />
+          </button>
+        </div>
       </div>
 
       <!-- Retro Die-Cut Folder Tab Container -->

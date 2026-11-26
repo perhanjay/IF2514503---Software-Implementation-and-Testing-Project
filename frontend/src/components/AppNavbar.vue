@@ -227,28 +227,28 @@ function handleLogout() {
           <router-link
             to="/"
             :class="route.path === '/' ? 'text-black font-semibold' : 'text-[#60605e] hover:text-black font-medium'"
-            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
+            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-[6px]"
           >
             Beranda
           </router-link>
           <router-link
-            to="/dashboard"
-            :class="route.path === '/dashboard' ? 'text-black font-semibold' : 'text-[#60605e] hover:text-black font-medium'"
-            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
-          >
-            Studio Workspace
-          </router-link>
-          <router-link
             to="/workbench"
             :class="route.path === '/workbench' ? 'text-black font-semibold' : 'text-[#60605e] hover:text-black font-medium'"
-            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
+            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-[6px]"
           >
             Audio Workbench
           </router-link>
           <router-link
+            to="/dashboard"
+            :class="route.path === '/dashboard' ? 'text-black font-semibold' : 'text-[#60605e] hover:text-black font-medium'"
+            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-[6px]"
+          >
+            Studio Workspace
+          </router-link>
+          <router-link
             to="/billing"
             :class="route.path === '/billing' || route.path === '/wallet' ? 'text-black font-semibold' : 'text-[#60605e] hover:text-black font-medium'"
-            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
+            class="py-1 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-[6px]"
           >
             Dompet & Kuota
           </router-link>
@@ -266,42 +266,42 @@ function handleLogout() {
             aria-haspopup="menu"
             :aria-expanded="accountMenuOpen"
             aria-controls="navbar-account-menu"
-            class="inline-flex items-center gap-2 px-2 py-1.5 rounded-none text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
-            :class="accountMenuOpen ? 'text-black' : 'text-[#60605e] hover:text-black'"
+            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[10px] text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+            :class="accountMenuOpen ? 'bg-[#f5f3eb] text-[#111111] border-[1.5px] border-[#111111]' : 'text-[#60605e] hover:text-[#111111] hover:bg-[#f5f3eb]/70 border-[1.5px] border-transparent'"
           >
-            <User class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
-            <span class="font-medium text-black truncate max-w-[110px] lg:max-w-[160px]">
+            <User class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
+            <span class="font-semibold text-[#111111] truncate max-w-[110px] lg:max-w-[160px]">
               {{ isGuest ? 'Sesi Tamu' : authStore.user?.name }}
             </span>
             <ChevronDown
               class="w-3.5 h-3.5 transition-transform duration-150 shrink-0"
-              :class="{ 'rotate-180 text-black': accountMenuOpen }"
-              :stroke-width="1.75"
+              :class="{ 'rotate-180 text-[#111111]': accountMenuOpen }"
+              :stroke-width="2"
             />
           </button>
 
-          <!-- Dropdown Menu Panel (Frosted Retro Glass) -->
+          <!-- Dropdown Menu Panel (Opaque High-Contrast v2 Card) -->
           <div
             v-if="accountMenuOpen"
             id="navbar-account-menu"
             role="menu"
             aria-label="Menu Akun"
-            class="absolute right-0 mt-2 w-64 bg-white/85 backdrop-blur-xl border-2 border-[#111111] shadow-[4px_4px_0px_0px_rgba(17,17,17,1),inset_0_1px_0_rgba(255,255,255,0.9)] rounded-none z-50 animate-fade-in"
+            class="absolute right-0 mt-2 w-64 bg-white border-2 border-[#111111] shadow-[4px_5px_0_#111111] rounded-[16px] overflow-hidden z-50 animate-fade-in"
           >
             <!-- Identity Header -->
-            <div class="px-4 py-3 bg-white/50 border-b border-[#c1c0bc]">
+            <div class="px-4 py-3.5 bg-[#f5f3eb] border-b border-[#111111]/12">
               <template v-if="isGuest">
-                <p class="text-xs font-semibold text-black truncate">Sesi Studio Instan</p>
+                <p class="text-xs font-bold text-[#111111] truncate">Sesi Studio Instan</p>
                 <p class="text-[11px] text-[#60605e] truncate mt-0.5">Akun Tamu Sementara</p>
               </template>
               <template v-else>
-                <p class="text-xs font-semibold text-black truncate">{{ authStore.user?.name }}</p>
+                <p class="text-xs font-bold text-[#111111] truncate">{{ authStore.user?.name }}</p>
                 <p class="text-[11px] text-[#60605e] truncate mt-0.5">{{ authStore.user?.email }}</p>
                 <span
                   v-if="authStore.user?.role === 'ADMIN'"
-                  class="inline-flex items-center gap-1.5 mt-2 px-2 py-0.5 bg-white border border-[#c1c0bc] text-[10px] font-sans font-semibold uppercase tracking-wider text-black"
+                  class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full bg-[#ffda40] border-[1.5px] border-[#111111] text-[10px] font-bold uppercase tracking-wider text-[#111111]"
                 >
-                  <ShieldCheck class="w-3 h-3" :stroke-width="1.75" />
+                  <ShieldCheck class="w-3 h-3" :stroke-width="2" />
                   <span>Admin Operator</span>
                 </span>
               </template>
@@ -313,47 +313,47 @@ function handleLogout() {
               to="/billing"
               role="menuitem"
               @click="closeAccountMenu()"
-              class="flex items-center justify-between px-4 py-2.5 border-b border-[#c1c0bc] border-l-2 border-l-transparent hover:border-l-black transition-colors group"
+              class="flex items-center justify-between px-4 py-2.5 bg-white hover:bg-[#fff9db] border-b border-[#111111]/12 transition-colors group"
             >
-              <span class="flex items-center gap-2 text-xs text-[#60605e] group-hover:text-black">
-                <Coins class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+              <span class="flex items-center gap-2 text-xs font-medium text-[#60605e] group-hover:text-[#111111]">
+                <Coins class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                 <span>{{ isGuest ? 'Kuota Demo' : 'Kuota Token' }}</span>
               </span>
-              <span class="flex items-center gap-1.5 font-sans tabular-nums text-xs font-semibold text-black">
+              <span class="inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#111111] bg-[#d8f3dc] px-2.5 py-0.5 font-sans tabular-nums text-[11px] font-bold text-[#111111]">
                 <span>{{ authStore.walletBalance }} Token</span>
-                <ArrowUpRight class="w-3 h-3 text-[#60605e] group-hover:text-black" :stroke-width="1.75" />
+                <ArrowUpRight class="w-3 h-3" :stroke-width="2.2" />
               </span>
             </router-link>
 
             <!-- Menu Actions -->
-            <div class="py-1">
+            <div class="p-1.5 bg-white space-y-0.5">
               <template v-if="!isGuest">
                 <button
                   type="button"
                   role="menuitem"
                   @click="openSettingsModal('profile')"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-[#60605e] hover:text-black border-l-2 border-transparent hover:border-l-black transition-colors text-left cursor-pointer"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#60605e] hover:text-[#111111] hover:bg-[#f5f3eb] transition-colors text-left cursor-pointer"
                 >
-                  <Settings class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+                  <Settings class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                   <span>Pengaturan Akun</span>
                 </button>
                 <button
                   type="button"
                   role="menuitem"
                   @click="openSettingsModal('security')"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-[#60605e] hover:text-black border-l-2 border-transparent hover:border-l-black transition-colors text-left cursor-pointer"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#60605e] hover:text-[#111111] hover:bg-[#f5f3eb] transition-colors text-left cursor-pointer"
                 >
-                  <KeyRound class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+                  <KeyRound class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                   <span>Ubah Kata Sandi</span>
                 </button>
-                <div class="my-1 border-t border-[#c1c0bc]"></div>
+                <div class="my-1 border-t border-[#111111]/10"></div>
                 <button
                   type="button"
                   role="menuitem"
                   @click="handleLogout"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-700 border-l-2 border-transparent hover:border-l-rose-700 transition-colors text-left cursor-pointer"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-semibold text-rose-700 hover:bg-[#ffcae6]/40 transition-colors text-left cursor-pointer"
                 >
-                  <LogOut class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+                  <LogOut class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                   <span>Keluar</span>
                 </button>
               </template>
@@ -362,28 +362,28 @@ function handleLogout() {
                   to="/login"
                   role="menuitem"
                   @click="closeAccountMenu()"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-[#60605e] hover:text-black border-l-2 border-transparent hover:border-l-black transition-colors"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-medium text-[#60605e] hover:text-[#111111] hover:bg-[#f5f3eb] transition-colors"
                 >
-                  <User class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+                  <User class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                   <span>Masuk ke Akun</span>
                 </router-link>
                 <router-link
                   to="/register"
                   role="menuitem"
                   @click="closeAccountMenu()"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-black border-l-2 border-transparent hover:border-l-black transition-colors"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-bold text-[#111111] hover:bg-[#fff9db] transition-colors"
                 >
-                  <ArrowUpRight class="w-3.5 h-3.5 text-[#60605e] shrink-0" :stroke-width="1.75" />
+                  <ArrowUpRight class="w-3.5 h-3.5 text-[#111111] shrink-0" :stroke-width="2" />
                   <span>Daftar Akun Permanen</span>
                 </router-link>
-                <div class="my-1 border-t border-[#c1c0bc]"></div>
+                <div class="my-1 border-t border-[#111111]/10"></div>
                 <button
                   type="button"
                   role="menuitem"
                   @click="handleLogout"
-                  class="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-700 border-l-2 border-transparent hover:border-l-rose-700 transition-colors text-left cursor-pointer"
+                  class="w-full flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-xs font-semibold text-rose-700 hover:bg-[#ffcae6]/40 transition-colors text-left cursor-pointer"
                 >
-                  <LogOut class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
+                  <LogOut class="w-3.5 h-3.5 shrink-0" :stroke-width="2" />
                   <span>Akhiri Sesi Tamu</span>
                 </button>
               </template>
@@ -392,16 +392,16 @@ function handleLogout() {
         </div>
 
         <!-- Desktop Unauthenticated Actions -->
-        <div v-else class="hidden md:flex items-center gap-4">
+        <div v-else class="hidden md:flex items-center gap-3">
           <router-link
             to="/login"
-            class="inline-flex items-center text-xs font-medium text-[#60605e] hover:text-black px-2 py-1.5 transition-colors whitespace-nowrap"
+            class="inline-flex items-center text-xs font-semibold text-[#60605e] hover:text-[#111111] px-2.5 py-1.5 rounded-[8px] transition-colors whitespace-nowrap"
           >
             Masuk
           </router-link>
           <router-link
             to="/register"
-            class="inline-flex items-center justify-center text-xs font-medium uppercase tracking-[0.08em] text-white px-4 py-1.5 rounded-none bg-black hover:bg-[#292c33] transition-colors whitespace-nowrap"
+            class="btn-keycap btn-keycap-mini btn-keycap-blue px-4 py-1.5 text-xs whitespace-nowrap"
           >
             Daftar Akun
           </router-link>
@@ -413,30 +413,30 @@ function handleLogout() {
           type="button"
           aria-label="Navigasi Menu"
           :aria-expanded="mobileMenuOpen"
-          class="md:hidden p-2 rounded-none text-black hover:opacity-75 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
+          class="md:hidden p-2 rounded-[10px] border-[1.5px] border-[#111111]/20 bg-white text-[#111111] hover:border-[#111111] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
         >
-          <Menu v-if="!mobileMenuOpen" class="w-5 h-5" :stroke-width="1.75" />
-          <X v-else class="w-5 h-5" :stroke-width="1.75" />
+          <Menu v-if="!mobileMenuOpen" class="w-5 h-5" :stroke-width="2" />
+          <X v-else class="w-5 h-5" :stroke-width="2" />
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div v-if="mobileMenuOpen" class="md:hidden border-t border-[#c1c0bc] bg-white px-6 py-4 space-y-2 animate-fade-in">
+    <div v-if="mobileMenuOpen" class="md:hidden border-t-2 border-[#111111] bg-[#fcfcfb] shadow-[0_6px_0_rgba(17,17,17,0.12)] px-4 py-4 space-y-1.5 animate-fade-in">
       <template v-if="authStore.user?.role === 'ADMIN'">
         <router-link
           to="/admin/users"
           @click="mobileMenuOpen = false"
-          :class="route.path === '/admin/users' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
+          :class="route.path === '/admin/users' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
         >
           Admin: Pengguna
         </router-link>
         <router-link
           to="/admin/transactions"
           @click="mobileMenuOpen = false"
-          :class="route.path === '/admin/transactions' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
+          :class="route.path === '/admin/transactions' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
         >
           Audit Transaksi
         </router-link>
@@ -445,53 +445,53 @@ function handleLogout() {
         <router-link
           to="/"
           @click="mobileMenuOpen = false"
-          :class="route.path === '/' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
+          :class="route.path === '/' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
         >
           Beranda
         </router-link>
         <router-link
-          to="/dashboard"
-          @click="mobileMenuOpen = false"
-          :class="route.path === '/dashboard' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
-        >
-          Studio Workspace
-        </router-link>
-        <router-link
           to="/workbench"
           @click="mobileMenuOpen = false"
-          :class="route.path === '/workbench' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
+          :class="route.path === '/workbench' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
         >
           Audio Workbench
         </router-link>
         <router-link
+          to="/dashboard"
+          @click="mobileMenuOpen = false"
+          :class="route.path === '/dashboard' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
+        >
+          Studio Workspace
+        </router-link>
+        <router-link
           to="/billing"
           @click="mobileMenuOpen = false"
-          :class="route.path === '/billing' || route.path === '/wallet' ? 'text-black font-semibold border-l-2 border-black' : 'text-[#60605e] hover:text-black border-l-2 border-transparent'"
-          class="block px-3 py-2 rounded-none text-sm transition-colors"
+          :class="route.path === '/billing' || route.path === '/wallet' ? 'bg-[#f5f3eb] border-[#111111] text-[#111111] font-bold' : 'border-transparent text-[#60605e] hover:bg-[#f5f3eb]/60 hover:text-[#111111] font-medium'"
+          class="block px-3.5 py-2.5 rounded-[10px] border-[1.5px] text-sm transition-colors"
         >
-          Dompet & Kuota Token
+          Dompet &amp; Kuota
         </router-link>
       </template>
 
-      <div class="pt-3 border-t border-[#c1c0bc] flex flex-col gap-2">
+      <div class="pt-3 mt-2 border-t border-[#111111]/12 flex flex-col gap-2">
         <template v-if="authStore.isAuthenticated && !isGuest">
           <router-link
             v-if="authStore.user?.role !== 'ADMIN'"
             to="/billing"
             @click="mobileMenuOpen = false"
-            class="flex items-center justify-between px-3 py-2 bg-white border border-[#c1c0bc] hover:border-black text-xs transition-colors"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-[12px] bg-white border-[1.5px] border-[#111111] text-xs transition-colors"
           >
-            <span class="text-[#60605e]">Kuota Token</span>
-            <span class="font-sans tabular-nums font-semibold text-black">
+            <span class="text-[#60605e] font-medium">Kuota Token</span>
+            <span class="font-sans tabular-nums font-bold text-[#111111]">
               {{ authStore.walletBalance }} Token
             </span>
           </router-link>
           <div class="px-3 py-1 flex items-center justify-between">
             <div>
-              <span class="block text-xs font-medium text-black">{{ authStore.user?.name }}</span>
+              <span class="block text-xs font-bold text-[#111111]">{{ authStore.user?.name }}</span>
               <span class="text-[11px] text-[#60605e] font-sans">
                 {{ authStore.user?.role === 'ADMIN' ? 'Admin Operator' : 'Pro Engineer' }}
               </span>
@@ -499,14 +499,14 @@ function handleLogout() {
             <button
               type="button"
               @click="openSettingsModal('profile')"
-              class="text-xs text-black font-medium underline cursor-pointer"
+              class="btn-keycap btn-keycap-mini btn-keycap-white px-3 py-1.5 text-xs"
             >
               Pengaturan Akun
             </button>
           </div>
           <button
             @click="handleLogout"
-            class="text-left w-full text-xs font-normal text-rose-700 px-3 py-2 rounded-none border-l-2 border-transparent hover:border-l-rose-700 transition-colors cursor-pointer"
+            class="text-left w-full text-xs font-semibold text-rose-700 px-3.5 py-2 rounded-[10px] hover:bg-[#ffcae6]/40 transition-colors cursor-pointer"
           >
             Keluar Akun
           </button>
@@ -515,24 +515,24 @@ function handleLogout() {
           <router-link
             to="/billing"
             @click="mobileMenuOpen = false"
-            class="flex items-center justify-between px-3 py-2 bg-white border border-[#c1c0bc] hover:border-black text-xs transition-colors"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-[12px] bg-white border-[1.5px] border-[#111111] text-xs transition-colors"
           >
-            <span class="text-[#60605e]">Kuota Demo</span>
-            <span class="font-sans tabular-nums font-semibold text-black">
+            <span class="text-[#60605e] font-medium">Kuota Demo</span>
+            <span class="font-sans tabular-nums font-bold text-[#111111]">
               {{ authStore.walletBalance }} Token
             </span>
           </router-link>
           <router-link
             to="/login"
             @click="mobileMenuOpen = false"
-            class="block px-3 py-2 rounded-none text-sm text-black bg-white border border-[#c1c0bc] hover:border-black font-medium uppercase tracking-[0.05em] transition-colors"
+            class="btn-keycap btn-keycap-sm btn-keycap-white w-full py-2.5 text-xs text-center"
           >
             Masuk ke Studio
           </router-link>
           <router-link
             to="/register"
             @click="mobileMenuOpen = false"
-            class="block text-center px-4 py-2.5 rounded-none text-sm font-medium uppercase tracking-[0.1em] text-white bg-black hover:bg-[#292c33]"
+            class="btn-keycap btn-keycap-sm btn-keycap-blue w-full py-2.5 text-xs text-center"
           >
             Daftar Akun Permanen
           </router-link>
@@ -541,14 +541,14 @@ function handleLogout() {
           <router-link
             to="/login"
             @click="mobileMenuOpen = false"
-            class="block px-3 py-2 rounded-none text-sm text-black bg-white border border-[#c1c0bc] hover:border-black font-medium uppercase tracking-[0.05em] transition-colors"
+            class="btn-keycap btn-keycap-sm btn-keycap-white w-full py-2.5 text-xs text-center"
           >
             Masuk ke Studio
           </router-link>
           <router-link
             to="/register"
             @click="mobileMenuOpen = false"
-            class="block text-center px-4 py-2.5 rounded-none text-sm font-medium uppercase tracking-[0.1em] text-white bg-black hover:bg-[#292c33]"
+            class="btn-keycap btn-keycap-sm btn-keycap-blue w-full py-2.5 text-xs text-center"
           >
             Daftar Akun Baru
           </router-link>

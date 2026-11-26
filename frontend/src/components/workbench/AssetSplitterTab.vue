@@ -20,7 +20,7 @@ import {
 } from 'lucide-vue-next'
 import WaveformSplitterCanvas from '../audio/WaveformSplitterCanvas.vue'
 import RetroSelect from '../ui/RetroSelect.vue'
-import { useWorkbenchStore, WORKBENCH_EXPORT_FORMATS } from '../../stores/workbench'
+import { useWorkbenchStore, WORKBENCH_EXPORT_FORMATS, WORKBENCH_TOKEN_COSTS } from '../../stores/workbench'
 
 const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024
 const ALLOWED_EXT_REGEX = /\.(wav|flac|mp3)$/i
@@ -1021,25 +1021,13 @@ defineExpose({
   <div class="space-y-5">
     <!-- Source Selector Bar + Local Dropzone -->
     <section class="rounded-[14px] border-[1.5px] border-[#111111] bg-white/96 shadow-[2px_3px_0_#111111] p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h2 class="font-editorial font-bold text-lg sm:text-xl text-[#111111] tracking-tight">
           Pemecah Aset Audio Multi-Region
         </h2>
-
-        <!-- Quick Stem Switcher when Tab 1 stems are available -->
-        <div v-if="availableJobStems.length > 0" class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <span class="text-[11px] font-bold text-[#60605e] mr-1">Stem Tab 01:</span>
-          <button
-            v-for="stem in availableJobStems"
-            :key="stem.name"
-            type="button"
-            @click="workbenchStore.openStemInSplitter(stem)"
-            :class="workbenchStore.splitterSource.jobId === workbenchStore.job?.jobId && workbenchStore.splitterSource.stemName === stem.name ? 'btn-keycap-blue' : 'btn-keycap-white'"
-            class="btn-keycap btn-keycap-mini px-2.5 py-1 text-[11px]"
-          >
-            {{ STEM_DISPLAY_NAMES[stem.name] || stem.name }}
-          </button>
-        </div>
+        <span class="self-start sm:self-center px-3 py-1 rounded-full bg-white border-[1.5px] border-[#111111] shadow-[1px_1.5px_0_#111111] text-[11px] font-bold text-[#111111] font-telemetry tabular-nums shrink-0">
+          WAV &middot; FLAC &middot; MP3 &le; 100 MB
+        </span>
       </div>
 
       <!-- Active Source Banner OR Standalone File Dropzone -->
@@ -1047,8 +1035,11 @@ defineExpose({
         @dragover.prevent="isDragging = true"
         @dragleave.prevent="isDragging = false"
         @drop.prevent="handleDrop"
-        :class="isDragging ? 'border-[#20afff] bg-[#20afff]/12' : 'border-[#111111]/25 bg-white/85'"
-        class="relative border-2 border-dashed rounded-[14px] p-4 sm:p-5 transition-colors"
+        :class="[
+          isDragging ? 'border-[#20afff] bg-[#20afff]/12' : 'border-[#111111]/30 bg-white/80 hover:border-[#111111]/55',
+          hasSource ? 'rounded-[14px] p-4 sm:p-5' : 'rounded-[16px] p-6 sm:p-8'
+        ]"
+        class="relative border-2 border-dashed transition-colors"
       >
         <div v-if="hasSource" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -1082,23 +1073,39 @@ defineExpose({
           </label>
         </div>
 
-        <label v-else class="flex flex-col items-center justify-center text-center py-5 cursor-pointer rounded-[10px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#111111] has-[:focus-visible]:outline-offset-2">
+        <label v-else class="block text-center cursor-pointer rounded-[12px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#111111] has-[:focus-visible]:outline-offset-2">
           <input
             type="file"
             accept=".wav,.flac,.mp3,audio/wav,audio/flac,audio/mpeg"
             @change="handleFileInputChange"
             class="sr-only"
           />
-          <div class="w-11 h-11 rounded-[12px] bg-[#ffda40] text-[#111111] border-[1.5px] border-[#111111] shadow-[2px_3px_0_#111111] flex items-center justify-center mb-2.5">
+          <div class="w-12 h-12 rounded-[14px] bg-[#ffda40] text-[#111111] border-[1.5px] border-[#111111] shadow-[2px_3px_0_#111111] flex items-center justify-center mx-auto mb-3">
             <Upload class="w-5 h-5" :stroke-width="2" />
           </div>
           <p class="text-sm font-bold text-[#111111]">
             Tarik &amp; jatuhkan berkas audio ke sini, atau <span class="underline decoration-[#20afff] decoration-2 underline-offset-4">pilih berkas mandiri</span>
           </p>
-          <p class="text-xs text-[#60605e] mt-1">
-            Mendukung .wav, .flac, .mp3 (&le; 100 MB) atau pilih stem dari Tab 01 untuk dipecah menjadi beberapa aset.
-          </p>
         </label>
+      </div>
+
+      <div v-if="!hasSource" class="text-xs text-[#60605e]">
+        Belum ada berkas audio dipilih.
+      </div>
+
+      <!-- Quick Stem Switcher when Tab 1 stems are available -->
+      <div v-if="availableJobStems.length > 0" class="flex flex-wrap items-center gap-1.5">
+        <span class="text-[11px] font-bold text-[#60605e] mr-1">Stem Tab 01:</span>
+        <button
+          v-for="stem in availableJobStems"
+          :key="stem.name"
+          type="button"
+          @click="workbenchStore.openStemInSplitter(stem)"
+          :class="workbenchStore.splitterSource.jobId === workbenchStore.job?.jobId && workbenchStore.splitterSource.stemName === stem.name ? 'btn-keycap-blue' : 'btn-keycap-white'"
+          class="btn-keycap btn-keycap-mini px-2.5 py-1 text-[11px]"
+        >
+          {{ STEM_DISPLAY_NAMES[stem.name] || stem.name }}
+        </button>
       </div>
 
       <div
@@ -1514,7 +1521,7 @@ defineExpose({
         <!-- Primary Split Execution CTA -->
         <div class="pt-3 border-t border-[#111111]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p class="text-xs text-[#60605e]">
-            Setiap segmen akan dipotong secara presisi di server dengan fade-in/out {{ fadeMs }} ms beresolusi 24-bit PCM.
+            Setiap segmen dipotong presisi dengan fade-in/out {{ fadeMs }} ms (24-bit PCM) &middot; Tarif flat <span class="font-bold text-[#111111] tabular-nums">{{ WORKBENCH_TOKEN_COSTS.split }} Token</span> per eksekusi.
           </p>
 
           <button
@@ -1528,7 +1535,7 @@ defineExpose({
             <span>
               {{ workbenchStore.isSplitting
                 ? 'Memotong & Mengunggah Aset...'
-                : `Proses & Potong ${sortedRegions.length} Aset` }}
+                : `Proses & Potong ${sortedRegions.length} Aset (${WORKBENCH_TOKEN_COSTS.split} Token)` }}
             </span>
           </button>
         </div>
