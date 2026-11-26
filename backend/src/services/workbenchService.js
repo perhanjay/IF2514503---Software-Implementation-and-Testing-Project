@@ -11,6 +11,8 @@ import AdmZip from 'adm-zip';
 import prisma from '../config/prisma.js';
 import redis, { isRedisReady } from '../config/redis.js';
 import { s3Client, s3PublicClient, BUCKET_NAME, ensureBucketExists } from '../config/s3.js';
+import { TOKEN_PRICING } from '../config/pricing.js';
+import { WalletService } from './walletService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -53,6 +55,23 @@ function createHttpError(statusCode, message) {
   const err = new Error(message);
   err.statusCode = statusCode;
   return err;
+}
+
+async function autoRefundWorkbenchTokens(userId, amount, description, referenceId) {
+  try {
+    const existingRefund = await prisma.tokenTransaction.findFirst({
+      where: {
+        userId,
+        referenceId,
+        type: 'REFUND'
+      }
+    });
+    if (existingRefund) return existingRefund;
+    return await WalletService.creditToken(userId, amount, 'REFUND', description, referenceId);
+  } catch (refundErr) {
+    console.error('[Workbench Auto-Refund Failed]', refundErr);
+    return null;
+  }
 }
 
 export function isValidUuid(id) {
@@ -445,6 +464,8 @@ function buildAudioZip(exportedItems, rawSourceName, suffix) {
 export class WorkbenchService {
   static async startSeparation(userId, file) {
     const sourceFormat = await validateUploadedAudio(file);
+    const separationCost = TOKEN_PRICING.STEM_SEPARATION;
+    await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
     await ensureBucketExists();
 
     const jobId = crypto.randomUUID();
@@ -471,11 +492,28 @@ export class WorkbenchService {
       progress: 0,
       stepMessage: 'Menunggu antrean pemrosesan',
       stems: [],
+      tokenCost: separationCost,
+      tokenRefunded: false,
       error: null,
       createdAt: new Date().toISOString()
     };
 
     await saveJobRecord(initialJob);
+
+    let debitResult;
+    try {
+      debitResult = await WalletService.debitWithBalanceCheck(
+        userId,
+        separationCost,
+        'DEDUCTION',
+        `AI Stem Separator: ${originalFileName}`,
+        jobId,
+        'pemisahan stem AI'
+      );
+    } catch (err) {
+      await redis.del(`workbench:job:${jobId}`).catch(() => {});
+      throw err;
+    }
 
     enqueueSeparationTask(async () => {
       const redisKey = `workbench:job:${jobId}`;
@@ -517,10 +555,17 @@ export class WorkbenchService {
           error: null
         });
       } catch (err) {
+        const refundRes = await autoRefundWorkbenchTokens(
+          userId,
+          separationCost,
+          `[Auto-Refund] Kegagalan AI Stem Separator: ${originalFileName}`,
+          jobId
+        );
         await mergeJobUpdate(jobId, {
           status: 'FAILED',
           stepMessage: 'Pemisahan stem gagal',
-          error: err.message || 'Gagal memisahkan stem audio'
+          error: err.message || 'Gagal memisahkan stem audio',
+          tokenRefunded: Boolean(refundRes)
         }).catch(() => {});
       }
     }).catch(() => {});
@@ -528,7 +573,9 @@ export class WorkbenchService {
     return {
       jobId,
       status: 'QUEUED',
-      fileName: originalFileName
+      fileName: originalFileName,
+      tokensCharged: separationCost,
+      walletBalance: debitResult.wallet.balance
     };
   }
 
@@ -547,6 +594,8 @@ export class WorkbenchService {
       progress: job.progress ?? 0,
       stepMessage: job.stepMessage || '',
       stems,
+      tokenCost: job.tokenCost ?? TOKEN_PRICING.STEM_SEPARATION,
+      tokenRefunded: Boolean(job.tokenRefunded),
       error: job.error || null
     };
   }
@@ -561,6 +610,7 @@ export class WorkbenchService {
   }) {
     const normalizedRegions = parseSplitRegions(regions);
     const parsedFadeMs = parseSplitFadeMs(fadeMs);
+    const splitCost = TOKEN_PRICING.ASSET_SPLIT;
 
     let splitId;
     let sourceStorageKey;
@@ -569,6 +619,7 @@ export class WorkbenchService {
 
     if (file) {
       sourceFormat = await validateUploadedAudio(file);
+      await WalletService.ensureSufficientBalance(userId, splitCost, 'pemecahan aset audio');
       await ensureBucketExists();
 
       splitId = crypto.randomUUID();
@@ -600,6 +651,8 @@ export class WorkbenchService {
         throw createHttpError(404, 'Stem tidak ditemukan pada pekerjaan ini');
       }
 
+      await WalletService.ensureSufficientBalance(userId, splitCost, 'pemecahan aset audio');
+
       splitId = crypto.randomUUID();
       sourceStorageKey = targetStem.storageKey;
       sourceFormat = job.sourceFormat || null;
@@ -608,49 +661,70 @@ export class WorkbenchService {
       throw createHttpError(400, 'Unggah berkas audio atau sertakan jobId stem');
     }
 
-    const result = await runPythonWorker(
-      {
+    const debitResult = await WalletService.debitWithBalanceCheck(
+      userId,
+      splitCost,
+      'DEDUCTION',
+      `Asset Splitter (${normalizedRegions.length} region): ${sourceFileName}`,
+      splitId,
+      'pemecahan aset audio'
+    );
+
+    try {
+      const result = await runPythonWorker(
+        {
+          splitId,
+          userId,
+          sourceStorageKey,
+          fileName: sourceFileName,
+          regions: normalizedRegions,
+          fadeMs: parsedFadeMs
+        },
+        '--split-stdin',
+        180000
+      );
+
+      const manifestAssets = (result.assets || []).map((asset) => ({
+        name: asset.name,
+        fileName: asset.fileName || `${asset.name}.wav`,
+        storageKey: asset.storageKey,
+        durationSec: asset.durationSec
+      }));
+
+      await saveSplitRecord({
         splitId,
         userId,
-        sourceStorageKey,
-        fileName: sourceFileName,
-        regions: normalizedRegions,
-        fadeMs: parsedFadeMs
-      },
-      '--split-stdin',
-      180000
-    );
+        sourceFileName,
+        sourceFormat,
+        assets: manifestAssets
+      });
 
-    const manifestAssets = (result.assets || []).map((asset) => ({
-      name: asset.name,
-      fileName: asset.fileName || `${asset.name}.wav`,
-      storageKey: asset.storageKey,
-      durationSec: asset.durationSec
-    }));
+      const signedAssets = await Promise.all(
+        manifestAssets.map(async (asset) => ({
+          ...asset,
+          audioUrl: await signStorageUrl(asset.storageKey)
+        }))
+      );
 
-    await saveSplitRecord({
-      splitId,
-      userId,
-      sourceFileName,
-      sourceFormat,
-      assets: manifestAssets
-    });
-
-    const signedAssets = await Promise.all(
-      manifestAssets.map(async (asset) => ({
-        ...asset,
-        audioUrl: await signStorageUrl(asset.storageKey)
-      }))
-    );
-
-    return {
-      splitId,
-      sourceFileName,
-      sourceFormat,
-      fadeMs: parsedFadeMs,
-      totalAssets: signedAssets.length,
-      assets: signedAssets
-    };
+      return {
+        splitId,
+        sourceFileName,
+        sourceFormat,
+        fadeMs: parsedFadeMs,
+        totalAssets: signedAssets.length,
+        assets: signedAssets,
+        tokensCharged: splitCost,
+        walletBalance: debitResult.wallet.balance
+      };
+    } catch (err) {
+      await autoRefundWorkbenchTokens(
+        userId,
+        splitCost,
+        `[Auto-Refund] Kegagalan Asset Splitter: ${sourceFileName}`,
+        splitId
+      );
+      throw err;
+    }
   }
 
   static async downloadSplitZip(splitId, userId, format = 'auto') {
@@ -852,7 +926,7 @@ export class WorkbenchService {
           status: 'READY',
           sampleRate: 48000,
           bitDepth: 24,
-          estimatedTokens: 1,
+          estimatedTokens: TOKEN_PRICING.SESSION_REPAIR,
           tracks: {
             create: copiedTracks
           }

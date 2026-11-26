@@ -437,7 +437,7 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
       assert.equal(diagRes.status, 200);
     });
 
-    it('TC-BIZ-12: eksekusi perbaikan pertama harus memotong 1 token dan mengubah status menjadi REPAIRED', async () => {
+    it('TC-BIZ-12: eksekusi perbaikan pertama harus memotong 5 token dan mengubah status menjadi REPAIRED', async () => {
       const balanceBefore = (
         await prisma.wallet.findUnique({ where: { userId: audioUser.user.id } })
       ).balance;
@@ -452,7 +452,7 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
       const balanceAfter = (
         await prisma.wallet.findUnique({ where: { userId: audioUser.user.id } })
       ).balance;
-      assert.equal(balanceAfter, balanceBefore - 1);
+      assert.equal(balanceAfter, balanceBefore - 5);
     });
 
     it('TC-BIZ-13: eksekusi ulang repair-auto pada sesi REPAIRED harus idempotent & TIDAK memotong token lagi (200)', async () => {

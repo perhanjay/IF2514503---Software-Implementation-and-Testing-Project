@@ -2,12 +2,13 @@ import { PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { parseBuffer } from 'music-metadata';
 import AdmZip from 'adm-zip';
-import PDFDocument from 'pdfkit';
+import { buildAuditReportPdf } from './pdfReportBuilder.js';
 import { spawn } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import prisma from '../config/prisma.js';
 import { s3Client, s3PublicClient, BUCKET_NAME } from '../config/s3.js';
+import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
 
 function makeFallbackWav(sampleRate = 48000, durationSec = 0.5) {
@@ -91,7 +92,7 @@ export class SessionService {
         userId,
         title: title || `Mixing Session ${new Date().toLocaleDateString()}`,
         status: 'UPLOADING',
-        estimatedTokens: 1
+        estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
       }
     });
 
@@ -259,7 +260,7 @@ export class SessionService {
         userId,
         title: title || `Session ${new Date().toLocaleDateString()}`,
         status: 'PROCESSING',
-        estimatedTokens: 1
+        estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
       }
     });
 
@@ -838,7 +839,7 @@ export class SessionService {
         data: {
           status: 'READY',
           healthScore: workerResult.sessionHealth.health_score,
-          estimatedTokens: workerResult.sessionHealth.estimated_tokens || 1
+          estimatedTokens: workerResult.sessionHealth.estimated_tokens || TOKEN_PRICING.SESSION_REPAIR
         },
         include: {
           tracks: {
@@ -985,7 +986,7 @@ export class SessionService {
       };
     }
 
-    const tokensNeeded = isAlreadyRepaired ? 0 : (session.estimatedTokens || 1);
+    const tokensNeeded = isAlreadyRepaired ? 0 : (session.estimatedTokens || TOKEN_PRICING.SESSION_REPAIR);
 
     if (!isAlreadyRepaired) {
       // 1. Validasi saldo token (FR-7.2)
@@ -1338,294 +1339,36 @@ export class SessionService {
       throw err;
     }
 
-    const safeTitle = (session.title || 'Session').replace(/[^a-zA-Z0-9_\-\.]/g, '_');
+    if (isAdmin) {
+      return buildAuditReportPdf(session);
+    }
 
-    const cleanPdfText = (str, fallback = '-') => {
-      if (!str) return fallback;
-      return String(str)
-        .replace(/[\u2018\u2019]/g, "'")
-        .replace(/[\u201C\u201D]/g, '"')
-        .replace(/[\u2013\u2014]/g, '-')
-        .replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ')
-        .trim() || fallback;
-    };
+    const reportCost = TOKEN_PRICING.PDF_REPORT;
+    await WalletService.debitWithBalanceCheck(
+      userId,
+      reportCost,
+      'DEDUCTION',
+      `Unduh Laporan Audit PDF: ${session.title}`,
+      session.id,
+      'mengunduh laporan audit PDF'
+    );
 
-    return new Promise((resolve, reject) => {
-      const doc = new PDFDocument({
-        bufferPages: true,
-        margin: 40,
-        size: 'A4',
-        info: {
-          Title: `Polaris Audio Audit - ${cleanPdfText(session.title || 'Session')}`,
-          Author: 'Polaris Audio DSP Engine',
-          Subject: 'Multitrack Mixing Preparation & Deterministic DSP Diagnostics Report'
-        }
-      });
-
-      const buffers = [];
-      doc.on('data', chunk => buffers.push(chunk));
-      doc.on('end', () => {
-        resolve({
-          filename: `Polaris_Audit_${safeTitle}.pdf`,
-          buffer: Buffer.concat(buffers)
-        });
-      });
-      doc.on('error', reject);
-
-      // --- POLARIS EDITORIAL BOUTIQUE DESIGN SYSTEM TOKENS ---
-      const colorInkBlack = '#000000';
-      const colorBone = '#F4F3EF';
-      const colorPaperWhite = '#FFFFFF';
-      const colorStone = '#C1C0BC';
-      const colorHairline = '#E5E4E0';
-      const colorSlate = '#60605E';
-      const colorElectricBlue = '#0052FF';
-      const colorEmerald = '#047857';
-      const colorRose = '#BE123C';
-      const colorAmber = '#B45309';
-
-      // Header: Pure Light Mode (Flat on White Canvas)
-      doc.fillColor(colorInkBlack).fontSize(16).font('Helvetica-Bold').text('POLARIS AUDIO', 40, 42);
-      doc.fillColor(colorSlate).fontSize(8.5).font('Helvetica').text('Multitrack Audio Session Prep & Deterministic DSP Diagnostics', 40, 62);
-      
-      // Right Accent Badge & Standard Stamp
-      doc.rect(450, 42, 105, 18).fill(colorElectricBlue);
-      doc.fillColor('#FFFFFF').fontSize(8.5).font('Helvetica-Bold').text('AUDIT REPORT', 450, 46.5, { align: 'center', width: 105 });
-      doc.fillColor(colorSlate).fontSize(7).font('Helvetica').text('ITU-R BS.1770-4 COMPLIANT', 405, 64, { align: 'right', width: 150 });
-
-      // Clean Header Separator Hairline
-      doc.moveTo(40, 76).lineTo(555, 76).lineWidth(0.75).stroke(colorStone);
-
-      // Metadata Sesi (Flat on Canvas, No Enclosing Card)
-      const metaY = 88;
-      doc.fillColor(colorInkBlack).fontSize(8.5).font('Helvetica-Bold').text('METADATA SESI', 40, metaY);
-
-      doc.fontSize(8).font('Helvetica');
-      doc.fillColor(colorSlate).text('Judul Sesi:', 40, metaY + 14);
-      doc.fillColor(colorInkBlack).font('Helvetica-Bold').text(cleanPdfText(session.title, 'Untitled Session'), 100, metaY + 14);
-
-      doc.fillColor(colorSlate).font('Helvetica').text('Status Sesi:', 40, metaY + 27);
-      const sessionStatusText = session.status === 'REPAIRED' ? 'REPAIRED (Hasil Perbaikan DSP)' : session.status;
-      const sessionStatusColor = session.status === 'REPAIRED' ? colorEmerald : colorInkBlack;
-      doc.fillColor(sessionStatusColor).font('Helvetica-Bold').text(sessionStatusText, 100, metaY + 27);
-
-      doc.fillColor(colorSlate).font('Helvetica').text('Tanggal Audit:', 40, metaY + 40);
-      const auditDateStr = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
-      doc.fillColor(colorInkBlack).font('Helvetica-Bold').text(auditDateStr, 100, metaY + 40);
-
-      doc.fillColor(colorSlate).font('Helvetica').text('Sample Rate:', 310, metaY + 14);
-      doc.fillColor(colorInkBlack).font('Courier-Bold').text(`${(session.sampleRate || 48000) / 1000} kHz`, 380, metaY + 14);
-
-      doc.fillColor(colorSlate).font('Helvetica').text('Bit Depth:', 310, metaY + 27);
-      doc.fillColor(colorInkBlack).font('Courier-Bold').text(`${session.bitDepth || 24}-bit Float PCM`, 380, metaY + 27);
-
-      doc.fillColor(colorSlate).font('Helvetica').text('Total Trek:', 310, metaY + 40);
-      doc.fillColor(colorInkBlack).font('Helvetica-Bold').text(`${session.tracks.length} Stems Dimuat`, 380, metaY + 40);
-
-      // Hairline Separator below Metadata
-      doc.moveTo(40, metaY + 54).lineTo(555, metaY + 54).lineWidth(0.5).stroke(colorHairline);
-
-      // Mix Health Score & Kategori Status (Flat, No Enclosing Card)
-      const scoreY = metaY + 64;
-      const score = Math.round(session.healthScore ?? 100);
-      let statusCategory = 'Optimal (Bersih)';
-      let scoreColor = colorEmerald;
-      let statusDesc = 'Sesi selaras sempurna (zero-aligned), tidak ada anomali polaritas fasa atau digital clipping.';
-      
-      if (score < 65) {
-        statusCategory = 'Kritis (Perlu Tindakan)';
-        scoreColor = colorRose;
-        statusDesc = 'Ditemukan pembatalan fasa masif 180° atau clipping inter-sample yang kritis. Perbaikan DSP sangat disarankan.';
-      } else if (score < 90) {
-        statusCategory = 'Perlu Penyesuaian';
-        scoreColor = colorAmber;
-        statusDesc = 'Ditemukan anomali fasa ringan, DC offset, atau headroom staging yang perlu diselaraskan.';
-      }
-
-      // Left side: Score
-      doc.fillColor(colorSlate).fontSize(8).font('Helvetica-Bold').text('MIX HEALTH SCORE', 40, scoreY);
-      doc.fillColor(scoreColor).fontSize(22).font('Helvetica-Bold').text(`${score}`, 40, scoreY + 12);
-      doc.fillColor(colorSlate).fontSize(10).font('Helvetica').text('/ 100', 40 + (score >= 100 ? 44 : score >= 10 ? 30 : 16), scoreY + 20);
-
-      // Vertical hairline divider
-      doc.moveTo(150, scoreY).lineTo(150, scoreY + 40).lineWidth(0.5).stroke(colorHairline);
-
-      // Right side: Status and Description
-      doc.fillColor(colorSlate).fontSize(8).font('Helvetica').text('Kondisi Akustik & Fasa Sesi:', 165, scoreY);
-      doc.fillColor(scoreColor).fontSize(11).font('Helvetica-Bold').text(statusCategory, 165, scoreY + 11);
-      doc.fillColor(colorInkBlack).fontSize(8).font('Helvetica').text(statusDesc, 165, scoreY + 25, { width: 390 });
-
-      // Hairline Separator below Mix Health Score
-      doc.moveTo(40, scoreY + 48).lineTo(555, scoreY + 48).lineWidth(0.5).stroke(colorHairline);
-
-      // Rekapitulasi Trek Audio Table (Open Flat Table, No Cell Boxes)
-      let tableY = scoreY + 58;
-      doc.fillColor(colorInkBlack).fontSize(9).font('Helvetica-Bold').text('REKAPITULASI TREK AUDIO', 40, tableY);
-      tableY += 13;
-
-      const drawTableHeader = (y) => {
-        // Flat header strip with top and bottom hairlines (no side borders)
-        doc.rect(40, y, 515, 18).fill(colorBone);
-        doc.moveTo(40, y).lineTo(555, y).lineWidth(0.75).stroke(colorStone);
-        doc.moveTo(40, y + 18).lineTo(555, y + 18).lineWidth(0.75).stroke(colorStone);
-
-        doc.fillColor(colorInkBlack).fontSize(7.5).font('Helvetica-Bold');
-        doc.text('NAMA TREK / BERKAS', 45, y + 5.5);
-        doc.text('INSTRUMEN', 175, y + 5.5);
-        doc.text('TRUE-PEAK', 255, y + 5.5);
-        doc.text('KORELASI', 330, y + 5.5);
-        doc.text('DC OFFSET', 395, y + 5.5);
-        doc.text('STATUS / ANOMALI', 450, y + 5.5);
-      };
-
-      drawTableHeader(tableY);
-      tableY += 18;
-
-      // Table Rows
-      for (let i = 0; i < session.tracks.length; i++) {
-        const track = session.tracks[i];
-        const diag = track.diagnosticResult || {};
-        const isEven = i % 2 === 0;
-
-        // Subtle alternating row tint without side borders
-        if (!isEven) {
-          doc.rect(40, tableY, 515, 20).fill('#FAFAFA');
-        }
-
-        const rawFileName = track.fileName || `Track_${track.id}`;
-        const fileNameClean = cleanPdfText(rawFileName);
-        const fileNameShort = fileNameClean.length > 24 ? fileNameClean.substring(0, 21) + '...' : fileNameClean;
-        doc.fontSize(7.5).font('Helvetica-Bold').fillColor(colorInkBlack);
-        doc.text(fileNameShort, 45, tableY + 6);
-
-        const instLabel = cleanPdfText(track.instrumentLabel || track.detectedLabel || 'Audio');
-        doc.font('Helvetica').fillColor(colorSlate).text(instLabel, 175, tableY + 6);
-
-        // Monospace telemetry font for metrics
-        doc.font('Courier-Bold');
-        const truePeakVal = diag.truePeakDbfs !== null && diag.truePeakDbfs !== undefined ? diag.truePeakDbfs : -0.0;
-        const truePeakText = `${truePeakVal.toFixed(1)} dBFS`;
-        doc.fillColor(diag.hasClipping ? colorRose : colorInkBlack).text(truePeakText, 255, tableY + 6);
-
-        const corrVal = diag.phaseCorrelation !== null && diag.phaseCorrelation !== undefined ? diag.phaseCorrelation : 1.0;
-        const phaseCorrText = `${corrVal >= 0 ? '+' : ''}${corrVal.toFixed(2)}`;
-        const corrColor = corrVal < 0.0 ? colorRose : corrVal < 0.4 ? colorAmber : colorEmerald;
-        doc.fillColor(corrColor).text(phaseCorrText, 330, tableY + 6);
-
-        doc.font('Courier');
-        const dcText = diag.hasDcOffset ? 'OFFSET' : '0.00%';
-        doc.fillColor(diag.hasDcOffset ? colorAmber : colorInkBlack).text(dcText, 395, tableY + 6);
-
-        doc.font('Helvetica-Bold');
-        const issues = [];
-        if (diag.hasPolarityInvert) issues.push('Polaritas 180°');
-        if (diag.hasClipping) issues.push('Peak Clipping');
-        if (diag.hasFakeStereo) issues.push('Haas Stereo');
-        if (diag.hasSubRumble) issues.push('Sub-Rumble');
-        if (diag.hasCombFiltering) issues.push('Comb Filter');
-        
-        const isClean = issues.length === 0;
-        const issueStr = isClean ? 'Bersih' : issues.join(', ');
-        const issueColor = isClean ? colorEmerald : (diag.hasPolarityInvert || diag.hasClipping ? colorRose : colorAmber);
-        doc.fillColor(issueColor).text(issueStr, 450, tableY + 6, { width: 105 });
-
-        // Bottom hairline divider per row
-        doc.moveTo(40, tableY + 20).lineTo(555, tableY + 20).lineWidth(0.5).stroke(colorHairline);
-
-        tableY += 20;
-
-        // Auto-page break if near page bottom (accounting for footer at 785)
-        if (tableY > 730 && i < session.tracks.length - 1) {
-          doc.addPage();
-          tableY = 42;
-          drawTableHeader(tableY);
-          tableY += 18;
-        }
-      }
-
-      // Close bottom of table with subtle rule
-      doc.moveTo(40, tableY).lineTo(555, tableY).lineWidth(0.75).stroke(colorStone);
-
-      // Rekomendasi Teknis Mixing Audio Section (Flat on Canvas, No Enclosing Card)
-      tableY += 16;
-      if (tableY > 670) {
-        doc.addPage();
-        tableY = 42;
-      }
-
-      doc.fillColor(colorInkBlack).fontSize(9).font('Helvetica-Bold').text('REKOMENDASI TEKNIS MIXING AUDIO', 40, tableY);
-      doc.moveTo(40, tableY + 13).lineTo(555, tableY + 13).lineWidth(0.5).stroke(colorHairline);
-      tableY += 20;
-
-      const allRecs = [];
-      for (const t of session.tracks) {
-        if (t.diagnosticResult?.recommendations && Array.isArray(t.diagnosticResult.recommendations)) {
-          for (const rec of t.diagnosticResult.recommendations) {
-            const trackName = cleanPdfText(t.fileName || 'Trek Audio');
-            let recMsg = '';
-            if (typeof rec === 'object' && rec !== null) {
-              recMsg = rec.message || rec.text || rec.description || JSON.stringify(rec);
-            } else {
-              recMsg = String(rec);
-            }
-            allRecs.push({
-              track: trackName,
-              text: cleanPdfText(recMsg),
-              severity: (typeof rec === 'object' && rec?.severity) || 'INFO'
-            });
-          }
-        }
-      }
-
-      if (allRecs.length === 0) {
-        allRecs.push({
-          track: 'Seluruh Stem Audio',
-          text: 'Kondisi stem optimal — seluruh parameter DSP memenuhi standar toleransi mixing. Tidak diperlukan perbaikan lanjutan.',
-          severity: 'CLEAN'
-        });
-      }
-
-      for (const item of allRecs.slice(0, 10)) {
-        if (tableY > 745) {
-          doc.addPage();
-          tableY = 42;
-        }
-
-        const bulletColor = item.severity === 'CRITICAL' ? colorRose : item.severity === 'WARNING' ? colorAmber : colorEmerald;
-        
-        doc.fillColor(bulletColor).fontSize(8.5).font('Helvetica-Bold').text('•', 45, tableY);
-        doc.fillColor(colorInkBlack).fontSize(8).font('Helvetica-Bold').text(`[${item.track}] `, 55, tableY, { continued: true });
-        doc.font('Helvetica').fillColor(colorSlate).text(item.text, { width: 495 });
-        
-        const textHeight = doc.heightOfString(`[${item.track}] ${item.text}`, { width: 495, fontSize: 8 });
-        tableY += Math.max(16, textHeight + 6);
-      }
-
-      // Add footers on every buffered page with crisp hairline separator
-      const range = doc.bufferedPageRange();
-      for (let p = range.start; p < range.start + range.count; p++) {
-        doc.switchToPage(p);
-        
-        doc.moveTo(40, 785).lineTo(555, 785).lineWidth(0.5).stroke(colorStone);
-        
-        doc.fontSize(7.5).font('Helvetica').fillColor(colorSlate);
-        doc.text(
-          'POLARIS AUDIO • WORKSTATION PERSIAPAN MIXING & DSP DETERMINISTIK ITU-R BS.1770-4',
-          40,
-          790,
-          { lineBreak: false }
+    try {
+      return await Promise.resolve(buildAuditReportPdf(session));
+    } catch (err) {
+      try {
+        await WalletService.creditToken(
+          userId,
+          reportCost,
+          'REFUND',
+          `[Auto-Refund] Kegagalan Pembuatan Laporan PDF: ${session.title}`,
+          session.id
         );
-        doc.font('Helvetica-Bold').fillColor(colorInkBlack);
-        doc.text(
-          `HALAMAN ${p + 1} / ${range.count}`,
-          440,
-          790,
-          { align: 'right', width: 115, lineBreak: false }
-        );
+      } catch (refundErr) {
+        console.error('[SessionService Report Auto-Refund Failed]', refundErr);
       }
-
-      doc.end();
-    });
+      throw err;
+    }
   }
 
   static async downloadReport(sessionId, userId, isAdmin = false) {

@@ -154,13 +154,15 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
 
     userA = await createTestUser({
       name: 'Workbench Engineer A',
-      email: `wb-eng-a-${Date.now()}${TEST_EMAIL_DOMAIN}`
+      email: `wb-eng-a-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+      balance: 50
     });
     tokenA = jwt.sign({ userId: userA.user.id, role: userA.user.role }, secret, { expiresIn: '1d' });
 
     userB = await createTestUser({
       name: 'Workbench Engineer B',
-      email: `wb-eng-b-${Date.now()}${TEST_EMAIL_DOMAIN}`
+      email: `wb-eng-b-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+      balance: 50
     });
     tokenB = jwt.sign({ userId: userB.user.id, role: userB.user.role }, secret, { expiresIn: '1d' });
 
@@ -842,6 +844,7 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       assert.equal(dbSession.status, 'READY');
       assert.equal(dbSession.sampleRate, 48000);
       assert.equal(dbSession.bitDepth, 24);
+      assert.equal(dbSession.estimatedTokens, 5);
       assert.equal(dbSession.tracks.length, 4);
 
       const labels = dbSession.tracks.map((t) => t.instrumentLabel).sort();
@@ -855,6 +858,182 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         }));
         assert.ok(head.ContentLength > 44);
       }
+    });
+  });
+
+  describe('6. Workbench Token Deduction, 402 Guards & Auto-Refund', () => {
+    it('deducts 5 tokens for AI Stem Separation and 3 tokens for Asset Splitter with atomic ledger entries', async () => {
+      const billingUser = await createTestUser({
+        name: 'Workbench Billing Tester',
+        email: `wb-bill-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const billingToken = jwt.sign(
+        { userId: billingUser.user.id, role: billingUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+
+      // 1. Standalone split -> deducts 3 tokens (10 -> 7)
+      const splitWav = makeWavBuffer({ durationSec: 1.0, freq: 330, amp: 0.5 });
+      const resSplit = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${billingToken}`)
+        .field('regions', JSON.stringify([{ name: 'clip_one', startSec: 0.1, endSec: 0.5 }]))
+        .attach('audio', splitWav, 'split_bill.wav');
+
+      assert.equal(resSplit.status, 200);
+      assert.equal(resSplit.body.tokensCharged, 3);
+      assert.equal(resSplit.body.walletBalance, 7);
+      createdSplitIds.push(resSplit.body.splitId);
+
+      const splitTx = await prisma.tokenTransaction.findFirst({
+        where: { userId: billingUser.user.id, referenceId: resSplit.body.splitId, type: 'DEDUCTION' }
+      });
+      assert.ok(splitTx);
+      assert.equal(splitTx.amount, -3);
+
+      // 2. Stem separation -> deducts 5 tokens (7 -> 2)
+      const sepWav = makeWavBuffer({ durationSec: 0.8, freq: 220, amp: 0.5 });
+      const resSep = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${billingToken}`)
+        .attach('audio', sepWav, 'sep_bill.wav');
+
+      assert.equal(resSep.status, 202);
+      assert.equal(resSep.body.tokensCharged, 5);
+      assert.equal(resSep.body.walletBalance, 2);
+      createdJobIds.push(resSep.body.jobId);
+
+      const sepTx = await prisma.tokenTransaction.findFirst({
+        where: { userId: billingUser.user.id, referenceId: resSep.body.jobId, type: 'DEDUCTION' }
+      });
+      assert.ok(sepTx);
+      assert.equal(sepTx.amount, -5);
+
+      const doneJob = await pollJobUntilDone(billingToken, resSep.body.jobId);
+      assert.equal(doneJob.status, 'COMPLETED');
+
+      // 3. Remaining balance is 2 -> both separate (needs 5) and split (needs 3) reject with 402
+      const resSepLow = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${billingToken}`)
+        .attach('audio', sepWav, 'sep_low.wav');
+      assert.equal(resSepLow.status, 402);
+      assert.match(resSepLow.body.error, /Saldo token tidak mencukupi/i);
+
+      const resSplitLow = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${billingToken}`)
+        .field('regions', JSON.stringify([{ name: 'clip_low', startSec: 0.1, endSec: 0.5 }]))
+        .attach('audio', splitWav, 'split_low.wav');
+      assert.equal(resSplitLow.status, 402);
+      assert.match(resSplitLow.body.error, /Saldo token tidak mencukupi/i);
+
+      const finalWallet = await prisma.wallet.findUnique({ where: { userId: billingUser.user.id } });
+      assert.equal(finalWallet.balance, 2);
+    });
+
+    it('auto-refunds 3 tokens if Asset Splitter fails mid-processing and 5 tokens if Stem Separator job fails', async () => {
+      const refundUser = await createTestUser({
+        name: 'Workbench Refund Tester',
+        email: `wb-refund-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const refundToken = jwt.sign(
+        { userId: refundUser.user.id, role: refundUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+
+      // 1. Trigger failing split using a COMPLETED Redis job whose stem S3 key points to nonexistent object
+      const brokenJobId = '11111111-1111-4111-8111-111111111111';
+      createdJobIds.push(brokenJobId);
+      await redis.set(
+        `workbench:job:${brokenJobId}`,
+        JSON.stringify({
+          jobId: brokenJobId,
+          userId: refundUser.user.id,
+          fileName: 'missing_stem.wav',
+          sourceFormat: { container: 'wav', targetFormat: 'wav24', bitrateKbps: null },
+          status: 'COMPLETED',
+          progress: 100,
+          stems: [
+            {
+              name: 'vocals',
+              label: 'Vocals: Lead',
+              storageKey: `workbench/${refundUser.user.id}/${brokenJobId}/nonexistent_vocals.wav`,
+              durationSec: 2.0
+            }
+          ]
+        }),
+        'EX',
+        3600
+      );
+
+      const resFailSplit = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${refundToken}`)
+        .send({
+          jobId: brokenJobId,
+          stemName: 'vocals',
+          regions: [{ name: 'bad_clip', startSec: 0.1, endSec: 0.5 }]
+        });
+
+      assert.ok(resFailSplit.status >= 400);
+
+      const walletAfterSplitRefund = await prisma.wallet.findUnique({
+        where: { userId: refundUser.user.id }
+      });
+      assert.equal(walletAfterSplitRefund.balance, 10);
+
+      const splitRefundTx = await prisma.tokenTransaction.findFirst({
+        where: { userId: refundUser.user.id, type: 'REFUND' },
+        orderBy: { createdAt: 'desc' }
+      });
+      assert.ok(splitRefundTx);
+      assert.equal(splitRefundTx.amount, 3);
+      assert.match(splitRefundTx.description, /Auto-Refund/i);
+
+      // 2. Trigger failing async separation: valid FLAC STREAMINFO header (42 bytes) + invalid frames
+      // music-metadata parses duration from STREAMINFO, while Python soundfile decode fails -> triggers auto-refund
+      const corruptFlac = Buffer.alloc(64);
+      corruptFlac.write('fLaC', 0, 'ascii');
+      corruptFlac[4] = 0x80; // last metadata block, type 0 (STREAMINFO)
+      corruptFlac[5] = 0x00;
+      corruptFlac[6] = 0x00;
+      corruptFlac[7] = 0x22; // 34 bytes
+      corruptFlac.writeUInt16BE(4096, 8);
+      corruptFlac.writeUInt16BE(4096, 10);
+      // 20-bit sampleRate=48000 (0x0BB80), 3-bit (channels-1)=1, 5-bit (bps-1)=15, 36-bit totalSamples=48000
+      // Pack 64 bits at offset 18:
+      // 0x0BB80 << 44 | 1 << 41 | 15 << 36 | 48000 = 0x0BB803E00000BB80n
+      const streamPacked = (BigInt(48000) << 44n) | (1n << 41n) | (15n << 36n) | BigInt(48000);
+      corruptFlac.writeBigUInt64BE(streamPacked, 18);
+
+      const resFailSep = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${refundToken}`)
+        .attach('audio', corruptFlac, 'corrupt_audio.flac');
+
+      assert.equal(resFailSep.status, 202);
+      createdJobIds.push(resFailSep.body.jobId);
+      const failedJob = await pollJobUntilDone(refundToken, resFailSep.body.jobId);
+      assert.equal(failedJob.status, 'FAILED');
+      assert.equal(failedJob.tokenRefunded, true);
+
+      const walletAfterSepRefund = await prisma.wallet.findUnique({
+        where: { userId: refundUser.user.id }
+      });
+      assert.equal(walletAfterSepRefund.balance, 10);
+
+      const sepRefundTx = await prisma.tokenTransaction.findFirst({
+        where: { userId: refundUser.user.id, referenceId: resFailSep.body.jobId, type: 'REFUND' }
+      });
+      assert.ok(sepRefundTx);
+      assert.equal(sepRefundTx.amount, 5);
     });
   });
 });

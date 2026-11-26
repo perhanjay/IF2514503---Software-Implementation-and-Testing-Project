@@ -1,4 +1,5 @@
 import { SessionService, isValidUuid } from '../services/sessionService.js';
+import { TOKEN_PRICING } from '../config/pricing.js';
 
 export class SessionController {
   /**
@@ -436,6 +437,7 @@ export class SessionController {
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
       res.setHeader('Content-Length', buffer.length);
+      res.setHeader('X-Tokens-Charged', isAdmin ? '0' : String(TOKEN_PRICING.PDF_REPORT));
       return res.send(buffer);
     } catch (err) {
       console.error('[Download Report Error]', err);

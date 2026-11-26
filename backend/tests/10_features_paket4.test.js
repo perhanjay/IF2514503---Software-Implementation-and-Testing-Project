@@ -422,7 +422,11 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.match(res.body.error, /Sesi belum memiliki laporan diagnostik/i);
     });
 
-    it('TC-PAKET4-16: request laporan pada sesi yang telah didiagnosis harus mengembalikan dokumen PDF resmi (200)', async () => {
+    it('TC-PAKET4-16: request laporan pada sesi yang telah didiagnosis harus mengembalikan dokumen PDF resmi (200) dan memotong 2 token', async () => {
+      const walletBefore = await prisma.wallet.findUnique({
+        where: { userId: userFixture.user.id }
+      });
+
       const res = await request(app)
         .get(`/api/v1/sessions/${sessionRepaired.id}/report`)
         .set('Authorization', `Bearer ${userJwtToken}`)
@@ -431,12 +435,65 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.equal(res.status, 200);
       assert.match(res.headers['content-type'], /application\/pdf/i);
       assert.match(res.headers['content-disposition'], /attachment; filename="Polaris_Audit_.*\.pdf"/i);
+      assert.equal(res.headers['x-tokens-charged'], '2');
 
       // Verifikasi berkas PDF valid (magic bytes %PDF)
       const pdfBuffer = Buffer.from(res.body);
       assert.ok(pdfBuffer.length > 500, 'Ukuran PDF harus valid dan memiliki konten');
       const headerMagic = pdfBuffer.toString('utf8', 0, 4);
       assert.equal(headerMagic, '%PDF', 'Format berkas harus diawali header magic %PDF');
+
+      // Verifikasi pemotongan 2 token dan pencatatan ledger
+      const walletAfter = await prisma.wallet.findUnique({
+        where: { userId: userFixture.user.id }
+      });
+      assert.equal(walletAfter.balance, walletBefore.balance - 2);
+
+      const tx = await prisma.tokenTransaction.findFirst({
+        where: {
+          userId: userFixture.user.id,
+          referenceId: sessionRepaired.id,
+          type: 'DEDUCTION'
+        },
+        orderBy: { createdAt: 'desc' }
+      });
+      assert.ok(tx);
+      assert.equal(tx.amount, -2);
+    });
+
+    it('TC-PAKET4-16B: request laporan PDF dengan saldo < 2 token harus ditolak dengan HTTP 402', async () => {
+      const lowUser = await createTestUser({
+        name: 'Low Balance Report User',
+        email: `low-pdf-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        password: 'Password123!',
+        balance: 1
+      });
+      const lowToken = jwt.sign(
+        { userId: lowUser.user.id, role: lowUser.user.role, authTime: Date.now() },
+        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
+        { expiresIn: '7d' }
+      );
+      const lowSession = await prisma.session.create({
+        data: {
+          userId: lowUser.user.id,
+          title: 'Low Balance PDF Session',
+          status: 'READY',
+          healthScore: 88.0,
+          estimatedTokens: 5
+        }
+      });
+
+      const res = await request(app)
+        .get(`/api/v1/sessions/${lowSession.id}/report`)
+        .set('Authorization', `Bearer ${lowToken}`);
+
+      assert.equal(res.status, 402);
+      assert.match(res.body.error, /Saldo token tidak mencukupi/i);
+
+      const walletAfter = await prisma.wallet.findUnique({
+        where: { userId: lowUser.user.id }
+      });
+      assert.equal(walletAfter.balance, 1);
     });
 
     it('TC-PAKET4-17: request unduh pada sesi ID tidak valid / tidak ditemukan harus ditolak (404)', async () => {

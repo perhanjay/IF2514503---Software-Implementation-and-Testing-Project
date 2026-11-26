@@ -52,14 +52,23 @@ export class WalletService {
     return await prisma.$transaction(async (tx) => {
       const wallet = await tx.wallet.findUnique({ where: { userId } });
       if (!wallet) throw new Error('Dompet tidak ditemukan');
-      if (wallet.balance < amount) {
-        throw new Error('Saldo token tidak mencukupi');
-      }
 
-      const updatedWallet = await tx.wallet.update({
-        where: { id: wallet.id },
+      const updateResult = await tx.wallet.updateMany({
+        where: {
+          id: wallet.id,
+          balance: { gte: amount }
+        },
         data: { balance: { decrement: amount } }
       });
+
+      if (updateResult.count === 0) {
+        const err = new Error('Saldo token tidak mencukupi');
+        err.statusCode = 402;
+        err.currentBalance = wallet.balance;
+        throw err;
+      }
+
+      const updatedWallet = await tx.wallet.findUnique({ where: { id: wallet.id } });
 
       const txRecord = await tx.tokenTransaction.create({
         data: {
@@ -74,6 +83,49 @@ export class WalletService {
 
       return { wallet: updatedWallet, transaction: txRecord };
     });
+  }
+
+  /**
+   * Validasi saldo minimum tanpa mutasi (fast-fail sebelum operasi I/O mahal)
+   */
+  static async ensureSufficientBalance(userId, requiredAmount, actionLabel = 'pemrosesan ini') {
+    const wallet = await this.getWalletDetails(userId);
+    const currentBalance = wallet ? wallet.balance : 0;
+    if (!wallet || currentBalance < requiredAmount) {
+      const err = new Error(
+        `Saldo token tidak mencukupi untuk ${actionLabel}. Saldo Anda: ${currentBalance} Token, dibutuhkan: ${requiredAmount} Token.`
+      );
+      err.statusCode = 402;
+      throw err;
+    }
+    return wallet;
+  }
+
+  /**
+   * Memotong saldo dengan pesan 402 terstandarisasi dan proteksi concurrency
+   */
+  static async debitWithBalanceCheck(
+    userId,
+    requiredAmount,
+    type,
+    description,
+    referenceId = null,
+    actionLabel = 'pemrosesan ini'
+  ) {
+    await this.ensureSufficientBalance(userId, requiredAmount, actionLabel);
+    try {
+      return await this.debitToken(userId, requiredAmount, type, description, referenceId);
+    } catch (err) {
+      if (err?.statusCode === 402 || /Saldo token tidak mencukupi/i.test(err?.message || '')) {
+        const currentBalance = err?.currentBalance ?? 0;
+        const wrapped = new Error(
+          `Saldo token tidak mencukupi untuk ${actionLabel}. Saldo Anda: ${currentBalance} Token, dibutuhkan: ${requiredAmount} Token.`
+        );
+        wrapped.statusCode = 402;
+        throw wrapped;
+      }
+      throw err;
+    }
   }
 
   /**
