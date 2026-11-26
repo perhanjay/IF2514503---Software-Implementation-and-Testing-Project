@@ -167,9 +167,8 @@ def calculate_session_health(tracks_diagnostics, pairs_diagnostics):
         session_rating = "CRITICAL"
         rating_label = "Kritis & Butuh Perbaikan Fasa"
 
-    # Token estimation: standard 1 token; if > 3 problematic tracks, 2 tokens
-    problematic_tracks = severe_issues_count + warning_issues_count
-    estimated_tokens = 1 if problematic_tracks <= 3 else 2
+    # Token pricing: flat 5 tokens per DSP session repair
+    estimated_tokens = 5
 
     return {
         "health_score": round(final_score, 1),

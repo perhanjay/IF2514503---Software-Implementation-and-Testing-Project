@@ -339,4 +339,4 @@ class TestDSPHappyPathVerification:
         assert session_res["critical_tracks"] == 1
         assert 60.0 <= session_res["health_score"] <= 85.0
         assert session_res["session_rating"] in ["WARNING", "CRITICAL"]
-        assert session_res["estimated_tokens"] == 1  # <= 3 problematic tracks
+        assert session_res["estimated_tokens"] == 5  # flat 5 tokens per session repair
