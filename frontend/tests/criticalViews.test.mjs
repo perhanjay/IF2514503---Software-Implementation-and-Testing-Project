@@ -32,17 +32,18 @@ vi.mock('../src/components/billing/WalletBalanceCard.vue', () => ({
 
 vi.mock('../src/components/billing/TokenPackageSelector.vue', () => ({
   default: componentStub({
-    props: ['modelValue', 'packages', 'loading', 'error', 'checkoutLoading', 'simulatingPayment', 'activeOrder', 'isGuest'],
-    emits: ['update:modelValue', 'checkout', 'simulate-payment', 'cancel-order', 'retry'],
+    props: ['modelValue', 'packages', 'loading', 'error', 'checkoutLoading', 'checkingStatus', 'activeOrder', 'isGuest'],
+    emits: ['update:modelValue', 'checkout', 'check-status', 'cancel-order', 'retry'],
     render: (props, { emit }) => () => h('section', {
       'data-testid': 'package-selector',
       'data-selected': props.modelValue,
       'data-order': props.activeOrder?.orderId || '',
+      'data-redirect': props.activeOrder?.redirectUrl || '',
       'data-guest': String(props.isGuest),
     }, [
       h('button', { onClick: () => emit('update:modelValue', 'PKG-10') }, 'select package'),
       h('button', { onClick: () => emit('checkout') }, 'checkout'),
-      h('button', { onClick: () => emit('simulate-payment') }, 'simulate'),
+      h('button', { onClick: () => emit('check-status') }, 'check-status'),
       h('button', { onClick: () => emit('cancel-order') }, 'cancel order'),
       h('button', { onClick: () => emit('retry') }, 'retry packages'),
       h('span', { 'data-testid': 'package-error' }, props.error || ''),
@@ -179,6 +180,7 @@ describe('billing and admin views', () => {
     axios.get.mockImplementation(async (url) => {
       if (url === '/api/v1/wallet/details') return { data: defaultWallet }
       if (url === '/api/v1/payments/packages') return { data: { packages: defaultPackages } }
+      if (url === '/api/v1/payments/orders/order-1/status') return { data: { id: 'order-1', status: 'PAID' } }
       if (url === '/api/v1/auth/me') return { data: { user: { id: 'member-1' }, wallet: { balance: 10 } } }
       if (url === '/api/v1/admin/users') return { data: defaultUsersResponse }
       if (url === '/api/v1/admin/transactions') return { data: defaultTransactionsResponse }
@@ -187,8 +189,7 @@ describe('billing and admin views', () => {
     axios.post.mockImplementation(async (url) => {
       if (url === '/api/v1/auth/guest-session') return { data: { user: { isGuest: true }, token: 'guest-token', wallet: { balance: 2 } } }
       if (url === '/api/v1/wallet/claim-daily') return { data: { message: 'Daily tokens claimed' } }
-      if (url === '/api/v1/payments/checkout') return { data: { orderId: 'order-1', package: { priceIdr: 25000 } } }
-      if (url === '/api/v1/payments/webhook') return { data: { ok: true } }
+      if (url === '/api/v1/payments/checkout') return { data: { orderId: 'order-1', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-1', package: { priceIdr: 25000 } } }
       return { data: {} }
     })
     vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -259,8 +260,8 @@ describe('billing and admin views', () => {
     expect(host.querySelector('[role="alert"]').textContent).toContain('Already claimed today')
   })
 
-  it('starts checkout, simulates settlement, refreshes balance, and dismisses notice', async () => {
-    const { host, auth } = mountView(BillingView, (state) => {
+  it('starts checkout with Midtrans redirectUrl, checks order status without calling webhook, refreshes balance, and dismisses notice', async () => {
+    const { host } = mountView(BillingView, (state) => {
       state.setAuth({ id: 'member-3', email: 'member@example.test' }, 'token', 4)
     })
     await settle()
@@ -271,12 +272,12 @@ describe('billing and admin views', () => {
     await settle()
     expect(axios.post).toHaveBeenCalledWith('/api/v1/payments/checkout', { packageId: 'PKG-10' })
     expect(selector.dataset.order).toBe('order-1')
+    expect(selector.dataset.redirect).toBe('https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-1')
 
     selector.querySelectorAll('button')[2].click()
     await settle()
-    expect(axios.post).toHaveBeenCalledWith('/api/v1/payments/webhook', expect.objectContaining({
-      order_id: 'order-1', gross_amount: '25000', transaction_status: 'settlement',
-    }))
+    expect(axios.get).toHaveBeenCalledWith('/api/v1/payments/orders/order-1/status')
+    expect(axios.post).not.toHaveBeenCalledWith('/api/v1/payments/webhook', expect.anything())
     expect(selector.dataset.order).toBe('')
     const notice = host.querySelector('[role="status"]')
     expect(notice.textContent).toContain('Pembayaran Midtrans berhasil dikonfirmasi')
@@ -285,8 +286,8 @@ describe('billing and admin views', () => {
     expect(host.querySelector('[role="status"]')).toBeNull()
   })
 
-  it('shows checkout and webhook failures as notifications', async () => {
-    const { host, auth } = mountView(BillingView, (state) => {
+  it('shows checkout and order status failures as notifications', async () => {
+    const { host } = mountView(BillingView, (state) => {
       state.setAuth({ id: 'member-4', email: 'member@example.test' }, 'token', 4)
     })
     await settle()
@@ -295,13 +296,13 @@ describe('billing and admin views', () => {
     await settle()
     expect(host.querySelector('[role="status"]').textContent).toContain('Checkout unavailable')
 
-    axios.post.mockResolvedValueOnce({ data: { orderId: 'order-2', package: { priceIdr: 10000 } } })
+    axios.post.mockResolvedValueOnce({ data: { orderId: 'order-2', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap-2', package: { priceIdr: 10000 } } })
     host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
     await settle()
-    axios.post.mockRejectedValueOnce(new Error('webhook failed'))
+    axios.get.mockRejectedValueOnce(new Error('status failed'))
     host.querySelector('[data-testid="package-selector"] button:nth-of-type(3)').click()
     await settle()
-    expect(host.querySelector('[role="status"]').textContent).toContain('Gagal simulasi konfirmasi webhook')
+    expect(host.querySelector('[role="status"]').textContent).toContain('Gagal memeriksa status pembayaran')
   })
 
   it('loads admin user records, filters, paginates, clears filters, and manages a user', async () => {

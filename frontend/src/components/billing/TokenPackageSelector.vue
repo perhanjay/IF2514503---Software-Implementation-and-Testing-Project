@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { CreditCard, Check, Loader2, Receipt, RefreshCw, X, AlertTriangle } from 'lucide-vue-next'
+import { CreditCard, ExternalLink, Loader2, Receipt, RefreshCw, X, AlertTriangle } from 'lucide-vue-next'
 
 const props = defineProps({
   packages: {
@@ -23,7 +23,7 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
-  simulatingPayment: {
+  checkingStatus: {
     type: Boolean,
     default: false
   },
@@ -37,7 +37,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue', 'checkout', 'simulate-payment', 'cancel-order', 'retry'])
+const emit = defineEmits(['update:modelValue', 'checkout', 'check-status', 'cancel-order', 'retry'])
 
 const bestValuePackageId = computed(() => {
   if (!props.packages.length) return null
@@ -214,7 +214,7 @@ function getBadgeMeta(pkg) {
       </span>
     </button>
 
-    <!-- Active Order Sandbox Receipt -->
+    <!-- Active Order Midtrans Sandbox Payment Card -->
     <div
       v-if="activeOrder"
       class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#f5f3eb] p-4 sm:p-5 space-y-3.5 animate-fade-in"
@@ -223,7 +223,7 @@ function getBadgeMeta(pkg) {
         <div class="flex items-center gap-2 min-w-0">
           <Receipt class="w-4 h-4 text-[#111111] shrink-0" :stroke-width="2.2" />
           <span class="text-xs font-bold uppercase tracking-wider text-[#111111]">
-            Simulasi Sandbox Midtrans
+            Menunggu Pembayaran Midtrans
           </span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -256,16 +256,27 @@ function getBadgeMeta(pkg) {
         </div>
       </div>
 
-      <div class="pt-1">
+      <div class="pt-1 space-y-2">
+        <a
+          v-if="activeOrder.redirectUrl"
+          :href="activeOrder.redirectUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full btn-keycap btn-keycap-sm btn-keycap-green py-3 px-4 text-xs inline-flex items-center justify-center gap-2"
+        >
+          <ExternalLink class="w-4 h-4" :stroke-width="2.2" />
+          <span>Lanjutkan Pembayaran di Midtrans</span>
+        </a>
+
         <button
           type="button"
-          @click="emit('simulate-payment')"
-          :disabled="simulatingPayment"
-          class="w-full btn-keycap btn-keycap-sm btn-keycap-green py-3 px-4 text-xs"
+          @click="emit('check-status')"
+          :disabled="checkingStatus"
+          class="w-full btn-keycap btn-keycap-sm btn-keycap-white py-2.5 px-4 text-xs"
         >
-          <Loader2 v-if="simulatingPayment" class="w-4 h-4 animate-spin" :stroke-width="2.4" />
-          <Check v-else class="w-4 h-4" :stroke-width="2.5" />
-          <span>{{ simulatingPayment ? 'Memverifikasi Pembayaran...' : 'Simulasi Konfirmasi Pembayaran' }}</span>
+          <Loader2 v-if="checkingStatus" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
+          <RefreshCw v-else class="w-4 h-4" :stroke-width="2.2" />
+          <span>{{ checkingStatus ? 'Memeriksa Status...' : 'Periksa Status Pembayaran' }}</span>
         </button>
       </div>
     </div>

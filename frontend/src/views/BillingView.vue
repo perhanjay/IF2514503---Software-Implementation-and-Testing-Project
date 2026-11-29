@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import { Gift, ArrowRight, AlertTriangle, CheckCircle2, Info, X } from 'lucide-vue-next'
@@ -30,11 +30,27 @@ const packagesError = ref('')
 const selectedPackage = ref('PKG-25')
 
 const checkoutLoading = ref(false)
-const simulatingPayment = ref(false)
+const checkingStatus = ref(false)
 const activeOrder = ref(null)
+let orderPollTimer = null
 
 const notification = ref(null)
 let notificationTimeout = null
+
+function stopOrderPolling() {
+  if (orderPollTimer) {
+    clearInterval(orderPollTimer)
+    orderPollTimer = null
+  }
+}
+
+function startOrderPolling() {
+  stopOrderPolling()
+  if (!activeOrder.value?.orderId) return
+  orderPollTimer = setInterval(() => {
+    handleCheckOrderStatus({ silent: true })
+  }, 5000)
+}
 
 function notify(message, type = 'info') {
   if (notificationTimeout) clearTimeout(notificationTimeout)
@@ -110,10 +126,12 @@ async function handleCheckout() {
   }
 
   checkoutLoading.value = true
+  stopOrderPolling()
   activeOrder.value = null
   try {
     const res = await axios.post('/api/v1/payments/checkout', { packageId: selectedPackage.value })
     activeOrder.value = res.data
+    startOrderPolling()
   } catch (err) {
     notify(err.response?.data?.error || 'Gagal memulai checkout Midtrans', 'error')
   } finally {
@@ -121,26 +139,43 @@ async function handleCheckout() {
   }
 }
 
-async function handleSimulatePayment() {
-  if (!activeOrder.value || simulatingPayment.value) return
-  simulatingPayment.value = true
+async function handleCheckOrderStatus({ silent = false } = {}) {
+  const orderId = activeOrder.value?.orderId
+  if (!orderId || checkingStatus.value) return
+  checkingStatus.value = true
   try {
-    await axios.post('/api/v1/payments/webhook', {
-      order_id: activeOrder.value.orderId,
-      status_code: '200',
-      gross_amount: String(activeOrder.value.package.priceIdr),
-      transaction_status: 'settlement',
-      payment_type: 'qris_sandbox'
-    })
-    notify('Pembayaran Midtrans berhasil dikonfirmasi. Token telah ditambahkan ke akun Anda.', 'success')
-    activeOrder.value = null
-    await loadWallet()
+    const res = await axios.get(`/api/v1/payments/orders/${orderId}/status`)
+    const status = res.data?.status
+    if (status === 'PAID') {
+      stopOrderPolling()
+      activeOrder.value = null
+      notify('Pembayaran Midtrans berhasil dikonfirmasi. Token telah ditambahkan ke akun Anda.', 'success')
+      await loadWallet()
+    } else if (status === 'EXPIRED') {
+      stopOrderPolling()
+      activeOrder.value = null
+      notify('Pesanan pembayaran telah kedaluwarsa atau dibatalkan.', 'error')
+    } else if (!silent) {
+      notify('Pembayaran masih menunggu konfirmasi dari Midtrans Sandbox.', 'info')
+    }
   } catch (err) {
-    notify('Gagal simulasi konfirmasi webhook', 'error')
+    if (!silent) {
+      notify(err.response?.data?.error || 'Gagal memeriksa status pembayaran', 'error')
+    }
   } finally {
-    simulatingPayment.value = false
+    checkingStatus.value = false
   }
 }
+
+function handleCancelOrder() {
+  stopOrderPolling()
+  activeOrder.value = null
+}
+
+onUnmounted(() => {
+  stopOrderPolling()
+  if (notificationTimeout) clearTimeout(notificationTimeout)
+})
 
 onMounted(async () => {
   if (!authStore.isAuthenticated) {
@@ -275,12 +310,12 @@ onMounted(async () => {
             :loading="loadingPackages"
             :error="packagesError"
             :checkout-loading="checkoutLoading"
-            :simulating-payment="simulatingPayment"
+            :checking-status="checkingStatus"
             :active-order="activeOrder"
             :is-guest="isGuest"
             @checkout="handleCheckout"
-            @simulate-payment="handleSimulatePayment"
-            @cancel-order="activeOrder = null"
+            @check-status="handleCheckOrderStatus()"
+            @cancel-order="handleCancelOrder"
             @retry="loadPackages"
           />
         </div>

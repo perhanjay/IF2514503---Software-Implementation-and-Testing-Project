@@ -14,7 +14,7 @@
 
 ## 4. Midtrans Sandbox Billing UI Flow
 
-- [ ] 4.1 Update `frontend/src/components/billing/TokenPackageSelector.vue` and `frontend/src/views/BillingView.vue` to render the Midtrans Sandbox checkout link (`activeOrder.redirectUrl`) and check/poll `GET /api/v1/payments/orders/:id/status` until settled, removing the unauthenticated client-side `/payments/webhook` simulation bypass; update `frontend/tests/criticalViews.test.mjs` and verify `npm test && npm run build` in `frontend/`.
+- [x] 4.1 Update `frontend/src/components/billing/TokenPackageSelector.vue` and `frontend/src/views/BillingView.vue` to render the Midtrans Sandbox checkout link (`activeOrder.redirectUrl`) and check/poll `GET /api/v1/payments/orders/:id/status` until settled, removing the unauthenticated client-side `/payments/webhook` simulation bypass; update `frontend/tests/criticalViews.test.mjs` and verify `npm test && npm run build` in `frontend/`.
 
 ## 5. End-to-End Regression Verification
 
