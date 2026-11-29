@@ -27,4 +27,13 @@ export default defineConfig({
       },
     },
   },
+  test: {
+    environment: 'jsdom',
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{js,vue}'],
+      reporter: ['text', 'html', 'lcov'],
+      reportsDirectory: '../docs/verification/evidence/frontend-coverage-html',
+    },
+  },
 });
