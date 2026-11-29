@@ -1,9 +1,11 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import dotenv from 'dotenv';
 import prisma from './config/prisma.js';
 import redis from './config/redis.js';
 import { ensureBucketExists } from './config/s3.js';
+import { createCorsOptions } from './config/cors.js';
 import authRoutes from './routes/authRoutes.js';
 import walletRoutes from './routes/walletRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
@@ -16,8 +18,14 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.set('trust proxy', 1);
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' }
+  })
+);
+app.use(cors(createCorsOptions()));
+app.use(express.json({ limit: '2mb' }));
 
 // Routes API
 app.use('/api/v1/auth', authRoutes);
@@ -30,6 +38,7 @@ app.use('/api/v1/workbench', workbenchRoutes);
 
 // Health Check API
 app.get('/api/health', async (req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
   const status = {
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
@@ -42,7 +51,8 @@ app.get('/api/health', async (req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     status.database = 'CONNECTED';
   } catch (err) {
-    status.database = `ERROR: ${err.message}`;
+    console.error('[Health Check Database Error]', err.message);
+    status.database = isProd ? 'DISCONNECTED' : `ERROR: ${err.message}`;
   }
 
   try {
@@ -52,14 +62,16 @@ app.get('/api/health', async (req, res) => {
     const pong = await redis.ping();
     status.redis = pong === 'PONG' ? 'CONNECTED' : 'DISCONNECTED';
   } catch (err) {
-    status.redis = `ERROR: ${err.message}`;
+    console.error('[Health Check Redis Error]', err.message);
+    status.redis = isProd ? 'DISCONNECTED' : `ERROR: ${err.message}`;
   }
 
   try {
     await ensureBucketExists();
     status.storage = 'CONNECTED';
   } catch (err) {
-    status.storage = `ERROR: ${err.message}`;
+    console.error('[Health Check Storage Error]', err.message);
+    status.storage = isProd ? 'DISCONNECTED' : `ERROR: ${err.message}`;
   }
 
   const allHealthy = status.database === 'CONNECTED' && status.redis === 'CONNECTED' && status.storage === 'CONNECTED';
@@ -69,19 +81,28 @@ app.get('/api/health', async (req, res) => {
   });
 });
 
-// Global Error Handler to prevent HTTP 500 HTML leaks
-app.use((err, req, res, next) => {
-  if (err.name === 'MulterError') {
+// Global Error Handler to prevent HTTP 500 HTML/stack leaks
+export function globalErrorHandler(err, req, res, _next) {
+  if (err?.name === 'MulterError') {
     if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
       return res.status(400).json({ error: 'Maksimal 50 berkas audio per sesi' });
     }
     return res.status(400).json({ error: err.message || 'Gagal memproses unggahan berkas' });
   }
 
-  const status = err.statusCode || (typeof err.status === 'number' ? err.status : 500);
-  const message = err.message || 'Terjadi kesalahan pada server';
+  const status = err?.statusCode || (typeof err?.status === 'number' ? err.status : 500);
+  const isProd = process.env.NODE_ENV === 'production';
+  if (status >= 500) {
+    console.error('[Global Error Handler]', err);
+  }
+  const message =
+    isProd && status >= 500
+      ? 'Terjadi kesalahan pada server'
+      : (err?.message || 'Terjadi kesalahan pada server');
   return res.status(status).json({ error: message });
-});
+}
+
+app.use(globalErrorHandler);
 
 export { app };
 export default app;

@@ -10,7 +10,7 @@
 
 ## 3. CORS Allowlist, Socket.IO Authentication, Security Headers, & Error Hygiene
 
-- [ ] 3.1 Add `backend/src/config/cors.js`, configure `helmet`, `trust proxy`, strict CORS allowlist, and production `/api/health` + 5xx error sanitization in `backend/src/app.js`, enforce Socket.IO CORS allowlist + JWT/revocation/suspension handshake auth (`io.use`) in `backend/src/server.js`, and add security headers to `frontend/nginx.conf`; verify with new unit/supertest/socket tests in `backend/tests/34_security_wave2_perimeter.test.js`.
+- [x] 3.1 Add `backend/src/config/cors.js`, configure `helmet`, `trust proxy`, strict CORS allowlist, and production `/api/health` + 5xx error sanitization in `backend/src/app.js`, enforce Socket.IO CORS allowlist + JWT/revocation/suspension handshake auth (`io.use`) in `backend/src/server.js`, and add security headers to `frontend/nginx.conf`; verify with new unit/supertest/socket tests in `backend/tests/34_security_wave2_perimeter.test.js`.
 
 ## 4. Rate Limiting & Anti-Lockout DoS
 

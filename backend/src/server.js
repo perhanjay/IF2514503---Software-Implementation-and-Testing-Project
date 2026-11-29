@@ -1,16 +1,81 @@
 import http from 'http';
+import jwt from 'jsonwebtoken';
 import { Server as SocketIOServer } from 'socket.io';
 import app from './app.js';
+import prisma from './config/prisma.js';
 import { ensureBucketExists } from './config/s3.js';
 import { getJwtSecret } from './config/jwt.js';
+import { isGuestEmail } from './config/guest.js';
+import { createCorsOptions } from './config/cors.js';
+import TokenRevocationService from './services/tokenRevocationService.js';
+
+function createSocketAuthError(message) {
+  return new Error(message);
+}
+
+/**
+ * Authenticates Socket.IO handshakes via JWT, user suspension status, and token revocation.
+ */
+export async function authenticateSocket(socket, next) {
+  try {
+    const handshakeToken =
+      typeof socket?.handshake?.auth?.token === 'string' && socket.handshake.auth.token.trim()
+        ? socket.handshake.auth.token.trim()
+        : null;
+
+    const authHeader = socket?.handshake?.headers?.authorization;
+    const headerToken =
+      typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+        ? authHeader.slice(7).trim()
+        : null;
+
+    const token = handshakeToken || headerToken;
+    if (!token) {
+      return next(createSocketAuthError('Unauthorized: Token tidak disertakan'));
+    }
+
+    const decoded = jwt.verify(token, getJwtSecret());
+    const userId = decoded.userId || decoded.id;
+    const user = await prisma.user.findUnique({
+      where: { id: userId }
+    });
+
+    if (!user) {
+      return next(createSocketAuthError('Unauthorized: Pengguna tidak ditemukan'));
+    }
+
+    if (user.status === 'SUSPENDED') {
+      return next(createSocketAuthError('Akses ditolak: Akun Anda telah ditangguhkan oleh administrator'));
+    }
+
+    const isRevoked = await TokenRevocationService.isTokenRevoked(
+      user.id,
+      decoded.iat,
+      decoded.authTime
+    );
+    if (isRevoked) {
+      return next(createSocketAuthError('Sesi telah kedaluwarsa atau kata sandi telah diperbarui'));
+    }
+
+    socket.user = {
+      ...user,
+      isGuest: Boolean(decoded.isGuest || isGuestEmail(user.email))
+    };
+    return next();
+  } catch (err) {
+    if (err?.code === 'JWT_SECRET_MISCONFIGURED') {
+      return next(createSocketAuthError('Authentication service is not configured'));
+    }
+    return next(createSocketAuthError('Unauthorized: Token tidak valid'));
+  }
+}
 
 const server = http.createServer(app);
 export const io = new SocketIOServer(server, {
-  cors: {
-    origin: process.env.CLIENT_URL || '*',
-    methods: ['GET', 'POST', 'PUT', 'DELETE']
-  }
+  cors: createCorsOptions()
 });
+
+io.use(authenticateSocket);
 
 io.on('connection', (socket) => {
   console.log(`[Socket.io] Client connected: ${socket.id}`);
