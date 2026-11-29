@@ -281,4 +281,86 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     expect(wrapper.text()).toMatch(/belum memiliki kata sandi lokal/i)
     expect(wrapper.find('input[placeholder="••••••••"]').exists()).toBe(false)
   })
+
+  it('LoginView routes engineer vs admin, handles errors, and toggles password visibility', async () => {
+    const engineerRouter = makeTestRouter('/login')
+    await engineerRouter.isReady()
+    const pushEngineerSpy = vi.spyOn(engineerRouter, 'push')
+
+    vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      data: {
+        user: { id: 'eng-1', email: 'mix@example.test', role: 'AUDIO_ENGINEER' },
+        token: 'tok-eng',
+        wallet: { balance: 14 }
+      }
+    })
+
+    const w1 = mount(LoginView, {
+      global: { plugins: [pinia, engineerRouter], stubs: { Teleport: true } }
+    })
+    await w1.find('#login-email').setValue('mix@example.test')
+    await w1.find('#login-password').setValue('safe-pass-1')
+    await w1.find('#remember-me').setValue(true)
+    await w1.find('form').trigger('submit')
+    await flushPromises()
+
+    const auth = useAuthStore()
+    expect(auth.token).toBe('tok-eng')
+    expect(auth.walletBalance).toBe(14)
+    expect(pushEngineerSpy).toHaveBeenCalledWith('/dashboard')
+
+    const pwInput = w1.find('#login-password')
+    await w1.find('[aria-label="Tampilkan kata sandi"]').trigger('click')
+    expect(pwInput.attributes('type')).toBe('text')
+
+    vi.spyOn(axios, 'post').mockRejectedValueOnce({
+      response: { data: { error: 'Invalid credentials' } }
+    })
+    await w1.find('form').trigger('submit')
+    await flushPromises()
+    expect(w1.find('[role="alert"]').text()).toContain('Invalid credentials')
+
+    const adminRouter = makeTestRouter('/login')
+    await adminRouter.isReady()
+    const pushAdminSpy = vi.spyOn(adminRouter, 'push')
+    vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      data: {
+        user: { id: 'adm-1', email: 'admin@example.test', role: 'ADMIN' },
+        token: 'tok-adm',
+        wallet: { balance: 0 }
+      }
+    })
+    const w2 = mount(LoginView, {
+      global: { plugins: [pinia, adminRouter], stubs: { Teleport: true } }
+    })
+    await w2.find('#login-email').setValue('admin@example.test')
+    await w2.find('#login-password').setValue('password-1')
+    await w2.find('form').trigger('submit')
+    await flushPromises()
+    expect(pushAdminSpy).toHaveBeenCalledWith('/admin/users')
+  })
+
+  it('RegisterView renders API errors and toggles password visibility', async () => {
+    const router = makeTestRouter('/register')
+    await router.isReady()
+    const pushSpy = vi.spyOn(router, 'push')
+
+    vi.spyOn(axios, 'post').mockRejectedValueOnce({
+      response: { status: 409, data: { error: 'Email already registered' } }
+    })
+
+    const wrapper = mount(RegisterView, {
+      global: { plugins: [pinia, router] }
+    })
+    const pw = wrapper.find('#register-password')
+    await wrapper.find('[aria-label="Tampilkan kata sandi"]').trigger('click')
+    expect(pw.attributes('type')).toBe('text')
+    await wrapper.find('[aria-label="Sembunyikan kata sandi"]').trigger('click')
+    expect(pw.attributes('type')).toBe('password')
+
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').text()).toContain('Email already registered')
+    expect(pushSpy).not.toHaveBeenCalled()
+  })
 })
