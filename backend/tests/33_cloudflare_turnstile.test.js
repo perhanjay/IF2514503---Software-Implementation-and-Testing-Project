@@ -1,5 +1,7 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import request from 'supertest';
 import app from '../src/app.js';
 import { EmailDeliveryService } from '../src/services/emailDeliveryService.js';
@@ -336,5 +338,104 @@ describe('Task 2.2: Turnstile /providers exposure, route guards, & non-interfere
 
     const googleRes = await request(app).get('/api/v1/auth/google');
     assert.equal(googleRes.status, 302);
+  });
+});
+
+describe('Review Fixes: Production Action Strictness, Malformed JSON/Timeout Signal, Fallbacks & Test Env Isolation', () => {
+  const originalEnv = { ...process.env };
+
+  beforeEach(() => {
+    TurnstileService._setFetchForTest(null);
+    delete process.env.TURNSTILE_SITE_KEY;
+    delete process.env.TURNSTILE_SECRET_KEY;
+  });
+
+  afterEach(() => {
+    process.env = { ...originalEnv };
+    TurnstileService._setFetchForTest(null);
+  });
+
+  it('rejects omitted action with 403 for real keys while permitting omitted action for Cloudflare dummy secret', async () => {
+    process.env.TURNSTILE_SITE_KEY = '0x4AAAAAARealSiteKey';
+    process.env.TURNSTILE_SECRET_KEY = '0x4AAAAAARealSecretKey';
+
+    TurnstileService._setFetchForTest(async () =>
+      new Response(JSON.stringify({ success: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+    );
+
+    await assert.rejects(
+      () => TurnstileService.verifyToken({ token: 'real-tok', expectedAction: 'register' }),
+      (err) => err?.statusCode === 403 && err?.code === 'turnstile_action_mismatch'
+    );
+
+    process.env.TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+    process.env.TURNSTILE_SECRET_KEY = '1x0000000000000000000000000000000AA';
+
+    const dummyRes = await TurnstileService.verifyToken({
+      token: 'dummy-tok',
+      expectedAction: 'register'
+    });
+    assert.equal(dummyRes.success, true);
+    assert.equal(dummyRes.bypassed, false);
+  });
+
+  it('fails closed with 503 on HTTP 200 malformed JSON and wires AbortSignal to fetch', async () => {
+    process.env.TURNSTILE_SITE_KEY = 'site-key-live';
+    process.env.TURNSTILE_SECRET_KEY = 'secret-key-live';
+
+    let seenSignal = null;
+    TurnstileService._setFetchForTest(async (_url, options) => {
+      seenSignal = options?.signal;
+      return new Response('<html>not-json</html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' }
+      });
+    });
+
+    await assert.rejects(
+      () => TurnstileService.verifyToken({ token: 'tok-json', expectedAction: 'login' }),
+      (err) => err?.statusCode === 503 && err?.code === 'turnstile_unavailable'
+    );
+    assert.ok(seenSignal instanceof AbortSignal);
+  });
+
+  it('accepts cf-turnstile-response fallback and rejects array/non-string bodies with 400', async () => {
+    process.env.TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+    process.env.TURNSTILE_SECRET_KEY = '1x0000000000000000000000000000000AA';
+
+    TurnstileService._setFetchForTest(async () =>
+      new Response(JSON.stringify({ success: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+    );
+
+    const arrayBodyRes = await request(app).post('/api/v1/auth/login').send(['not-an-object']);
+    assert.equal(arrayBodyRes.status, 400);
+    assert.equal(arrayBodyRes.body.code, 'turnstile_missing');
+
+    const nonStringTokenRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'a@b.com', password: 'Password123!', turnstileToken: 12345 });
+    assert.equal(nonStringTokenRes.status, 400);
+    assert.equal(nonStringTokenRes.body.code, 'turnstile_missing');
+
+    const fallbackRes = await request(app).post('/api/v1/auth/forgot-password').send({
+      email: 'nobody@polaris-test.local',
+      'cf-turnstile-response': 'cf-fallback-tok'
+    });
+    assert.equal(fallbackRes.status, 200);
+  });
+
+  it('clears TURNSTILE env keys in backend package.json test scripts so local .env dummy keys do not break legacy suites', () => {
+    const pkgPath = path.resolve(process.cwd(), 'package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    assert.match(pkg.scripts.test, /TURNSTILE_SITE_KEY=/);
+    assert.match(pkg.scripts.test, /TURNSTILE_SECRET_KEY=/);
+    assert.match(pkg.scripts['test:coverage'], /TURNSTILE_SITE_KEY=/);
+    assert.match(pkg.scripts['test:coverage'], /TURNSTILE_SECRET_KEY=/);
   });
 });

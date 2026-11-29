@@ -5,36 +5,61 @@ const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api
 
 let scriptPromise = null
 
+function hasRenderableTurnstile() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+      window.turnstile &&
+      typeof window.turnstile.render === 'function'
+  )
+}
+
 function loadTurnstileScript() {
   if (typeof window === 'undefined') {
     return Promise.reject(new Error('Window unavailable'))
   }
-  if (window.turnstile && typeof window.turnstile.render === 'function') {
+  if (hasRenderableTurnstile()) {
+    scriptPromise = null
     return Promise.resolve(window.turnstile)
   }
   if (!scriptPromise) {
     scriptPromise = new Promise((resolve, reject) => {
-      const existing = document.querySelector('script[data-polaris-turnstile="true"]')
-      if (existing) {
-        existing.addEventListener('load', () => resolve(window.turnstile), { once: true })
-        existing.addEventListener('error', () => {
+      let script = document.querySelector('script[data-polaris-turnstile="true"]')
+      if (script && script.dataset.polarisTurnstileLoaded === 'true') {
+        script.remove()
+        script = null
+      }
+
+      const handleSuccess = () => {
+        if (script) script.dataset.polarisTurnstileLoaded = 'true'
+        if (hasRenderableTurnstile()) {
           scriptPromise = null
-          reject(new Error('Gagal memuat skrip Cloudflare Turnstile'))
-        }, { once: true })
+          resolve(window.turnstile)
+          return
+        }
+        script?.remove()
+        scriptPromise = null
+        reject(new Error('Skrip Cloudflare Turnstile tidak valid'))
+      }
+
+      const handleError = () => {
+        script?.remove()
+        scriptPromise = null
+        reject(new Error('Gagal memuat skrip Cloudflare Turnstile'))
+      }
+
+      if (script) {
+        script.addEventListener('load', handleSuccess, { once: true })
+        script.addEventListener('error', handleError, { once: true })
         return
       }
 
-      const script = document.createElement('script')
+      script = document.createElement('script')
       script.src = TURNSTILE_SCRIPT_SRC
       script.async = true
       script.defer = true
       script.dataset.polarisTurnstile = 'true'
-      script.onload = () => resolve(window.turnstile)
-      script.onerror = () => {
-        script.remove()
-        scriptPromise = null
-        reject(new Error('Gagal memuat skrip Cloudflare Turnstile'))
-      }
+      script.addEventListener('load', handleSuccess, { once: true })
+      script.addEventListener('error', handleError, { once: true })
       document.head.appendChild(script)
     })
   }
@@ -62,9 +87,10 @@ const containerRef = ref(null)
 const loadError = ref('')
 let widgetId = null
 let unmounted = false
+let renderSeq = 0
 
 function clearWidget() {
-  if (widgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+  if (widgetId != null && window.turnstile && typeof window.turnstile.remove === 'function') {
     try {
       window.turnstile.remove(widgetId)
     } catch {
@@ -76,16 +102,24 @@ function clearWidget() {
 
 async function renderWidget() {
   if (unmounted || !props.siteKey || !containerRef.value) return
+  const seq = ++renderSeq
   loadError.value = ''
   clearWidget()
   emit('update:modelValue', '')
 
   try {
     const turnstile = await loadTurnstileScript()
-    if (unmounted || !containerRef.value || !turnstile || typeof turnstile.render !== 'function') {
+    if (
+      unmounted ||
+      seq !== renderSeq ||
+      !containerRef.value ||
+      !turnstile ||
+      typeof turnstile.render !== 'function'
+    ) {
       return
     }
-    widgetId = turnstile.render(containerRef.value, {
+    clearWidget()
+    const renderedId = turnstile.render(containerRef.value, {
       sitekey: props.siteKey,
       action: props.action || undefined,
       theme: 'light',
@@ -105,8 +139,9 @@ async function renderWidget() {
         emit('error', code)
       }
     })
+    widgetId = renderedId ?? null
   } catch {
-    if (!unmounted) {
+    if (!unmounted && seq === renderSeq) {
       loadError.value = 'Widget verifikasi keamanan gagal dimuat. Periksa koneksi Anda lalu muat ulang.'
       emit('error', 'script-load-failed')
     }
@@ -115,7 +150,7 @@ async function renderWidget() {
 
 function reset() {
   emit('update:modelValue', '')
-  if (widgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+  if (widgetId != null && window.turnstile && typeof window.turnstile.reset === 'function') {
     try {
       window.turnstile.reset(widgetId)
     } catch {
@@ -141,6 +176,7 @@ watch(
 
 onBeforeUnmount(() => {
   unmounted = true
+  renderSeq += 1
   emit('update:modelValue', '')
   clearWidget()
 })

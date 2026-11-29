@@ -1,5 +1,6 @@
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const SITEVERIFY_TIMEOUT_MS = 5000;
+const CLOUDFLARE_DUMMY_ALWAYS_PASS_SECRET = '1x0000000000000000000000000000000AA';
 
 let fetchOverride = null;
 
@@ -103,8 +104,9 @@ export class TurnstileService {
       );
     }
 
+    const secretKey = this.getSecretKey();
     const params = new URLSearchParams({
-      secret: this.getSecretKey(),
+      secret: secretKey,
       response: token.trim()
     });
     const cleanIp = normalizeIp(remoteIp);
@@ -154,12 +156,22 @@ export class TurnstileService {
     }
 
     const verifiedAction = typeof payload.action === 'string' ? payload.action.trim() : '';
-    if (expectedAction && verifiedAction && verifiedAction !== expectedAction) {
-      throw createTurnstileError(
-        403,
-        'turnstile_action_mismatch',
-        'Token verifikasi keamanan tidak sesuai untuk aksi ini.'
-      );
+    const isDummySecret = secretKey === CLOUDFLARE_DUMMY_ALWAYS_PASS_SECRET;
+    if (expectedAction) {
+      if (!verifiedAction && !isDummySecret) {
+        throw createTurnstileError(
+          403,
+          'turnstile_action_mismatch',
+          'Token verifikasi keamanan tidak sesuai untuk aksi ini.'
+        );
+      }
+      if (verifiedAction && verifiedAction !== expectedAction) {
+        throw createTurnstileError(
+          403,
+          'turnstile_action_mismatch',
+          'Token verifikasi keamanan tidak sesuai untuk aksi ini.'
+        );
+      }
     }
 
     return {

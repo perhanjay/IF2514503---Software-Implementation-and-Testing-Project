@@ -28,7 +28,7 @@ const password = ref('')
 const showPassword = ref(false)
 const errorMsg = ref('')
 const loading = ref(false)
-const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const { turnstileEnabled, turnstileSiteKey, refreshProviders } = useAuthProviders()
 const registerTurnstileToken = ref('')
 const registerTurnstileRef = ref(null)
 const resendTurnstileToken = ref('')
@@ -90,6 +90,9 @@ async function handleRegister() {
       return
     }
   } catch (err) {
+    if (err.response?.data?.code === 'turnstile_missing') {
+      await refreshProviders()
+    }
     errorMsg.value = err.response?.data?.error || 'Gagal mendaftar akun baru'
   } finally {
     loading.value = false
@@ -114,6 +117,9 @@ async function handleResendVerification() {
     resendSuccess.value = res.data?.message || 'Tautan verifikasi baru telah dikirim ke email Anda.'
     startCooldown(60)
   } catch (err) {
+    if (err.response?.data?.code === 'turnstile_missing') {
+      await refreshProviders()
+    }
     if (err.response?.status === 429) {
       const waitSeconds = err.response?.data?.retryAfterSeconds || 60
       resendError.value =

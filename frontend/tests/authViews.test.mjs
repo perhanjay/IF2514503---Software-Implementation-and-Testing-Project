@@ -806,3 +806,227 @@ describe('Cloudflare Turnstile Composable & Widget', () => {
     expect(window.turnstile.reset).toHaveBeenCalledWith(resendEntry.id)
   })
 })
+
+describe('Review Fixes: Turnstile Script Loader Validation, Race Guards, Recovery & Modal Transitions', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+    delete window.turnstile
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+  })
+
+  afterEach(() => {
+    delete window.turnstile
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+  })
+
+  it('handles malformed Turnstile script without window.turnstile.render cleanly and recovers on subsequent mount', async () => {
+    const { default: TurnstileWidget } = await import('../src/components/auth/TurnstileWidget.vue')
+
+    const w1 = mount(TurnstileWidget, {
+      props: { siteKey: '1x00000000000000000000AA', action: 'login', modelValue: '' }
+    })
+    await flushPromises()
+
+    const injectedScript = document.head.querySelector('script[data-polaris-turnstile="true"]')
+    expect(injectedScript).toBeTruthy()
+
+    // Script loads (e.g. captive portal HTML 200) without defining window.turnstile.render
+    injectedScript.dispatchEvent(new Event('load'))
+    await flushPromises()
+
+    expect(w1.text()).toMatch(/gagal dimuat/i)
+    expect(w1.emitted('error')?.at(-1)).toEqual(['script-load-failed'])
+    expect(document.head.querySelector('script[data-polaris-turnstile="true"]')).toBeNull()
+    w1.unmount()
+
+    // Second mount recovers once valid script loads
+    const w2 = mount(TurnstileWidget, {
+      props: { siteKey: '1x00000000000000000000AA', action: 'login', modelValue: '' }
+    })
+    await flushPromises()
+    const secondScript = document.head.querySelector('script[data-polaris-turnstile="true"]')
+    expect(secondScript).toBeTruthy()
+    window.turnstile = {
+      render: vi.fn(() => 'w-recovered'),
+      reset: vi.fn(),
+      remove: vi.fn()
+    }
+    secondScript.dispatchEvent(new Event('load'))
+    await flushPromises()
+    expect(window.turnstile.render).toHaveBeenCalledTimes(1)
+    expect(w2.text()).not.toMatch(/gagal dimuat/i)
+    w2.unmount()
+  })
+
+  it('guards async renderWidget race and undefined widgetId returns', async () => {
+    const { default: TurnstileWidget } = await import('../src/components/auth/TurnstileWidget.vue')
+
+    const wrapper = mount(TurnstileWidget, {
+      props: { siteKey: 'key-1', action: 'login', modelValue: '' }
+    })
+    await flushPromises()
+
+    // Rapidly switch action while script is still loading
+    await wrapper.setProps({ action: 'register' })
+    const script = document.head.querySelector('script[data-polaris-turnstile="true"]')
+    expect(script).toBeTruthy()
+
+    // Simulate render returning undefined (failure)
+    window.turnstile = {
+      render: vi.fn(() => undefined),
+      reset: vi.fn(),
+      remove: vi.fn()
+    }
+    script.dispatchEvent(new Event('load'))
+    await flushPromises()
+
+    // Only latest render call executed (no double-render leak) and reset/remove skip undefined IDs
+    expect(window.turnstile.render).toHaveBeenCalledTimes(1)
+    expect(window.turnstile.render.mock.calls[0][1].action).toBe('register')
+    wrapper.vm.reset()
+    wrapper.unmount()
+    expect(window.turnstile.reset).not.toHaveBeenCalled()
+    expect(window.turnstile.remove).not.toHaveBeenCalled()
+  })
+
+  it('recovers from transient /providers outage via refreshProviders on 400 turnstile_missing across LoginView, RegisterView, and ForgotPasswordModal', async () => {
+    const rendered = []
+    window.turnstile = {
+      render: vi.fn((_el, opts) => {
+        const id = `rec-${rendered.length + 1}`
+        rendered.push({ id, opts })
+        return id
+      }),
+      reset: vi.fn(),
+      remove: vi.fn()
+    }
+
+    const getSpy = vi.spyOn(axios, 'get')
+      .mockRejectedValueOnce(new Error('network blip'))
+      .mockResolvedValue({
+        data: { googleEnabled: false, turnstileEnabled: true, turnstileSiteKey: '1x00000000000000000000AA' }
+      })
+
+    vi.spyOn(axios, 'post').mockImplementation(async () => {
+      const err = new Error('Missing turnstile')
+      err.response = { status: 400, data: { error: 'Verifikasi keamanan wajib diselesaikan', code: 'turnstile_missing' } }
+      throw err
+    })
+
+    const loginRouter = makeTestRouter('/login')
+    await loginRouter.isReady()
+    const w = mount(LoginView, {
+      global: { plugins: [createPinia(), loginRouter], stubs: { Teleport: true } }
+    })
+    await flushPromises()
+
+    expect(rendered).toHaveLength(0)
+    await w.find('#login-email').setValue('u@polaris.test')
+    await w.find('#login-password').setValue('Password123!')
+    await w.find('form').trigger('submit.prevent')
+    await flushPromises()
+
+    expect(getSpy).toHaveBeenCalledTimes(2)
+    expect(rendered.some((r) => r.opts.action === 'login')).toBe(true)
+    w.unmount()
+
+    // RegisterView recovers from transient /providers failure on 400 turnstile_missing
+    getSpy.mockReset()
+    getSpy
+      .mockRejectedValueOnce(new Error('network blip'))
+      .mockResolvedValue({
+        data: { googleEnabled: false, turnstileEnabled: true, turnstileSiteKey: '1x00000000000000000000AA' }
+      })
+    const regRouter = makeTestRouter('/register')
+    await regRouter.isReady()
+    const regW = mount(RegisterView, { global: { plugins: [createPinia(), regRouter] } })
+    await flushPromises()
+    await regW.find('#register-name').setValue('Tester')
+    await regW.find('#register-email').setValue('u@polaris.test')
+    await regW.find('#register-password').setValue('Password123!')
+    await regW.find('form').trigger('submit.prevent')
+    await flushPromises()
+    expect(rendered.some((r) => r.opts.action === 'register')).toBe(true)
+    regW.unmount()
+
+    // ForgotPasswordModal recovers from transient /providers failure on 400 turnstile_missing
+    getSpy.mockReset()
+    getSpy
+      .mockRejectedValueOnce(new Error('network blip'))
+      .mockResolvedValue({
+        data: { googleEnabled: false, turnstileEnabled: true, turnstileSiteKey: '1x00000000000000000000AA' }
+      })
+    const modalW = mount(ForgotPasswordModal, {
+      props: { isOpen: true, initialEmail: 'u@polaris.test' },
+      global: { stubs: { Teleport: { template: '<div><slot /></div>' } } }
+    })
+    await flushPromises()
+    await modalW.find('form').trigger('submit.prevent')
+    await flushPromises()
+    expect(rendered.some((r) => r.opts.action === 'forgot_password')).toBe(true)
+    modalW.unmount()
+  })
+
+  it('handles ForgotPasswordModal step switches/reopen and RegisterView email-switch reset cleanly', async () => {
+    const events = []
+    window.turnstile = {
+      render: vi.fn((_el, opts) => {
+        const id = `tr-${events.length + 1}`
+        events.push({ type: 'render', id, action: opts.action, cb: opts.callback })
+        return id
+      }),
+      reset: vi.fn((id) => events.push({ type: 'reset', id })),
+      remove: vi.fn((id) => events.push({ type: 'remove', id }))
+    }
+    vi.spyOn(axios, 'get').mockResolvedValue({
+      data: { googleEnabled: false, turnstileEnabled: true, turnstileSiteKey: '1x00000000000000000000AA' }
+    })
+    vi.spyOn(axios, 'post').mockResolvedValue({
+      status: 202,
+      data: { requiresVerification: true, email: 'step@polaris.test', message: 'Cek inbox' }
+    })
+
+    const modal = mount(ForgotPasswordModal, {
+      props: { isOpen: true, initialEmail: 'step@polaris.test' },
+      global: { stubs: { Teleport: { template: '<div><slot /></div>' } } }
+    })
+    await flushPromises()
+    const firstModalWidget = events.find((e) => e.type === 'render' && e.action === 'forgot_password')
+    expect(firstModalWidget).toBeTruthy()
+
+    // Switch Step 1 -> Step 2 removes widget; back to Step 1 mounts fresh widget
+    const tab2 = modal.findAll('button[role="tab"]').find((b) => b.text().includes('2.'))
+    await tab2.trigger('click')
+    await flushPromises()
+    expect(events.some((e) => e.type === 'remove' && e.id === firstModalWidget.id)).toBe(true)
+
+    const tab1 = modal.findAll('button[role="tab"]').find((b) => b.text().includes('1.'))
+    await tab1.trigger('click')
+    await flushPromises()
+    expect(events.filter((e) => e.type === 'render' && e.action === 'forgot_password')).toHaveLength(2)
+    modal.unmount()
+
+    // RegisterView: register -> pending resend -> "Gunakan Alamat Email Lain" -> clean signup widget
+    const regRouter = makeTestRouter('/register')
+    await regRouter.isReady()
+    const reg = mount(RegisterView, { global: { plugins: [createPinia(), regRouter] } })
+    await flushPromises()
+    const reg1 = events.find((e) => e.type === 'render' && e.action === 'register')
+    reg1.cb('tok-1')
+    await flushPromises()
+    await reg.find('#register-name').setValue('Tester')
+    await reg.find('#register-email').setValue('step@polaris.test')
+    await reg.find('#register-password').setValue('Password123!')
+    await reg.find('form').trigger('submit.prevent')
+    await flushPromises()
+
+    expect(events.some((e) => e.type === 'render' && e.action === 'resend_verification')).toBe(true)
+    const changeEmailBtn = reg.findAll('button').find((b) => b.text().includes('Gunakan Alamat Email Lain'))
+    await changeEmailBtn.trigger('click')
+    await flushPromises()
+    expect(events.filter((e) => e.type === 'render' && e.action === 'register')).toHaveLength(2)
+    reg.unmount()
+  })
+})

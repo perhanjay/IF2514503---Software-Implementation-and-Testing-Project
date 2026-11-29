@@ -32,7 +32,7 @@ const resetConfirmPassword = ref('')
 const resetLoading = ref(false)
 const resetErrorMsg = ref('')
 const resetSuccessMsg = ref('')
-const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const { turnstileEnabled, turnstileSiteKey, refreshProviders } = useAuthProviders()
 const resetTurnstileToken = ref('')
 const resetTurnstileRef = ref(null)
 
@@ -94,6 +94,9 @@ async function handleRequestReset() {
       res.data?.message ||
       'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.'
   } catch (err) {
+    if (err.response?.data?.code === 'turnstile_missing') {
+      await refreshProviders()
+    }
     resetErrorMsg.value = err.response?.data?.error || 'Gagal memproses permintaan reset kata sandi'
   } finally {
     resetLoading.value = false

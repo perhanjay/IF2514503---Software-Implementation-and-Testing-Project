@@ -44,10 +44,10 @@ When Turnstile is enabled, the backend SHALL verify `turnstileToken` via `POST h
 - **THEN** the system SHALL return HTTP 503 without allowing unverified form submissions through
 
 ### Requirement: Action binding against cross-endpoint token replay
-When Cloudflare `siteverify` returns a non-empty `action` field, the backend SHALL verify it matches the endpoint's bound action (`register`, `resend_verification`, `forgot_password`, or `login`) and reject mismatched tokens with HTTP 403.
+The backend SHALL verify `payload.action` matches the endpoint's bound action (`register`, `resend_verification`, `forgot_password`, or `login`) for real secret keys, rejecting mismatched or omitted actions with HTTP 403 while permitting omitted `action` for Cloudflare's official dummy test secret.
 
 #### Scenario: Token issued for another auth action is rejected
-- **WHEN** a token verified by `siteverify` carries `action: 'login'` while submitted to `POST /api/v1/auth/register`
+- **WHEN** a token verified by `siteverify` carries a mismatched `action` or omits `action` under a non-dummy secret key
 - **THEN** the system SHALL reject the request with HTTP 403
 
 ### Requirement: Non-interference with Google OAuth and guest demo bootstrap

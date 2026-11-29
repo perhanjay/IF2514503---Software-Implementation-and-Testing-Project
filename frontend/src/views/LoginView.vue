@@ -44,7 +44,7 @@ const loading = ref(false)
 const showResetModal = ref(false)
 const initialResetToken = ref('')
 const hasOAuthError = ref(false)
-const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const { turnstileEnabled, turnstileSiteKey, refreshProviders } = useAuthProviders()
 const turnstileToken = ref('')
 const turnstileRef = ref(null)
 
@@ -95,6 +95,9 @@ async function handleLogin() {
     authStore.setAuth(res.data.user, res.data.token, res.data.wallet.balance)
     router.push(res.data.user?.role === 'ADMIN' ? '/admin/users' : '/dashboard')
   } catch (err) {
+    if (err.response?.data?.code === 'turnstile_missing') {
+      await refreshProviders()
+    }
     errorMsg.value = err.response?.data?.error || 'Gagal login ke sistem'
   } finally {
     loading.value = false
