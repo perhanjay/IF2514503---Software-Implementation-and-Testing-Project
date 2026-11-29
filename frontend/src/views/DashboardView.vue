@@ -28,6 +28,7 @@ import DiagnosticTrackCard from '../components/DiagnosticTrackCard.vue'
 import MultitrackAuditionPanel from '../components/audio/MultitrackAuditionPanel.vue'
 import DeleteSessionModal from '../components/workspace/DeleteSessionModal.vue'
 import CustomRepairModal from '../components/workspace/CustomRepairModal.vue'
+import InsufficientTokenModal from '../components/workspace/InsufficientTokenModal.vue'
 import RetroSelect from '../components/ui/RetroSelect.vue'
 import { useAuthStore } from '../stores/auth'
 import { useStemAudioPlayer } from '../composables/useStemAudioPlayer'
@@ -89,6 +90,9 @@ const verificationResult = ref(null)
 const notification = ref(null)
 let notificationTimeout = null
 
+const insufficientTokenOpen = ref(false)
+const insufficientTokenMessage = ref('')
+
 function notify(message, type = 'info') {
   if (notificationTimeout) clearTimeout(notificationTimeout)
   notification.value = { message, type }
@@ -100,6 +104,43 @@ function notify(message, type = 'info') {
 function dismissNotification() {
   if (notificationTimeout) clearTimeout(notificationTimeout)
   notification.value = null
+}
+
+async function extractApiError(err, fallbackMsg) {
+  let errorMsg = fallbackMsg
+  if (err?.response?.data instanceof Blob) {
+    try {
+      const text = await err.response.data.text()
+      const parsed = JSON.parse(text)
+      if (parsed?.error) errorMsg = parsed.error
+    } catch {
+      // Keep fallback message when error payload is not valid JSON
+    }
+  } else if (err?.response?.data?.error) {
+    errorMsg = err.response.data.error
+  }
+  return { status: err?.response?.status || null, errorMsg }
+}
+
+async function handleActionError(err, fallbackMsg) {
+  const { status, errorMsg } = await extractApiError(err, fallbackMsg)
+  if (status === 402) {
+    showCustomRepairModal.value = false
+    insufficientTokenMessage.value = errorMsg
+    insufficientTokenOpen.value = true
+    loadWallet()
+  }
+  notify(errorMsg, 'error')
+}
+
+function goToBillingFromModal() {
+  insufficientTokenOpen.value = false
+  router.push('/billing')
+}
+
+function goToRegisterFromModal() {
+  insufficientTokenOpen.value = false
+  router.push('/register')
 }
 
 async function loadWallet() {
@@ -152,7 +193,7 @@ async function handleVerify(session) {
       ...res.data.verificationSummary
     }
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal memverifikasi sinkronisasi sesi', 'error')
+    await handleActionError(err, 'Gagal memverifikasi sinkronisasi sesi')
   } finally {
     verifyingSessionId.value = null
   }
@@ -221,7 +262,7 @@ async function handleClassify(session) {
     await loadSessions()
     scrollSessionToTop(session.id)
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal menjalankan klasifikasi AI', 'error')
+    await handleActionError(err, 'Gagal menjalankan klasifikasi AI')
   } finally {
     classifyingSessionId.value = null
   }
@@ -302,7 +343,7 @@ async function handleDiagnose(session) {
     await loadSessions()
     scrollSessionToTop(session.id)
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal menjalankan pemindaian diagnostik DSP', 'error')
+    await handleActionError(err, 'Gagal menjalankan pemindaian diagnostik DSP')
   } finally {
     diagnosingSessionId.value = null
   }
@@ -347,7 +388,7 @@ async function handleRepairAuto(session) {
     await loadWallet()
     scrollSessionToTop(session.id)
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal menerapkan perbaikan audio', 'error')
+    await handleActionError(err, 'Gagal menerapkan perbaikan audio')
   } finally {
     repairingSessionId.value = null
   }
@@ -414,7 +455,7 @@ async function handleRepairCustom() {
     await loadWallet()
     scrollSessionToTop(sessionId)
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal menerapkan perbaikan kustom', 'error')
+    await handleActionError(err, 'Gagal menerapkan perbaikan kustom')
   } finally {
     repairingSessionId.value = null
   }
@@ -449,17 +490,7 @@ async function handleDownloadZip(session) {
     window.URL.revokeObjectURL(url)
     notify('Berkas arsip stem perbaikan (ZIP) berhasil diunduh.', 'success')
   } catch (err) {
-    let errorMsg = 'Gagal mengunduh berkas ZIP hasil perbaikan'
-    if (err.response?.data instanceof Blob) {
-      try {
-        const text = await err.response.data.text()
-        const parsed = JSON.parse(text)
-        if (parsed.error) errorMsg = parsed.error
-      } catch {}
-    } else if (err.response?.data?.error) {
-      errorMsg = err.response.data.error
-    }
-    notify(errorMsg, 'error')
+    await handleActionError(err, 'Gagal mengunduh berkas ZIP hasil perbaikan')
   } finally {
     downloadingZipId.value = null
   }
@@ -492,17 +523,7 @@ async function handleDownloadReport(session) {
     await loadWallet()
     notify('Dokumen laporan audit PDF resmi berhasil diunduh.', 'success')
   } catch (err) {
-    let errorMsg = 'Gagal mengunduh laporan audit PDF'
-    if (err.response?.data instanceof Blob) {
-      try {
-        const text = await err.response.data.text()
-        const parsed = JSON.parse(text)
-        if (parsed.error) errorMsg = parsed.error
-      } catch {}
-    } else if (err.response?.data?.error) {
-      errorMsg = err.response.data.error
-    }
-    notify(errorMsg, 'error')
+    await handleActionError(err, 'Gagal mengunduh laporan audit PDF')
   } finally {
     downloadingPdfId.value = null
   }
@@ -741,6 +762,7 @@ onMounted(async () => {
 
 onUnmounted(() => {
   stemPlayer.cleanup()
+  if (notificationTimeout) clearTimeout(notificationTimeout)
 })
 </script>
 
@@ -754,16 +776,16 @@ onUnmounted(() => {
     <AppNavbar :fluid="true" />
 
     <main class="relative z-10 flex-1 w-full max-w-[1640px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 py-7 md:py-9 space-y-7">
-      <!-- Inline System Notification -->
+      <!-- Floating System Notification Toast (always visible regardless of scroll) -->
       <div
         v-if="notification"
         role="status"
         aria-live="polite"
         :class="[
-          'rounded-[14px] border-[1.5px] px-4 py-3 flex items-center justify-between gap-3 text-xs font-medium backdrop-blur-md shadow-[0_8px_20px_rgba(0,0,0,0.06)] transition-all animate-fade-in',
-          notification.type === 'error' ? 'bg-rose-50/95 border-rose-400 text-rose-950' :
-          notification.type === 'success' ? 'bg-emerald-50/95 border-emerald-400 text-emerald-950' :
-          'bg-white/90 border-[#111111]/20 text-[#111111]'
+          'fixed top-20 right-4 sm:right-6 z-40 max-w-md w-[calc(100%-2rem)] rounded-[14px] border-2 px-4 py-3 flex items-center justify-between gap-3 text-xs font-semibold backdrop-blur-md shadow-[3px_4px_0_#111111] transition-all animate-fade-in',
+          notification.type === 'error' ? 'bg-rose-50/95 border-[#111111] text-rose-950' :
+          notification.type === 'success' ? 'bg-emerald-50/95 border-[#111111] text-emerald-950' :
+          'bg-white/95 border-[#111111] text-[#111111]'
         ]"
       >
         <div class="flex items-center gap-2.5">
@@ -1381,6 +1403,17 @@ onUnmounted(() => {
       :is-repairing="Boolean(activeRepairSession && repairingSessionId === activeRepairSession.id)"
       @close="showCustomRepairModal = false"
       @submit="handleRepairCustom"
+    />
+
+    <!-- Insufficient Token Modal (402) -->
+    <InsufficientTokenModal
+      :open="insufficientTokenOpen"
+      :message="insufficientTokenMessage"
+      :balance="authStore.tokenBalance"
+      :is-guest="isGuest"
+      @close="insufficientTokenOpen = false"
+      @go-billing="goToBillingFromModal"
+      @go-register="goToRegisterFromModal"
     />
   </div>
 </template>
