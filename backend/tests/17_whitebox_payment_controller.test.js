@@ -2,7 +2,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import prisma from '../src/config/prisma.js'
-import { snap } from '../src/config/midtrans.js'
+import { snap, coreApi } from '../src/config/midtrans.js'
 import { PaymentController } from '../src/controllers/paymentController.js'
 
 function responseRecorder() {
@@ -312,7 +312,14 @@ function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = pr
 
     for (const user of [{ id: 'owner', role: 'AUDIO_ENGINEER' }, { id: 'admin', role: 'ADMIN' }]) {
       const allowed = responseRecorder()
-      await withMocks([[prisma.tokenOrder, 'findUnique', async () => order]], async () => {
+      await withMocks([
+        [prisma.tokenOrder, 'findUnique', async () => order],
+        [coreApi.transaction, 'status', async () => {
+          const err = new Error('Transaction does not exist')
+          err.httpStatusCode = 404
+          throw err
+        }],
+      ], async () => {
         await PaymentController.getOrderStatus({ params: { id: 'o1' }, user }, allowed)
       })
       assert.deepEqual(allowed.body, order)
@@ -413,5 +420,95 @@ function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = pr
     })
     assert.equal(denyRes.statusCode, 200)
     assert.equal(denyUpdates[0].data.status, 'EXPIRED')
+  })
+
+  it('syncs pending orders from Midtrans status API when real key is configured and falls back gracefully on 404/errors', async () => {
+    const prevKey = process.env.MIDTRANS_SERVER_KEY
+    process.env.MIDTRANS_SERVER_KEY = 'SB-Mid-server-RealTestKey123'
+    try {
+      const pendingOrder = {
+        id: 'o-sync-1', userId: 'owner', packageId: 'PKG-25', tokenAmount: 25,
+        priceIdr: 50000, status: 'PENDING', snapToken: 'real-snap-uuid',
+      }
+      const paidOrder = { ...pendingOrder, status: 'PAID', paymentType: 'qris' }
+      let findCalls = 0
+      const txCalls = []
+
+      const settledRes = responseRecorder()
+      await withMocks([
+        [prisma.tokenOrder, 'findUnique', async () => (++findCalls === 1 ? pendingOrder : paidOrder)],
+        [coreApi.transaction, 'status', async () => ({
+          order_id: 'o-sync-1', transaction_status: 'settlement', payment_type: 'qris', gross_amount: '50000.00',
+        })],
+        [prisma, '$transaction', async (cb) => cb({
+          tokenOrder: { updateMany: async (args) => (txCalls.push(['order', args]), { count: 1 }) },
+          wallet: {
+            findUnique: async () => ({ id: 'w1', balance: 5 }),
+            update: async (args) => txCalls.push(['wallet', args]),
+          },
+          tokenTransaction: { create: async (args) => txCalls.push(['ledger', args]) },
+        })],
+      ], async () => {
+        const origLog = console.log
+        console.log = () => {}
+        try {
+          await PaymentController.getOrderStatus({ params: { id: 'o-sync-1' }, user: { id: 'owner', role: 'AUDIO_ENGINEER' } }, settledRes)
+        } finally {
+          console.log = origLog
+        }
+      })
+      assert.equal(settledRes.statusCode, 200)
+      assert.equal(settledRes.body.status, 'PAID')
+      assert.deepEqual(txCalls.map(([kind]) => kind), ['order', 'wallet', 'ledger'])
+
+      // Midtrans 404 (user has not selected a payment method on Snap yet) keeps order PENDING
+      const notFoundOnGatewayRes = responseRecorder()
+      await withMocks([
+        [prisma.tokenOrder, 'findUnique', async () => pendingOrder],
+        [coreApi.transaction, 'status', async () => {
+          const err = new Error('Transaction does not exist')
+          err.httpStatusCode = 404
+          throw err
+        }],
+      ], async () => {
+        await PaymentController.getOrderStatus({ params: { id: 'o-sync-1' }, user: { id: 'owner', role: 'AUDIO_ENGINEER' } }, notFoundOnGatewayRes)
+      })
+      assert.equal(notFoundOnGatewayRes.statusCode, 200)
+      assert.equal(notFoundOnGatewayRes.body.status, 'PENDING')
+
+      // Offline DEMO-SNAP-TOKEN skips gateway query
+      let gatewayQueried = false
+      const demoOrder = { ...pendingOrder, snapToken: 'DEMO-SNAP-TOKEN-o-sync-1' }
+      const demoRes = responseRecorder()
+      await withMocks([
+        [prisma.tokenOrder, 'findUnique', async () => demoOrder],
+        [coreApi.transaction, 'status', async () => { gatewayQueried = true; return {} }],
+      ], async () => {
+        await PaymentController.getOrderStatus({ params: { id: 'o-sync-1' }, user: { id: 'owner', role: 'AUDIO_ENGINEER' } }, demoRes)
+      })
+      assert.equal(gatewayQueried, false)
+      assert.equal(demoRes.statusCode, 200)
+
+      // Midtrans expire updates DB order to EXPIRED
+      const expiredOrder = { ...pendingOrder, status: 'EXPIRED' }
+      let expireFindCalls = 0
+      const expireUpdates = []
+      const expiredRes = responseRecorder()
+      await withMocks([
+        [prisma.tokenOrder, 'findUnique', async () => (++expireFindCalls === 1 ? pendingOrder : expiredOrder)],
+        [coreApi.transaction, 'status', async () => ({
+          order_id: 'o-sync-1', transaction_status: 'expire', gross_amount: '50000.00',
+        })],
+        [prisma.tokenOrder, 'updateMany', async (args) => (expireUpdates.push(args), { count: 1 })],
+      ], async () => {
+        await PaymentController.getOrderStatus({ params: { id: 'o-sync-1' }, user: { id: 'owner', role: 'AUDIO_ENGINEER' } }, expiredRes)
+      })
+      assert.equal(expiredRes.statusCode, 200)
+      assert.equal(expiredRes.body.status, 'EXPIRED')
+      assert.equal(expireUpdates[0].data.status, 'EXPIRED')
+    } finally {
+      if (prevKey === undefined) delete process.env.MIDTRANS_SERVER_KEY
+      else process.env.MIDTRANS_SERVER_KEY = prevKey
+    }
   })
 })

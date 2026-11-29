@@ -1,6 +1,12 @@
 import crypto from 'crypto';
 import prisma from '../config/prisma.js';
-import { snap, TOKEN_PACKAGES, getMidtransServerKey } from '../config/midtrans.js';
+import {
+  snap,
+  coreApi,
+  TOKEN_PACKAGES,
+  getMidtransServerKey,
+  MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY
+} from '../config/midtrans.js';
 
 const SHA512_HEX_REGEX = /^[a-f0-9]{128}$/i;
 
@@ -13,6 +19,116 @@ function verifyConstantTimeSha512(expectedHex, providedHex) {
   const providedBuf = Buffer.from(trimmed, 'hex');
   if (expectedBuf.length !== providedBuf.length) return false;
   return crypto.timingSafeEqual(expectedBuf, providedBuf);
+}
+
+const TERMINAL_FAILURE_STATUSES = new Set(['expire', 'cancel', 'deny']);
+
+function canSyncMidtransOrder(order) {
+  if (!order || order.status !== 'PENDING') return false;
+  if (typeof order.snapToken === 'string' && order.snapToken.startsWith('DEMO-SNAP-TOKEN-')) {
+    return false;
+  }
+  const serverKey = typeof process.env.MIDTRANS_SERVER_KEY === 'string'
+    ? process.env.MIDTRANS_SERVER_KEY.trim()
+    : '';
+  return Boolean(serverKey && serverKey !== MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY);
+}
+
+async function applyMidtransTransactionStatus(order, { transaction_status, fraud_status, payment_type }) {
+  const isCaptureSuccess =
+    transaction_status === 'capture' && (!fraud_status || fraud_status === 'accept');
+  const isSuccess = transaction_status === 'settlement' || isCaptureSuccess;
+
+  if (isSuccess) {
+    const result = await prisma.$transaction(async (tx) => {
+      const claimed = await tx.tokenOrder.updateMany({
+        where: { id: order.id, status: 'PENDING' },
+        data: {
+          status: 'PAID',
+          paymentType:
+            typeof payment_type === 'string' && payment_type.trim()
+              ? payment_type.trim()
+              : 'MIDTRANS_SANDBOX',
+          paidAt: new Date()
+        }
+      });
+
+      if (claimed.count === 0) {
+        return { outcome: 'already_processed' };
+      }
+
+      const wallet = await tx.wallet.findUnique({ where: { userId: order.userId } });
+      if (!wallet) {
+        const err = new Error('Dompet tidak ditemukan');
+        err.statusCode = 404;
+        throw err;
+      }
+
+      await tx.wallet.update({
+        where: { id: wallet.id },
+        data: { balance: { increment: order.tokenAmount } }
+      });
+
+      await tx.tokenTransaction.create({
+        data: {
+          userId: order.userId,
+          walletId: wallet.id,
+          amount: order.tokenAmount,
+          type: 'TOPUP',
+          description: `Pembelian Berhasil (${order.packageId}) via Midtrans`,
+          referenceId: order.id
+        }
+      });
+
+      return { outcome: 'paid' };
+    });
+
+    return result.outcome;
+  }
+
+  if (TERMINAL_FAILURE_STATUSES.has(transaction_status)) {
+    await prisma.tokenOrder.updateMany({
+      where: { id: order.id, status: 'PENDING' },
+      data: { status: 'EXPIRED' }
+    });
+    return 'expired';
+  }
+
+  return 'pending';
+}
+
+async function syncPendingOrderFromMidtrans(order) {
+  if (!canSyncMidtransOrder(order)) return order;
+
+  let gatewayStatus;
+  try {
+    gatewayStatus = await coreApi.transaction.status(order.id);
+  } catch (syncErr) {
+    const httpCode = Number(syncErr?.httpStatusCode || syncErr?.ApiResponse?.status_code);
+    if (httpCode !== 404) {
+      console.warn('[Midtrans Status Sync Notice]:', syncErr.message);
+    }
+    return order;
+  }
+
+  if (!gatewayStatus || typeof gatewayStatus !== 'object') return order;
+
+  if (gatewayStatus.gross_amount !== undefined && gatewayStatus.gross_amount !== null) {
+    const parsedAmount = Number(String(gatewayStatus.gross_amount).trim());
+    if (!Number.isFinite(parsedAmount) || parsedAmount !== order.priceIdr) {
+      return order;
+    }
+  }
+
+  const outcome = await applyMidtransTransactionStatus(order, gatewayStatus);
+  if (outcome === 'paid') {
+    console.log(`[Status Sync Success] Order ${order.id} PAID. Credited ${order.tokenAmount} tokens.`);
+  }
+  if (outcome === 'paid' || outcome === 'expired') {
+    return (await prisma.tokenOrder.findUnique({ where: { id: order.id } })) || order;
+  }
+
+  return order;
 }
 
 export class PaymentController {
@@ -189,71 +305,20 @@ export class PaymentController {
         return res.status(400).json({ error: 'Nominal pembayaran tidak sesuai dengan total tagihan order' });
       }
 
-      const isCaptureSuccess =
-        transaction_status === 'capture' && (!fraud_status || fraud_status === 'accept');
-      const isSuccess = transaction_status === 'settlement' || isCaptureSuccess;
+      const outcome = await applyMidtransTransactionStatus(order, {
+        transaction_status,
+        fraud_status,
+        payment_type
+      });
 
-      if (isSuccess) {
-        const result = await prisma.$transaction(async (tx) => {
-          const claimed = await tx.tokenOrder.updateMany({
-            where: { id: order.id, status: 'PENDING' },
-            data: {
-              status: 'PAID',
-              paymentType:
-                typeof payment_type === 'string' && payment_type.trim()
-                  ? payment_type.trim()
-                  : 'MIDTRANS_SANDBOX',
-              paidAt: new Date()
-            }
-          });
-
-          if (claimed.count === 0) {
-            return { alreadyProcessed: true };
-          }
-
-          const wallet = await tx.wallet.findUnique({ where: { userId: order.userId } });
-          if (!wallet) {
-            const err = new Error('Dompet tidak ditemukan');
-            err.statusCode = 404;
-            throw err;
-          }
-
-          await tx.wallet.update({
-            where: { id: wallet.id },
-            data: { balance: { increment: order.tokenAmount } }
-          });
-
-          await tx.tokenTransaction.create({
-            data: {
-              userId: order.userId,
-              walletId: wallet.id,
-              amount: order.tokenAmount,
-              type: 'TOPUP',
-              description: `Pembelian Berhasil (${order.packageId}) via Midtrans`,
-              referenceId: order.id
-            }
-          });
-
-          return { alreadyProcessed: false };
-        });
-
-        if (result.alreadyProcessed) {
-          return res.status(200).json({ message: 'Order sudah diproses sebelumnya' });
-        }
-
+      if (outcome === 'already_processed') {
+        return res.status(200).json({ message: 'Order sudah diproses sebelumnya' });
+      }
+      if (outcome === 'paid') {
         console.log(`[Webhook Success] Order ${order.id} PAID. Credited ${order.tokenAmount} tokens.`);
         return res.status(200).json({ message: 'Pembayaran berhasil dikonfirmasi' });
       }
-
-      if (
-        transaction_status === 'expire' ||
-        transaction_status === 'cancel' ||
-        transaction_status === 'deny'
-      ) {
-        await prisma.tokenOrder.updateMany({
-          where: { id: order.id, status: 'PENDING' },
-          data: { status: 'EXPIRED' }
-        });
+      if (outcome === 'expired') {
         return res.status(200).json({ message: 'Order kedaluwarsa atau dibatalkan' });
       }
 
@@ -285,7 +350,8 @@ export class PaymentController {
         return res.status(403).json({ error: 'Akses ditolak' });
       }
 
-      return res.json(order);
+      const syncedOrder = await syncPendingOrderFromMidtrans(order);
+      return res.json(syncedOrder);
     } catch (err) {
       console.error('[Order Status Error]', err);
       return res.status(500).json({ error: 'Gagal memuat status order' });
