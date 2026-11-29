@@ -49,22 +49,38 @@ enum PairType {
 }
 
 model User {
-  id            String             @id @default(uuid())
-  name          String
-  email         String             @unique
-  passwordHash  String             @map("password_hash")
-  role          Role               @default(AUDIO_ENGINEER)
-  status        UserStatus         @default(ACTIVE)
-  statusReason  String?            @map("status_reason")
-  createdAt     DateTime           @default(now()) @map("created_at")
-  updatedAt     DateTime           @updatedAt @map("updated_at")
+  id              String             @id @default(uuid())
+  name            String
+  email           String             @unique
+  passwordHash    String?            @map("password_hash")
+  emailVerifiedAt DateTime?          @map("email_verified_at")
+  role            Role               @default(AUDIO_ENGINEER)
+  status          UserStatus         @default(ACTIVE)
+  statusReason    String?            @map("status_reason")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
 
-  wallet        Wallet?
-  sessions      Session[]
-  transactions  TokenTransaction[]
-  orders        TokenOrder[]
+  wallet          Wallet?
+  sessions        Session[]
+  transactions    TokenTransaction[]
+  orders          TokenOrder[]
+  authAccounts    AuthAccount[]
 
   @@map("users")
+}
+
+model AuthAccount {
+  id                String   @id @default(uuid())
+  userId            String   @map("user_id")
+  provider          String
+  providerAccountId String   @map("provider_account_id")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("auth_accounts")
 }
 
 model Wallet {

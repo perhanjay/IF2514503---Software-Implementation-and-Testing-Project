@@ -1,0 +1,284 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import axios from 'axios'
+
+import RegisterView from '../src/views/RegisterView.vue'
+import LoginView from '../src/views/LoginView.vue'
+import ForgotPasswordModal from '../src/components/auth/ForgotPasswordModal.vue'
+import AppNavbar from '../src/components/AppNavbar.vue'
+import appRouter from '../src/router/index.js'
+import { useAuthStore } from '../src/stores/auth.js'
+
+function makeTestRouter(initialPath = '/') {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', component: { template: '<div />' } },
+      { path: '/login', component: LoginView },
+      { path: '/register', component: RegisterView },
+      { path: '/dashboard', component: { template: '<div>Dashboard</div>' } },
+      { path: '/workbench', component: { template: '<div>Workbench</div>' } },
+      { path: '/billing', component: { template: '<div>Billing</div>' } },
+      { path: '/admin/users', component: { template: '<div>Admin</div>' } }
+    ]
+  })
+  router.push(initialPath)
+  return router
+}
+
+describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
+  let pinia
+
+  beforeEach(() => {
+    localStorage.clear()
+    delete axios.defaults.headers.common['Authorization']
+    pinia = createPinia()
+    setActivePinia(pinia)
+    vi.restoreAllMocks()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    document.body.innerHTML = ''
+  })
+
+  it('Task 3.1: RegisterView renders check-inbox state on 202 requiresVerification and enforces resend cooldown on 429', async () => {
+    const router = makeTestRouter('/register')
+    await router.isReady()
+
+    const postSpy = vi.spyOn(axios, 'post').mockImplementation(async (url) => {
+      if (url === '/api/v1/auth/register') {
+        return {
+          status: 202,
+          data: {
+            requiresVerification: true,
+            email: 'engineer@polaris.test',
+            message: 'Tautan verifikasi telah dikirim ke email Anda.'
+          }
+        }
+      }
+      if (url === '/api/v1/auth/resend-verification') {
+        const err = new Error('Too Many Requests')
+        err.response = {
+          status: 429,
+          data: {
+            error: 'Mohon tunggu 42 detik sebelum meminta email verifikasi baru.',
+            retryAfterSeconds: 42
+          }
+        }
+        throw err
+      }
+      throw new Error(`Unexpected POST ${url}`)
+    })
+
+    const wrapper = mount(RegisterView, {
+      global: {
+        plugins: [pinia, router]
+      }
+    })
+
+    await wrapper.find('#register-name').setValue('Studio Engineer')
+    await wrapper.find('#register-email').setValue('engineer@polaris.test')
+    await wrapper.find('#register-password').setValue('ValidPass123!')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    const authStore = useAuthStore()
+    expect(authStore.token).toBeNull()
+    expect(router.currentRoute.value.path).toBe('/register')
+    expect(wrapper.text()).toContain('engineer@polaris.test')
+    expect(wrapper.text()).toMatch(/60 menit/i)
+
+    const resendBtn = wrapper.findAll('button').find((b) =>
+      b.text().includes('Kirim Ulang Email Verifikasi')
+    )
+    expect(resendBtn).toBeTruthy()
+
+    await resendBtn.trigger('click')
+    await flushPromises()
+
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/resend-verification', {
+      email: 'engineer@polaris.test'
+    })
+    expect(wrapper.text()).toMatch(/42/)
+    expect(resendBtn.attributes('disabled')).toBeDefined()
+  })
+
+  it('Task 3.2: router exposes /verify-email and VerifyEmailView claims token into authStore + /dashboard', async () => {
+    const verifyRoute = appRouter.getRoutes().find((r) => r.path === '/verify-email')
+    expect(verifyRoute).toBeTruthy()
+
+    const { default: VerifyEmailView } = await import('../src/views/VerifyEmailView.vue')
+
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: { template: '<div />' } },
+        { path: '/login', component: { template: '<div />' } },
+        { path: '/register', component: { template: '<div />' } },
+        { path: '/verify-email', component: VerifyEmailView },
+        { path: '/dashboard', component: { template: '<div>Dashboard</div>' } }
+      ]
+    })
+    await router.push('/verify-email?token=verify-tok-abc123')
+    await router.isReady()
+
+    vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      status: 200,
+      data: {
+        message: 'Email berhasil diverifikasi.',
+        token: 'jwt-verified-123',
+        user: {
+          id: 'user-verified-1',
+          name: 'Verified User',
+          email: 'verified@polaris.test',
+          role: 'AUDIO_ENGINEER',
+          hasPassword: true,
+          emailVerified: true
+        },
+        wallet: { balance: 5 }
+      }
+    })
+
+    const pushSpy = vi.spyOn(router, 'push')
+
+    mount(VerifyEmailView, {
+      global: {
+        plugins: [pinia, router]
+      }
+    })
+    await flushPromises()
+
+    const authStore = useAuthStore()
+    expect(axios.post).toHaveBeenCalledWith('/api/v1/auth/verify-email', {
+      token: 'verify-tok-abc123'
+    })
+    expect(authStore.token).toBe('jwt-verified-123')
+    expect(authStore.walletBalance).toBe(5)
+    expect(pushSpy).toHaveBeenCalledWith('/dashboard')
+  })
+
+  it('Task 3.2b: VerifyEmailView handles invalid or expired tokens with clear error UI', async () => {
+    const { default: VerifyEmailView } = await import('../src/views/VerifyEmailView.vue')
+
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/login', component: { template: '<div />' } },
+        { path: '/register', component: { template: '<div />' } },
+        { path: '/verify-email', component: VerifyEmailView },
+        { path: '/dashboard', component: { template: '<div />' } }
+      ]
+    })
+    await router.push('/verify-email?token=expired-tok-999')
+    await router.isReady()
+
+    const err = new Error('Bad Request')
+    err.response = {
+      status: 400,
+      data: { error: 'Token verifikasi tidak valid atau telah kedaluwarsa' }
+    }
+    vi.spyOn(axios, 'post').mockRejectedValueOnce(err)
+
+    const wrapper = mount(VerifyEmailView, {
+      global: {
+        plugins: [pinia, router]
+      }
+    })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Token verifikasi tidak valid atau telah kedaluwarsa')
+    expect(wrapper.find('a[href="/register"]').exists() || wrapper.text().includes('Daftar')).toBe(true)
+  })
+
+  it('Task 3.3: ForgotPasswordModal stays on inbox confirmation without resetToken JSON and LoginView opens modal from ?resetToken=', async () => {
+    const postSpy = vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      data: {
+        message: 'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.'
+      }
+    })
+
+    const modalWrapper = mount(ForgotPasswordModal, {
+      props: {
+        isOpen: true,
+        initialEmail: 'engineer@polaris.test'
+      },
+      global: {
+        stubs: {
+          Teleport: true
+        }
+      }
+    })
+
+    await modalWrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/forgot-password', {
+      email: 'engineer@polaris.test'
+    })
+    expect(modalWrapper.text()).toContain('Tautan pemulihan kata sandi telah dikirim')
+    expect(modalWrapper.find('#reset-token').exists()).toBe(false)
+
+    const loginRouter = makeTestRouter('/login?resetToken=email-reset-token-xyz')
+    await loginRouter.isReady()
+
+    const loginWrapper = mount(LoginView, {
+      global: {
+        plugins: [pinia, loginRouter],
+        stubs: {
+          Teleport: true
+        }
+      }
+    })
+    await flushPromises()
+
+    const resetTokenInput = loginWrapper.find('#reset-token')
+    expect(resetTokenInput.exists()).toBe(true)
+    expect(resetTokenInput.element.value).toBe('email-reset-token-xyz')
+  })
+
+  it('Task 3.4: AppNavbar guards change-password tab when authStore.user.hasPassword === false', async () => {
+    const authStore = useAuthStore()
+    authStore.setAuth(
+      {
+        id: 'oauth-u1',
+        name: 'OAuth Engineer',
+        email: 'oauth@polaris.test',
+        role: 'AUDIO_ENGINEER',
+        hasPassword: false,
+        emailVerified: true
+      },
+      'jwt-oauth-1',
+      5
+    )
+
+    const router = makeTestRouter('/dashboard')
+    await router.isReady()
+
+    const wrapper = mount(AppNavbar, {
+      global: {
+        plugins: [pinia, router],
+        stubs: {
+          Teleport: true
+        }
+      }
+    })
+
+    // Open account dropdown & settings modal
+    await wrapper.find('button[aria-haspopup="menu"]').trigger('click')
+    const settingsBtn = wrapper.findAll('button').find((b) => b.text().includes('Pengaturan Akun'))
+    expect(settingsBtn).toBeTruthy()
+    await settingsBtn.trigger('click')
+
+    const securityTabBtn = wrapper.findAll('button').find((b) => b.text().includes('Ubah Kata Sandi'))
+    expect(securityTabBtn).toBeTruthy()
+    await securityTabBtn.trigger('click')
+    await flushPromises()
+
+    expect(wrapper.text()).toMatch(/belum memiliki kata sandi lokal/i)
+    expect(wrapper.find('input[placeholder="••••••••"]').exists()).toBe(false)
+  })
+})

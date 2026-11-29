@@ -7,6 +7,7 @@ import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 import PasswordResetService from '../src/services/passwordResetService.js';
+import { EmailDeliveryService } from '../src/services/emailDeliveryService.js';
 import { s3Client, BUCKET_NAME } from '../src/config/s3.js';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 
@@ -227,15 +228,23 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.match(res2.body.error, /email/i);
     });
 
-    it('TC-PAKET4-02: forgot-password dengan email terdaftar harus mengembalikan resetToken (200)', async () => {
+    it('TC-PAKET4-02: forgot-password dengan email terdaftar mengirim email pemulihan tanpa membocorkan resetToken di JSON (200)', async () => {
+      EmailDeliveryService.clearCapturedEmails();
+
       const res = await request(app)
         .post('/api/v1/auth/forgot-password')
         .send({ email: userFixture.user.email });
 
       assert.equal(res.status, 200);
-      assert.ok(res.body.resetToken, 'resetToken harus ada pada response body untuk testing/preview');
+      assert.equal(res.body.resetToken, undefined, 'resetToken tidak boleh bocor di HTTP JSON response');
       assert.match(res.body.message, /tautan pemulihan/i);
-      generatedResetToken = res.body.resetToken;
+
+      const captured = EmailDeliveryService.getLastCapturedEmail({
+        to: userFixture.user.email.toLowerCase(),
+        type: 'reset'
+      });
+      assert.ok(captured?.token, 'resetToken harus dikirim melalui EmailDeliveryService');
+      generatedResetToken = captured.token;
     });
 
     it('TC-PAKET4-03: forgot-password dengan email tidak terdaftar harus mengembalikan respons konsisten tanpa membocorkan eksistensi (200)', async () => {
@@ -246,6 +255,10 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.equal(res.status, 200);
       assert.match(res.body.message, /tautan pemulihan/i);
       assert.equal(res.body.resetToken, undefined, 'resetToken tidak boleh diterbitkan untuk email fiktif');
+      const regRes = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({ email: userFixture.user.email });
+      assert.equal(res.body.message, regRes.body.message);
     });
 
     it('TC-PAKET4-04: reset-password dengan token fiktif/salah harus ditolak (400)', async () => {

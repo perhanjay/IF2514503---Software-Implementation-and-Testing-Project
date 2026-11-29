@@ -1,9 +1,13 @@
 import crypto from 'crypto';
 import redis, { isRedisReady } from '../config/redis.js';
 
-const isTestEnv = () =>
-  process.env.NODE_ENV === 'test' ||
-  process.argv.some(arg => typeof arg === 'string' && arg.includes('test'));
+const isTestEnv = () => {
+  if (process.env.NODE_ENV === 'production') return false;
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.execArgv.includes('--test')
+  );
+};
 
 // In-memory fallback token store: tokenHash -> { userId, email, expiresAt }
 const memoryResetTokens = new Map();
@@ -84,26 +88,38 @@ export class PasswordResetService {
   }
 
   /**
-   * Consumes and invalidates a reset token upon successful password reset (Anti-replay)
+   * Consumes and invalidates a reset token atomically upon password reset (Anti-replay)
    */
   static async consumeResetToken(token) {
     if (!token || typeof token !== 'string' || !token.trim()) return null;
 
     const tokenHash = hashToken(token.trim());
-    const entry = await this.verifyResetToken(token);
-    if (!entry) return null;
-
+    const memoryEntry = memoryResetTokens.get(tokenHash);
     memoryResetTokens.delete(tokenHash);
 
-    try {
-      if (!isTestEnv() && (await isRedisReady())) {
-        await redis.del(`auth:reset:${tokenHash}`);
+    if (!isTestEnv()) {
+      try {
+        if (await isRedisReady()) {
+          const raw = await redis.getdel(`auth:reset:${tokenHash}`);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
+              return null;
+            }
+            return parsed;
+          }
+          if (!memoryEntry) return null;
+        }
+      } catch {
+        // Redis fallback handled below
       }
-    } catch {
-      // Redis fallback ignored
     }
 
-    return entry;
+    if (!memoryEntry) return null;
+    if (Date.now() > memoryEntry.expiresAt) {
+      return null;
+    }
+    return memoryEntry;
   }
 
   /**
