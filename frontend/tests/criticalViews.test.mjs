@@ -5,6 +5,8 @@ import axios from 'axios'
 import BillingView from '../src/views/BillingView.vue'
 import AdminUsersView from '../src/views/AdminUsersView.vue'
 import AdminTransactionsView from '../src/views/AdminTransactionsView.vue'
+import UploadSessionModal from '../src/views/UploadSessionModal.vue'
+import * as presignedUploadUtil from '../src/utils/presignedUpload.js'
 import { useAuthStore } from '../src/stores/auth.js'
 
 const routerMock = vi.hoisted(() => ({ push: vi.fn() }))
@@ -622,5 +624,125 @@ describe('billing and admin views', () => {
     } })
     await settle()
     expect(host.querySelector('[data-testid="transactions-directory"]').dataset.ids).toBe('tx-1')
+  })
+})
+
+describe('UploadSessionModal direct-to-R2 & ZIP routing', () => {
+  const mounted = []
+
+  beforeEach(() => {
+    axios.post.mockReset()
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    while (mounted.length) {
+      mounted.pop().unmount()
+    }
+    document.body.innerHTML = ''
+  })
+
+  function mountModal() {
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    const emitted = { close: 0, uploaded: [] }
+    const app = createApp({
+      render: () => h(UploadSessionModal, {
+        onClose: () => { emitted.close += 1 },
+        onUploaded: (session) => { emitted.uploaded.push(session) },
+      }),
+    })
+    app.mount(host)
+    mounted.push(app)
+    return { host, emitted }
+  }
+
+  function selectFiles(host, files) {
+    const input = host.querySelector('input[type="file"]')
+    Object.defineProperty(input, 'files', { value: files, configurable: true })
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  }
+
+  it('rejects mixing .zip and standalone audio without calling upload APIs, and keeps .zip on upload-direct', async () => {
+    const { host, emitted } = mountModal()
+    const wav = new File(['RIFF'], 'kick.wav', { type: 'audio/wav' })
+    const zip = new File(['PK'], 'mix.zip', { type: 'application/zip' })
+
+    selectFiles(host, [wav, zip])
+    await nextTick()
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await nextTick()
+    expect(axios.post).not.toHaveBeenCalled()
+    expect(host.textContent).toContain('.ZIP')
+
+    axios.post.mockResolvedValueOnce({ data: { session: { id: 'sess-zip', status: 'READY' } } })
+    selectFiles(host, [zip])
+    await nextTick()
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await new Promise((r) => setTimeout(r, 15))
+    expect(axios.post).toHaveBeenCalledWith('/api/v1/sessions/upload-direct', expect.any(FormData), expect.any(Object))
+    expect(emitted.uploaded).toEqual([{ id: 'sess-zip', status: 'READY' }])
+  })
+
+  it('uploads standalone audio directly to presigned URLs, retries only failed stems, and finalizes via complete-upload', async () => {
+    const { host, emitted } = mountModal()
+    const f1 = new File(['a'.repeat(100)], '01_Kick.wav', { type: 'audio/wav' })
+    const f2 = new File(['b'.repeat(200)], '02_Snare.wav', { type: 'audio/wav' })
+    const f3 = new File(['c'.repeat(150)], '03_Bass.wav', { type: 'audio/wav' })
+
+    const uploadedUrls = []
+    let failSecondOnce = true
+    vi.spyOn(presignedUploadUtil, 'uploadFileToPresignedUrl').mockImplementation(async ({ file, uploadUrl, onProgress }) => {
+      uploadedUrls.push(file.name)
+      if (file.name === '02_Snare.wav' && failSecondOnce) {
+        failSecondOnce = false
+        throw Object.assign(new Error('Koneksi R2 terputus'), { statusCode: 0, isNetworkError: true })
+      }
+      onProgress?.({ loaded: file.size, total: file.size })
+      return { status: 200, etag: `"etag-${file.name}"`, url: uploadUrl }
+    })
+
+    axios.post.mockImplementation(async (url) => {
+      if (url === '/api/v1/sessions/upload-init') {
+        return {
+          data: {
+            session: { id: 'sess-direct-1', status: 'UPLOADING' },
+            presignedUrls: [
+              { trackId: 't1', fileName: '01_Kick.wav', fileKey: 'sessions/sess-direct-1/staging/t1-01_Kick.wav', contentType: 'audio/wav', uploadUrl: 'https://r2.test/1' },
+              { trackId: 't2', fileName: '02_Snare.wav', fileKey: 'sessions/sess-direct-1/staging/t2-02_Snare.wav', contentType: 'audio/wav', uploadUrl: 'https://r2.test/2' },
+              { trackId: 't3', fileName: '03_Bass.wav', fileKey: 'sessions/sess-direct-1/staging/t3-03_Bass.wav', contentType: 'audio/wav', uploadUrl: 'https://r2.test/3' },
+            ],
+          },
+        }
+      }
+      if (url === '/api/v1/sessions/sess-direct-1/complete-upload') {
+        return { data: { session: { id: 'sess-direct-1', status: 'READY' } } }
+      }
+      throw new Error(`Unexpected POST ${url}`)
+    })
+
+    selectFiles(host, [f1, f2, f3])
+    await nextTick()
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await new Promise((r) => setTimeout(r, 25))
+    await nextTick()
+
+    // Initial attempt uploaded 1,2,3 (2 failed), did NOT call complete-upload yet
+    expect(uploadedUrls).toEqual(['01_Kick.wav', '02_Snare.wav', '03_Bass.wav'])
+    expect(axios.post).not.toHaveBeenCalledWith('/api/v1/sessions/sess-direct-1/complete-upload')
+    expect(emitted.uploaded).toEqual([])
+    expect(host.textContent).toContain('02_Snare.wav')
+
+    // Click Retry -> uploads ONLY 02_Snare.wav, then calls complete-upload
+    const retryBtn = host.querySelector('[data-testid="upload-retry-all"]') || host.querySelector('[data-testid="upload-submit-btn"]')
+    retryBtn.click()
+    await new Promise((r) => setTimeout(r, 25))
+    await nextTick()
+
+    expect(uploadedUrls).toEqual(['01_Kick.wav', '02_Snare.wav', '03_Bass.wav', '02_Snare.wav'])
+    expect(axios.post).toHaveBeenCalledWith('/api/v1/sessions/sess-direct-1/complete-upload')
+    expect(emitted.uploaded).toEqual([{ id: 'sess-direct-1', status: 'READY' }])
   })
 })

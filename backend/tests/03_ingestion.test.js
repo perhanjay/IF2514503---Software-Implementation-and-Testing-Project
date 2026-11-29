@@ -6,8 +6,10 @@ import path from 'node:path';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import AdmZip from 'adm-zip';
+import { PutObjectCommand, HeadObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import { s3Client, BUCKET_NAME } from '../src/config/s3.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 function makeWavBuffer(durationSec = 1.0, sampleRate = 48000, numChannels = 1) {
@@ -92,6 +94,29 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.match(res.body.error, /daftar berkas file audio wajib disertakan/i);
     });
 
+    it('NV-02b: harus menolak upload-init jika metadata file tidak valid (zip, format tak didukung, >50 file, >250MB, >500MB total, atau ukuran <= 0)', async () => {
+      const cases = [
+        [{ name: 'bundle.zip', size: 2048, type: 'application/zip' }],
+        [{ name: 'notes.txt', size: 1024, type: 'text/plain' }],
+        [{ name: 'empty.wav', size: 0, type: 'audio/wav' }],
+        [{ name: 'giant.wav', size: 251 * 1024 * 1024, type: 'audio/wav' }],
+        Array.from({ length: 51 }, (_, i) => ({ name: `track-${i}.wav`, size: 1024, type: 'audio/wav' })),
+        [
+          { name: 'part1.wav', size: 200 * 1024 * 1024, type: 'audio/wav' },
+          { name: 'part2.wav', size: 200 * 1024 * 1024, type: 'audio/wav' },
+          { name: 'part3.wav', size: 150 * 1024 * 1024, type: 'audio/wav' },
+        ],
+      ];
+
+      for (const files of cases) {
+        const res = await request(app)
+          .post('/api/v1/sessions/upload-init')
+          .set('Authorization', `Bearer ${userJwtToken}`)
+          .send({ title: 'Invalid Init Metadata', files });
+        assert.equal(res.status, 400);
+      }
+    });
+
     it('NV-03: harus menolak upload-direct jika tidak ada berkas yang dilampirkan (400 Bad Request)', async () => {
       const res = await request(app)
         .post('/api/v1/sessions/upload-direct')
@@ -141,6 +166,11 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
     });
 
     it('ED-02: Boundary Desync: harus mendeteksi selisih durasi > 0.1s dan menandai status WARNING (UC-11)', async () => {
+      await Promise.all([
+        s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: 'dummy-key-1', Body: makeWavBuffer(1.0, 48000, 1), ContentType: 'audio/wav' })),
+        s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: 'dummy-key-2', Body: makeWavBuffer(1.35, 48000, 1), ContentType: 'audio/wav' })),
+      ]);
+
       // Buat sesi dengan 2 track: durasi 1.0s dan 1.35s (selisih 0.35s > toleransi 0.1s)
       const desyncSession = await prisma.session.create({
         data: {
@@ -178,6 +208,11 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
     });
 
     it('ED-03: Boundary Sync Tolerance: harus meloloskan selisih durasi <= 0.1s sebagai zero-aligned PASSED (UC-11)', async () => {
+      await Promise.all([
+        s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: 'dummy-key-3', Body: makeWavBuffer(2.0, 48000, 1), ContentType: 'audio/wav' })),
+        s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: 'dummy-key-4', Body: makeWavBuffer(2.06, 48000, 1), ContentType: 'audio/wav' })),
+      ]);
+
       // Buat sesi dengan 2 track: durasi 2.00s dan 2.06s (selisih 0.06s <= toleransi 0.1s)
       const borderSyncSession = await prisma.session.create({
         data: {
@@ -244,7 +279,7 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(res.body.presignedUrls[0].fileName, '01_Kick.wav');
       const uploadUrl = new URL(res.body.presignedUrls[0].uploadUrl);
       assert.equal(uploadUrl.searchParams.get('X-Amz-Expires'), '3600');
-      assert.equal(res.body.presignedUrls[0].fileKey.startsWith(`sessions/${res.body.session.id}/raw/`), true);
+      assert.equal(res.body.presignedUrls[0].fileKey.startsWith(`sessions/${res.body.session.id}/staging/`), true);
       assert.ok(decodeURIComponent(uploadUrl.pathname).endsWith(res.body.presignedUrls[0].fileKey));
 
       initSessionId = res.body.session.id;
@@ -408,6 +443,141 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(countRes.status, 400);
       await new Promise((r) => setTimeout(r, 50));
       assert.equal((await fs.readdir(uploadDir)).length, beforeEntries.length);
+    });
+
+    it('HP-08: menyelesaikan direct-to-R2 presigned upload secara idempoten, memverifikasi objek S3, dan membersihkan staging', async () => {
+      const filesMetadata = [
+        { name: '01_Kick_Direct.wav', size: makeWavBuffer(1.0, 48000, 1).length, type: 'audio/wav' },
+        { name: '02_Overheads_Direct.wav', size: makeWavBuffer(1.0, 48000, 2).length, type: 'audio/wav' },
+      ];
+      const initRes = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ title: 'Direct R2 Session Flow', files: filesMetadata });
+
+      assert.equal(initRes.status, 201);
+      const { session, presignedUrls } = initRes.body;
+      assert.equal(session.status, 'UPLOADING');
+
+      // Sesi UPLOADING wajib ditolak (409) oleh operasi studio sebelum finalisasi
+      const earlyClassify = await request(app)
+        .post(`/api/v1/sessions/${session.id}/classify`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(earlyClassify.status, 409);
+
+      const earlyVerify = await request(app)
+        .post(`/api/v1/sessions/${session.id}/verify-integrity`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(earlyVerify.status, 409);
+
+      // Gagal complete-upload jika file staging belum ada di S3/R2
+      const missingRes = await request(app)
+        .post(`/api/v1/sessions/${session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(missingRes.status, 400);
+
+      // Unggah kedua stem langsung via presigned PUT URLs ke MinIO/R2
+      const buffers = [makeWavBuffer(1.0, 48000, 1), makeWavBuffer(1.0, 48000, 2)];
+      for (let i = 0; i < presignedUrls.length; i++) {
+        const putRes = await fetch(presignedUrls[i].uploadUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': presignedUrls[i].contentType || 'audio/wav' },
+          body: buffers[i],
+        });
+        assert.equal(putRes.ok, true);
+      }
+
+      // Finalisasi upload (pertama)
+      const completeRes = await request(app)
+        .post(`/api/v1/sessions/${session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(completeRes.status, 200);
+      assert.equal(completeRes.body.session.status, 'READY');
+      assert.equal(completeRes.body.session.tracks.length, 2);
+
+      for (const track of completeRes.body.session.tracks) {
+        assert.equal(track.status, 'ANALYZED');
+        assert.equal(track.originalStorageKey.startsWith(`sessions/${session.id}/raw/`), true);
+        assert.ok(track.durationSec > 0.9 && track.durationSec < 1.1);
+      }
+      const kickTrack = completeRes.body.session.tracks.find((t) => t.fileName === '01_Kick_Direct.wav');
+      const ohTrack = completeRes.body.session.tracks.find((t) => t.fileName === '02_Overheads_Direct.wav');
+      assert.equal(kickTrack.isStereo, false);
+      assert.equal(ohTrack.isStereo, true);
+
+      // Pastikan staging object terhapus dan raw object eksis di MinIO
+      for (const entry of presignedUrls) {
+        await assert.rejects(
+          () => s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: entry.fileKey })),
+          (err) => err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404
+        );
+      }
+      for (const track of completeRes.body.session.tracks) {
+        const headRaw = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: track.originalStorageKey }));
+        assert.ok(Number(headRaw.ContentLength) > 44);
+      }
+
+      // Idempoten: pemanggilan kedua complete-upload tetap mengembalikan 200 READY
+      const secondComplete = await request(app)
+        .post(`/api/v1/sessions/${session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(secondComplete.status, 200);
+      assert.equal(secondComplete.body.session.status, 'READY');
+
+      // verify-integrity lolos setelah file benar-benar ada di object storage
+      const verifyOk = await request(app)
+        .post(`/api/v1/sessions/${session.id}/verify-integrity`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(verifyOk.status, 200);
+      assert.equal(verifyOk.body.verificationSummary.status, 'PASSED');
+
+      // Hapus objek raw dari MinIO -> verify-integrity wajib menolak
+      await s3Client.send(new DeleteObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: completeRes.body.session.tracks[0].originalStorageKey
+      }));
+      const verifyMissingObj = await request(app)
+        .post(`/api/v1/sessions/${session.id}/verify-integrity`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(verifyMissingObj.status, 400);
+
+      // Buat sesi UPLOADING dengan staging object lalu hapus -> staging object ikut terhapus
+      const abandonedInit = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ title: 'Abandoned Upload Cleanup', files: [filesMetadata[0]] });
+      const abandonedEntry = abandonedInit.body.presignedUrls[0];
+      await fetch(abandonedEntry.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: makeWavBuffer(0.25, 48000, 1),
+      });
+      const delRes = await request(app)
+        .delete(`/api/v1/sessions/${abandonedInit.body.session.id}`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(delRes.status, 200);
+      await assert.rejects(
+        () => s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: abandonedEntry.fileKey })),
+        (err) => err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404
+      );
+
+      // Corrupt file di staging menolak finalisasi (400) tanpa menandai READY
+      const corruptInit = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ title: 'Corrupt Staged WAV', files: [{ name: 'corrupt.wav', size: 128, type: 'audio/wav' }] });
+      await fetch(corruptInit.body.presignedUrls[0].uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: Buffer.from('not-a-valid-audio-header-payload'),
+      });
+      const corruptComplete = await request(app)
+        .post(`/api/v1/sessions/${corruptInit.body.session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(corruptComplete.status, 400);
+      await request(app)
+        .delete(`/api/v1/sessions/${corruptInit.body.session.id}`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
     });
   });
 });

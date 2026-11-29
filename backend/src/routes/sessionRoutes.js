@@ -23,6 +23,7 @@ router.patch('/:id/title', requireAudioEngineer, SessionController.updateTitle);
 router.delete('/:id', requireAudioEngineer, SessionController.deleteSession);
 router.post('/upload-init', requireAudioEngineer, SessionController.initUpload);
 router.post('/upload-direct', requireAudioEngineer, uploadFilesMiddleware, SessionController.uploadDirect);
+router.post('/:id/complete-upload', requireAudioEngineer, SessionController.completeUpload);
 router.post('/:id/verify-integrity', requireAudioEngineer, SessionController.verifySession);
 
 // UC-12: AI Instrument Classification & Multi-Mic Pairing

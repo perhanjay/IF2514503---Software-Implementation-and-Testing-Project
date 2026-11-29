@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import prisma from '../src/config/prisma.js'
-import { s3PublicClient } from '../src/config/s3.js'
+import { s3Client, s3PublicClient } from '../src/config/s3.js'
 import { SessionService } from '../src/services/sessionService.js'
 import { WalletService } from '../src/services/walletService.js'
 
@@ -266,5 +266,44 @@ describe('session service lifecycle and repair white-box branches', () => {
       else process.env.PATH = previousPath
       await fs.rm(fakeBin, { recursive: true, force: true })
     }
+  })
+
+  it('blocks UPLOADING sessions across studio lifecycle actions (409) and cleans up abandoned UPLOADING sessions', async () => {
+    const uploading = readySession({
+      status: 'UPLOADING',
+      tracks: [{ id: 't1', fileName: 'kick.wav', originalStorageKey: `sessions/${sessionId}/staging/t1-kick.wav`, status: 'PENDING' }],
+    })
+
+    await withMocks([
+      [prisma.session, 'findUnique', async () => uploading],
+      [prisma.track, 'findUnique', async () => ({ id: 't1', sessionId, session: uploading })],
+      [prisma.trackPair, 'findUnique', async () => ({ id: '66666666-6666-4666-8666-666666666666', sessionId, session: uploading })],
+    ], async () => {
+      await assert.rejects(() => SessionService.verifySession(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.classifySession(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.diagnoseSession(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.getSessionAudioSources(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.downloadSessionRepairedZip(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.generateSessionReportPdf(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.finalizeClassification(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.updateTrackLabel('t1', 'Drums', 'user-1', sessionId), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.createTrackPair(sessionId, 't1', 't2', 'MIC_PAIR', 'user-1'), (err) => err.statusCode === 409)
+      await assert.rejects(() => SessionService.deleteTrackPair('66666666-6666-4666-8666-666666666666', 'user-1', sessionId), (err) => err.statusCode === 409)
+    })
+
+    const deletedKeys = []
+    const deletedSessions = []
+    await withMocks([
+      [prisma.session, 'findMany', async () => [uploading]],
+      [prisma.session, 'delete', async ({ where }) => { deletedSessions.push(where.id); return uploading }],
+      [s3Client, 'send', async (cmd) => { deletedKeys.push(cmd.input.Key); return {} }],
+    ], async () => {
+      const summary = await SessionService.cleanupAbandonedUploads({ maxAgeHours: 24 })
+      assert.equal(summary.deletedSessions, 1)
+      assert.equal(summary.deletedObjects, 1)
+      assert.deepEqual(deletedSessions, [sessionId])
+      assert.deepEqual(deletedKeys, [`sessions/${sessionId}/staging/t1-kick.wav`])
+    })
   })
 })

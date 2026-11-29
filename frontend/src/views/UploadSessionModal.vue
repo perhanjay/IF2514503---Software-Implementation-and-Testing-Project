@@ -1,15 +1,35 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import axios from 'axios'
+import { uploadFileToPresignedUrl, classifySelectedSessionFiles } from '../utils/presignedUpload.js'
 
 const emit = defineEmits(['close', 'uploaded'])
 
 const sessionTitle = ref('')
 const selectedFiles = ref([])
+const fileEntries = ref([])
+const activeSessionId = ref(null)
+const activeMode = ref(null)
 const isDragging = ref(false)
 const uploading = ref(false)
-const uploadProgress = ref(0)
+const finalizing = ref(false)
+const zipProgress = ref(0)
 const errorMsg = ref('')
+
+const hasFailedEntries = computed(() => fileEntries.value.some((entry) => entry.status === 'failed'))
+const allEntriesUploaded = computed(() => (
+  fileEntries.value.length > 0 && fileEntries.value.every((entry) => entry.status === 'uploaded')
+))
+
+const uploadProgress = computed(() => {
+  if (activeMode.value === 'zip') {
+    return zipProgress.value
+  }
+  const totalBytes = fileEntries.value.reduce((sum, entry) => sum + (entry.size || 0), 0)
+  if (!totalBytes) return 0
+  const loadedBytes = fileEntries.value.reduce((sum, entry) => sum + (entry.loadedBytes || 0), 0)
+  return Math.min(100, Math.round((loadedBytes / totalBytes) * 100))
+})
 
 function handleKeyDown(e) {
   if (e.key === 'Escape' && !uploading.value) {
@@ -25,50 +45,199 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleKeyDown)
 })
 
+function applyFileSelection(files) {
+  const list = Array.from(files || [])
+  if (!list.length) return
+  selectedFiles.value = list
+  fileEntries.value = list.map((file, idx) => ({
+    key: `${idx}-${file.name}-${file.size}`,
+    file,
+    name: file.name,
+    size: file.size || 0,
+    loadedBytes: 0,
+    status: 'queued',
+    trackId: null,
+    uploadUrl: null,
+    contentType: file.type || 'audio/wav',
+    error: ''
+  }))
+  activeSessionId.value = null
+  activeMode.value = null
+  zipProgress.value = 0
+  errorMsg.value = ''
+}
+
 function handleFileSelect(e) {
-  const files = Array.from(e.target.files || [])
-  if (files.length) {
-    selectedFiles.value = files
-  }
+  applyFileSelection(e.target.files)
 }
 
 function handleDrop(e) {
   isDragging.value = false
-  const files = Array.from(e.dataTransfer.files || [])
-  if (files.length) {
-    selectedFiles.value = files
+  applyFileSelection(e.dataTransfer.files)
+}
+
+async function uploadSingleEntry(entry) {
+  entry.status = 'uploading'
+  entry.error = ''
+  entry.loadedBytes = 0
+
+  try {
+    await uploadFileToPresignedUrl({
+      file: entry.file,
+      uploadUrl: entry.uploadUrl,
+      contentType: entry.contentType,
+      onProgress: ({ loaded }) => {
+        entry.loadedBytes = loaded
+      }
+    })
+    entry.loadedBytes = entry.size
+    entry.status = 'uploaded'
+    return true
+  } catch (err) {
+    entry.loadedBytes = 0
+    entry.status = 'failed'
+    entry.error = err?.message || `Gagal mengunggah ${entry.name}`
+    if (err?.isExpired) {
+      activeSessionId.value = null
+    }
+    return false
+  }
+}
+
+async function finalizeDirectSession() {
+  finalizing.value = true
+  try {
+    const res = await axios.post(`/api/v1/sessions/${activeSessionId.value}/complete-upload`)
+    activeSessionId.value = null
+    emit('uploaded', res.data.session)
+  } finally {
+    finalizing.value = false
+  }
+}
+
+async function uploadEntriesAndFinalize(targetEntries) {
+  let allSucceeded = true
+  for (const entry of targetEntries) {
+    const ok = await uploadSingleEntry(entry)
+    if (!ok) {
+      allSucceeded = false
+    }
+  }
+
+  if (!allSucceeded || !fileEntries.value.every((entry) => entry.status === 'uploaded')) {
+    const failedCount = fileEntries.value.filter((entry) => entry.status === 'failed').length
+    errorMsg.value = `${failedCount} berkas gagal diunggah ke object storage. Anda dapat mengulang berkas yang gagal tanpa mengunggah ulang berkas lain.`
+    return
+  }
+
+  await finalizeDirectSession()
+}
+
+async function retrySingleFile(entry) {
+  if (uploading.value) return
+  errorMsg.value = ''
+  uploading.value = true
+  try {
+    if (!activeSessionId.value || !entry.uploadUrl) {
+      await startUpload()
+      return
+    }
+    const ok = await uploadSingleEntry(entry)
+    if (!ok) {
+      errorMsg.value = entry.error
+      return
+    }
+    if (fileEntries.value.every((item) => item.status === 'uploaded')) {
+      await finalizeDirectSession()
+    }
+  } catch (err) {
+    errorMsg.value = err.response?.data?.error || err?.message || 'Gagal menyelesaikan unggahan sesi'
+  } finally {
+    uploading.value = false
   }
 }
 
 async function startUpload() {
-  if (!selectedFiles.value.length) {
-    errorMsg.value = 'Pilih minimal satu berkas audio (WAV/FLAC) atau arsip ZIP'
+  if (uploading.value) return
+  const classification = classifySelectedSessionFiles(selectedFiles.value)
+  if (classification.mode === 'invalid') {
+    errorMsg.value = classification.error
     return
   }
 
   errorMsg.value = ''
   uploading.value = true
-  uploadProgress.value = 15
+  activeMode.value = classification.mode
 
   try {
-    const formData = new FormData()
-    formData.append('title', sessionTitle.value || 'New Mixing Session')
-    for (const f of selectedFiles.value) {
-      formData.append('files', f)
+    if (classification.mode === 'zip') {
+      zipProgress.value = 15
+      const formData = new FormData()
+      formData.append('title', sessionTitle.value || 'New Mixing Session')
+      for (const f of selectedFiles.value) {
+        formData.append('files', f)
+      }
+
+      const res = await axios.post('/api/v1/sessions/upload-direct', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        onUploadProgress: (evt) => {
+          if (evt?.total) {
+            zipProgress.value = Math.min(95, Math.round((evt.loaded / evt.total) * 100))
+          }
+        }
+      })
+
+      zipProgress.value = 100
+      emit('uploaded', res.data.session)
+      return
     }
 
-    uploadProgress.value = 60
-    const res = await axios.post('/api/v1/sessions/upload-direct', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' }
-    })
+    if (!activeSessionId.value) {
+      for (const entry of fileEntries.value) {
+        if (entry.status !== 'uploaded') {
+          entry.loadedBytes = 0
+        }
+      }
+      const initRes = await axios.post('/api/v1/sessions/upload-init', {
+        title: sessionTitle.value || 'New Mixing Session',
+        files: fileEntries.value.map((entry) => ({
+          name: entry.name,
+          size: entry.size,
+          type: entry.contentType
+        }))
+      })
 
-    uploadProgress.value = 100
-    emit('uploaded', res.data.session)
+      activeSessionId.value = initRes.data.session.id
+      const urls = initRes.data.presignedUrls || []
+      fileEntries.value.forEach((entry, index) => {
+        const matched = urls[index] || urls.find((u) => u.fileName === entry.name)
+        if (matched) {
+          entry.trackId = matched.trackId
+          entry.uploadUrl = matched.uploadUrl
+          entry.contentType = matched.contentType || entry.contentType
+        }
+      })
+    }
+
+    const pendingEntries = fileEntries.value.filter((entry) => entry.status !== 'uploaded')
+    if (pendingEntries.length === 0 && activeSessionId.value) {
+      await finalizeDirectSession()
+      return
+    }
+
+    await uploadEntriesAndFinalize(pendingEntries)
   } catch (err) {
-    errorMsg.value = err.response?.data?.error || 'Gagal mengunggah berkas sesi ke MinIO S3'
+    errorMsg.value = err.response?.data?.error || err?.message || 'Gagal mengunggah berkas sesi ke object storage'
   } finally {
     uploading.value = false
   }
+}
+
+function formatEntryStatus(status) {
+  if (status === 'uploading') return 'Mengunggah...'
+  if (status === 'uploaded') return 'Selesai'
+  if (status === 'failed') return 'Gagal'
+  return 'Siap'
 }
 </script>
 
@@ -93,7 +262,7 @@ async function startUpload() {
             Unggah Sesi Multitrack
           </h3>
           <p class="text-xs text-[#60605e] mt-0.5 font-normal">
-            Mendukung berkas stem terpisah (WAV/FLAC) atau arsip .ZIP proyek DAW
+            Mendukung berkas stem terpisah (WAV/FLAC/MP3/AIFF langsung ke R2) atau arsip .ZIP proyek DAW
           </p>
         </div>
         <button
@@ -137,6 +306,7 @@ async function startUpload() {
             type="file"
             multiple
             accept=".wav,.flac,.zip,.mp3,.aiff"
+            :disabled="uploading"
             @change="handleFileSelect"
             class="absolute inset-0 opacity-0 cursor-pointer"
           />
@@ -156,24 +326,51 @@ async function startUpload() {
         </div>
 
         <!-- File selection summary -->
-        <div v-if="selectedFiles.length" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+        <div v-if="fileEntries.length" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
           <span class="text-xs font-bold text-[#111111] block tabular-nums">
-            {{ selectedFiles.length }} Berkas Siap Diunggah:
+            {{ fileEntries.length }} Berkas Siap Diunggah:
           </span>
           <div
-            v-for="(f, i) in selectedFiles"
-            :key="i"
-            class="retro-telemetry-plate flex items-center justify-between px-3.5 py-2 text-xs text-[#111111]"
+            v-for="entry in fileEntries"
+            :key="entry.key"
+            class="retro-telemetry-plate flex items-center justify-between gap-2 px-3.5 py-2 text-xs text-[#111111]"
           >
-            <span class="truncate max-w-xs font-medium">{{ f.name }}</span>
-            <span class="text-[#60605e] font-telemetry text-[11px] shrink-0">{{ (f.size / (1024 * 1024)).toFixed(2) }} MB</span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate font-medium">{{ entry.name }}</p>
+              <p v-if="entry.error" class="text-[11px] text-rose-700 truncate">{{ entry.error }}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[#60605e] font-telemetry text-[11px]">{{ (entry.size / (1024 * 1024)).toFixed(2) }} MB</span>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border"
+                :class="{
+                  'bg-emerald-50 text-emerald-800 border-emerald-300': entry.status === 'uploaded',
+                  'bg-rose-50 text-rose-800 border-rose-300': entry.status === 'failed',
+                  'bg-sky-50 text-sky-800 border-sky-300': entry.status === 'uploading',
+                  'bg-[#f1f0eb] text-[#60605e] border-[#c1c0bc]': entry.status === 'queued',
+                }"
+              >
+                {{ formatEntryStatus(entry.status) }}
+              </span>
+              <button
+                v-if="entry.status === 'failed'"
+                type="button"
+                :disabled="uploading"
+                @click="retrySingleFile(entry)"
+                class="text-[11px] font-bold underline text-[#111111] hover:text-[#20afff] cursor-pointer"
+              >
+                Ulangi
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- Ingestion Progress bar -->
-        <div v-if="uploading" class="retro-telemetry-plate p-3 space-y-2">
+        <div v-if="uploading || hasFailedEntries" class="retro-telemetry-plate p-3 space-y-2">
           <div class="flex justify-between text-xs text-[#111111] font-medium">
-            <span>Mengunggah ke penyimpanan studio...</span>
+            <span>
+              {{ finalizing ? 'Memverifikasi audio di penyimpanan...' : 'Mengunggah ke penyimpanan studio...' }}
+            </span>
             <span class="font-telemetry font-bold">{{ uploadProgress }}%</span>
           </div>
           <div class="w-full h-2.5 bg-[#eaeef4] border border-[#111111]/20 rounded-full overflow-hidden">
@@ -193,12 +390,24 @@ async function startUpload() {
           Batal
         </button>
         <button
+          data-testid="upload-submit-btn"
           type="button"
           @click="startUpload"
           :disabled="uploading || !selectedFiles.length"
           class="btn-keycap btn-keycap-sm btn-keycap-blue px-6 py-2.5 text-xs"
         >
-          {{ uploading ? 'Mengunggah & Mengekstrak...' : 'Mulai Transmisi Audio' }}
+          <template v-if="uploading">
+            {{ finalizing ? 'Memfinalisasi Sesi...' : 'Mengunggah & Memproses...' }}
+          </template>
+          <template v-else-if="hasFailedEntries">
+            Ulangi Berkas Gagal
+          </template>
+          <template v-else-if="allEntriesUploaded && activeSessionId">
+            Selesaikan Unggahan
+          </template>
+          <template v-else>
+            Mulai Transmisi Audio
+          </template>
         </button>
       </div>
     </div>

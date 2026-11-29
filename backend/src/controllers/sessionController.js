@@ -26,7 +26,21 @@ export class SessionController {
       return res.status(201).json(result);
     } catch (err) {
       console.error('[Init Upload Error]', err);
-      return res.status(500).json({ error: 'Gagal menginisialisasi sesi upload' });
+      return sendSessionError(res, err, err.statusCode || 500, 'Gagal menginisialisasi sesi upload');
+    }
+  }
+
+  /**
+   * UC-10 Fase 2: Finalisasi Presigned Direct-to-R2 Upload
+   */
+  static async completeUpload(req, res) {
+    try {
+      const { id } = req.params;
+      const result = await SessionService.completeUpload(id, req.user.id);
+      return res.status(200).json(result);
+    } catch (err) {
+      console.error('[Complete Upload Error]', err);
+      return sendSessionError(res, err, err.statusCode || 500, 'Gagal menyelesaikan unggahan sesi');
     }
   }
 

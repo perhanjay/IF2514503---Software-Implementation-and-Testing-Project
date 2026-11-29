@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
+import { PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import { s3Client, BUCKET_NAME } from '../src/config/s3.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 describe('Paket 1: Keamanan, Akses Kontrol & IDOR Integration Tests', () => {
@@ -145,6 +147,11 @@ describe('Paket 1: Keamanan, Akses Kontrol & IDOR Integration Tests', () => {
     });
 
     // 7. Create Test Order owned by Owner
+    await Promise.all([
+      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackA.originalStorageKey, Body: Buffer.from('RIFFtest'), ContentType: 'audio/wav' })),
+      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackB.originalStorageKey, Body: Buffer.from('RIFFtest'), ContentType: 'audio/wav' })),
+    ]);
+
     testOrder = await prisma.tokenOrder.create({
       data: {
         id: `POLARIS-TEST-IDOR-${Date.now()}`,
@@ -158,6 +165,10 @@ describe('Paket 1: Keamanan, Akses Kontrol & IDOR Integration Tests', () => {
   });
 
   after(async () => {
+    await Promise.allSettled([
+      s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: trackA.originalStorageKey })),
+      s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: trackB.originalStorageKey })),
+    ]);
     await cleanupTestData();
   });
 

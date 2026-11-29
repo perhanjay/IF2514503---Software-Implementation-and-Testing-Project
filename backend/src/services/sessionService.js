@@ -1,9 +1,9 @@
 import crypto from 'crypto';
 import fsSync from 'fs';
 import fs from 'fs/promises';
-import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand, HeadObjectCommand, CopyObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { parseBuffer, parseFile } from 'music-metadata';
+import { parseBuffer, parseFile, parseStream } from 'music-metadata';
 import AdmZip from 'adm-zip';
 import { buildAuditReportPdf } from './pdfReportBuilder.js';
 import { spawn } from 'child_process';
@@ -21,6 +21,72 @@ const MAX_TOTAL_UPLOAD_BYTES = 500 * 1024 * 1024;
 const MAX_ZIP_TOTAL_ENTRIES = 200;
 const MAX_ZIP_COMPRESSION_RATIO = 20;
 const ZIP_RATIO_CHECK_THRESHOLD_BYTES = 10 * 1024 * 1024;
+const ALLOWED_STANDALONE_AUDIO_EXTS = new Set(['.wav', '.flac', '.mp3', '.aiff']);
+
+function createUploadStatusError(message, statusCode = 400) {
+  const err = new Error(message);
+  err.statusCode = statusCode;
+  return err;
+}
+
+function assertSessionReadyForProcessing(session) {
+  if (session?.status === 'UPLOADING') {
+    throw createUploadStatusError('Unggahan sesi belum selesai. Selesaikan unggahan sebelum memproses sesi.', 409);
+  }
+}
+
+function encodeCopySource(bucket, key) {
+  const encodedKey = key.split('/').map((segment) => encodeURIComponent(segment)).join('/');
+  return `${bucket}/${encodedKey}`;
+}
+
+async function parseS3AudioMetadata(storageKey, knownSize, contentType) {
+  const s3Res = await s3Client.send(new GetObjectCommand({
+    Bucket: BUCKET_NAME,
+    Key: storageKey
+  }));
+  const body = s3Res?.Body;
+  if (!body) {
+    throw createUploadBadRequest('Objek audio tidak memiliki konten yang dapat dibaca');
+  }
+  if (typeof body.on === 'function') {
+    body.on('error', () => {});
+  }
+  try {
+    let meta;
+    if (typeof body.pipe === 'function') {
+      meta = await parseStream(body, { mimeType: contentType || undefined, size: knownSize });
+    } else if (typeof body.transformToByteArray === 'function') {
+      const bytes = await body.transformToByteArray();
+      meta = await parseBuffer(Buffer.from(bytes), { mimeType: contentType || undefined, size: knownSize });
+    } else if (Buffer.isBuffer(body) || body instanceof Uint8Array) {
+      meta = await parseBuffer(Buffer.from(body), { mimeType: contentType || undefined, size: knownSize });
+    } else {
+      throw createUploadBadRequest('Stream objek audio tidak valid');
+    }
+    return meta;
+  } finally {
+    if (typeof body.destroy === 'function') {
+      body.destroy();
+    }
+  }
+}
+
+async function cleanupSessionStorageKeys(tracks = []) {
+  let deletedObjects = 0;
+  for (const track of tracks || []) {
+    for (const key of [track.originalStorageKey, track.repairedStorageKey]) {
+      if (!key) continue;
+      try {
+        await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+        deletedObjects += 1;
+      } catch (err) {
+        console.warn(`[Storage Cleanup Warning] Gagal menghapus objek ${key}:`, err.message);
+      }
+    }
+  }
+  return deletedObjects;
+}
 
 function createUploadBadRequest(message) {
   const err = new Error(message);
@@ -125,46 +191,110 @@ function runPythonWorker(payload, mode = '--classify-stdin') {
 
 export class SessionService {
   /**
-   * UC-10 Fase 1: Inisialisasi Sesi & Penerbitan Presigned Upload URLs
+   * UC-10 Fase 1: Inisialisasi Sesi & Penerbitan Presigned Upload URLs ke Prefix Staging
    */
   static async initSession(userId, title, filesMetadata) {
-    // 1. Buat sesi di database status UPLOADING
-    const session = await prisma.session.create({
-      data: {
-        userId,
-        title: title || `Mixing Session ${new Date().toLocaleDateString()}`,
-        status: 'UPLOADING',
-        estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
+    if (!Array.isArray(filesMetadata) || filesMetadata.length === 0) {
+      throw createUploadBadRequest('Daftar berkas file audio wajib disertakan');
+    }
+    if (filesMetadata.length > MAX_UPLOAD_FILES) {
+      throw createUploadBadRequest('Maksimal 50 berkas audio per sesi');
+    }
+
+    let totalDeclaredBytes = 0;
+    const normalizedFiles = filesMetadata.map((file) => {
+      const fileName = typeof (file?.name || file?.fileName) === 'string'
+        ? (file.name || file.fileName).trim()
+        : '';
+      if (!fileName) {
+        throw createUploadBadRequest('Nama berkas audio tidak valid');
       }
+
+      const ext = path.extname(fileName).toLowerCase();
+      if (ext === '.zip') {
+        throw createUploadBadRequest('Arsip .ZIP harus diunggah melalui rute unggahan arsip langsung');
+      }
+      if (!ALLOWED_STANDALONE_AUDIO_EXTS.has(ext)) {
+        throw createUploadBadRequest(`Format berkas "${fileName}" tidak didukung. Gunakan WAV, FLAC, MP3, atau AIFF.`);
+      }
+
+      const declaredType = typeof file?.type === 'string' ? file.type.trim().toLowerCase() : '';
+      if (declaredType && !declaredType.startsWith('audio/') && declaredType !== 'application/octet-stream') {
+        throw createUploadBadRequest(`Tipe MIME berkas "${fileName}" tidak didukung`);
+      }
+
+      const declaredSize = Number(file?.size);
+      if (!Number.isFinite(declaredSize) || declaredSize <= 0) {
+        throw createUploadBadRequest(`Ukuran berkas "${fileName}" tidak valid`);
+      }
+      if (declaredSize > MAX_SINGLE_FILE_BYTES) {
+        throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
+      }
+
+      totalDeclaredBytes += declaredSize;
+      if (totalDeclaredBytes > MAX_TOTAL_UPLOAD_BYTES) {
+        throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
+      }
+
+      return {
+        fileName,
+        contentType: declaredType || 'audio/wav',
+        size: declaredSize
+      };
     });
 
-    // 2. Generate Presigned PUT URLs untuk setiap file audio
-    const presignedUrls = await Promise.all(
-      filesMetadata.map(async (file) => {
-        const fileKey = `sessions/${session.id}/raw/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        
-        const command = new PutObjectCommand({
-          Bucket: BUCKET_NAME,
-          Key: fileKey,
-          ContentType: file.type || 'audio/wav'
-        });
+    const trimmedTitle = typeof title === 'string' ? title.trim() : '';
 
-        const uploadUrl = await getSignedUrl(s3PublicClient, command, { expiresIn: 3600 });
+    // 1. Buat sesi & pending tracks dalam satu transaksi
+    const { session, createdTracks } = await prisma.$transaction(async (tx) => {
+      const tracksBuffer = [];
+      const createdSession = await tx.session.create({
+        data: {
+          userId,
+          title: trimmedTitle || `Mixing Session ${new Date().toLocaleDateString()}`,
+          status: 'UPLOADING',
+          estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
+        }
+      });
 
-        // Simpan track record status PENDING
-        const track = await prisma.track.create({
+      for (const file of normalizedFiles) {
+        const trackId = crypto.randomUUID();
+        const safeName = file.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const fileKey = `sessions/${createdSession.id}/staging/${trackId}-${safeName}`;
+        const track = await tx.track.create({
           data: {
-            sessionId: session.id,
-            fileName: file.name,
+            id: trackId,
+            sessionId: createdSession.id,
+            fileName: file.fileName,
             originalStorageKey: fileKey,
             status: 'PENDING'
           }
         });
+        tracksBuffer.push({
+          track,
+          fileKey,
+          contentType: file.contentType
+        });
+      }
+
+      return { session: createdSession, createdTracks: tracksBuffer };
+    });
+
+    // 2. Generate Presigned PUT URLs ke staging key unik
+    const presignedUrls = await Promise.all(
+      createdTracks.map(async ({ track, fileKey, contentType }) => {
+        const command = new PutObjectCommand({
+          Bucket: BUCKET_NAME,
+          Key: fileKey,
+          ContentType: contentType
+        });
+        const uploadUrl = await getSignedUrl(s3PublicClient, command, { expiresIn: 3600 });
 
         return {
           trackId: track.id,
-          fileName: file.name,
+          fileName: track.fileName,
           fileKey,
+          contentType,
           uploadUrl
         };
       })
@@ -174,6 +304,153 @@ export class SessionService {
       session,
       presignedUrls
     };
+  }
+
+  /**
+   * UC-10 Fase 2: Memverifikasi objek staging di S3/R2, ekstrak metadata, promosi ke /raw/, & menandai sesi READY
+   */
+  static async completeUpload(sessionId, userId = null) {
+    if (!isValidUuid(sessionId)) {
+      throw createUploadStatusError('Sesi tidak ditemukan', 404);
+    }
+
+    const session = await prisma.session.findUnique({
+      where: { id: sessionId },
+      include: { tracks: true }
+    });
+
+    if (!session) {
+      throw createUploadStatusError('Sesi tidak ditemukan', 404);
+    }
+    if (userId && session.userId !== userId) {
+      throw createUploadStatusError('Akses ditolak: Anda bukan pemilik sesi ini', 403);
+    }
+    if (session.status === 'READY' || session.status === 'REPAIRED') {
+      return { session, alreadyCompleted: true };
+    }
+    if (session.status === 'PROCESSING') {
+      throw createUploadStatusError('Sesi sedang dalam proses analisis atau perbaikan audio lain', 409);
+    }
+    if (session.status === 'EXPIRED' || session.status === 'FAILED') {
+      throw createUploadStatusError('Status sesi tidak memungkinkan penyelesaian unggahan', 400);
+    }
+    if (!session.tracks || session.tracks.length === 0) {
+      throw createUploadStatusError('Sesi belum memiliki berkas trek audio', 400);
+    }
+
+    let cumulativeBytes = 0;
+    const inspectedTracks = [];
+
+    for (const track of session.tracks) {
+      const key = track.originalStorageKey;
+      if (!key) {
+        throw createUploadBadRequest(`Berkas "${track.fileName}" tidak memiliki lokasi penyimpanan`);
+      }
+
+      const alreadyPromoted = track.status === 'ANALYZED' && key.startsWith(`sessions/${session.id}/raw/`);
+      let headRes;
+      try {
+        headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+      } catch (err) {
+        if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
+          throw createUploadBadRequest(`Berkas "${track.fileName}" belum selesai diunggah ke object storage`);
+        }
+        throw err;
+      }
+
+      const actualSize = Number(headRes?.ContentLength ?? 0);
+      if (!Number.isFinite(actualSize) || actualSize <= 0) {
+        throw createUploadBadRequest(`Berkas "${track.fileName}" kosong atau rusak`);
+      }
+      if (actualSize > MAX_SINGLE_FILE_BYTES) {
+        throw createUploadBadRequest(`Ukuran berkas "${track.fileName}" melebihi batas maksimal 250 MB`);
+      }
+
+      cumulativeBytes += actualSize;
+      if (cumulativeBytes > MAX_TOTAL_UPLOAD_BYTES) {
+        throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
+      }
+
+      if (alreadyPromoted) {
+        inspectedTracks.push({
+          track,
+          alreadyPromoted: true,
+          durationSec: track.durationSec,
+          isStereo: track.isStereo,
+          sampleRate: session.sampleRate || 48000,
+          bitDepth: session.bitDepth || 24
+        });
+        continue;
+      }
+
+      let meta;
+      try {
+        meta = await parseS3AudioMetadata(key, actualSize, headRes?.ContentType);
+      } catch (err) {
+        if (err?.statusCode === 400) throw err;
+        throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
+      }
+
+      const durationSec = meta?.format?.duration;
+      if (durationSec === undefined || durationSec === null || Number.isNaN(durationSec)) {
+        throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
+      }
+
+      inspectedTracks.push({
+        track,
+        alreadyPromoted: false,
+        stagingKey: key,
+        durationSec,
+        isStereo: meta.format.numberOfChannels === 2,
+        sampleRate: meta.format.sampleRate || 48000,
+        bitDepth: meta.format.bitsPerSample || 24
+      });
+    }
+
+    for (const item of inspectedTracks) {
+      if (item.alreadyPromoted) continue;
+
+      const safeName = item.track.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const rawKey = `sessions/${session.id}/raw/${Date.now()}-${item.track.id.slice(0, 8)}-${safeName}`;
+
+      await s3Client.send(new CopyObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: rawKey,
+        CopySource: encodeCopySource(BUCKET_NAME, item.stagingKey)
+      }));
+
+      await prisma.track.update({
+        where: { id: item.track.id },
+        data: {
+          originalStorageKey: rawKey,
+          durationSec: item.durationSec,
+          isStereo: item.isStereo,
+          status: 'ANALYZED'
+        }
+      });
+
+      try {
+        await s3Client.send(new DeleteObjectCommand({
+          Bucket: BUCKET_NAME,
+          Key: item.stagingKey
+        }));
+      } catch (cleanupErr) {
+        console.warn(`[Staging Cleanup Warning] Gagal menghapus ${item.stagingKey}:`, cleanupErr.message);
+      }
+    }
+
+    const firstMeta = inspectedTracks[0];
+    const updatedSession = await prisma.session.update({
+      where: { id: session.id },
+      data: {
+        status: 'READY',
+        sampleRate: firstMeta?.sampleRate || 48000,
+        bitDepth: firstMeta?.bitDepth || 24
+      },
+      include: { tracks: true }
+    });
+
+    return { session: updatedSession };
   }
 
   /**
@@ -483,9 +760,26 @@ export class SessionService {
       err.statusCode = 403;
       throw err;
     }
+    assertSessionReadyForProcessing(session);
     if (!session.tracks.length) throw new Error('Sesi belum memiliki berkas track audio');
 
     const tracks = session.tracks;
+    for (const track of tracks) {
+      if (track.status === 'PENDING' || !track.originalStorageKey) {
+        throw createUploadStatusError('Unggahan sesi belum selesai. Selesaikan unggahan sebelum verifikasi sesi.', 409);
+      }
+      try {
+        await s3Client.send(new HeadObjectCommand({
+          Bucket: BUCKET_NAME,
+          Key: track.originalStorageKey
+        }));
+      } catch (err) {
+        if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
+          throw createUploadBadRequest(`Berkas audio trek "${track.fileName}" tidak ditemukan di object storage`);
+        }
+        throw err;
+      }
+    }
     const durations = tracks.map(t => t.durationSec).filter(Boolean);
     const minDur = durations.length ? Math.min(...durations) : 0;
     const maxDur = durations.length ? Math.max(...durations) : 0;
@@ -575,18 +869,44 @@ export class SessionService {
   }
 
   /**
-   * Menghapus sesi multitrack beserta seluruh relasinya
+   * Menghapus sesi multitrack beserta seluruh relasi & objek staging/raw di object storage
    */
   static async deleteSession(sessionId, userId) {
     const session = await prisma.session.findFirst({
-      where: { id: sessionId, userId }
+      where: { id: sessionId, userId },
+      include: { tracks: true }
     });
     if (!session) {
       throw new Error('Sesi tidak ditemukan');
     }
-    return await prisma.session.delete({
+    const deleted = await prisma.session.delete({
       where: { id: sessionId }
     });
+    await cleanupSessionStorageKeys(session.tracks);
+    return deleted;
+  }
+
+  /**
+   * Membersihkan sesi UPLOADING yang ditinggalkan beserta objek staging S3/R2
+   */
+  static async cleanupAbandonedUploads({ maxAgeHours = 24 } = {}) {
+    const cutoff = new Date(Date.now() - Math.max(1, maxAgeHours) * 60 * 60 * 1000);
+    const abandoned = await prisma.session.findMany({
+      where: {
+        status: 'UPLOADING',
+        updatedAt: { lt: cutoff }
+      },
+      include: { tracks: true }
+    });
+
+    let deletedSessions = 0;
+    let deletedObjects = 0;
+    for (const session of abandoned) {
+      deletedObjects += await cleanupSessionStorageKeys(session.tracks);
+      await prisma.session.delete({ where: { id: session.id } });
+      deletedSessions += 1;
+    }
+    return { deletedSessions, deletedObjects };
   }
 
   /**
@@ -619,7 +939,8 @@ export class SessionService {
       throw err;
     }
 
-    // Status Transisi Sesi: Tolak jika sedang diproses atau kedaluwarsa
+    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa
+    assertSessionReadyForProcessing(session);
     if (session.status === 'PROCESSING') {
       const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
       err.statusCode = 409;
@@ -737,6 +1058,7 @@ export class SessionService {
       err.statusCode = 403;
       throw err;
     }
+    assertSessionReadyForProcessing(track.session);
     return await prisma.track.update({
       where: { id: trackId },
       data: { instrumentLabel: newLabel }
@@ -783,6 +1105,7 @@ export class SessionService {
       err.statusCode = 403;
       throw err;
     }
+    assertSessionReadyForProcessing(session);
     const sessionTrackIds = new Set(session.tracks.map(t => t.id));
     if (!sessionTrackIds.has(trackAId) || !sessionTrackIds.has(trackBId)) {
       const err = new Error('Trek yang dipilih bukan bagian dari sesi ini');
@@ -838,6 +1161,7 @@ export class SessionService {
       err.statusCode = 403;
       throw err;
     }
+    assertSessionReadyForProcessing(pair.session);
     return await prisma.trackPair.delete({
       where: { id: pairId }
     });
@@ -860,6 +1184,7 @@ export class SessionService {
       err.statusCode = 403;
       throw err;
     }
+    assertSessionReadyForProcessing(session);
     return await prisma.session.update({
       where: { id: sessionId },
       data: { status: 'READY' },
@@ -907,7 +1232,8 @@ export class SessionService {
       throw err;
     }
 
-    // Status Transisi Sesi: Tolak jika sedang diproses atau kedaluwarsa
+    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa
+    assertSessionReadyForProcessing(session);
     if (session.status === 'PROCESSING') {
       const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
       err.statusCode = 409;
@@ -1111,7 +1437,8 @@ export class SessionService {
       throw err;
     }
 
-    // Status Transisi Sesi: Tolak jika sedang diproses atau kedaluwarsa (TC-BIZ-16)
+    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa (TC-BIZ-16)
+    assertSessionReadyForProcessing(session);
     if (session.status === 'PROCESSING') {
       const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
       err.statusCode = 409;
@@ -1311,8 +1638,9 @@ export class SessionService {
       }
     });
 
-    if (!session) throw new Error('Sesi tidak ditemukan');
-    if (session.userId !== userId) throw new Error('Akses ditolak: Anda bukan pemilik sesi ini');
+    if (!session) throw createUploadStatusError('Sesi tidak ditemukan', 404);
+    if (session.userId !== userId) throw createUploadStatusError('Akses ditolak: Anda bukan pemilik sesi ini', 403);
+    assertSessionReadyForProcessing(session);
 
     const tracksWithUrls = await Promise.all(
       session.tracks.map(async (track) => {
@@ -1394,6 +1722,7 @@ export class SessionService {
       throw err;
     }
 
+    assertSessionReadyForProcessing(session);
     if (session.status !== 'REPAIRED') {
       const err = new Error('Sesi belum melalui proses perbaikan audio');
       err.statusCode = 400;
@@ -1488,6 +1817,7 @@ export class SessionService {
       throw err;
     }
 
+    assertSessionReadyForProcessing(session);
     const hasDiagnostics = session.healthScore !== null || session.tracks.some(t => t.diagnosticResult !== null);
     if (!hasDiagnostics) {
       const err = new Error('Sesi belum memiliki laporan diagnostik');

@@ -53,12 +53,42 @@ describe('session controller white-box branches', () => {
       assert.equal(success.statusCode, 201)
       assert.equal(success.body.args[0], 'user-1')
 
+      await withService({ initSession: async () => { throw Object.assign(new Error('Format tidak valid'), { statusCode: 400 }) } }, async () => {
+        const bad = response()
+        await SessionController.initUpload(req({ body: { files: [{ name: 'bad.zip', size: 10 }] } }), bad)
+        assert.equal(bad.statusCode, 400)
+        assert.equal(bad.body.error, 'Format tidak valid')
+      })
+
       await withService({ initSession: async () => { throw new Error('storage failed') } }, async () => {
         const failed = response()
         await SessionController.initUpload(req({ body: { files: ['file'] } }), failed)
         assert.equal(failed.statusCode, 500)
       })
     })
+  })
+
+  it('covers completeUpload success and client/server error mapping', async () => {
+    await withService({ completeUpload: async (id, userId) => ({ session: { id, userId, status: 'READY' } }) }, async () => {
+      const ok = response()
+      await SessionController.completeUpload(req(), ok)
+      assert.equal(ok.statusCode, 200)
+      assert.equal(ok.body.session.status, 'READY')
+    })
+
+    for (const [errObj, expectedStatus] of [
+      [Object.assign(new Error('Belum selesai'), { statusCode: 400 }), 400],
+      [Object.assign(new Error('Bukan pemilik'), { statusCode: 403 }), 403],
+      [Object.assign(new Error('Sesi tidak ditemukan'), { statusCode: 404 }), 404],
+      [Object.assign(new Error('Sedang diproses'), { statusCode: 409 }), 409],
+      [new Error('S3 crash'), 500],
+    ]) {
+      await withService({ completeUpload: async () => { throw errObj } }, async () => {
+        const res = response()
+        await SessionController.completeUpload(req(), res)
+        assert.equal(res.statusCode, expectedStatus)
+      })
+    }
   })
 
   it('maps direct-upload validation, ZIP parse, client, and server errors', async () => {
