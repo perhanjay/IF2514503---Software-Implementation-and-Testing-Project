@@ -129,10 +129,16 @@ describe('Phase 6 (Part 1): A/B Multitrack Auditioning Player Audio Sources (UC-
       assert.ok(track.rawAudioUrl);
       assert.match(track.rawAudioUrl, /^http:\/\/localhost:9000\/polaris-audio-stems\//);
       assert.match(track.rawAudioUrl, /X-Amz-Signature=/);
+      const rawAudioUrl = new URL(track.rawAudioUrl);
+      assert.equal(rawAudioUrl.searchParams.get('X-Amz-Expires'), '3600');
+      assert.match(decodeURIComponent(rawAudioUrl.pathname), /01_Snare\.wav$/);
 
       assert.ok(track.repairedAudioUrl);
       assert.match(track.repairedAudioUrl, /^http:\/\/localhost:9000\/polaris-audio-stems\//);
       assert.match(track.repairedAudioUrl, /FIXED_01_Snare\.wav/);
+      const repairedAudioUrl = new URL(track.repairedAudioUrl);
+      assert.equal(repairedAudioUrl.searchParams.get('X-Amz-Expires'), '3600');
+      assert.match(decodeURIComponent(repairedAudioUrl.pathname), /FIXED_01_Snare\.wav$/);
 
       // Verifikasi keberadaan diagnostic
       assert.ok(track.diagnostic);

@@ -1,13 +1,18 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import AdmZip from 'adm-zip';
+import { parseBuffer } from 'music-metadata';
 import { HeadObjectCommand } from '@aws-sdk/client-s3';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
 import redis, { isRedisReady } from '../src/config/redis.js';
 import { s3Client, BUCKET_NAME, ensureBucketExists } from '../src/config/s3.js';
+import { WalletService } from '../src/services/walletService.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 function makeWavBuffer({
@@ -240,6 +245,28 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
     });
   });
 
+  describe('1a. Redis availability handling', () => {
+    it('returns 503 for a valid job lookup while the Redis client is disconnected', async () => {
+      assert.equal(redis.status, 'ready');
+      const disconnected = new Promise((resolve) => redis.once('end', resolve));
+      redis.disconnect();
+
+      try {
+        await disconnected;
+        assert.equal(redis.status, 'end');
+        const res = await request(app)
+          .get('/api/v1/workbench/jobs/00000000-0000-0000-0000-000000000000')
+          .set('Authorization', `Bearer ${tokenA}`);
+
+        assert.equal(res.status, 503);
+        assert.match(res.body.error, /Redis tidak tersedia/i);
+      } finally {
+        if (redis.status !== 'ready') await redis.connect();
+        assert.equal(await isRedisReady(), true);
+      }
+    });
+  });
+
   describe('2. Input & Resource Validation (404 & 400)', () => {
     it('returns 404 JSON cleanly for invalid or non-existent jobId and splitId', async () => {
       const resInvalid = await request(app)
@@ -298,6 +325,12 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         .attach('audio', Buffer.from('not-a-real-wav-payload'), 'corrupt.wav');
       assert.equal(resCorruptSplit.status, 400);
 
+      const resZeroDuration = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .attach('audio', makeWavBuffer({ durationSec: 0 }), 'zero_duration.wav');
+      assert.equal(resZeroDuration.status, 400);
+
       const oversizedBuf = Buffer.alloc(100 * 1024 * 1024 + 1);
       const resOversized = await request(app)
         .post('/api/v1/workbench/separate')
@@ -326,6 +359,22 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         .field('regions', JSON.stringify([]))
         .attach('audio', wav, 'empty_regions.wav');
       assert.equal(resEmptyRegions.status, 400);
+
+      const resMalformedRegions = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .field('regions', '{invalid-json')
+        .attach('audio', wav, 'malformed_regions.wav');
+      assert.equal(resMalformedRegions.status, 400);
+      assert.match(resMalformedRegions.body.error, /JSON/i);
+
+      const resObjectRegion = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .field('regions', JSON.stringify([[]]))
+        .attach('audio', wav, 'object_region.wav');
+      assert.equal(resObjectRegion.status, 400);
+      assert.match(resObjectRegion.body.error, /Region ke-1 tidak valid/i);
 
       const tooManyRegions = Array.from({ length: 101 }, (_, idx) => ({
         name: `sfx_${idx + 1}`,
@@ -461,6 +510,9 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       for (const asset of res.body.assets) {
         assert.ok(asset.storageKey.startsWith(`workbench/${userA.user.id}/split-${standaloneSplitId}/`));
         assert.match(asset.audioUrl, /X-Amz-Signature=/);
+        const audioUrl = new URL(asset.audioUrl);
+        assert.equal(audioUrl.searchParams.get('X-Amz-Expires'), '7200');
+        assert.ok(decodeURIComponent(audioUrl.pathname).endsWith(asset.storageKey));
         assert.ok(Math.abs(asset.durationSec - 0.5) < 0.02);
 
         const head = await s3Client.send(
@@ -471,6 +523,56 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         );
         assert.ok(head.ContentLength > 44);
       }
+    });
+
+    it('detects MP3 source format and retains its measured bitrate during upload', async () => {
+      const mp3Fixture = await fs.readFile(new URL('./fixtures/workbench-tone.mp3', import.meta.url));
+      const res = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .field('regions', JSON.stringify([{ name: 'mp3_excerpt', startSec: 0.05, endSec: 0.4 }]))
+        .attach('audio', mp3Fixture, 'workbench-tone.mp3');
+
+      assert.equal(res.status, 200);
+      assert.ok(res.body.splitId);
+      createdSplitIds.push(res.body.splitId);
+      assert.deepEqual(res.body.sourceFormat, {
+        container: 'mp3',
+        targetFormat: 'mp3',
+        bitrateKbps: 192
+      });
+      assert.equal(res.body.assets.length, 1);
+      assert.equal(res.body.assets[0].name, 'mp3_excerpt');
+    });
+
+    it('clamps a below-minimum MP3 source bitrate to 192 kbps', async () => {
+      const mp3Fixture = await fs.readFile(new URL('./fixtures/workbench-tone-128.mp3', import.meta.url));
+      const res = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .field('regions', JSON.stringify([{ name: 'mp3_floor_excerpt', startSec: 0.05, endSec: 0.4 }]))
+        .attach('audio', mp3Fixture, 'workbench-tone-128.mp3');
+
+      assert.equal(res.status, 200);
+      assert.ok(res.body.splitId);
+      createdSplitIds.push(res.body.splitId);
+      assert.deepEqual(res.body.sourceFormat, {
+        container: 'mp3',
+        targetFormat: 'mp3',
+        bitrateKbps: 192
+      });
+      assert.equal(res.body.assets[0].name, 'mp3_floor_excerpt');
+
+      const exportRes = await request(app)
+        .get(`/api/v1/workbench/splits/${res.body.splitId}/download-zip?format=auto`)
+        .set('Authorization', `Bearer ${tokenA}`)
+        .parse(binaryParser)
+        .buffer(true);
+      assert.equal(exportRes.status, 200);
+      const exportedEntries = new AdmZip(exportRes.body).getEntries();
+      assert.equal(exportedEntries.length, 1);
+      const exportedMetadata = await parseBuffer(exportedEntries[0].getData(), 'audio/mpeg');
+      assert.equal(Math.round(exportedMetadata.format.bitrate / 1000), 192);
     });
 
     it('downloads split assets ZIP in wav24, flac24, and mp3_320 and enforces validation & Anti-IDOR', async () => {
@@ -510,6 +612,29 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         .map((e) => e.entryName)
         .sort();
       assert.deepEqual(mp3Names, ['sfx_hit.mp3', 'sfx_jump.mp3']);
+
+      const splitRedisKey = `workbench:split:${standaloneSplitId}`;
+      const originalSplitRecord = JSON.parse(await redis.get(splitRedisKey));
+      await redis.set(
+        splitRedisKey,
+        JSON.stringify({ ...originalSplitRecord, sourceFormat: { container: 'unknown', targetFormat: 'unsupported' } }),
+        'EX',
+        86400
+      );
+      try {
+        const resAutoFallback = await request(app)
+          .get(`/api/v1/workbench/splits/${standaloneSplitId}/download-zip?format=auto`)
+          .set('Authorization', `Bearer ${tokenA}`)
+          .parse(binaryParser)
+          .buffer(true);
+        assert.equal(resAutoFallback.status, 200);
+        const fallbackEntries = new AdmZip(resAutoFallback.body).getEntries();
+        assert.deepEqual(fallbackEntries.map((entry) => entry.entryName).sort(), ['sfx_hit.wav', 'sfx_jump.wav']);
+        const fallbackMetadata = await parseBuffer(fallbackEntries[0].getData(), 'audio/wav');
+        assert.equal(fallbackMetadata.format.container, 'WAVE');
+      } finally {
+        await redis.set(splitRedisKey, JSON.stringify(originalSplitRecord), 'EX', 86400);
+      }
 
       const resBadFmt = await request(app)
         .get(`/api/v1/workbench/splits/${standaloneSplitId}/download-zip?format=ogg_bad`)
@@ -686,6 +811,143 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       }
     });
 
+    it('rejects unavailable split sources and missing selected stems without charging tokens', async () => {
+      const redisKey = `workbench:job:${job1Id}`;
+      const originalJob = JSON.parse(await redis.get(redisKey));
+      const validRegions = [{ name: 'guard_case', startSec: 0.1, endSec: 0.3 }];
+      const balanceBefore = await prisma.wallet.findUnique({ where: { userId: userA.user.id } });
+
+      try {
+        await redis.set(redisKey, JSON.stringify({ ...originalJob, status: 'QUEUED' }), 'EX', 86400);
+        const notReady = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ jobId: job1Id, stemName: 'vocals', regions: validRegions });
+        assert.equal(notReady.status, 400);
+        assert.match(notReady.body.error, /belum selesai/i);
+
+        await redis.set(redisKey, JSON.stringify({ ...originalJob, stems: [] }), 'EX', 86400);
+        const emptyStems = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ jobId: job1Id, stemName: 'vocals', regions: validRegions });
+        assert.equal(emptyStems.status, 400);
+        assert.match(emptyStems.body.error, /belum selesai/i);
+
+        await redis.set(redisKey, JSON.stringify(originalJob), 'EX', 86400);
+        const invalidStem = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ jobId: job1Id, stemName: 'guitar', regions: validRegions });
+        assert.equal(invalidStem.status, 400);
+        assert.match(invalidStem.body.error, /Nama stem tidak valid/);
+
+        const omittedStemJob = {
+          ...originalJob,
+          stems: originalJob.stems.filter((stem) => stem.name !== 'vocals')
+        };
+        await redis.set(redisKey, JSON.stringify(omittedStemJob), 'EX', 86400);
+        const missingStem = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ jobId: job1Id, stemName: 'vocals', regions: validRegions });
+        assert.equal(missingStem.status, 404);
+        assert.match(missingStem.body.error, /Stem tidak ditemukan/);
+
+        const noSource = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ regions: validRegions });
+        assert.equal(noSource.status, 400);
+        assert.match(noSource.body.error, /Unggah berkas audio|sertakan jobId/i);
+      } finally {
+        await redis.set(redisKey, JSON.stringify(originalJob), 'EX', 86400);
+      }
+
+      const balanceAfter = await prisma.wallet.findUnique({ where: { userId: userA.user.id } });
+      assert.equal(balanceAfter.balance, balanceBefore.balance);
+    });
+
+    it('rejects split and stem exports when their manifest or job output is unavailable', async () => {
+      const jobRedisKey = `workbench:job:${job1Id}`;
+      const originalJob = JSON.parse(await redis.get(jobRedisKey));
+      const emptySplitId = '33333333-3333-4333-8333-333333333333';
+      createdSplitIds.push(emptySplitId);
+      await redis.set(
+        `workbench:split:${emptySplitId}`,
+        JSON.stringify({ splitId: emptySplitId, userId: userA.user.id, sourceFileName: 'empty.wav', assets: [] }),
+        'EX',
+        86400
+      );
+
+      try {
+        const emptySplitDownload = await request(app)
+          .get(`/api/v1/workbench/splits/${emptySplitId}/download-zip`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(emptySplitDownload.status, 400);
+        assert.match(emptySplitDownload.body.error, /belum tersedia/);
+
+        await redis.set(jobRedisKey, JSON.stringify({ ...originalJob, status: 'QUEUED' }), 'EX', 86400);
+        const queuedJobDownload = await request(app)
+          .get(`/api/v1/workbench/jobs/${job1Id}/download-zip`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(queuedJobDownload.status, 400);
+        assert.match(queuedJobDownload.body.error, /belum tersedia/);
+
+        const queuedStemDownload = await request(app)
+          .get(`/api/v1/workbench/jobs/${job1Id}/stems/vocals/download`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(queuedStemDownload.status, 400);
+
+        const jobWithMissingStemObject = {
+          ...originalJob,
+          stems: originalJob.stems.map((stem) => stem.name === 'vocals'
+            ? { ...stem, storageKey: `workbench/${userA.user.id}/missing-vocals-object.wav` }
+            : stem)
+        };
+        await redis.set(jobRedisKey, JSON.stringify(jobWithMissingStemObject), 'EX', 86400);
+        const missingStemObjectDownload = await request(app)
+          .get(`/api/v1/workbench/jobs/${job1Id}/stems/vocals/download?format=wav24`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(missingStemObjectDownload.status, 404);
+        assert.match(missingStemObjectDownload.body.error, /Berkas audio tidak ditemukan di penyimpanan/);
+
+        await redis.set(jobRedisKey, JSON.stringify({ ...originalJob, status: 'QUEUED' }), 'EX', 86400);
+        const queuedHandoff = await request(app)
+          .post(`/api/v1/workbench/jobs/${job1Id}/send-to-session`)
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ stemNames: ['vocals'] });
+        assert.equal(queuedHandoff.status, 400);
+        assert.match(queuedHandoff.body.error, /belum siap/i);
+
+        const invalidStemDownload = await request(app)
+          .get(`/api/v1/workbench/jobs/${job1Id}/stems/guitar/download`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(invalidStemDownload.status, 400);
+        assert.match(invalidStemDownload.body.error, /Nama stem tidak valid/);
+
+        const jobWithoutVocals = {
+          ...originalJob,
+          stems: originalJob.stems.filter((stem) => stem.name !== 'vocals')
+        };
+        await redis.set(jobRedisKey, JSON.stringify(jobWithoutVocals), 'EX', 86400);
+        const absentStemDownload = await request(app)
+          .get(`/api/v1/workbench/jobs/${job1Id}/stems/vocals/download`)
+          .set('Authorization', `Bearer ${tokenA}`);
+        assert.equal(absentStemDownload.status, 404);
+        assert.match(absentStemDownload.body.error, /Stem tidak ditemukan/);
+
+        const missingHandoffStem = await request(app)
+          .post(`/api/v1/workbench/jobs/${job1Id}/send-to-session`)
+          .set('Authorization', `Bearer ${tokenA}`)
+          .send({ stemNames: ['vocals'] });
+        assert.equal(missingHandoffStem.status, 400);
+        assert.match(missingHandoffStem.body.error, /Sebagian stem.*tidak tersedia/i);
+      } finally {
+        await redis.set(jobRedisKey, JSON.stringify(originalJob), 'EX', 86400);
+      }
+    });
+
     it('downloads a valid ZIP archive containing all 4 WAV stems', async () => {
       const resZip = await request(app)
         .get(`/api/v1/workbench/jobs/${job1Id}/download-zip`)
@@ -809,6 +1071,20 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         .set('Authorization', `Bearer ${tokenA}`)
         .send({ stemNames: [] });
       assert.equal(resEmptyStems.status, 400);
+
+      const resDuplicateStems = await request(app)
+        .post(`/api/v1/workbench/jobs/${job1Id}/send-to-session`)
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ title: 'Single Vocal Stem', stemNames: ['vocals', 'vocals'] });
+      assert.equal(resDuplicateStems.status, 201);
+      const singleStemSession = await prisma.session.findUnique({
+        where: { id: resDuplicateStems.body.session.id },
+        include: { tracks: true }
+      });
+      assert.ok(singleStemSession);
+      assert.equal(singleStemSession.title, 'Single Vocal Stem');
+      assert.equal(singleStemSession.tracks.length, 1);
+      assert.equal(singleStemSession.tracks[0].fileName, 'vocals.wav');
 
       // Verify duration mismatch guard on job2 by skewing one stem duration in Redis
       const rawJob2 = await redis.get(`workbench:job:${job2Id}`);
@@ -1034,6 +1310,329 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       });
       assert.ok(sepRefundTx);
       assert.equal(sepRefundTx.amount, 5);
+    });
+
+    it('contains a refund failure and returns the original splitter worker error', async (t) => {
+      const refundFailureUser = await createTestUser({
+        name: 'Workbench Refund Failure Tester',
+        email: `wb-refund-failure-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const refundFailureToken = jwt.sign(
+        { userId: refundFailureUser.user.id, role: refundFailureUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      const brokenJobId = '22222222-2222-4222-8222-222222222222';
+      createdJobIds.push(brokenJobId);
+      await redis.set(
+        `workbench:job:${brokenJobId}`,
+        JSON.stringify({
+          jobId: brokenJobId,
+          userId: refundFailureUser.user.id,
+          fileName: 'missing_source.wav',
+          sourceFormat: { container: 'wav', targetFormat: 'wav24', bitrateKbps: null },
+          status: 'COMPLETED',
+          stems: [{
+            name: 'vocals',
+            storageKey: `workbench/${refundFailureUser.user.id}/${brokenJobId}/missing.wav`,
+            durationSec: 1
+          }]
+        }),
+        'EX',
+        3600
+      );
+
+      const logEntries = [];
+      t.mock.method(console, 'error', (...args) => logEntries.push(args));
+      t.mock.method(WalletService, 'creditToken', async () => {
+        throw new Error('Synthetic refund ledger failure');
+      });
+
+      const res = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${refundFailureToken}`)
+        .send({
+          jobId: brokenJobId,
+          stemName: 'vocals',
+          regions: [{ name: 'missing_clip', startSec: 0.1, endSec: 0.5 }]
+        });
+
+      assert.equal(res.status, 500);
+      assert.match(res.body.error, /Worker exited with code/);
+      assert.ok(logEntries.some(([message]) => message === '[Workbench Auto-Refund Failed]'));
+
+      const walletAfterFailure = await prisma.wallet.findUnique({
+        where: { userId: refundFailureUser.user.id }
+      });
+      assert.equal(walletAfterFailure.balance, 7);
+      const refundTransaction = await prisma.tokenTransaction.findFirst({
+        where: { userId: refundFailureUser.user.id, type: 'REFUND' }
+      });
+      assert.equal(refundTransaction, null);
+    });
+
+    it('preserves non-404 S3 read errors during split ZIP download', async (t) => {
+      const storageFailureSplitId = '33333333-3333-4333-8333-333333333333';
+      createdSplitIds.push(storageFailureSplitId);
+      await redis.set(
+        `workbench:split:${storageFailureSplitId}`,
+        JSON.stringify({
+          userId: userA.user.id,
+          splitId: storageFailureSplitId,
+          sourceFileName: 'storage_failure.wav',
+          sourceFormat: { container: 'wav', targetFormat: 'wav24', bitrateKbps: null },
+          assets: [{
+            name: 'vocals',
+            storageKey: `workbench/${userA.user.id}/split-${storageFailureSplitId}/vocals.wav`,
+            fileName: 'vocals.wav'
+          }]
+        }),
+        'EX',
+        3600
+      );
+
+      t.mock.method(s3Client, 'send', async () => {
+        throw new Error('Synthetic S3 transport failure');
+      });
+
+      const res = await request(app)
+        .get(`/api/v1/workbench/splits/${storageFailureSplitId}/download-zip?format=wav24`)
+        .set('Authorization', `Bearer ${tokenA}`);
+
+      assert.equal(res.status, 500);
+      assert.match(res.body.error, /Synthetic S3 transport failure/);
+    });
+
+    it('contains a Python spawn failure, returns the spawn error, and refunds the splitter charge', async (t) => {
+      const spawnFailureUser = await createTestUser({
+        name: 'Workbench Spawn Failure Tester',
+        email: `wb-spawn-failure-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const spawnFailureToken = jwt.sign(
+        { userId: spawnFailureUser.user.id, role: spawnFailureUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      const previousPath = process.env.PATH;
+      const spawnLogs = [];
+      t.mock.method(console, 'error', (...args) => spawnLogs.push(args));
+
+      try {
+        process.env.PATH = `/tmp/polaris-no-python-${Date.now()}`;
+        const res = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${spawnFailureToken}`)
+          .field('regions', JSON.stringify([{ name: 'spawn_error', startSec: 0.1, endSec: 0.5 }]))
+          .attach('audio', makeWavBuffer({ durationSec: 1 }), 'spawn_failure.wav');
+
+        assert.equal(res.status, 500);
+        assert.match(res.body.error, /spawn python3 ENOENT/i);
+        assert.ok(spawnLogs.some(([message]) => message === '[Workbench Error]'));
+
+        const walletAfterRefund = await prisma.wallet.findUnique({
+          where: { userId: spawnFailureUser.user.id }
+        });
+        assert.equal(walletAfterRefund.balance, 10);
+        const refund = await prisma.tokenTransaction.findFirst({
+          where: { userId: spawnFailureUser.user.id, type: 'REFUND' }
+        });
+        assert.ok(refund);
+        assert.equal(refund.amount, 3);
+      } finally {
+        if (previousPath === undefined) delete process.env.PATH;
+        else process.env.PATH = previousPath;
+      }
+    });
+
+    it('maps recognized worker validation errors to HTTP 400 and refunds the splitter charge', async (t) => {
+      const validationFailureUser = await createTestUser({
+        name: 'Workbench Worker Validation Tester',
+        email: `wb-worker-validation-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const validationFailureToken = jwt.sign(
+        { userId: validationFailureUser.user.id, role: validationFailureUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      const previousPath = process.env.PATH;
+      const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-validation-python-'));
+      const fakePython = path.join(fakeBin, 'python3');
+      const errorLogs = [];
+      t.mock.method(console, 'error', (...args) => errorLogs.push(args));
+
+      try {
+        await fs.writeFile(
+          fakePython,
+          `#!${process.execPath}\nprocess.stdin.resume();\nprocess.stdin.on('end', () => { process.stderr.write('ValueError: hening audio input\\n'); process.exit(1); });\n`
+        );
+        await fs.chmod(fakePython, 0o755);
+        process.env.PATH = fakeBin;
+
+        const res = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${validationFailureToken}`)
+          .field('regions', JSON.stringify([{ name: 'worker_validation', startSec: 0.1, endSec: 0.5 }]))
+          .attach('audio', makeWavBuffer({ durationSec: 1 }), 'worker_validation.wav');
+
+        assert.equal(res.status, 400);
+        assert.match(res.body.error, /ValueError: hening audio input/);
+        assert.equal(errorLogs.length, 0, 'client validation errors are not logged as server failures');
+
+        const walletAfterRefund = await prisma.wallet.findUnique({
+          where: { userId: validationFailureUser.user.id }
+        });
+        assert.equal(walletAfterRefund.balance, 10);
+        const refund = await prisma.tokenTransaction.findFirst({
+          where: { userId: validationFailureUser.user.id, type: 'REFUND' }
+        });
+        assert.ok(refund);
+        assert.equal(refund.amount, 3);
+      } finally {
+        if (previousPath === undefined) delete process.env.PATH;
+        else process.env.PATH = previousPath;
+        await fs.rm(fakeBin, { recursive: true, force: true });
+      }
+    });
+
+    it('rejects malformed successful worker output and refunds the splitter charge', async (t) => {
+      const malformedOutputUser = await createTestUser({
+        name: 'Workbench Malformed Output Tester',
+        email: `wb-malformed-output-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const malformedOutputToken = jwt.sign(
+        { userId: malformedOutputUser.user.id, role: malformedOutputUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      const previousPath = process.env.PATH;
+      const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-fake-python-'));
+      const fakePython = path.join(fakeBin, 'python3');
+      const errorLogs = [];
+      t.mock.method(console, 'error', (...args) => errorLogs.push(args));
+
+      try {
+        await fs.writeFile(
+          fakePython,
+          `#!${process.execPath}\nprocess.stdin.resume();\nprocess.stdin.on('end', () => process.stdout.write('not-json'));\n`
+        );
+        await fs.chmod(fakePython, 0o755);
+        process.env.PATH = fakeBin;
+
+        const res = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${malformedOutputToken}`)
+          .field('regions', JSON.stringify([{ name: 'bad_worker_output', startSec: 0.1, endSec: 0.5 }]))
+          .attach('audio', makeWavBuffer({ durationSec: 1 }), 'malformed_output.wav');
+
+        assert.equal(res.status, 500);
+        assert.match(res.body.error, /Failed to parse worker output/);
+        assert.ok(errorLogs.some(([message]) => message === '[Workbench Error]'));
+
+        const walletAfterRefund = await prisma.wallet.findUnique({
+          where: { userId: malformedOutputUser.user.id }
+        });
+        assert.equal(walletAfterRefund.balance, 10);
+        const refund = await prisma.tokenTransaction.findFirst({
+          where: { userId: malformedOutputUser.user.id, type: 'REFUND' }
+        });
+        assert.ok(refund);
+        assert.equal(refund.amount, 3);
+      } finally {
+        if (previousPath === undefined) delete process.env.PATH;
+        else process.env.PATH = previousPath;
+        await fs.rm(fakeBin, { recursive: true, force: true });
+      }
+    });
+
+    it('kills a worker at the timeout and refunds the splitter charge', async (t) => {
+      const timeoutUser = await createTestUser({
+        name: 'Workbench Timeout Tester',
+        email: `wb-timeout-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const timeoutToken = jwt.sign(
+        { userId: timeoutUser.user.id, role: timeoutUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      const previousPath = process.env.PATH;
+      const originalSetTimeout = globalThis.setTimeout;
+      const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-timeout-python-'));
+      const fakePython = path.join(fakeBin, 'python3');
+      const errorLogs = [];
+      t.mock.method(console, 'error', (...args) => errorLogs.push(args));
+
+      try {
+        await fs.writeFile(fakePython, `#!${process.execPath}\nprocess.stdin.resume();\n`);
+        await fs.chmod(fakePython, 0o755);
+        process.env.PATH = fakeBin;
+        globalThis.setTimeout = (callback, delay, ...args) =>
+          originalSetTimeout(callback, delay === 180000 ? 10 : delay, ...args);
+
+        const res = await request(app)
+          .post('/api/v1/workbench/split')
+          .set('Authorization', `Bearer ${timeoutToken}`)
+          .field('regions', JSON.stringify([{ name: 'timeout_clip', startSec: 0.1, endSec: 0.5 }]))
+          .attach('audio', makeWavBuffer({ durationSec: 1 }), 'timeout.wav');
+
+        assert.equal(res.status, 500);
+        assert.match(res.body.error, /Worker .* melebihi batas waktu/);
+        assert.ok(errorLogs.some(([message]) => message === '[Workbench Error]'));
+        const walletAfterRefund = await prisma.wallet.findUnique({
+          where: { userId: timeoutUser.user.id }
+        });
+        assert.equal(walletAfterRefund.balance, 10);
+        const refund = await prisma.tokenTransaction.findFirst({
+          where: { userId: timeoutUser.user.id, type: 'REFUND' }
+        });
+        assert.ok(refund);
+        assert.equal(refund.amount, 3);
+      } finally {
+        globalThis.setTimeout = originalSetTimeout;
+        if (previousPath === undefined) delete process.env.PATH;
+        else process.env.PATH = previousPath;
+        await fs.rm(fakeBin, { recursive: true, force: true });
+      }
+    });
+
+    it('removes the queued job record when the separation debit fails', async (t) => {
+      const debitFailureUser = await createTestUser({
+        name: 'Workbench Debit Failure Tester',
+        email: `wb-debit-failure-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        balance: 10
+      });
+      const secret = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+      const debitFailureToken = jwt.sign(
+        { userId: debitFailureUser.user.id, role: debitFailureUser.user.role },
+        secret,
+        { expiresIn: '1d' }
+      );
+      t.mock.method(WalletService, 'debitWithBalanceCheck', async () => {
+        throw new Error('Synthetic wallet debit failure');
+      });
+
+      const res = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${debitFailureToken}`)
+        .attach('audio', makeWavBuffer({ durationSec: 1 }), 'debit_failure.wav');
+
+      assert.equal(res.status, 500);
+      assert.match(res.body.error, /Synthetic wallet debit failure/);
+      const userJobKeys = await redis.keys(`workbench:job:*`);
+      assert.equal(userJobKeys.some((key) => key.includes(debitFailureUser.user.id)), false);
+      const walletAfterFailure = await prisma.wallet.findUnique({
+        where: { userId: debitFailureUser.user.id }
+      });
+      assert.equal(walletAfterFailure.balance, 10);
     });
   });
 });

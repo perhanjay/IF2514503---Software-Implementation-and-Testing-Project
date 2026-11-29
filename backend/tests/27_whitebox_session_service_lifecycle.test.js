@@ -1,0 +1,270 @@
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import prisma from '../src/config/prisma.js'
+import { s3PublicClient } from '../src/config/s3.js'
+import { SessionService } from '../src/services/sessionService.js'
+import { WalletService } from '../src/services/walletService.js'
+
+const sessionId = '55555555-5555-4555-8555-555555555555'
+
+function replace(target, key, implementation) {
+  const original = target[key]
+  target[key] = implementation
+  return () => { target[key] = original }
+}
+
+async function withMocks(entries, callback) {
+  const restores = entries.map(([target, key, implementation]) => replace(target, key, implementation))
+  try {
+    return await callback()
+  } finally {
+    restores.reverse().forEach((restore) => restore())
+  }
+}
+
+function readySession(overrides = {}) {
+  return {
+    id: sessionId,
+    userId: 'user-1',
+    title: 'Lifecycle fixture',
+    status: 'READY',
+    healthScore: 70,
+    estimatedTokens: 2,
+    tracks: [{ id: 'track-1', fileName: 'kick.wav', originalStorageKey: 'raw/kick.wav', isStereo: false, diagnosticResult: { healthStatus: 'Needs Repair' } }],
+    trackPairs: [],
+    ...overrides,
+  }
+}
+
+describe('session service lifecycle and repair white-box branches', () => {
+  it('rejects classify/diagnose requests for invalid, missing, foreign, empty, processing, and expired sessions', async () => {
+    let session = null
+    let writes = 0
+    await withMocks([
+      [prisma.session, 'findUnique', async () => session],
+      [prisma.session, 'update', async () => { writes++ }],
+    ], async () => {
+      for (const operation of [SessionService.classifySession, SessionService.diagnoseSession]) {
+        await assert.rejects(operation('bad-id'), (err) => err.statusCode === 404)
+        session = null
+        await assert.rejects(operation(sessionId), (err) => err.statusCode === 404)
+        session = readySession({ userId: 'owner' })
+        await assert.rejects(operation(sessionId, 'user-1'), (err) => err.statusCode === 403)
+        session = readySession({ tracks: [] })
+        await assert.rejects(operation(sessionId, 'user-1'), (err) => err.statusCode === 400)
+        session = readySession({ status: 'PROCESSING' })
+        await assert.rejects(operation(sessionId, 'user-1'), (err) => err.statusCode === 409)
+        session = readySession({ status: 'EXPIRED' })
+        await assert.rejects(operation(sessionId, 'user-1'), (err) => err.statusCode === 400)
+      }
+      assert.equal(writes, 0)
+    })
+  })
+
+  it('restores READY and reports malformed Python worker JSON after classification', async () => {
+    const session = readySession()
+    const statusWrites = []
+    const previousPath = process.env.PATH
+    const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-session-worker-output-'))
+    const fakePython = path.join(fakeBin, 'python3')
+
+    try {
+      await fs.writeFile(
+        fakePython,
+        `#!${process.execPath}\nprocess.stdin.resume();\nprocess.stdin.on('end', () => process.stdout.write('not-json'));\n`
+      )
+      await fs.chmod(fakePython, 0o755)
+      process.env.PATH = fakeBin
+
+      await withMocks([
+        [prisma.session, 'findUnique', async () => session],
+        [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
+      ], async () => {
+        await assert.rejects(SessionService.classifySession(sessionId, 'user-1'), /Failed to parse worker output/)
+      })
+
+      assert.deepEqual(statusWrites, ['PROCESSING', 'READY'])
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH
+      else process.env.PATH = previousPath
+      await fs.rm(fakeBin, { recursive: true, force: true })
+    }
+  })
+
+  it('restores READY and propagates worker parse failures after diagnostics', async () => {
+    const session = readySession()
+    const statusWrites = []
+    const previousPath = process.env.PATH
+    const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-session-diagnostic-output-'))
+    const fakePython = path.join(fakeBin, 'python3')
+
+    try {
+      await fs.writeFile(
+        fakePython,
+        `#!${process.execPath}\nprocess.stdin.resume();\nprocess.stdin.on('end', () => process.stdout.write('not-json'));\n`
+      )
+      await fs.chmod(fakePython, 0o755)
+      process.env.PATH = fakeBin
+
+      await withMocks([
+        [prisma.session, 'findUnique', async () => session],
+        [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
+      ], async () => {
+        await assert.rejects(SessionService.diagnoseSession(sessionId, 'user-1'), /Failed to parse worker output/)
+      })
+
+      assert.deepEqual(statusWrites, ['PROCESSING', 'READY'])
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH
+      else process.env.PATH = previousPath
+      await fs.rm(fakeBin, { recursive: true, force: true })
+    }
+  })
+
+  it('delegates diagnostic and report compatibility wrappers with their arguments', async () => {
+    const diagnostics = { healthScore: 90 }
+    const report = { filename: 'audit.pdf', buffer: Buffer.from('pdf') }
+    const calls = []
+    await withMocks([
+      [SessionService, 'getSessionDiagnostics', async (...args) => { calls.push(['diagnostics', ...args]); return diagnostics }],
+      [SessionService, 'generateSessionReportPdf', async (...args) => { calls.push(['report', ...args]); return report }],
+    ], async () => {
+      assert.equal(await SessionService.getDiagnostics(sessionId, 'user-1', true), diagnostics)
+      assert.equal(await SessionService.downloadReport(sessionId, 'user-1', true), report)
+    })
+
+    assert.deepEqual(calls, [
+      ['diagnostics', sessionId, 'user-1', true],
+      ['report', sessionId, 'user-1', true],
+    ])
+  })
+
+  it('does not resolve an S3 signing request when audio-source access is denied', async () => {
+    let signerResolutions = 0
+    await withMocks([
+      [prisma.session, 'findUnique', async () => readySession({ userId: 'another-owner' })],
+      [s3PublicClient.middlewareStack, 'resolve', (...args) => {
+        signerResolutions++
+        return args[0]
+      }],
+    ], async () => {
+      await assert.rejects(SessionService.getSessionAudioSources(sessionId, 'user-1'), /Akses denied|Akses ditolak/)
+      assert.equal(signerResolutions, 0)
+    })
+  })
+
+  it('rejects invalid custom settings and blocks repair for missing, foreign, empty, processing, or expired sessions', async () => {
+    let session = null
+    let walletReads = 0
+    await withMocks([
+      [prisma.session, 'findUnique', async () => session],
+      [WalletService, 'getWalletDetails', async () => { walletReads++; return { balance: 10 } }],
+    ], async () => {
+      for (const settings of [null, [], {}, 'bad']) {
+        await assert.rejects(SessionService.repairSession(sessionId, 'user-1', 'CUSTOM', settings), (err) => err.statusCode === 400)
+      }
+      await assert.rejects(SessionService.repairSession('bad-id', 'user-1'), (err) => err.statusCode === 404)
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 404)
+      session = readySession({ userId: 'owner' })
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 403)
+      session = readySession({ tracks: [] })
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 400)
+      session = readySession({ status: 'PROCESSING' })
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 409)
+      session = readySession({ status: 'EXPIRED' })
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), (err) => err.statusCode === 400)
+      assert.equal(walletReads, 0)
+    })
+  })
+
+  it('returns an already-repaired AUTO result without touching wallet or worker', async () => {
+    const session = readySession({ status: 'REPAIRED', healthScore: 0, tracks: [{ id: 'track-1', fileName: 'kick.wav', status: 'REPAIRED', repairedStorageKey: 'fixed/kick.wav' }] })
+    let walletCalls = 0
+    await withMocks([
+      [prisma.session, 'findUnique', async () => session],
+      [WalletService, 'getWalletDetails', async () => { walletCalls++ }],
+      [WalletService, 'debitToken', async () => { walletCalls++ }],
+    ], async () => {
+      const result = await SessionService.repairSession(sessionId, 'user-1', 'AUTO')
+      assert.equal(result.isIdempotent, true)
+      assert.equal(result.sessionHealth.health_score, 98)
+      assert.equal(result.tracksRepaired[0].repairedStorageKey, 'fixed/kick.wav')
+      assert.equal(walletCalls, 0)
+    })
+  })
+
+  it('refunds a repair when setup fails and contains refund errors while restoring READY', async () => {
+    const session = readySession()
+    const statusWrites = []
+    const credits = []
+    const errors = []
+    const originalError = console.error
+    console.error = (...args) => errors.push(args)
+    try {
+      await withMocks([
+        [prisma.session, 'findUnique', async () => session],
+        [prisma.session, 'update', async (args) => { statusWrites.push(args.data.status); return args }],
+        [prisma.repairConfig, 'upsert', async () => { throw new Error('synthetic repair setup failure') }],
+        [WalletService, 'getWalletDetails', async () => ({ balance: 10 })],
+        [WalletService, 'debitToken', async () => {}],
+        [WalletService, 'creditToken', async (...args) => { credits.push(args) }],
+      ], async () => {
+        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /synthetic repair setup failure/)
+        assert.deepEqual(statusWrites, ['READY'])
+        assert.equal(credits.length, 1)
+        assert.deepEqual(credits[0].slice(0, 3), ['user-1', 2, 'REFUND'])
+
+        statusWrites.length = 0
+        credits.length = 0
+        WalletService.creditToken = async () => { throw new Error('synthetic refund failure') }
+        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /synthetic repair setup failure/)
+        assert.deepEqual(statusWrites, ['READY'])
+        assert.equal(errors.length, 1)
+        assert.match(errors[0][0], /Auto-Refund Failed/)
+      })
+    } finally {
+      console.error = originalError
+    }
+  })
+
+  it('refunds exactly once and restores READY when the worker fails after repair config upsert', async () => {
+    const session = readySession()
+    const statusWrites = []
+    const upserts = []
+    const credits = []
+    const trackWrites = []
+    const previousPath = process.env.PATH
+    const fakeBin = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-repair-worker-failure-'))
+    const fakePython = path.join(fakeBin, 'python3')
+    try {
+      await fs.writeFile(fakePython, `#!${process.execPath}\nprocess.stderr.write('synthetic downstream worker failure'); process.exit(2);\n`)
+      await fs.chmod(fakePython, 0o755)
+      process.env.PATH = fakeBin
+
+      await withMocks([
+        [prisma.session, 'findUnique', async () => session],
+        [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
+        [prisma.repairConfig, 'upsert', async (args) => { upserts.push(args); return args }],
+        [prisma.track, 'update', async (args) => { trackWrites.push(args); return args }],
+        [WalletService, 'getWalletDetails', async () => ({ balance: 10 })],
+        [WalletService, 'debitToken', async () => {}],
+        [WalletService, 'creditToken', async (...args) => { credits.push(args); return {} }],
+      ], async () => {
+        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /Worker exited with code 2/)
+      })
+
+      assert.equal(upserts.length, 1)
+      assert.deepEqual(statusWrites, ['PROCESSING', 'READY'])
+      assert.equal(credits.length, 1)
+      assert.equal(credits[0][2], 'REFUND')
+      assert.deepEqual(trackWrites, [])
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH
+      else process.env.PATH = previousPath
+      await fs.rm(fakeBin, { recursive: true, force: true })
+    }
+  })
+})

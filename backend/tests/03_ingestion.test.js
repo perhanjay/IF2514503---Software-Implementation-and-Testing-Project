@@ -239,6 +239,10 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(res.body.presignedUrls.length, 2);
       assert.ok(res.body.presignedUrls[0].uploadUrl);
       assert.equal(res.body.presignedUrls[0].fileName, '01_Kick.wav');
+      const uploadUrl = new URL(res.body.presignedUrls[0].uploadUrl);
+      assert.equal(uploadUrl.searchParams.get('X-Amz-Expires'), '3600');
+      assert.equal(res.body.presignedUrls[0].fileKey.startsWith(`sessions/${res.body.session.id}/raw/`), true);
+      assert.ok(decodeURIComponent(uploadUrl.pathname).endsWith(res.body.presignedUrls[0].fileKey));
 
       initSessionId = res.body.session.id;
 
