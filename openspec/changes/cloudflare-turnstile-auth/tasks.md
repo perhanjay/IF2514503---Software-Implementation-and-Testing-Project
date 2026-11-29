@@ -16,4 +16,4 @@
 
 ## 4. End-to-End Integration Check
 
-- [ ] 4.1 Run full backend (`POLARIS_FAST_STEM_MODE=1 npm test` in `backend/`) and frontend (`npm test` + `npm run build` in `frontend/`) suites cleanly with zero regressions after all tasks complete.
+- [x] 4.1 Run full backend (`POLARIS_FAST_STEM_MODE=1 npm test` in `backend/`) and frontend (`npm test` + `npm run build` in `frontend/`) suites cleanly with zero regressions after all tasks complete.
