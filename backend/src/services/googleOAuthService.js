@@ -41,7 +41,14 @@ function createOAuthError(message, { statusCode = 400, code = 'oauth_failed' } =
 
 function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
   const memoryMap = new Map();
-  const redisBackedHashes = new Set();
+
+  function pruneExpired(currentNow = nowMs()) {
+    for (const [key, entry] of memoryMap.entries()) {
+      if (!entry || currentNow > entry.expiresAt) {
+        memoryMap.delete(key);
+      }
+    }
+  }
 
   return {
     async issue(payload) {
@@ -50,15 +57,19 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
       const createdAt = nowMs();
       const record = { ...payload, createdAt, expiresAt: createdAt + ttlMs };
 
-      memoryMap.set(tokenHash, record);
-
+      let storedInRedis = false;
       try {
         if (!isTestEnv() && (await isRedisReady())) {
           await redis.set(`${redisPrefix}${tokenHash}`, JSON.stringify(record), 'EX', ttlSec);
-          redisBackedHashes.add(tokenHash);
+          storedInRedis = true;
         }
       } catch {
-        // Fallback handled by in-memory store
+        // Fallback handled by bounded in-memory store below
+      }
+
+      if (!storedInRedis) {
+        pruneExpired(createdAt);
+        memoryMap.set(tokenHash, record);
       }
 
       return rawToken;
@@ -71,10 +82,6 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
 
       const currentNow = nowMs();
       const tokenHash = hashToken(rawToken.trim());
-      const memoryEntry = memoryMap.get(tokenHash);
-      memoryMap.delete(tokenHash);
-      const wasRedisBacked = redisBackedHashes.delete(tokenHash);
-      const memoryValid = Boolean(memoryEntry && currentNow <= memoryEntry.expiresAt);
 
       if (!isTestEnv()) {
         try {
@@ -83,33 +90,37 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
             try {
               raw = await redis.getdel(`${redisPrefix}${tokenHash}`);
             } catch {
-              return wasRedisBacked ? null : (memoryValid ? memoryEntry : null);
-            }
-            if (!raw) {
-              return wasRedisBacked ? null : (memoryValid ? memoryEntry : null);
-            }
-            let parsed;
-            try {
-              parsed = JSON.parse(raw);
-            } catch {
               return null;
             }
-            if (!parsed || (parsed.expiresAt && currentNow > parsed.expiresAt)) {
-              return null;
+            if (raw) {
+              let parsed;
+              try {
+                parsed = JSON.parse(raw);
+              } catch {
+                return null;
+              }
+              if (!parsed || (parsed.expiresAt && currentNow > parsed.expiresAt)) {
+                return null;
+              }
+              return parsed;
             }
-            return parsed;
+            // Also check in-memory fallback only if token was issued during a brief Redis outage
           }
         } catch {
           // Redis fallback handled below
         }
       }
 
-      return wasRedisBacked ? null : (memoryValid ? memoryEntry : null);
+      const memoryEntry = memoryMap.get(tokenHash);
+      memoryMap.delete(tokenHash);
+      if (!memoryEntry || currentNow > memoryEntry.expiresAt) {
+        return null;
+      }
+      return memoryEntry;
     },
 
     async clear() {
       memoryMap.clear();
-      redisBackedHashes.clear();
       try {
         if (!isTestEnv() && (await isRedisReady())) {
           const keys = await redis.keys(`${redisPrefix}*`);
@@ -120,6 +131,10 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
       } catch {
         // Ignore Redis cleanup failure
       }
+    },
+
+    getMemorySize() {
+      return memoryMap.size;
     }
   };
 }
@@ -159,16 +174,34 @@ function getOAuthClient() {
 }
 
 export class GoogleOAuthService {
+  /**
+   * Returns true only when all required Google OAuth server credentials are configured.
+   */
   static isConfigured() {
     const { clientId, clientSecret, redirectUri } = readConfig();
     return Boolean(clientId && clientSecret && redirectUri);
   }
 
+  /**
+   * Returns a validated http/https frontend base URL for OAuth redirect construction.
+   */
   static getAppBaseUrl() {
-    const raw = process.env.APP_BASE_URL || process.env.CLIENT_URL || 'http://localhost:5173';
-    return raw.replace(/\/+$/, '');
+    const fallback = 'http://localhost:5173';
+    const raw = (process.env.APP_BASE_URL || process.env.CLIENT_URL || fallback).trim();
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return fallback;
+      }
+      return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, '');
+    } catch {
+      return fallback;
+    }
   }
 
+  /**
+   * Generates a Google OAuth 2.0 authorization URL bound to a 10-minute CSRF state and S256 PKCE verifier.
+   */
   static async createAuthorizationUrl() {
     const { clientId, redirectUri } = readConfig();
     if (!this.isConfigured()) {
@@ -199,7 +232,17 @@ export class GoogleOAuthService {
     };
   }
 
+  /**
+   * Verifies callback CSRF state, exchanges authorization code with PKCE verifier, and validates Google OIDC ID token claims.
+   */
   static async verifyCallbackAndExtractProfile({ code, state }) {
+    if (!this.isConfigured()) {
+      throw createOAuthError('Autentikasi Google OAuth belum dikonfigurasi pada server.', {
+        statusCode: 503,
+        code: 'oauth_unconfigured'
+      });
+    }
+
     if (!code || typeof code !== 'string' || !code.trim()) {
       throw createOAuthError('Kode otorisasi Google tidak ditemukan.', {
         statusCode: 400,
@@ -237,12 +280,13 @@ export class GoogleOAuthService {
     });
     const payload = ticket?.getPayload?.();
     const normalizedEmail = String(payload?.email || '').trim().toLowerCase();
+    const providerAccountId = String(payload?.sub || '').trim();
 
     if (
       !payload ||
       !GOOGLE_ISSUERS.has(payload.iss) ||
       payload.aud !== clientId ||
-      !payload.sub ||
+      !providerAccountId ||
       !normalizedEmail
     ) {
       throw createOAuthError('Token identitas Google tidak valid.', {
@@ -258,40 +302,52 @@ export class GoogleOAuthService {
       });
     }
 
-    const displayName = String(payload.name || normalizedEmail.split('@')[0]).trim() || 'Audio Engineer';
+    const rawName = String(payload.name || normalizedEmail.split('@')[0]).replace(/[<>]/g, '').trim();
+    const displayName = rawName || 'Audio Engineer';
 
     return {
-      providerAccountId: String(payload.sub),
+      providerAccountId,
       email: normalizedEmail,
       name: displayName.slice(0, 255),
       emailVerified: true
     };
   }
 
+  /**
+   * Issues a single-use 2-minute opaque exchange code bound to a userId.
+   */
   static async createExchangeCode({ userId }) {
     return exchangeStore.issue({ userId });
   }
 
+  /**
+   * Atomically claims and validates a 2-minute opaque exchange code.
+   */
   static async consumeExchangeCode(rawCode) {
     return exchangeStore.claim(rawCode);
   }
 
+  /**
+   * Resolves, auto-links by verified email, or provisions a Google OAuth user atomically without mutating suspended accounts.
+   */
   static async resolveOrProvisionGoogleUser(profile, db = prisma) {
     const provider = 'google';
-    const existingAuth = await db.authAccount.findUnique({
-      where: {
-        provider_providerAccountId: {
-          provider,
-          providerAccountId: profile.providerAccountId
+    const findLinkedAccount = () =>
+      db.authAccount.findUnique({
+        where: {
+          provider_providerAccountId: {
+            provider,
+            providerAccountId: profile.providerAccountId
+          }
+        },
+        include: {
+          user: {
+            include: { wallet: true }
+          }
         }
-      },
-      include: {
-        user: {
-          include: { wallet: true }
-        }
-      }
-    });
+      });
 
+    const existingAuth = await findLinkedAccount();
     if (existingAuth?.user) {
       return {
         user: existingAuth.user,
@@ -301,61 +357,99 @@ export class GoogleOAuthService {
       };
     }
 
-    return db.$transaction(async (tx) => {
-      const existingUser = await tx.user.findUnique({
-        where: { email: profile.email },
-        include: { wallet: true }
-      });
+    const runResolutionTransaction = () =>
+      db.$transaction(async (tx) => {
+        const existingUser = await tx.user.findUnique({
+          where: { email: profile.email },
+          include: { wallet: true }
+        });
 
-      if (existingUser) {
-        await tx.authAccount.create({
-          data: {
-            userId: existingUser.id,
+        if (existingUser) {
+          if (existingUser.status === 'SUSPENDED') {
+            return {
+              user: existingUser,
+              wallet: existingUser.wallet,
+              created: false,
+              linked: false
+            };
+          }
+
+          await tx.authAccount.create({
+            data: {
+              userId: existingUser.id,
+              provider,
+              providerAccountId: profile.providerAccountId
+            }
+          });
+
+          let finalUser = existingUser;
+          if (!existingUser.emailVerifiedAt) {
+            finalUser = await tx.user.update({
+              where: { id: existingUser.id },
+              data: { emailVerifiedAt: new Date() },
+              include: { wallet: true }
+            });
+          }
+
+          return {
+            user: finalUser,
+            wallet: finalUser.wallet ?? existingUser.wallet,
+            created: false,
+            linked: true
+          };
+        }
+
+        const created = await createVerifiedUserWithWelcomeGrant(tx, {
+          name: profile.name,
+          email: profile.email,
+          passwordHash: null,
+          emailVerifiedAt: new Date(),
+          authAccount: {
             provider,
             providerAccountId: profile.providerAccountId
           }
         });
 
-        let finalUser = existingUser;
-        if (!existingUser.emailVerifiedAt) {
-          finalUser = await tx.user.update({
-            where: { id: existingUser.id },
-            data: { emailVerifiedAt: new Date() },
-            include: { wallet: true }
-          });
-        }
-
         return {
-          user: finalUser,
-          wallet: finalUser.wallet ?? existingUser.wallet,
-          created: false,
-          linked: true
+          user: created.user,
+          wallet: created.wallet,
+          created: true,
+          linked: false
         };
-      }
-
-      const created = await createVerifiedUserWithWelcomeGrant(tx, {
-        name: profile.name,
-        email: profile.email,
-        passwordHash: null,
-        emailVerifiedAt: new Date(),
-        authAccount: {
-          provider,
-          providerAccountId: profile.providerAccountId
-        }
       });
 
-      return {
-        user: created.user,
-        wallet: created.wallet,
-        created: true,
-        linked: false
-      };
-    });
+    try {
+      return await runResolutionTransaction();
+    } catch (err) {
+      if (err?.code === 'P2002') {
+        const racedAuth = await findLinkedAccount();
+        if (racedAuth?.user) {
+          return {
+            user: racedAuth.user,
+            wallet: racedAuth.user.wallet,
+            created: false,
+            linked: false
+          };
+        }
+        return runResolutionTransaction();
+      }
+      throw err;
+    }
   }
 
+  /**
+   * Clears both OAuth state and exchange code stores (primarily for isolated test cleanup).
+   */
   static async clearAll() {
     await stateStore.clear();
     await exchangeStore.clear();
+  }
+
+  static _getStoreStatsForTest() {
+    return {
+      stateMemorySize: stateStore.getMemorySize(),
+      exchangeMemorySize: exchangeStore.getMemorySize()
+    };
   }
 
   static _setNowForTest(fn) {

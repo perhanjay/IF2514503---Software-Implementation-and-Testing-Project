@@ -481,4 +481,114 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     await flushPromises()
     expect(disabledWrapper.find('a[href="/api/v1/auth/google"]').exists()).toBe(false)
   })
+
+  it('Review fixes: GoogleCallbackView guards route exit, redirects ADMIN, renders exchange rejection, and upgrades guest sessions', async () => {
+    const { default: GoogleCallbackView } = await import('../src/views/GoogleCallbackView.vue')
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: { template: '<div />' } },
+        { path: '/login', component: { template: '<div />' } },
+        { path: '/auth/google/callback', component: GoogleCallbackView },
+        { path: '/dashboard', component: { template: '<div>Dashboard</div>' } },
+        { path: '/admin/users', component: { template: '<div>Admin</div>' } }
+      ]
+    })
+    await router.push('/auth/google/callback?code=admin-code-1')
+    await router.isReady()
+
+    const pushSpy = vi.spyOn(router, 'push')
+    const postSpy = vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      status: 200,
+      data: {
+        token: 'jwt-admin-google',
+        user: { id: 'adm-g', name: 'Admin Google', email: 'adm@polaris.test', role: 'ADMIN' },
+        wallet: { balance: 0 }
+      }
+    })
+
+    const w1 = mount(GoogleCallbackView, {
+      global: { plugins: [pinia, router] }
+    })
+    await flushPromises()
+    expect(pushSpy).toHaveBeenCalledWith('/admin/users')
+    expect(postSpy).toHaveBeenCalledTimes(1)
+    expect(w1.find('[role="alert"]').exists()).toBe(false)
+
+    // Navigating away transitions route.query.code to undefined; watcher must NOT mark error
+    await router.push('/dashboard')
+    await flushPromises()
+    expect(postSpy).toHaveBeenCalledTimes(1)
+    expect(w1.find('[role="alert"]').exists()).toBe(false)
+
+    // Backend rejection renders returned error cleanly
+    await router.push('/auth/google/callback?code=bad-code-403')
+    postSpy.mockRejectedValueOnce({
+      response: { status: 403, data: { error: 'Akun Anda telah ditangguhkan oleh administrator.' } }
+    })
+    const w2 = mount(GoogleCallbackView, {
+      global: { plugins: [pinia, router] }
+    })
+    await flushPromises()
+    expect(w2.find('[role="alert"]').text()).toContain('ditangguhkan')
+
+    // Guest-to-Google session upgrade replaces guest authStore state
+    const authStore = useAuthStore()
+    authStore.setAuth({ id: 'guest-id', email: 'guest@polaris.audio', isGuest: true }, 'guest-jwt', 3)
+    await router.push('/auth/google/callback?code=upgrade-code')
+    postSpy.mockResolvedValueOnce({
+      status: 200,
+      data: {
+        token: 'perm-google-jwt',
+        user: { id: 'u-perm', email: 'perm@polaris.test', role: 'AUDIO_ENGINEER', isGuest: false },
+        wallet: { balance: 5 }
+      }
+    })
+    mount(GoogleCallbackView, {
+      global: { plugins: [pinia, router] }
+    })
+    await flushPromises()
+    expect(authStore.token).toBe('perm-google-jwt')
+    expect(authStore.isGuest).toBe(false)
+    expect(authStore.walletBalance).toBe(5)
+  })
+
+  it('Review fixes: GoogleOAuthButton hides on API failure, LoginView clears stale oauthError on reset/query update, and router preserves ?oauthError=', async () => {
+    vi.spyOn(axios, 'get').mockRejectedValueOnce(new Error('network down'))
+    const loginRouter = makeTestRouter('/login?oauthError=unknown_code_xyz')
+    await loginRouter.isReady()
+
+    const wrapper = mount(LoginView, {
+      global: {
+        plugins: [pinia, loginRouter],
+        stubs: { Teleport: true }
+      }
+    })
+    await flushPromises()
+
+    expect(wrapper.find('a[href="/api/v1/auth/google"]').exists()).toBe(false)
+    expect(wrapper.find('[role="alert"]').text()).toMatch(/gagal/i)
+
+    // Reset complete clears stale oauthError alert
+    const resetModal = wrapper.findComponent(ForgotPasswordModal)
+    resetModal.vm.$emit('reset-complete', { email: 'user@polaris.test', message: 'Kata sandi diperbarui' })
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Kata sandi diperbarui')
+
+    // Navigating back to /login?oauthError=suspended and then /login clears oauthError cleanly
+    await loginRouter.push('/login?oauthError=suspended')
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').text()).toMatch(/ditangguhkan/i)
+    await loginRouter.push('/login')
+    await flushPromises()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+
+    // App router allows permanent user to view /login?oauthError=suspended without bouncing to /dashboard
+    const authStore = useAuthStore()
+    authStore.setAuth({ id: 'u-1', email: 'u1@polaris.test', role: 'AUDIO_ENGINEER', isGuest: false }, 'perm-jwt', 5)
+    await appRouter.push('/login?oauthError=suspended')
+    expect(appRouter.currentRoute.value.path).toBe('/login')
+    expect(appRouter.currentRoute.value.query.oauthError).toBe('suspended')
+  })
 })

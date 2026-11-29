@@ -58,7 +58,12 @@ onMounted(() => {
 watch(
   () => route.query?.code,
   (nextCode, prevCode) => {
-    if (nextCode !== prevCode) {
+    if (
+      route.path === '/auth/google/callback' &&
+      typeof nextCode === 'string' &&
+      nextCode.trim() &&
+      nextCode !== prevCode
+    ) {
       exchangeGoogleCode(nextCode)
     }
   }

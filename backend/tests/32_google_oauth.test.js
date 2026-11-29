@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import request from 'supertest';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import redis from '../src/config/redis.js';
 import { GoogleOAuthService } from '../src/services/googleOAuthService.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
@@ -382,5 +383,311 @@ describe('Tasks 2.2 & 2.3: Google Account Resolution, Auto-Linking & HTTP Endpoi
 
     const leaked = await prisma.user.findUnique({ where: { email } });
     assert.equal(leaked, null);
+  });
+});
+
+describe('Review Fixes: Race Handling, Suspension Non-Mutation, Redis Store, & OIDC Edge Cases', () => {
+  const originalEnv = { ...process.env };
+
+  beforeEach(async () => {
+    await cleanupTestData();
+    await GoogleOAuthService.clearAll();
+    GoogleOAuthService._setNowForTest(null);
+    GoogleOAuthService._setOAuthClientForTest(null);
+    process.env.APP_BASE_URL = 'http://localhost:5173';
+    process.env.GOOGLE_CLIENT_ID = 'google-client-id-review';
+    process.env.GOOGLE_CLIENT_SECRET = 'google-client-secret-review';
+    process.env.GOOGLE_REDIRECT_URI = 'http://localhost:5000/api/v1/auth/google/callback';
+  });
+
+  afterEach(async () => {
+    process.env = { ...originalEnv };
+    GoogleOAuthService._setNowForTest(null);
+    GoogleOAuthService._setOAuthClientForTest(null);
+    await GoogleOAuthService.clearAll();
+    await cleanupTestData();
+  });
+
+  it('rejects SUSPENDED local account cleanly without creating AuthAccount or setting emailVerifiedAt', async () => {
+    const email = `suspended-unverified-${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    const created = await createTestUser({
+      email,
+      status: 'SUSPENDED',
+      statusReason: 'Policy violation'
+    });
+    await prisma.user.update({
+      where: { id: created.user.id },
+      data: { emailVerifiedAt: null }
+    });
+
+    const sub = `sub-susp-clean-${Date.now()}`;
+    GoogleOAuthService._setOAuthClientForTest(() => ({
+      getToken: async () => ({ tokens: { id_token: 'tok-susp-clean' } }),
+      verifyIdToken: async () => ({
+        getPayload: () => ({
+          iss: 'https://accounts.google.com',
+          aud: 'google-client-id-review',
+          sub,
+          email,
+          email_verified: true
+        })
+      })
+    }));
+
+    const initRes = await request(app).get('/api/v1/auth/google');
+    const state = new URL(initRes.headers.location).searchParams.get('state');
+    const cbRes = await request(app).get(`/api/v1/auth/google/callback?code=c-susp&state=${encodeURIComponent(state)}`);
+    assert.equal(cbRes.status, 302);
+    assert.match(cbRes.headers.location, /\/login\?oauthError=suspended/);
+
+    const authCount = await prisma.authAccount.count({ where: { userId: created.user.id } });
+    assert.equal(authCount, 0);
+
+    const freshUser = await prisma.user.findUnique({ where: { id: created.user.id } });
+    assert.equal(freshUser?.emailVerifiedAt, null);
+  });
+
+  it('recovers cleanly from P2002 race conditions during concurrent callbacks or simultaneous verification', async () => {
+    const email1 = `race-oauth-${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    const sub1 = `sub-race-oauth-${Date.now()}`;
+    const originalTransaction = prisma.$transaction.bind(prisma);
+    let racedOnce = false;
+
+    prisma.$transaction = async (cb, ...opts) => {
+      if (!racedOnce) {
+        racedOnce = true;
+        // Simulate another concurrent callback committing user + authAccount first
+        await originalTransaction(async (tx) => {
+          const user = await tx.user.create({
+            data: {
+              name: 'Winner User',
+              email: email1,
+              passwordHash: null,
+              emailVerifiedAt: new Date()
+            }
+          });
+          await tx.wallet.create({ data: { userId: user.id, balance: 5 } });
+          await tx.authAccount.create({
+            data: { userId: user.id, provider: 'google', providerAccountId: sub1 }
+          });
+        });
+        const p2002 = new Error('Unique constraint failed');
+        p2002.code = 'P2002';
+        throw p2002;
+      }
+      return originalTransaction(cb, ...opts);
+    };
+
+    let resolved1;
+    try {
+      resolved1 = await GoogleOAuthService.resolveOrProvisionGoogleUser(
+        { providerAccountId: sub1, email: email1, name: 'Loser Callback' },
+        prisma
+      );
+    } finally {
+      prisma.$transaction = originalTransaction;
+    }
+    assert.equal(resolved1.user.email, email1);
+    assert.equal(resolved1.wallet.balance, 5);
+
+    // Case 2: concurrent /verify-email committed User row without AuthAccount, causing P2002 on users.email
+    const email2 = `race-verify-${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    const sub2 = `sub-race-verify-${Date.now()}`;
+    const localWinner = await createTestUser({ email: email2, balance: 7 });
+    let txCalls = 0;
+
+    prisma.$transaction = async (cb, ...opts) => {
+      txCalls += 1;
+      if (txCalls === 1) {
+        const p2002 = new Error('Unique constraint failed on email');
+        p2002.code = 'P2002';
+        throw p2002;
+      }
+      return originalTransaction(cb, ...opts);
+    };
+
+    let resolved2;
+    try {
+      resolved2 = await GoogleOAuthService.resolveOrProvisionGoogleUser(
+        { providerAccountId: sub2, email: email2, name: 'Concurrent Google' },
+        prisma
+      );
+    } finally {
+      prisma.$transaction = originalTransaction;
+    }
+    assert.equal(resolved2.user.id, localWinner.user.id);
+    assert.equal(resolved2.wallet.balance, 7);
+    const linked = await prisma.authAccount.findUnique({
+      where: { provider_providerAccountId: { provider: 'google', providerAccountId: sub2 } }
+    });
+    assert.equal(linked?.userId, localWinner.user.id);
+  });
+
+  it('uses Redis SHA-256 keys atomically in production mode, skips duplicate memory storage, and prunes expired fallback entries', async () => {
+    const values = new Map();
+    const calls = { sets: [], getdels: [] };
+    const originals = {
+      set: redis.set,
+      getdel: redis.getdel,
+      keys: redis.keys,
+      del: redis.del
+    };
+    const statusDescriptor = Object.getOwnPropertyDescriptor(redis, 'status');
+    const originalArgv = process.argv;
+    const savedNodeEnv = process.env.NODE_ENV;
+
+    let throwGetdel = false;
+    redis.set = async (key, val, exFlag, ttl) => {
+      calls.sets.push([key, val, exFlag, ttl]);
+      values.set(key, val);
+    };
+    redis.getdel = async (key) => {
+      calls.getdels.push(key);
+      if (throwGetdel) throw new Error('Redis read failed');
+      const v = values.get(key) ?? null;
+      values.delete(key);
+      return v;
+    };
+    redis.keys = async (pattern) => {
+      const prefix = pattern.replace(/\*$/, '');
+      return [...values.keys()].filter((k) => k.startsWith(prefix));
+    };
+    redis.del = async (...keys) => {
+      keys.forEach((k) => values.delete(k));
+    };
+    redis.status = 'ready';
+    process.env.NODE_ENV = 'production';
+    process.argv = originalArgv.filter((arg) => !arg.toLowerCase().includes('test'));
+
+    try {
+      const { state } = await GoogleOAuthService.createAuthorizationUrl();
+      const stateHash = crypto.createHash('sha256').update(state).digest('hex');
+      const stateKey = `auth:oauth:state:${stateHash}`;
+
+      assert.equal(calls.sets[0][0], stateKey);
+      assert.equal(calls.sets[0][2], 'EX');
+      assert.equal(calls.sets[0][3], 600);
+      assert.equal(GoogleOAuthService._getStoreStatsForTest().stateMemorySize, 0);
+
+      GoogleOAuthService._setOAuthClientForTest(() => ({
+        getToken: async () => ({ tokens: { id_token: 'tok-redis' } }),
+        verifyIdToken: async () => ({
+          getPayload: () => ({
+            iss: 'accounts.google.com',
+            aud: 'google-client-id-review',
+            sub: 'sub-redis',
+            email: `redis${TEST_EMAIL_DOMAIN}`,
+            email_verified: true
+          })
+        })
+      }));
+
+      const profile = await GoogleOAuthService.verifyCallbackAndExtractProfile({ code: 'rc-1', state });
+      assert.equal(profile.email, `redis${TEST_EMAIL_DOMAIN}`);
+      assert.equal(calls.getdels[0], stateKey);
+      assert.equal(values.has(stateKey), false);
+
+      // Exchange code uses EX 120 and skips memoryMap
+      const exCode = await GoogleOAuthService.createExchangeCode({ userId: 'u-redis' });
+      const exHash = crypto.createHash('sha256').update(exCode).digest('hex');
+      const exKey = `auth:oauth:code:${exHash}`;
+      assert.equal(calls.sets[1][0], exKey);
+      assert.equal(calls.sets[1][3], 120);
+      assert.equal(GoogleOAuthService._getStoreStatsForTest().exchangeMemorySize, 0);
+
+      // Fail closed when Redis getdel errors
+      throwGetdel = true;
+      assert.equal(await GoogleOAuthService.consumeExchangeCode(exCode), null);
+      throwGetdel = false;
+
+      // Rejects malformed JSON or expired payload in Redis
+      values.set(exKey, '{bad-json');
+      assert.equal(await GoogleOAuthService.consumeExchangeCode(exCode), null);
+    } finally {
+      redis.set = originals.set;
+      redis.getdel = originals.getdel;
+      redis.keys = originals.keys;
+      redis.del = originals.del;
+      if (statusDescriptor) {
+        Object.defineProperty(redis, 'status', statusDescriptor);
+      }
+      process.argv = originalArgv;
+      process.env.NODE_ENV = savedNodeEnv;
+    }
+
+    // Memory fallback prunes expired entries when issuing new tokens
+    let fakeNow = 1_700_000_000_000;
+    GoogleOAuthService._setNowForTest(() => fakeNow);
+    await GoogleOAuthService.createExchangeCode({ userId: 'expired-1' });
+    await GoogleOAuthService.createExchangeCode({ userId: 'expired-2' });
+    assert.equal(GoogleOAuthService._getStoreStatsForTest().exchangeMemorySize, 2);
+    fakeNow += 2 * 60 * 1000 + 1;
+    await GoogleOAuthService.createExchangeCode({ userId: 'fresh-1' });
+    assert.equal(GoogleOAuthService._getStoreStatsForTest().exchangeMemorySize, 1);
+  });
+
+  it('validates OIDC claim failures, config gaps, exchange edge cases, and safe APP_BASE_URL sanitization', async () => {
+    // getAppBaseUrl sanitization
+    process.env.APP_BASE_URL = '  https://studio.polaris.audio/  ';
+    assert.equal(GoogleOAuthService.getAppBaseUrl(), 'https://studio.polaris.audio');
+    process.env.APP_BASE_URL = 'javascript:alert(1)';
+    assert.equal(GoogleOAuthService.getAppBaseUrl(), 'http://localhost:5173');
+    process.env.APP_BASE_URL = 'http://localhost:5173';
+
+    // Missing secret or redirect URI -> 503 on /google and oauth_unconfigured on callback
+    delete process.env.GOOGLE_CLIENT_SECRET;
+    assert.equal((await request(app).get('/api/v1/auth/google')).status, 503);
+    const unconfCb = await request(app).get('/api/v1/auth/google/callback?code=x&state=y');
+    assert.match(unconfCb.headers.location, /oauthError=oauth_unconfigured/);
+    process.env.GOOGLE_CLIENT_SECRET = 'google-client-secret-review';
+
+    delete process.env.GOOGLE_REDIRECT_URI;
+    assert.equal((await request(app).get('/api/v1/auth/google')).status, 503);
+    process.env.GOOGLE_REDIRECT_URI = 'http://localhost:5000/api/v1/auth/google/callback';
+
+    // Provider ?error=server_error -> oauthError=oauth_denied
+    const deniedRes = await request(app).get('/api/v1/auth/google/callback?error=server_error');
+    assert.match(deniedRes.headers.location, /oauthError=oauth_denied/);
+
+    // Invalid OIDC payloads -> oauth_failed
+    const badPayloads = [
+      () => ({ iss: 'https://evil.example', aud: 'google-client-id-review', sub: 's1', email: `a${TEST_EMAIL_DOMAIN}`, email_verified: true }),
+      () => ({ iss: 'https://accounts.google.com', aud: 'wrong-aud', sub: 's1', email: `a${TEST_EMAIL_DOMAIN}`, email_verified: true }),
+      () => ({ iss: 'https://accounts.google.com', aud: 'google-client-id-review', sub: '   ', email: `a${TEST_EMAIL_DOMAIN}`, email_verified: true })
+    ];
+    for (const makePayload of badPayloads) {
+      GoogleOAuthService._setOAuthClientForTest(() => ({
+        getToken: async () => ({ tokens: { id_token: 'tok-bad' } }),
+        verifyIdToken: async () => ({ getPayload: makePayload })
+      }));
+      const initR = await request(app).get('/api/v1/auth/google');
+      const st = new URL(initR.headers.location).searchParams.get('state');
+      const cbR = await request(app).get(`/api/v1/auth/google/callback?code=c&state=${encodeURIComponent(st)}`);
+      assert.match(cbR.headers.location, /oauthError=oauth_failed/);
+    }
+
+    // Missing id_token & getToken throwing -> oauth_failed
+    for (const clientMock of [
+      { getToken: async () => ({ tokens: {} }), verifyIdToken: async () => ({}) },
+      { getToken: async () => { throw new Error('token exchange error'); }, verifyIdToken: async () => ({}) }
+    ]) {
+      GoogleOAuthService._setOAuthClientForTest(() => clientMock);
+      const initR = await request(app).get('/api/v1/auth/google');
+      const st = new URL(initR.headers.location).searchParams.get('state');
+      const cbR = await request(app).get(`/api/v1/auth/google/callback?code=c&state=${encodeURIComponent(st)}`);
+      assert.match(cbR.headers.location, /oauthError=oauth_failed/);
+    }
+
+    // Exchange endpoint: missing/blank code -> 400, suspended between callback and exchange -> 403, deleted user -> 404
+    assert.equal((await request(app).post('/api/v1/auth/google/exchange').send({ code: '   ' })).status, 400);
+    const created = await createTestUser({ email: `late-susp-${Date.now()}${TEST_EMAIL_DOMAIN}` });
+    const suspCode = await GoogleOAuthService.createExchangeCode({ userId: created.user.id });
+    await prisma.user.update({ where: { id: created.user.id }, data: { status: 'SUSPENDED', statusReason: 'Audit block' } });
+    const ex403 = await request(app).post('/api/v1/auth/google/exchange').send({ code: suspCode });
+    assert.equal(ex403.status, 403);
+
+    const ghostCode = await GoogleOAuthService.createExchangeCode({ userId: '00000000-0000-0000-0000-000000000000' });
+    const ex404 = await request(app).post('/api/v1/auth/google/exchange').send({ code: ghostCode });
+    assert.equal(ex404.status, 404);
   });
 });

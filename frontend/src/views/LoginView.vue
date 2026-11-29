@@ -41,6 +41,7 @@ const loading = ref(false)
 
 const showResetModal = ref(false)
 const initialResetToken = ref('')
+const hasOAuthError = ref(false)
 
 function syncRouteParams() {
   const tokenParam = route.query?.resetToken
@@ -51,6 +52,10 @@ function syncRouteParams() {
   const oauthErr = route.query?.oauthError
   if (typeof oauthErr === 'string' && oauthErr.trim()) {
     errorMsg.value = OAUTH_ERROR_MESSAGES[oauthErr.trim()] || OAUTH_ERROR_MESSAGES.oauth_failed
+    hasOAuthError.value = true
+  } else if (hasOAuthError.value) {
+    errorMsg.value = ''
+    hasOAuthError.value = false
   }
 }
 
@@ -88,6 +93,8 @@ async function handleLogin() {
 
 function handleResetComplete({ email: resetMail, message }) {
   closeResetModal()
+  errorMsg.value = ''
+  hasOAuthError.value = false
   infoMsg.value = message
   if (resetMail) email.value = resetMail
   password.value = ''
