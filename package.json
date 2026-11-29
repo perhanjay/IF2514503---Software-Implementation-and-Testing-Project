@@ -1,0 +1,26 @@
+{
+  "name": "if2514503---software-implementation-and-testing-project",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/perhanjay/IF2514503---Software-Implementation-and-Testing-Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/perhanjay/IF2514503---Software-Implementation-and-Testing-Project/issues"
+  },
+  "homepage": "https://github.com/perhanjay/IF2514503---Software-Implementation-and-Testing-Project#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
