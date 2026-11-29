@@ -12,6 +12,10 @@ const props = defineProps({
   initialEmail: {
     type: String,
     default: ''
+  },
+  initialResetToken: {
+    type: String,
+    default: ''
   }
 })
 
@@ -39,9 +43,10 @@ watch(
   () => props.isOpen,
   (open) => {
     if (open) {
-      resetStep.value = 1
+      const presetToken = (props.initialResetToken || '').trim()
+      resetStep.value = presetToken ? 2 : 1
       resetEmail.value = props.initialEmail || ''
-      resetToken.value = ''
+      resetToken.value = presetToken
       resetNewPassword.value = ''
       resetConfirmPassword.value = ''
       resetErrorMsg.value = ''
@@ -75,11 +80,9 @@ async function handleRequestReset() {
     const res = await axios.post('/api/v1/auth/forgot-password', {
       email: resetEmail.value.trim()
     })
-    resetSuccessMsg.value = res.data.message || 'Tautan pemulihan telah dikirim.'
-    if (res.data.resetToken) {
-      resetToken.value = res.data.resetToken
-      resetStep.value = 2
-    }
+    resetSuccessMsg.value =
+      res.data?.message ||
+      'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.'
   } catch (err) {
     resetErrorMsg.value = err.response?.data?.error || 'Gagal memproses permintaan reset kata sandi'
   } finally {

@@ -9,6 +9,7 @@ const routes = [
   { path: '/', component: LandingView },
   { path: '/login', component: LoginView },
   { path: '/register', component: RegisterView },
+  { path: '/verify-email', component: () => import('../views/VerifyEmailView.vue') },
   { path: '/dashboard', component: DashboardView },
   {
     path: '/workbench',

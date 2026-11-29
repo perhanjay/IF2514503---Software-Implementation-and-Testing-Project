@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import { EmailDeliveryService } from '../src/services/emailDeliveryService.js';
+import { EmailVerificationService } from '../src/services/emailVerificationService.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 describe('Phase T1: Auth, User Security & Guest Session (UC-01, UC-02, UC-04, UC-05)', () => {
@@ -10,6 +12,8 @@ describe('Phase T1: Auth, User Security & Guest Session (UC-01, UC-02, UC-04, UC
 
   before(async () => {
     await cleanupTestData();
+    await EmailVerificationService.clearAll();
+    EmailDeliveryService.clearCapturedEmails();
     // Hermetic baseline fixture for testing existing-account negative cases (wrong password, duplicates)
     baselineFixture = await createTestUser({
       name: 'Baseline Security User',
@@ -19,6 +23,8 @@ describe('Phase T1: Auth, User Security & Guest Session (UC-01, UC-02, UC-04, UC
   });
 
   after(async () => {
+    await EmailVerificationService.clearAll();
+    EmailDeliveryService.clearCapturedEmails();
     await cleanupTestData();
   });
 
@@ -176,27 +182,58 @@ describe('Phase T1: Auth, User Security & Guest Session (UC-01, UC-02, UC-04, UC
 
     let registeredJwtToken;
 
-    it('HP-01: harus berhasil meregistrasi pengguna baru, membuat dompet otomatis, dan memberikan 5 token selamat datang', async () => {
+    it('HP-01: registrasi mengantrekan verifikasi email (202) lalu verify-email mengaktifkan akun dan memberi 5 token selamat datang', async () => {
+      EmailDeliveryService.clearCapturedEmails();
+
       const res = await request(app)
         .post('/api/v1/auth/register')
         .send(validRegistrationData);
 
-      assert.equal(res.status, 201);
-      assert.equal(res.body.message, 'Registrasi berhasil');
-      assert.ok(res.body.token);
-      assert.equal(res.body.user.name, validRegistrationData.name);
-      assert.equal(res.body.user.email, validRegistrationData.email);
-      assert.equal(res.body.wallet.balance, 5);
+      assert.equal(res.status, 202);
+      assert.equal(res.body.requiresVerification, true);
+      assert.equal(res.body.email, validRegistrationData.email.toLowerCase());
+      assert.equal(res.body.token, undefined);
 
-      registeredJwtToken = res.body.token;
+      // Before clicking verification link, user MUST NOT exist in PostgreSQL
+      const userBeforeVerify = await prisma.user.findUnique({
+        where: { email: validRegistrationData.email.toLowerCase() }
+      });
+      assert.equal(userBeforeVerify, null);
+
+      const captured = EmailDeliveryService.getLastCapturedEmail({
+        to: validRegistrationData.email.toLowerCase(),
+        type: 'verification'
+      });
+      assert.ok(captured?.token, 'Verification email token should be captured in test outbox');
+
+      const verifyRes = await request(app)
+        .post('/api/v1/auth/verify-email')
+        .send({ token: captured.token });
+
+      assert.equal(verifyRes.status, 200);
+      assert.ok(verifyRes.body.token);
+      assert.equal(verifyRes.body.user.name, validRegistrationData.name);
+      assert.equal(verifyRes.body.user.email, validRegistrationData.email.toLowerCase());
+      assert.equal(verifyRes.body.user.emailVerified, true);
+      assert.equal(verifyRes.body.user.hasPassword, true);
+      assert.equal(verifyRes.body.wallet.balance, 5);
+
+      registeredJwtToken = verifyRes.body.token;
+
+      // Token replay MUST fail cleanly
+      const replayRes = await request(app)
+        .post('/api/v1/auth/verify-email')
+        .send({ token: captured.token });
+      assert.equal(replayRes.status, 400);
 
       // Verifikasi di database: kata sandi tidak boleh tersimpan dalam plain text
       const dbUser = await prisma.user.findUnique({
-        where: { email: validRegistrationData.email },
+        where: { email: validRegistrationData.email.toLowerCase() },
         include: { wallet: true, transactions: true }
       });
 
       assert.ok(dbUser);
+      assert.ok(dbUser.emailVerifiedAt);
       assert.notEqual(dbUser.passwordHash, validRegistrationData.password);
       assert.ok(dbUser.passwordHash.startsWith('$2')); // bcrypt prefix
       assert.equal(dbUser.wallet.balance, 5);

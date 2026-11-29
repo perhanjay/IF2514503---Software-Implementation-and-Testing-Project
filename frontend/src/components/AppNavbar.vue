@@ -57,6 +57,10 @@ const isGuest = computed(() => {
   return !authStore.user || authStore.user?.isGuest || authStore.user?.email === 'guest@polaris.audio'
 })
 
+const hasLocalPassword = computed(() => {
+  return authStore.user?.hasPassword !== false
+})
+
 watch(() => route.fullPath, () => {
   accountMenuOpen.value = false
   mobileMenuOpen.value = false
@@ -150,6 +154,10 @@ async function handleUpdateProfile() {
 async function handleChangePassword() {
   securityError.value = ''
   securitySuccess.value = ''
+  if (!hasLocalPassword.value) {
+    securityError.value = 'Akun ini belum memiliki kata sandi lokal. Gunakan fitur Lupa Kata Sandi untuk membuatnya.'
+    return
+  }
   if (!currentPassword.value || !newPassword.value || !confirmPassword.value) {
     securityError.value = 'Seluruh kolom kata sandi wajib diisi'
     return
@@ -671,6 +679,24 @@ function handleLogout() {
         </form>
 
         <!-- Tab 2: Ubah Kata Sandi -->
+        <div v-else-if="!hasLocalPassword" role="status" class="space-y-4">
+          <div class="rounded-[12px] border-[1.5px] border-[#111111]/25 bg-[#f5f3eb] p-4 text-xs text-[#111111] space-y-2 leading-relaxed">
+            <p class="font-bold">Akun Belum Memiliki Kata Sandi Lokal</p>
+            <p class="text-[#60605e]">
+              Akun Anda terhubung dengan metode masuk eksternal (OAuth) dan belum memiliki kata sandi lokal. Jika ingin menambahkan kata sandi untuk login via email, gunakan fitur <strong class="text-[#111111]">Lupa Kata Sandi</strong> pada halaman masuk.
+            </p>
+          </div>
+          <div class="flex items-center justify-end pt-1">
+            <button
+              type="button"
+              @click="closeSettingsModal"
+              class="btn-keycap btn-keycap-sm btn-keycap-white px-4 py-2 text-xs"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+
         <form v-else @submit.prevent="handleChangePassword" class="space-y-3.5">
           <div v-if="securityError" class="bg-rose-50 border border-rose-300 text-rose-800 text-xs rounded-[12px] p-3 flex items-start gap-2">
             <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

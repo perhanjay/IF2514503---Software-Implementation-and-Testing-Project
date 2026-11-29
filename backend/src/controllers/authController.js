@@ -5,10 +5,40 @@ import { WalletService } from '../services/walletService.js';
 import LoginRateLimiter from '../services/loginRateLimiter.js';
 import TokenRevocationService from '../services/tokenRevocationService.js';
 import PasswordResetService from '../services/passwordResetService.js';
+import { EmailDeliveryService } from '../services/emailDeliveryService.js';
+import { EmailVerificationService } from '../services/emailVerificationService.js';
+import { createVerifiedUserWithWelcomeGrant } from '../services/verifiedUserService.js';
+
+const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
+
+function getJwtSecret() {
+  return process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+}
+
+function signAuthToken(user, expiresIn = process.env.JWT_EXPIRES_IN || '7d') {
+  return jwt.sign(
+    { userId: user.id, role: user.role, authTime: Date.now() },
+    getJwtSecret(),
+    { expiresIn }
+  );
+}
+
+function serializeAuthUser(user, extras = {}) {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    status: user.status,
+    hasPassword: Boolean(user.passwordHash),
+    emailVerified: Boolean(user.emailVerifiedAt),
+    ...extras
+  };
+}
 
 export class AuthController {
   /**
-   * UC-01: Register Akun Baru
+   * UC-01: Register Akun Baru (mengantrekan verifikasi email sebelum membuat User & Wallet)
    */
   static async register(req, res) {
     try {
@@ -26,16 +56,22 @@ export class AuthController {
         return res.status(400).json({ error: 'Format email tidak valid' });
       }
 
-      if (name.length > 255) {
+      const trimmedName = name.trim();
+      const normalizedEmail = email.trim().toLowerCase();
+
+      if (!trimmedName) {
+        return res.status(400).json({ error: 'Nama, email, dan kata sandi wajib diisi' });
+      }
+
+      if (trimmedName.length > 255) {
         return res.status(400).json({ error: 'Nama tidak boleh melebihi 255 karakter' });
       }
 
-      if (/[<>]/.test(name) || /<[a-z/][\s\S]*>/i.test(name)) {
+      if (/[<>]/.test(trimmedName) || /<[a-z/][\s\S]*>/i.test(trimmedName)) {
         return res.status(400).json({ error: 'Nama tidak boleh mengandung karakter HTML atau skrip berbahaya' });
       }
 
-      const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
-      if (!EMAIL_REGEX.test(email)) {
+      if (!EMAIL_REGEX.test(normalizedEmail)) {
         return res.status(400).json({ error: 'Format email tidak valid' });
       }
 
@@ -45,7 +81,7 @@ export class AuthController {
         });
       }
 
-      const existingUser = await prisma.user.findUnique({ where: { email } });
+      const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
       if (existingUser) {
         return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
       }
@@ -53,60 +89,124 @@ export class AuthController {
       const salt = await bcrypt.genSalt(10);
       const passwordHash = await bcrypt.hash(password, salt);
 
-      // ACID: Create User, Wallet, & Welcome Bonus 5 Token
-      const result = await prisma.$transaction(async (tx) => {
-        const user = await tx.user.create({
-          data: {
-            name,
-            email,
-            passwordHash,
-            role: 'AUDIO_ENGINEER'
-          }
-        });
-
-        const wallet = await tx.wallet.create({
-          data: {
-            userId: user.id,
-            balance: 5
-          }
-        });
-
-        await tx.tokenTransaction.create({
-          data: {
-            userId: user.id,
-            walletId: wallet.id,
-            amount: 5,
-            type: 'WELCOME_GRANT',
-            description: 'Bonus Token Selamat Datang Pengguna Baru'
-          }
-        });
-
-        return { user, wallet };
+      const { token } = await EmailVerificationService.createPendingSignup({
+        name: trimmedName,
+        email: normalizedEmail,
+        passwordHash
       });
 
-      const token = jwt.sign(
-        { userId: result.user.id, role: result.user.role, authTime: Date.now() },
-        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+      await EmailDeliveryService.sendVerificationEmail({
+        to: normalizedEmail,
+        name: trimmedName,
+        token
+      });
+
+      return res.status(202).json({
+        message: 'Tautan verifikasi telah dikirim ke email Anda. Silakan periksa kotak masuk untuk mengaktifkan akun.',
+        requiresVerification: true,
+        email: normalizedEmail
+      });
+    } catch (err) {
+      console.error('[Register Error]', err);
+      return res.status(500).json({ error: 'Terjadi kesalahan pada server' });
+    }
+  }
+
+  /**
+   * UC-01b: Verifikasi Email dan Aktifkan Akun + 5 Token Selamat Datang
+   */
+  static async verifyEmail(req, res) {
+    try {
+      const { token } = req.body;
+      if (!token || typeof token !== 'string' || !token.trim()) {
+        return res.status(400).json({ error: 'Token verifikasi tidak valid atau telah kedaluwarsa' });
+      }
+
+      const pending = await EmailVerificationService.consumeVerificationToken(token.trim());
+      if (!pending) {
+        return res.status(400).json({ error: 'Token verifikasi tidak valid atau telah kedaluwarsa' });
+      }
+
+      const existingUser = await prisma.user.findUnique({ where: { email: pending.email } });
+      if (existingUser) {
+        return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
+      }
+
+      const result = await prisma.$transaction((tx) =>
+        createVerifiedUserWithWelcomeGrant(tx, {
+          name: pending.name,
+          email: pending.email,
+          passwordHash: pending.passwordHash,
+          emailVerifiedAt: new Date()
+        })
       );
 
-      return res.status(201).json({
-        message: 'Registrasi berhasil',
-        token,
-        user: {
-          id: result.user.id,
-          name: result.user.name,
-          email: result.user.email,
-          role: result.user.role,
-          status: result.user.status
-        },
+      const authToken = signAuthToken(result.user);
+
+      return res.status(200).json({
+        message: 'Email berhasil diverifikasi. Selamat datang di Polaris Audio!',
+        token: authToken,
+        user: serializeAuthUser(result.user),
         wallet: {
           balance: result.wallet.balance
         }
       });
     } catch (err) {
-      console.error('[Register Error]', err);
-      return res.status(500).json({ error: 'Terjadi kesalahan pada server' });
+      if (err?.code === 'P2002') {
+        return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
+      }
+      console.error('[Verify Email Error]', err);
+      return res.status(500).json({ error: 'Gagal memverifikasi email' });
+    }
+  }
+
+  /**
+   * UC-01c: Kirim Ulang Tautan Verifikasi Email (dengan cooldown 60 detik)
+   */
+  static async resendVerification(req, res) {
+    try {
+      const { email } = req.body;
+      if (!email || typeof email !== 'string') {
+        return res.status(400).json({ error: 'Alamat email wajib diisi' });
+      }
+
+      const normalizedEmail = email.trim().toLowerCase();
+      if (!EMAIL_REGEX.test(normalizedEmail)) {
+        return res.status(400).json({ error: 'Format email tidak valid' });
+      }
+
+      const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+      if (existingUser) {
+        return res.status(200).json({
+          message: 'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.'
+        });
+      }
+
+      const rotated = await EmailVerificationService.rotateVerificationToken(normalizedEmail);
+      if (!rotated) {
+        return res.status(200).json({
+          message: 'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.'
+        });
+      }
+
+      await EmailDeliveryService.sendVerificationEmail({
+        to: normalizedEmail,
+        name: rotated.name || 'Audio Engineer',
+        token: rotated.token
+      });
+
+      return res.status(200).json({
+        message: 'Tautan verifikasi baru telah dikirim ke email Anda.'
+      });
+    } catch (err) {
+      if (err?.statusCode === 429) {
+        return res.status(429).json({
+          error: err.message,
+          retryAfterSeconds: err.retryAfterSeconds
+        });
+      }
+      console.error('[Resend Verification Error]', err);
+      return res.status(500).json({ error: 'Gagal mengirim ulang email verifikasi' });
     }
   }
 
@@ -121,31 +221,39 @@ export class AuthController {
         return res.status(400).json({ error: 'Email dan kata sandi wajib diisi' });
       }
 
+      const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : email;
+
       // Proteksi Brute-Force pada Login (Row 24 / UC-02)
-      if (await LoginRateLimiter.isLocked(email)) {
+      if (await LoginRateLimiter.isLocked(normalizedEmail)) {
         return res.status(429).json({
           error: 'Terlalu banyak percobaan login gagal. Akun dikunci sementara selama 15 menit.'
         });
       }
 
       const user = await prisma.user.findUnique({
-        where: { email },
+        where: { email: normalizedEmail },
         include: { wallet: true }
       });
 
       if (!user) {
-        await LoginRateLimiter.recordFailedAttempt(email);
+        await LoginRateLimiter.recordFailedAttempt(normalizedEmail);
         return res.status(401).json({ error: 'Email atau kata sandi tidak valid. Silakan periksa kembali' });
+      }
+
+      if (!user.passwordHash) {
+        return res.status(400).json({
+          error: 'Akun ini terhubung dengan penyedia OAuth dan belum memiliki kata sandi. Silakan atur kata sandi melalui fitur Lupa Kata Sandi.'
+        });
       }
 
       const isMatch = await bcrypt.compare(password, user.passwordHash);
       if (!isMatch) {
-        await LoginRateLimiter.recordFailedAttempt(email);
+        await LoginRateLimiter.recordFailedAttempt(normalizedEmail);
         return res.status(401).json({ error: 'Email atau kata sandi tidak valid. Silakan periksa kembali' });
       }
 
       // Reset counter percobaan gagal saat login berhasil
-      await LoginRateLimiter.resetAttempts(email);
+      await LoginRateLimiter.resetAttempts(normalizedEmail);
 
       if (user.status === 'SUSPENDED') {
         return res.status(403).json({
@@ -155,22 +263,12 @@ export class AuthController {
       }
 
       const expiresIn = rememberMe ? '30d' : (process.env.JWT_EXPIRES_IN || '7d');
-      const token = jwt.sign(
-        { userId: user.id, role: user.role, authTime: Date.now() },
-        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
-        { expiresIn }
-      );
+      const token = signAuthToken(user, expiresIn);
 
       return res.json({
         message: 'Login berhasil',
         token,
-        user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          status: user.status
-        },
+        user: serializeAuthUser(user),
         wallet: {
           balance: user.wallet?.balance ?? 0
         }
@@ -243,6 +341,12 @@ export class AuthController {
 
       if (newPassword.length < 8 || !/(?=.*[a-zA-Z])(?=.*[0-9])/.test(newPassword)) {
         return res.status(400).json({ error: 'Kata sandi baru minimal 8 karakter dan mengandung kombinasi huruf serta angka' });
+      }
+
+      if (!req.user.passwordHash) {
+        return res.status(400).json({
+          error: 'Akun ini belum memiliki kata sandi lokal. Gunakan fitur Lupa Kata Sandi untuk membuat kata sandi baru.'
+        });
       }
 
       const isMatch = await bcrypt.compare(currentPassword, req.user.passwordHash);
@@ -343,14 +447,7 @@ export class AuthController {
     const wallet = await prisma.wallet.findUnique({ where: { userId: req.user.id } });
     const isGuest = req.user.email === 'guest@polaris.audio';
     return res.json({
-      user: {
-        id: req.user.id,
-        name: req.user.name,
-        email: req.user.email,
-        role: req.user.role,
-        status: req.user.status,
-        isGuest
-      },
+      user: serializeAuthUser(req.user, { isGuest }),
       wallet: {
         balance: wallet?.balance ?? 0
       }
@@ -367,7 +464,6 @@ export class AuthController {
         return res.status(400).json({ error: 'Alamat email wajib diisi' });
       }
 
-      const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
       const normalizedEmail = email.trim().toLowerCase();
       if (!EMAIL_REGEX.test(normalizedEmail)) {
         return res.status(400).json({ error: 'Format alamat email tidak valid' });
@@ -391,10 +487,14 @@ export class AuthController {
       }
 
       const { token } = await PasswordResetService.createResetToken(user);
+      await EmailDeliveryService.sendPasswordResetEmail({
+        to: user.email,
+        name: user.name,
+        token
+      });
 
       return res.json({
-        message: 'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.',
-        resetToken: token
+        message: 'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.'
       });
     } catch (err) {
       console.error('[Forgot Password Error]', err);
@@ -446,16 +546,22 @@ export class AuthController {
         return res.status(404).json({ error: 'Pengguna tidak ditemukan' });
       }
 
+      // Konsumsi / hapus token reset secara atomik sebelum memperbarui kata sandi (anti-replay)
+      const consumed = await PasswordResetService.consumeResetToken(token.trim());
+      if (!consumed) {
+        return res.status(400).json({ error: 'Token pemulihan tidak valid atau telah kedaluwarsa' });
+      }
+
       const salt = await bcrypt.genSalt(10);
       const passwordHash = await bcrypt.hash(newPassword, salt);
 
       await prisma.user.update({
         where: { id: user.id },
-        data: { passwordHash }
+        data: {
+          passwordHash,
+          emailVerifiedAt: user.emailVerifiedAt || new Date()
+        }
       });
-
-      // Konsumsi / hapus token reset (anti-replay)
-      await PasswordResetService.consumeResetToken(token.trim());
 
       // Cabut seluruh sesi JWT sebelumnya
       await TokenRevocationService.revokeUserTokens(user.id);

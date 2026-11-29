@@ -68,6 +68,10 @@ services:
       - JWT_SECRET=${JWT_SECRET:-super_secret_polaris_jwt_key_2026_ippl}
       - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7d}
       - CLIENT_URL=${CLIENT_URL:-http://localhost:5174}
+      - APP_BASE_URL=${APP_BASE_URL:-http://localhost:5174}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-Polaris Audio <onboarding@resend.dev>}
+      - EMAIL_TRANSPORT=${EMAIL_TRANSPORT:-}
       - MIDTRANS_SERVER_KEY=${MIDTRANS_SERVER_KEY:-SB-Mid-server-DemoPolarisAudioKey123}
       - MIDTRANS_CLIENT_KEY=${MIDTRANS_CLIENT_KEY:-SB-Mid-client-DemoPolarisAudioKey123}
       - MIDTRANS_IS_PRODUCTION=${MIDTRANS_IS_PRODUCTION:-false}

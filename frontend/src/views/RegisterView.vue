@@ -1,14 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
 import {
   ArrowLeft,
   ArrowRight,
   AlertTriangle,
+  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
+  Mail,
+  RefreshCw,
   UserPlus
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
@@ -23,8 +26,42 @@ const showPassword = ref(false)
 const errorMsg = ref('')
 const loading = ref(false)
 
+const pendingVerificationEmail = ref('')
+const verificationMessage = ref('')
+const resendLoading = ref(false)
+const resendError = ref('')
+const resendSuccess = ref('')
+const resendCooldownSeconds = ref(0)
+let cooldownInterval = null
+
+function clearCooldownTimer() {
+  if (cooldownInterval) {
+    clearInterval(cooldownInterval)
+    cooldownInterval = null
+  }
+}
+
+function startCooldown(seconds = 60) {
+  clearCooldownTimer()
+  resendCooldownSeconds.value = Math.max(1, Math.ceil(Number(seconds) || 60))
+  cooldownInterval = setInterval(() => {
+    if (resendCooldownSeconds.value <= 1) {
+      resendCooldownSeconds.value = 0
+      clearCooldownTimer()
+    } else {
+      resendCooldownSeconds.value -= 1
+    }
+  }, 1000)
+}
+
+onUnmounted(() => {
+  clearCooldownTimer()
+})
+
 async function handleRegister() {
   errorMsg.value = ''
+  resendError.value = ''
+  resendSuccess.value = ''
   loading.value = true
   try {
     const res = await axios.post('/api/v1/auth/register', {
@@ -32,13 +69,57 @@ async function handleRegister() {
       email: email.value,
       password: password.value
     })
-    authStore.setAuth(res.data.user, res.data.token, res.data.wallet.balance)
-    router.push('/dashboard')
+    if (res.status === 202 || res.data?.requiresVerification) {
+      pendingVerificationEmail.value = res.data.email || email.value.trim().toLowerCase()
+      verificationMessage.value =
+        res.data.message ||
+        'Tautan verifikasi telah dikirim ke email Anda. Silakan periksa kotak masuk untuk mengaktifkan akun.'
+      return
+    }
+    if (res.data?.token && res.data?.user) {
+      authStore.setAuth(res.data.user, res.data.token, res.data.wallet?.balance ?? 0)
+      router.push('/dashboard')
+    }
   } catch (err) {
     errorMsg.value = err.response?.data?.error || 'Gagal mendaftar akun baru'
   } finally {
     loading.value = false
   }
+}
+
+async function handleResendVerification() {
+  if (!pendingVerificationEmail.value || resendCooldownSeconds.value > 0) return
+  resendError.value = ''
+  resendSuccess.value = ''
+  resendLoading.value = true
+  try {
+    const res = await axios.post('/api/v1/auth/resend-verification', {
+      email: pendingVerificationEmail.value
+    })
+    resendSuccess.value = res.data?.message || 'Tautan verifikasi baru telah dikirim ke email Anda.'
+    startCooldown(60)
+  } catch (err) {
+    if (err.response?.status === 429) {
+      const waitSeconds = err.response?.data?.retryAfterSeconds || 60
+      resendError.value =
+        err.response?.data?.error ||
+        `Mohon tunggu ${waitSeconds} detik sebelum mengirim ulang email verifikasi.`
+      startCooldown(waitSeconds)
+    } else {
+      resendError.value = err.response?.data?.error || 'Gagal mengirim ulang email verifikasi'
+    }
+  } finally {
+    resendLoading.value = false
+  }
+}
+
+function resetPendingState() {
+  pendingVerificationEmail.value = ''
+  verificationMessage.value = ''
+  resendError.value = ''
+  resendSuccess.value = ''
+  resendCooldownSeconds.value = 0
+  clearCooldownTimer()
 }
 </script>
 
@@ -85,17 +166,92 @@ async function handleRegister() {
           </p>
         </div>
 
-        <!-- Error Banner -->
-        <div
-          v-if="errorMsg"
-          role="alert"
-          class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#ffcae6]/55 text-[#111111] text-xs px-4 py-3 mb-5 flex items-start gap-2.5 font-medium"
-        >
-          <AlertTriangle class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" :stroke-width="2.2" />
-          <div class="leading-relaxed">{{ errorMsg }}</div>
-        </div>
+        <!-- Check-Inbox Pending Verification State -->
+        <section v-if="pendingVerificationEmail" aria-live="polite" class="space-y-5">
+          <div class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#f5f3eb] p-5 space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-[10px] border-[1.5px] border-[#111111] bg-[#d8f3dc] flex items-center justify-center shrink-0">
+                <Mail class="w-4 h-4 text-[#111111]" :stroke-width="2.2" />
+              </span>
+              <div class="space-y-1">
+                <h2 class="font-editorial font-bold text-base text-[#111111]">
+                  Periksa Kotak Masuk Email Anda
+                </h2>
+                <p class="text-xs text-[#60605e] leading-relaxed">
+                  {{ verificationMessage }}
+                </p>
+              </div>
+            </div>
 
-        <form @submit.prevent="handleRegister" class="space-y-4">
+            <div class="rounded-[10px] border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs font-mono text-[#111111] break-all">
+              {{ pendingVerificationEmail }}
+            </div>
+
+            <p class="text-[11px] text-[#60605e] leading-relaxed">
+              Tautan verifikasi berlaku selama <strong class="text-[#111111]">60 menit</strong>. Setelah diklik, akun dan kuota 5 token awal Anda akan langsung aktif.
+            </p>
+          </div>
+
+          <div
+            v-if="resendError"
+            role="alert"
+            class="rounded-[12px] border-[1.5px] border-[#111111] bg-[#ffcae6]/55 text-[#111111] text-xs px-4 py-3 flex items-start gap-2.5 font-medium"
+          >
+            <AlertTriangle class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" :stroke-width="2.2" />
+            <div class="leading-relaxed">{{ resendError }}</div>
+          </div>
+
+          <div
+            v-if="resendSuccess"
+            role="status"
+            class="rounded-[12px] border-[1.5px] border-[#111111] bg-[#d8f3dc] text-[#111111] text-xs px-4 py-3 flex items-start gap-2.5 font-medium"
+          >
+            <CheckCircle2 class="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" :stroke-width="2.2" />
+            <div class="leading-relaxed">{{ resendSuccess }}</div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button
+              type="button"
+              @click="handleResendVerification"
+              :disabled="resendLoading || resendCooldownSeconds > 0"
+              class="w-full btn-keycap btn-keycap-blue py-3 px-4 text-xs sm:text-sm"
+            >
+              <Loader2 v-if="resendLoading" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
+              <RefreshCw v-else class="w-4 h-4" :stroke-width="2.2" />
+              <span>
+                {{
+                  resendLoading
+                    ? 'Mengirim Ulang...'
+                    : resendCooldownSeconds > 0
+                      ? `Kirim Ulang (${resendCooldownSeconds} dtk)`
+                      : 'Kirim Ulang Email Verifikasi'
+                }}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              @click="resetPendingState"
+              class="w-full btn-keycap btn-keycap-white py-2.5 px-4 text-xs"
+            >
+              Gunakan Alamat Email Lain
+            </button>
+          </div>
+        </section>
+
+        <!-- Error Banner -->
+        <template v-else>
+          <div
+            v-if="errorMsg"
+            role="alert"
+            class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#ffcae6]/55 text-[#111111] text-xs px-4 py-3 mb-5 flex items-start gap-2.5 font-medium"
+          >
+            <AlertTriangle class="w-4 h-4 text-rose-700 shrink-0 mt-0.5" :stroke-width="2.2" />
+            <div class="leading-relaxed">{{ errorMsg }}</div>
+          </div>
+
+          <form @submit.prevent="handleRegister" class="space-y-4">
           <div>
             <label for="register-name" class="block text-xs font-bold text-[#111111] mb-1.5">
               Nama Lengkap
@@ -164,7 +320,8 @@ async function handleRegister() {
             <UserPlus v-else class="w-4 h-4" :stroke-width="2.2" />
             <span>{{ loading ? 'Mendaftarkan Akun...' : 'Daftar & Klaim 5 Token' }}</span>
           </button>
-        </form>
+          </form>
+        </template>
 
         <div class="text-center mt-7 pt-5 border-t border-[#111111]/10 text-xs text-[#60605e]">
           Sudah memiliki akun?

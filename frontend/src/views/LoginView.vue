@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, onMounted, watch } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import axios from 'axios'
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import ForgotPasswordModal from '../components/auth/ForgotPasswordModal.vue'
 import { useAuthStore } from '../stores/auth'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 const email = ref('')
@@ -27,6 +28,28 @@ const infoMsg = ref('')
 const loading = ref(false)
 
 const showResetModal = ref(false)
+const initialResetToken = ref('')
+
+function syncResetTokenFromRoute() {
+  const tokenParam = route.query?.resetToken
+  if (typeof tokenParam === 'string' && tokenParam.trim()) {
+    initialResetToken.value = tokenParam.trim()
+    showResetModal.value = true
+  }
+}
+
+onMounted(syncResetTokenFromRoute)
+watch(() => route.query?.resetToken, syncResetTokenFromRoute)
+
+function closeResetModal() {
+  showResetModal.value = false
+  initialResetToken.value = ''
+  if (route.query?.resetToken) {
+    const nextQuery = { ...route.query }
+    delete nextQuery.resetToken
+    router.replace({ query: nextQuery })
+  }
+}
 
 async function handleLogin() {
   errorMsg.value = ''
@@ -48,7 +71,7 @@ async function handleLogin() {
 }
 
 function handleResetComplete({ email: resetMail, message }) {
-  showResetModal.value = false
+  closeResetModal()
   infoMsg.value = message
   if (resetMail) email.value = resetMail
   password.value = ''
@@ -208,7 +231,8 @@ function handleResetComplete({ email: resetMail, message }) {
     <ForgotPasswordModal
       :is-open="showResetModal"
       :initial-email="email"
-      @close="showResetModal = false"
+      :initial-reset-token="initialResetToken"
+      @close="closeResetModal"
       @reset-complete="handleResetComplete"
     />
   </div>
