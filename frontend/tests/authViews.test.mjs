@@ -363,4 +363,122 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     expect(wrapper.find('[role="alert"]').text()).toContain('Email already registered')
     expect(pushSpy).not.toHaveBeenCalled()
   })
+
+  it('Task 3.1: router exposes /auth/google/callback and GoogleCallbackView exchanges code into authStore', async () => {
+    const cbRoute = appRouter.getRoutes().find((r) => r.path === '/auth/google/callback')
+    expect(cbRoute).toBeTruthy()
+
+    const { default: GoogleCallbackView } = await import('../src/views/GoogleCallbackView.vue')
+
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: { template: '<div />' } },
+        { path: '/login', component: { template: '<div />' } },
+        { path: '/auth/google/callback', component: GoogleCallbackView },
+        { path: '/dashboard', component: { template: '<div>Dashboard</div>' } },
+        { path: '/admin/users', component: { template: '<div>Admin</div>' } }
+      ]
+    })
+    await router.push('/auth/google/callback?code=opaque-code-abc')
+    await router.isReady()
+
+    vi.spyOn(axios, 'post').mockResolvedValueOnce({
+      status: 200,
+      data: {
+        token: 'jwt-google-123',
+        user: {
+          id: 'g-user-1',
+          name: 'Google Engineer',
+          email: 'google@polaris.test',
+          role: 'AUDIO_ENGINEER',
+          hasPassword: false,
+          emailVerified: true
+        },
+        wallet: { balance: 5 }
+      }
+    })
+    const pushSpy = vi.spyOn(router, 'push')
+
+    mount(GoogleCallbackView, {
+      global: { plugins: [pinia, router] }
+    })
+    await flushPromises()
+
+    const authStore = useAuthStore()
+    expect(axios.post).toHaveBeenCalledWith('/api/v1/auth/google/exchange', {
+      code: 'opaque-code-abc'
+    })
+    expect(authStore.token).toBe('jwt-google-123')
+    expect(authStore.walletBalance).toBe(5)
+    expect(pushSpy).toHaveBeenCalledWith('/dashboard')
+  })
+
+  it('Task 3.1b: GoogleCallbackView shows error state when exchange code is missing or rejected', async () => {
+    const { default: GoogleCallbackView } = await import('../src/views/GoogleCallbackView.vue')
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [
+        { path: '/', component: { template: '<div />' } },
+        { path: '/login', component: { template: '<div />' } },
+        { path: '/auth/google/callback', component: GoogleCallbackView },
+        { path: '/dashboard', component: { template: '<div>Dashboard</div>' } }
+      ]
+    })
+    await router.push('/auth/google/callback')
+    await router.isReady()
+
+    const wrapper = mount(GoogleCallbackView, {
+      global: { plugins: [pinia, router] }
+    })
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').text()).toMatch(/kode otorisasi/i)
+    expect(wrapper.find('a[href="/login"]').exists() || wrapper.text().includes('Kembali')).toBe(true)
+  })
+
+  it('Task 3.2: LoginView and RegisterView show Google OAuth CTA when enabled, hide when disabled, and display oauthError', async () => {
+    const getSpy = vi.spyOn(axios, 'get').mockResolvedValue({
+      data: { googleEnabled: true }
+    })
+
+    const loginRouter = makeTestRouter('/login?oauthError=suspended')
+    await loginRouter.isReady()
+
+    const loginWrapper = mount(LoginView, {
+      global: {
+        plugins: [pinia, loginRouter],
+        stubs: { Teleport: true }
+      }
+    })
+    await flushPromises()
+
+    expect(getSpy).toHaveBeenCalledWith('/api/v1/auth/providers')
+    expect(loginWrapper.find('[role="alert"]').text()).toMatch(/ditangguhkan/i)
+    const loginGoogleLink = loginWrapper.find('a[href="/api/v1/auth/google"]')
+    expect(loginGoogleLink.exists()).toBe(true)
+    expect(loginGoogleLink.text()).toContain('Masuk dengan Google')
+
+    const regRouter = makeTestRouter('/register')
+    await regRouter.isReady()
+    const regWrapper = mount(RegisterView, {
+      global: { plugins: [pinia, regRouter] }
+    })
+    await flushPromises()
+    const regGoogleLink = regWrapper.find('a[href="/api/v1/auth/google"]')
+    expect(regGoogleLink.exists()).toBe(true)
+    expect(regGoogleLink.text()).toContain('Daftar dengan Google')
+
+    getSpy.mockResolvedValueOnce({ data: { googleEnabled: false } })
+    const disabledLoginRouter = makeTestRouter('/login')
+    await disabledLoginRouter.isReady()
+    const disabledWrapper = mount(LoginView, {
+      global: {
+        plugins: [pinia, disabledLoginRouter],
+        stubs: { Teleport: true }
+      }
+    })
+    await flushPromises()
+    expect(disabledWrapper.find('a[href="/api/v1/auth/google"]').exists()).toBe(false)
+  })
 })

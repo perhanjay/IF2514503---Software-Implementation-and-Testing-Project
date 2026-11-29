@@ -10,6 +10,7 @@ const routes = [
   { path: '/login', component: LoginView },
   { path: '/register', component: RegisterView },
   { path: '/verify-email', component: () => import('../views/VerifyEmailView.vue') },
+  { path: '/auth/google/callback', component: () => import('../views/GoogleCallbackView.vue') },
   { path: '/dashboard', component: DashboardView },
   {
     path: '/workbench',

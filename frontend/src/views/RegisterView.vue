@@ -15,6 +15,7 @@ import {
   UserPlus
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
+import GoogleOAuthButton from '../components/auth/GoogleOAuthButton.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -317,6 +318,8 @@ function resetPendingState() {
             <span>{{ loading ? 'Mendaftarkan Akun...' : 'Daftar & Klaim 5 Token' }}</span>
           </button>
           </form>
+
+          <GoogleOAuthButton label="Daftar dengan Google" />
         </template>
 
         <div class="text-center mt-7 pt-5 border-t border-[#111111]/10 text-xs text-[#60605e]">

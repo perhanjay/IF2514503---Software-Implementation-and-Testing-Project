@@ -13,7 +13,19 @@ import {
   LogIn
 } from 'lucide-vue-next'
 import ForgotPasswordModal from '../components/auth/ForgotPasswordModal.vue'
+import GoogleOAuthButton from '../components/auth/GoogleOAuthButton.vue'
 import { useAuthStore } from '../stores/auth'
+
+const OAUTH_ERROR_MESSAGES = {
+  access_denied: 'Autentikasi Google dibatalkan sebelum selesai.',
+  oauth_denied: 'Autentikasi Google ditolak. Silakan coba lagi.',
+  invalid_state: 'Sesi login Google kedaluwarsa atau tidak valid. Silakan ulangi.',
+  invalid_code: 'Kode otorisasi Google tidak lengkap. Silakan coba lagi.',
+  unverified_email: 'Alamat email akun Google Anda belum terverifikasi atau tidak diizinkan.',
+  suspended: 'Akun Anda telah ditangguhkan oleh administrator. Silakan hubungi tim dukungan.',
+  oauth_unconfigured: 'Masuk dengan Google belum tersedia pada server saat ini.',
+  oauth_failed: 'Gagal menyelesaikan login melalui Google. Silakan coba lagi.'
+}
 
 const router = useRouter()
 const route = useRoute()
@@ -30,16 +42,20 @@ const loading = ref(false)
 const showResetModal = ref(false)
 const initialResetToken = ref('')
 
-function syncResetTokenFromRoute() {
+function syncRouteParams() {
   const tokenParam = route.query?.resetToken
   if (typeof tokenParam === 'string' && tokenParam.trim()) {
     initialResetToken.value = tokenParam.trim()
     showResetModal.value = true
   }
+  const oauthErr = route.query?.oauthError
+  if (typeof oauthErr === 'string' && oauthErr.trim()) {
+    errorMsg.value = OAUTH_ERROR_MESSAGES[oauthErr.trim()] || OAUTH_ERROR_MESSAGES.oauth_failed
+  }
 }
 
-onMounted(syncResetTokenFromRoute)
-watch(() => route.query?.resetToken, syncResetTokenFromRoute)
+onMounted(syncRouteParams)
+watch(() => [route.query?.resetToken, route.query?.oauthError], syncRouteParams)
 
 function closeResetModal() {
   showResetModal.value = false
@@ -215,6 +231,8 @@ function handleResetComplete({ email: resetMail, message }) {
             <span>{{ loading ? 'Memverifikasi...' : 'Masuk ke Sistem' }}</span>
           </button>
         </form>
+
+        <GoogleOAuthButton label="Masuk dengan Google" />
 
         <div class="text-center mt-7 pt-5 border-t border-[#111111]/10 text-xs text-[#60605e]">
           Belum memiliki akun permanen?

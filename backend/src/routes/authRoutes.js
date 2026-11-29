@@ -13,6 +13,10 @@ function ensureTestOutboxEnabled(req, res, next) {
   return next();
 }
 
+router.get('/providers', AuthController.getAuthProviders);
+router.get('/google', AuthController.googleInit);
+router.get('/google/callback', AuthController.googleCallback);
+router.post('/google/exchange', AuthController.googleExchange);
 router.post('/register', AuthController.register);
 router.post('/verify-email', AuthController.verifyEmail);
 router.post('/resend-verification', AuthController.resendVerification);
