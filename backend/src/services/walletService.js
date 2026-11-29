@@ -142,7 +142,7 @@ export class WalletService {
           { description: 'DAILY_FREE_CLAIM' },
           { description: { contains: 'Klaim Harian' } }
         ],
-        createdAt: { gte: cutoff }
+        createdAt: { gt: cutoff }
       }
     });
 

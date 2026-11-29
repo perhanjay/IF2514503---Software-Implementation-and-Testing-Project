@@ -1,4 +1,4 @@
-import { PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { parseBuffer } from 'music-metadata';
 import AdmZip from 'adm-zip';
@@ -264,52 +264,66 @@ export class SessionService {
       }
     });
 
-    const tracksCreated = [];
+    const uploadedKeys = [];
+    try {
+      const tracksCreated = [];
 
-    for (const item of filesToIngest) {
-      const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-      await s3Client.send(new PutObjectCommand({
-        Bucket: BUCKET_NAME,
-        Key: fileKey,
-        Body: item.buffer,
-        ContentType: item.contentType
-      }));
+      for (const item of filesToIngest) {
+        const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        uploadedKeys.push(fileKey);
+        await s3Client.send(new PutObjectCommand({
+          Bucket: BUCKET_NAME,
+          Key: fileKey,
+          Body: item.buffer,
+          ContentType: item.contentType
+        }));
 
-      const duration = item.meta.format.duration || null;
-      const sampleRate = item.meta.format.sampleRate || null;
-      const bitDepth = item.meta.format.bitsPerSample || null;
-      const isStereo = item.meta.format.numberOfChannels === 2;
+        const duration = item.meta.format.duration || null;
+        const isStereo = item.meta.format.numberOfChannels === 2;
 
-      const track = await prisma.track.create({
+        const track = await prisma.track.create({
+          data: {
+            sessionId: session.id,
+            fileName: item.fileName,
+            originalStorageKey: fileKey,
+            durationSec: duration,
+            isStereo,
+            status: 'ANALYZED'
+          }
+        });
+        tracksCreated.push(track);
+      }
+
+      await prisma.session.update({
+        where: { id: session.id },
         data: {
-          sessionId: session.id,
-          fileName: item.fileName,
-          originalStorageKey: fileKey,
-          durationSec: duration,
-          isStereo,
-          status: 'ANALYZED'
+          status: 'READY',
+          sampleRate: 48000,
+          bitDepth: 24
         }
       });
-      tracksCreated.push(track);
-    }
 
-    // Update Session status & metadata dari trek pertama
-    const firstTrack = tracksCreated[0];
-    await prisma.session.update({
-      where: { id: session.id },
-      data: {
-        status: 'READY',
-        sampleRate: 48000,
-        bitDepth: 24
+      return {
+        session: await prisma.session.findUnique({
+          where: { id: session.id },
+          include: { tracks: true }
+        })
+      };
+    } catch (error) {
+      for (const key of uploadedKeys) {
+        try {
+          await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+        } catch {
+          // Cleanup is best effort and must not replace the original upload error.
+        }
       }
-    });
-
-    return {
-      session: await prisma.session.findUnique({
-        where: { id: session.id },
-        include: { tracks: true }
-      })
-    };
+      try {
+        await prisma.session.delete({ where: { id: session.id } });
+      } catch {
+        // Cleanup is best effort and must not replace the original upload error.
+      }
+      throw error;
+    }
   }
 
   /**

@@ -79,7 +79,13 @@ def detect_fake_stereo(left, right, sample_rate):
         # In Haas pseudo-stereo, delayed peak is dominant compared to zero lag
         if (max_pos > 0.55 or max_neg > 0.55) and (zero_lag_corr < 0.70 or abs(max(max_pos, max_neg) - zero_lag_corr) > 0.15):
             has_haas_delay = True
-            peak_lag = min_lag + (np.argmax(pos_lags) if max_pos >= max_neg else np.argmax(neg_lags))
+            # The negative-lag window starts at -max_lag, so reverse its
+            # offset when reporting the positive Track B delay magnitude.
+            peak_lag = (
+                min_lag + np.argmax(pos_lags)
+                if max_pos >= max_neg
+                else max_lag - np.argmax(neg_lags)
+            )
             detected_delay_ms = float((peak_lag / sample_rate) * 1000.0)
 
     # Severe mono cancellation check
