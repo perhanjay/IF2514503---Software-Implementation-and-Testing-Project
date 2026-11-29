@@ -3,6 +3,8 @@ import { ref, toRef, watch, onUnmounted } from 'vue'
 import axios from 'axios'
 import { KeyRound, X, AlertTriangle, CheckCircle2, ArrowLeft, Loader2 } from 'lucide-vue-next'
 import { useDialogFocus } from '../../composables/useDialogFocus'
+import TurnstileWidget from './TurnstileWidget.vue'
+import { useAuthProviders } from '../../composables/useAuthProviders'
 
 const props = defineProps({
   isOpen: {
@@ -30,6 +32,9 @@ const resetConfirmPassword = ref('')
 const resetLoading = ref(false)
 const resetErrorMsg = ref('')
 const resetSuccessMsg = ref('')
+const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const resetTurnstileToken = ref('')
+const resetTurnstileRef = ref(null)
 
 useDialogFocus(toRef(props, 'isOpen'), dialogRef)
 
@@ -75,10 +80,15 @@ async function handleRequestReset() {
     resetErrorMsg.value = 'Alamat email wajib diisi'
     return
   }
+  if (turnstileEnabled.value && !resetTurnstileToken.value) {
+    resetErrorMsg.value = 'Selesaikan verifikasi keamanan terlebih dahulu'
+    return
+  }
   resetLoading.value = true
   try {
     const res = await axios.post('/api/v1/auth/forgot-password', {
-      email: resetEmail.value.trim()
+      email: resetEmail.value.trim(),
+      ...(turnstileEnabled.value ? { turnstileToken: resetTurnstileToken.value } : {})
     })
     resetSuccessMsg.value =
       res.data?.message ||
@@ -87,6 +97,7 @@ async function handleRequestReset() {
     resetErrorMsg.value = err.response?.data?.error || 'Gagal memproses permintaan reset kata sandi'
   } finally {
     resetLoading.value = false
+    resetTurnstileRef.value?.reset()
   }
 }
 
@@ -232,6 +243,14 @@ async function handleExecuteReset() {
             </p>
           </div>
 
+          <TurnstileWidget
+            v-if="turnstileEnabled && turnstileSiteKey"
+            ref="resetTurnstileRef"
+            v-model="resetTurnstileToken"
+            :site-key="turnstileSiteKey"
+            action="forgot_password"
+          />
+
           <div class="flex items-center justify-end gap-2.5 pt-1">
             <button
               type="button"
@@ -243,7 +262,7 @@ async function handleExecuteReset() {
             </button>
             <button
               type="submit"
-              :disabled="resetLoading"
+              :disabled="resetLoading || (turnstileEnabled && !resetTurnstileToken)"
               class="btn-keycap btn-keycap-sm btn-keycap-blue px-4 py-2 text-xs"
             >
               <Loader2 v-if="resetLoading" class="w-3.5 h-3.5 animate-spin" :stroke-width="2.2" />

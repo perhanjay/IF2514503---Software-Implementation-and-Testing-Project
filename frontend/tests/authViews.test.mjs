@@ -668,4 +668,141 @@ describe('Cloudflare Turnstile Composable & Widget', () => {
     wrapper.unmount()
     expect(window.turnstile.remove).toHaveBeenCalledWith('widget-123')
   })
+
+  it('Turnstile Task 3.2: LoginView, RegisterView, and ForgotPasswordModal enforce Turnstile tokens when enabled and reset after submit', async () => {
+    const callbacks = []
+    window.turnstile = {
+      render: vi.fn((_el, opts) => {
+        const id = `w-${callbacks.length + 1}`
+        callbacks.push({ id, opts })
+        return id
+      }),
+      reset: vi.fn(),
+      remove: vi.fn()
+    }
+
+    vi.spyOn(axios, 'get').mockResolvedValue({
+      data: {
+        googleEnabled: false,
+        turnstileEnabled: true,
+        turnstileSiteKey: '1x00000000000000000000AA'
+      }
+    })
+
+    const postSpy = vi.spyOn(axios, 'post').mockImplementation(async (url) => {
+      if (url === '/api/v1/auth/login') {
+        const err = new Error('Invalid')
+        err.response = { status: 401, data: { error: 'Kredensial salah' } }
+        throw err
+      }
+      if (url === '/api/v1/auth/forgot-password') {
+        return { data: { message: 'Tautan pemulihan terkirim' } }
+      }
+      if (url === '/api/v1/auth/register') {
+        return {
+          status: 202,
+          data: { requiresVerification: true, email: 'turn@polaris.test', message: 'Cek inbox' }
+        }
+      }
+      if (url === '/api/v1/auth/resend-verification') {
+        return { data: { message: 'Email verifikasi dikirim ulang' } }
+      }
+      return { data: {} }
+    })
+
+    // 1. LoginView
+    const loginRouter = makeTestRouter('/login')
+    await loginRouter.isReady()
+    const loginWrapper = mount(LoginView, {
+      global: { plugins: [createPinia(), loginRouter], stubs: { Teleport: true } }
+    })
+    await flushPromises()
+
+    const loginBtn = loginWrapper.find('button[type="submit"]')
+    expect(loginBtn.attributes('disabled')).toBeDefined()
+    const loginEntry = callbacks.find((c) => c.opts.action === 'login')
+    expect(loginEntry).toBeTruthy()
+    loginEntry.opts.callback('tok-login-1')
+    await flushPromises()
+    expect(loginBtn.attributes('disabled')).toBeUndefined()
+
+    await loginWrapper.find('#login-email').setValue('u@polaris.test')
+    await loginWrapper.find('#login-password').setValue('Password123!')
+    await loginWrapper.find('form').trigger('submit.prevent')
+    await flushPromises()
+
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/login', {
+      email: 'u@polaris.test',
+      password: 'Password123!',
+      rememberMe: false,
+      turnstileToken: 'tok-login-1'
+    })
+    expect(window.turnstile.reset).toHaveBeenCalledWith(loginEntry.id)
+    expect(loginWrapper.find('button[type="submit"]').attributes('disabled')).toBeDefined()
+
+    // 2. ForgotPasswordModal Step 1
+    const modalWrapper = mount(ForgotPasswordModal, {
+      props: { isOpen: true, initialEmail: 'forgot@polaris.test' },
+      global: { stubs: { Teleport: { template: '<div><slot /></div>' } } }
+    })
+    await flushPromises()
+    const { default: TurnstileWidget } = await import('../src/components/auth/TurnstileWidget.vue')
+    const forgotEntries = callbacks.filter((c) => c.opts.action === 'forgot_password')
+    expect(forgotEntries).toHaveLength(1)
+    const forgotEntry = forgotEntries[0]
+    expect(modalWrapper.find('button[type="submit"]').attributes('disabled')).toBeDefined()
+    forgotEntry.opts.callback('tok-forgot-1')
+    await flushPromises()
+    expect(modalWrapper.findComponent(TurnstileWidget).emitted('update:modelValue')).toEqual([[''], ['tok-forgot-1']])
+    expect(modalWrapper.find('button[type="submit"]').attributes('disabled')).toBeUndefined()
+
+    await modalWrapper.find('form').trigger('submit.prevent')
+    await flushPromises()
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/forgot-password', {
+      email: 'forgot@polaris.test',
+      turnstileToken: 'tok-forgot-1'
+    })
+    expect(window.turnstile.reset).toHaveBeenCalledWith(forgotEntry.id)
+
+    // 3. RegisterView signup + resend-verification
+    const regRouter = makeTestRouter('/register')
+    await regRouter.isReady()
+    const regWrapper = mount(RegisterView, {
+      global: { plugins: [createPinia(), regRouter] }
+    })
+    await flushPromises()
+    const regEntry = callbacks.find((c) => c.opts.action === 'register')
+    expect(regEntry).toBeTruthy()
+    expect(regWrapper.find('button[type="submit"]').attributes('disabled')).toBeDefined()
+    regEntry.opts.callback('tok-reg-1')
+    await flushPromises()
+
+    await regWrapper.find('#register-name').setValue('Tester')
+    await regWrapper.find('#register-email').setValue('turn@polaris.test')
+    await regWrapper.find('#register-password').setValue('Password123!')
+    await regWrapper.find('form').trigger('submit.prevent')
+    await flushPromises()
+
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/register', {
+      name: 'Tester',
+      email: 'turn@polaris.test',
+      password: 'Password123!',
+      turnstileToken: 'tok-reg-1'
+    })
+
+    const resendEntry = callbacks.find((c) => c.opts.action === 'resend_verification')
+    expect(resendEntry).toBeTruthy()
+    const resendBtn = regWrapper.findAll('button').find((b) => b.text().includes('Kirim Ulang'))
+    expect(resendBtn.attributes('disabled')).toBeDefined()
+    resendEntry.opts.callback('tok-resend-1')
+    await flushPromises()
+
+    await resendBtn.trigger('click')
+    await flushPromises()
+    expect(postSpy).toHaveBeenCalledWith('/api/v1/auth/resend-verification', {
+      email: 'turn@polaris.test',
+      turnstileToken: 'tok-resend-1'
+    })
+    expect(window.turnstile.reset).toHaveBeenCalledWith(resendEntry.id)
+  })
 })

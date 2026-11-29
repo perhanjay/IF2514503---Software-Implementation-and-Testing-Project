@@ -14,6 +14,8 @@ import {
 } from 'lucide-vue-next'
 import ForgotPasswordModal from '../components/auth/ForgotPasswordModal.vue'
 import GoogleOAuthButton from '../components/auth/GoogleOAuthButton.vue'
+import TurnstileWidget from '../components/auth/TurnstileWidget.vue'
+import { useAuthProviders } from '../composables/useAuthProviders'
 import { useAuthStore } from '../stores/auth'
 
 const OAUTH_ERROR_MESSAGES = {
@@ -42,6 +44,9 @@ const loading = ref(false)
 const showResetModal = ref(false)
 const initialResetToken = ref('')
 const hasOAuthError = ref(false)
+const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const turnstileToken = ref('')
+const turnstileRef = ref(null)
 
 function syncRouteParams() {
   const tokenParam = route.query?.resetToken
@@ -75,12 +80,17 @@ function closeResetModal() {
 async function handleLogin() {
   errorMsg.value = ''
   infoMsg.value = ''
+  if (turnstileEnabled.value && !turnstileToken.value) {
+    errorMsg.value = 'Selesaikan verifikasi keamanan terlebih dahulu'
+    return
+  }
   loading.value = true
   try {
     const res = await axios.post('/api/v1/auth/login', {
       email: email.value,
       password: password.value,
-      rememberMe: rememberMe.value
+      rememberMe: rememberMe.value,
+      ...(turnstileEnabled.value ? { turnstileToken: turnstileToken.value } : {})
     })
     authStore.setAuth(res.data.user, res.data.token, res.data.wallet.balance)
     router.push(res.data.user?.role === 'ADMIN' ? '/admin/users' : '/dashboard')
@@ -88,6 +98,7 @@ async function handleLogin() {
     errorMsg.value = err.response?.data?.error || 'Gagal login ke sistem'
   } finally {
     loading.value = false
+    turnstileRef.value?.reset()
   }
 }
 
@@ -228,9 +239,17 @@ function handleResetComplete({ email: resetMail, message }) {
             </label>
           </div>
 
+          <TurnstileWidget
+            v-if="turnstileEnabled && turnstileSiteKey"
+            ref="turnstileRef"
+            v-model="turnstileToken"
+            :site-key="turnstileSiteKey"
+            action="login"
+          />
+
           <button
             type="submit"
-            :disabled="loading"
+            :disabled="loading || (turnstileEnabled && !turnstileToken)"
             class="w-full btn-keycap btn-keycap-blue py-3.5 px-5 text-sm mt-1"
           >
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" :stroke-width="2.2" />

@@ -12,7 +12,7 @@
 ## 3. Frontend Turnstile Widget & Auth Views
 
 - [x] 3.1 Create shared provider discovery helper (`frontend/src/composables/useAuthProviders.js`) and update `frontend/src/components/auth/GoogleOAuthButton.vue` to reuse cached `GET /api/v1/auth/providers` results; create `frontend/src/components/auth/TurnstileWidget.vue` (singleton `?render=explicit` Cloudflare script loader, `appearance: 'always'`, `theme: 'light'`, `size: 'flexible'`, `action` prop, `reset()` exposure, and `remove()` cleanup on unmount) with unit tests in `frontend/tests/authViews.test.mjs`.
-- [ ] 3.2 Integrate `TurnstileWidget.vue` into `frontend/src/views/LoginView.vue`, `frontend/src/views/RegisterView.vue` (both signup and resend-verification forms), and `frontend/src/components/auth/ForgotPasswordModal.vue`, disabling submission until a token is ready when `turnstileEnabled` is `true`, attaching `turnstileToken` to payloads, and resetting the widget after completion or error; verify with Vitest (`npm test` in `frontend/`) and `npm run build`.
+- [x] 3.2 Integrate `TurnstileWidget.vue` into `frontend/src/views/LoginView.vue`, `frontend/src/views/RegisterView.vue` (both signup and resend-verification forms), and `frontend/src/components/auth/ForgotPasswordModal.vue`, disabling submission until a token is ready when `turnstileEnabled` is `true`, attaching `turnstileToken` to payloads, and resetting the widget after completion or error; verify with Vitest (`npm test` in `frontend/`) and `npm run build`.
 
 ## 4. End-to-End Integration Check
 

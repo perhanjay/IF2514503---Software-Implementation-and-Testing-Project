@@ -16,6 +16,8 @@ import {
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
 import GoogleOAuthButton from '../components/auth/GoogleOAuthButton.vue'
+import TurnstileWidget from '../components/auth/TurnstileWidget.vue'
+import { useAuthProviders } from '../composables/useAuthProviders'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -26,6 +28,11 @@ const password = ref('')
 const showPassword = ref(false)
 const errorMsg = ref('')
 const loading = ref(false)
+const { turnstileEnabled, turnstileSiteKey } = useAuthProviders()
+const registerTurnstileToken = ref('')
+const registerTurnstileRef = ref(null)
+const resendTurnstileToken = ref('')
+const resendTurnstileRef = ref(null)
 
 const pendingVerificationEmail = ref('')
 const verificationMessage = ref('')
@@ -63,12 +70,17 @@ async function handleRegister() {
   errorMsg.value = ''
   resendError.value = ''
   resendSuccess.value = ''
+  if (turnstileEnabled.value && !registerTurnstileToken.value) {
+    errorMsg.value = 'Selesaikan verifikasi keamanan terlebih dahulu'
+    return
+  }
   loading.value = true
   try {
     const res = await axios.post('/api/v1/auth/register', {
       name: name.value,
       email: email.value,
-      password: password.value
+      password: password.value,
+      ...(turnstileEnabled.value ? { turnstileToken: registerTurnstileToken.value } : {})
     })
     if (res.status === 202 || res.data?.requiresVerification) {
       pendingVerificationEmail.value = res.data.email || email.value.trim().toLowerCase()
@@ -81,6 +93,7 @@ async function handleRegister() {
     errorMsg.value = err.response?.data?.error || 'Gagal mendaftar akun baru'
   } finally {
     loading.value = false
+    registerTurnstileRef.value?.reset()
   }
 }
 
@@ -88,10 +101,15 @@ async function handleResendVerification() {
   if (!pendingVerificationEmail.value || resendCooldownSeconds.value > 0) return
   resendError.value = ''
   resendSuccess.value = ''
+  if (turnstileEnabled.value && !resendTurnstileToken.value) {
+    resendError.value = 'Selesaikan verifikasi keamanan terlebih dahulu'
+    return
+  }
   resendLoading.value = true
   try {
     const res = await axios.post('/api/v1/auth/resend-verification', {
-      email: pendingVerificationEmail.value
+      email: pendingVerificationEmail.value,
+      ...(turnstileEnabled.value ? { turnstileToken: resendTurnstileToken.value } : {})
     })
     resendSuccess.value = res.data?.message || 'Tautan verifikasi baru telah dikirim ke email Anda.'
     startCooldown(60)
@@ -107,6 +125,7 @@ async function handleResendVerification() {
     }
   } finally {
     resendLoading.value = false
+    resendTurnstileRef.value?.reset()
   }
 }
 
@@ -208,10 +227,18 @@ function resetPendingState() {
           </div>
 
           <div class="space-y-2.5">
+            <TurnstileWidget
+              v-if="turnstileEnabled && turnstileSiteKey"
+              ref="resendTurnstileRef"
+              v-model="resendTurnstileToken"
+              :site-key="turnstileSiteKey"
+              action="resend_verification"
+            />
+
             <button
               type="button"
               @click="handleResendVerification"
-              :disabled="resendLoading || resendCooldownSeconds > 0"
+              :disabled="resendLoading || resendCooldownSeconds > 0 || (turnstileEnabled && !resendTurnstileToken)"
               class="w-full btn-keycap btn-keycap-blue py-3 px-4 text-xs sm:text-sm"
             >
               <Loader2 v-if="resendLoading" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
@@ -308,9 +335,17 @@ function resetPendingState() {
             </span>
           </div>
 
+          <TurnstileWidget
+            v-if="turnstileEnabled && turnstileSiteKey"
+            ref="registerTurnstileRef"
+            v-model="registerTurnstileToken"
+            :site-key="turnstileSiteKey"
+            action="register"
+          />
+
           <button
             type="submit"
-            :disabled="loading"
+            :disabled="loading || (turnstileEnabled && !registerTurnstileToken)"
             class="w-full btn-keycap btn-keycap-blue py-3.5 px-5 text-sm mt-1"
           >
             <Loader2 v-if="loading" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
