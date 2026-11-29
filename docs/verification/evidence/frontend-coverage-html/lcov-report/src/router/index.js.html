@@ -34,30 +34,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">14.28% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>3/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/29</span>
+                <span class='fraction'>0/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">0% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>0/5</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">14.28% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/20</span>
+                <span class='fraction'>3/21</span>
             </div>
         
             
@@ -148,29 +148,19 @@
 <a name='L72'></a><a href='#L72'>72</a>
 <a name='L73'></a><a href='#L73'>73</a>
 <a name='L74'></a><a href='#L74'>74</a>
-<a name='L75'></a><a href='#L75'>75</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -186,7 +176,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -229,10 +231,11 @@ import RegisterView from '../views/RegisterView.vue';
 import DashboardView from '../views/DashboardView.vue';
 import BillingView from '../views/BillingView.vue';
 &nbsp;
-const routes = <span class="cstat-no" title="statement not covered" >[</span>
+const routes = [
   { path: '/', component: LandingView },
   { path: '/login', component: LoginView },
   { path: '/register', component: RegisterView },
+  { path: '/verify-email', component: <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >import('../views/VerifyEmailView.vue') },</span>
   { path: '/dashboard', component: DashboardView },
   {
     path: '/workbench',
@@ -255,12 +258,12 @@ const routes = <span class="cstat-no" title="statement not covered" >[</span>
   { path: '/admin', redirect: '/admin/users' },
 ];
 &nbsp;
-const router = <span class="cstat-no" title="statement not covered" >createRouter({</span>
+const router = createRouter({
   history: createWebHistory(),
   routes,
 });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >router.beforeEach(<span class="fstat-no" title="function not covered" >(t</span>o, from, next) =&gt; {</span>
+router.beforeEach(<span class="fstat-no" title="function not covered" >(t</span>o, from, next) =&gt; {
   const token = <span class="cstat-no" title="statement not covered" >localStorage.getItem('polaris_token');</span>
   const user = <span class="cstat-no" title="statement not covered" >JSON.parse(localStorage.getItem('polaris_user') || 'null');</span>
   const isGuest = <span class="cstat-no" title="statement not covered" >!user || user.isGuest || user.email === 'guest@polaris.audio';</span>
@@ -284,8 +287,8 @@ const router = <span class="cstat-no" title="statement not covered" >createRoute
     }
   }
 &nbsp;
-  // If already authenticated with a real permanent account, avoid login/register forms
-<span class="cstat-no" title="statement not covered" >  if ((to.path === '/login' || to.path === '/register') &amp;&amp; token &amp;&amp; !isGuest) {</span>
+  // If already authenticated with a real permanent account, avoid login/register forms (unless resetting password via link)
+<span class="cstat-no" title="statement not covered" >  if ((to.path === '/login' || to.path === '/register') &amp;&amp; token &amp;&amp; !isGuest &amp;&amp; !to.query?.resetToken) {</span>
 <span class="cstat-no" title="statement not covered" >    if (user?.role === 'ADMIN') {</span>
 <span class="cstat-no" title="statement not covered" >      return next('/admin/users');</span>
     }
@@ -303,7 +306,7 @@ export default router;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-11-28T10:35:41.431Z
+                at 2026-11-29T11:59:49.190Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
