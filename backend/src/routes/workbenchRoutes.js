@@ -1,26 +1,20 @@
 import { Router } from 'express';
-import multer from 'multer';
 import { WorkbenchController } from '../controllers/workbenchController.js';
 import { authenticate, requireAudioEngineer } from '../middlewares/auth.js';
+import { createDiskUploadMiddleware } from '../middlewares/upload.js';
 
 const router = Router();
 
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 100 * 1024 * 1024 } // 100 MB max
+const uploadSingleAudio = createDiskUploadMiddleware({
+  mode: 'single',
+  fieldName: 'audio',
+  maxFiles: 1,
+  maxFileSizeBytes: 100 * 1024 * 1024,
+  maxTotalSizeBytes: 100 * 1024 * 1024,
+  fileCountErrorMessage: 'Hanya satu berkas audio yang diizinkan per permintaan',
+  fileSizeErrorMessage: 'Ukuran berkas melebihi batas maksimal 100 MB',
+  totalSizeErrorMessage: 'Ukuran berkas melebihi batas maksimal 100 MB'
 });
-
-const uploadSingleAudio = (req, res, next) => {
-  upload.single('audio')(req, res, (err) => {
-    if (err) {
-      if (err.code === 'LIMIT_FILE_SIZE') {
-        return res.status(400).json({ error: 'Ukuran berkas melebihi batas maksimal 100 MB' });
-      }
-      return res.status(400).json({ error: err.message || 'Gagal memproses unggahan berkas audio' });
-    }
-    next();
-  });
-};
 
 router.use(authenticate, requireAudioEngineer);
 

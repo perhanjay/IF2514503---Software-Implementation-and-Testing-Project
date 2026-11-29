@@ -13,6 +13,7 @@ import redis, { isRedisReady } from '../config/redis.js';
 import { s3Client, s3PublicClient, BUCKET_NAME, ensureBucketExists } from '../config/s3.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
+import { cleanupUploadedFiles } from '../middlewares/upload.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -139,11 +140,21 @@ async function validateUploadedAudio(file) {
   if (!file) {
     throw createHttpError(400, 'Berkas audio wajib diunggah');
   }
+  if (file.size > MAX_FILE_SIZE_BYTES || (file.buffer && file.buffer.length > MAX_FILE_SIZE_BYTES)) {
+    throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
+  }
+  if (!file.buffer && file.path) {
+    const stat = await fs.stat(file.path);
+    if (stat.size === 0) {
+      throw createHttpError(400, 'Berkas audio kosong (0 byte)');
+    }
+    if (stat.size > MAX_FILE_SIZE_BYTES) {
+      throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
+    }
+    file.buffer = await fs.readFile(file.path);
+  }
   if (!file.buffer || file.buffer.length === 0) {
     throw createHttpError(400, 'Berkas audio kosong (0 byte)');
-  }
-  if (file.size > MAX_FILE_SIZE_BYTES || file.buffer.length > MAX_FILE_SIZE_BYTES) {
-    throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
   }
 
   const extOk = ALLOWED_EXT_REGEX.test(file.originalname || '');
@@ -463,24 +474,26 @@ function buildAudioZip(exportedItems, rawSourceName, suffix) {
 
 export class WorkbenchService {
   static async startSeparation(userId, file) {
-    const sourceFormat = await validateUploadedAudio(file);
-    const separationCost = TOKEN_PRICING.STEM_SEPARATION;
-    await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
-    await ensureBucketExists();
+    try {
+      const sourceFormat = await validateUploadedAudio(file);
+      const separationCost = TOKEN_PRICING.STEM_SEPARATION;
+      await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
+      await ensureBucketExists();
 
-    const jobId = crypto.randomUUID();
-    const originalFileName = file.originalname;
-    const safeName = sanitizeFileName(originalFileName);
-    const sourceStorageKey = `workbench/${userId}/${jobId}/source/${safeName}`;
+      const jobId = crypto.randomUUID();
+      const originalFileName = file.originalname;
+      const safeName = sanitizeFileName(originalFileName);
+      const sourceStorageKey = `workbench/${userId}/${jobId}/source/${safeName}`;
 
-    await s3Client.send(
-      new PutObjectCommand({
-        Bucket: BUCKET_NAME,
-        Key: sourceStorageKey,
-        Body: file.buffer,
-        ContentType: file.mimetype || 'audio/wav'
-      })
-    );
+      await s3Client.send(
+        new PutObjectCommand({
+          Bucket: BUCKET_NAME,
+          Key: sourceStorageKey,
+          Body: file.buffer,
+          ContentType: file.mimetype || 'audio/wav'
+        })
+      );
+      await cleanupUploadedFiles(file);
 
     const initialJob = {
       jobId,
@@ -577,6 +590,10 @@ export class WorkbenchService {
       tokensCharged: separationCost,
       walletBalance: debitResult.wallet.balance
     };
+    } catch (err) {
+      await cleanupUploadedFiles(file);
+      throw err;
+    }
   }
 
   static async getJobStatus(jobId, userId) {
@@ -618,23 +635,27 @@ export class WorkbenchService {
     let sourceFormat = null;
 
     if (file) {
-      sourceFormat = await validateUploadedAudio(file);
-      await WalletService.ensureSufficientBalance(userId, splitCost, 'pemecahan aset audio');
-      await ensureBucketExists();
+      try {
+        sourceFormat = await validateUploadedAudio(file);
+        await WalletService.ensureSufficientBalance(userId, splitCost, 'pemecahan aset audio');
+        await ensureBucketExists();
 
-      splitId = crypto.randomUUID();
-      const safeName = sanitizeFileName(file.originalname);
-      sourceStorageKey = `workbench/${userId}/split-${splitId}/source_${safeName}`;
-      sourceFileName = file.originalname;
+        splitId = crypto.randomUUID();
+        const safeName = sanitizeFileName(file.originalname);
+        sourceStorageKey = `workbench/${userId}/split-${splitId}/source_${safeName}`;
+        sourceFileName = file.originalname;
 
-      await s3Client.send(
-        new PutObjectCommand({
-          Bucket: BUCKET_NAME,
-          Key: sourceStorageKey,
-          Body: file.buffer,
-          ContentType: file.mimetype || 'audio/wav'
-        })
-      );
+        await s3Client.send(
+          new PutObjectCommand({
+            Bucket: BUCKET_NAME,
+            Key: sourceStorageKey,
+            Body: file.buffer,
+            ContentType: file.mimetype || 'audio/wav'
+          })
+        );
+      } finally {
+        await cleanupUploadedFiles(file);
+      }
     } else if (jobId) {
       const job = await getJobRecord(jobId);
       if (job.userId !== userId) {

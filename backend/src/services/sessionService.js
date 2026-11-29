@@ -1,3 +1,4 @@
+import fs from 'fs/promises';
 import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { parseBuffer } from 'music-metadata';
@@ -10,6 +11,43 @@ import prisma from '../config/prisma.js';
 import { s3Client, s3PublicClient, BUCKET_NAME } from '../config/s3.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
+import { cleanupUploadedFiles } from '../middlewares/upload.js';
+
+const MAX_UPLOAD_FILES = 50;
+const MAX_SINGLE_FILE_BYTES = 250 * 1024 * 1024;
+const MAX_TOTAL_UPLOAD_BYTES = 500 * 1024 * 1024;
+const MAX_ZIP_TOTAL_ENTRIES = 200;
+const MAX_ZIP_COMPRESSION_RATIO = 20;
+const ZIP_RATIO_CHECK_THRESHOLD_BYTES = 10 * 1024 * 1024;
+
+function createUploadBadRequest(message) {
+  const err = new Error(message);
+  err.statusCode = 400;
+  return err;
+}
+
+function hasUnsafeArchivePath(entryName) {
+  if (typeof entryName !== 'string' || !entryName || entryName.includes('\0')) return true;
+  if (/^[a-zA-Z]:/.test(entryName) || entryName.startsWith('/') || entryName.startsWith('\\')) return true;
+  return entryName.split(/[\\/]+/).some((segment) => segment === '..');
+}
+
+async function resolveUploadBuffer(file) {
+  if (file?.buffer) {
+    if (file.buffer.length > MAX_SINGLE_FILE_BYTES) {
+      throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
+    }
+    return file.buffer;
+  }
+  if (file?.path) {
+    const stat = await fs.stat(file.path);
+    if (stat.size > MAX_SINGLE_FILE_BYTES) {
+      throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
+    }
+    return fs.readFile(file.path);
+  }
+  throw createUploadBadRequest('Berkas audio rusak atau korup');
+}
 
 function makeFallbackWav(sampleRate = 48000, durationSec = 0.5) {
   const numSamples = Math.floor(durationSec * sampleRate);
@@ -139,190 +177,260 @@ export class SessionService {
    */
   static async uploadDirect(userId, title, files) {
     if (!files || files.length === 0) {
-      const err = new Error('Pilih minimal satu berkas audio (WAV/FLAC/ZIP)');
-      err.statusCode = 400;
-      throw err;
+      throw createUploadBadRequest('Pilih minimal satu berkas audio (WAV/FLAC/ZIP)');
     }
 
-    if (files.length > 50) {
-      const err = new Error('Maksimal 50 berkas audio per sesi');
-      err.statusCode = 400;
-      throw err;
+    if (files.length > MAX_UPLOAD_FILES) {
+      throw createUploadBadRequest('Maksimal 50 berkas audio per sesi');
+    }
+
+    let declaredUploadBytes = 0;
+    for (const file of files) {
+      const sizeBytes = Number(file?.size ?? file?.buffer?.length ?? 0);
+      if (sizeBytes > MAX_SINGLE_FILE_BYTES) {
+        throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
+      }
+      declaredUploadBytes += sizeBytes;
+      if (declaredUploadBytes > MAX_TOTAL_UPLOAD_BYTES) {
+        throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
+      }
     }
 
     const AUDIO_EXT_REGEX = /\.(wav|flac|aiff|mp3)$/i;
     const ZIP_EXT_REGEX = /\.zip$/i;
 
-    const filesToIngest = [];
+    try {
+      const filesToIngest = [];
+      let cumulativeUncompressedBytes = 0;
 
-    for (const file of files) {
-      const isZip = file.mimetype === 'application/zip' ||
-                    file.mimetype === 'application/x-zip-compressed' ||
-                    ZIP_EXT_REGEX.test(file.originalname || '');
+      for (const file of files) {
+        const isZip = file.mimetype === 'application/zip' ||
+                      file.mimetype === 'application/x-zip-compressed' ||
+                      ZIP_EXT_REGEX.test(file.originalname || '');
 
-      const isAudio = AUDIO_EXT_REGEX.test(file.originalname || '') ||
-                      (file.mimetype && file.mimetype.startsWith('audio/'));
+        const isAudio = AUDIO_EXT_REGEX.test(file.originalname || '') ||
+                        (file.mimetype && file.mimetype.startsWith('audio/'));
 
-      if (!isZip && !isAudio) {
-        const err = new Error('Format berkas tidak didukung');
-        err.statusCode = 400;
-        throw err;
-      }
-
-      if (isZip) {
-        let zip;
-        let zipEntries;
-        try {
-          zip = new AdmZip(file.buffer);
-          zipEntries = zip.getEntries();
-        } catch (zErr) {
-          const err = new Error('Arsip ZIP tidak memuat berkas audio yang didukung');
-          err.statusCode = 400;
-          throw err;
+        if (!isZip && !isAudio) {
+          throw createUploadBadRequest('Format berkas tidak didukung');
         }
 
-        const audioEntries = zipEntries.filter(
-          entry => !entry.isDirectory && AUDIO_EXT_REGEX.test(entry.entryName)
-        );
-
-        if (audioEntries.length === 0) {
-          const err = new Error('Arsip ZIP tidak memuat berkas audio yang didukung');
-          err.statusCode = 400;
-          throw err;
-        }
-
-        for (const entry of audioEntries) {
-          let audioBuffer;
+        if (isZip) {
+          let zip;
+          let zipEntries;
           try {
-            audioBuffer = entry.getData();
-          } catch (dErr) {
-            const err = new Error('Berkas audio rusak atau korup');
-            err.statusCode = 400;
-            throw err;
+            const zipSource = file.path || file.buffer;
+            zip = new AdmZip(zipSource);
+            zipEntries = zip.getEntries();
+          } catch {
+            throw createUploadBadRequest('Arsip ZIP tidak memuat berkas audio yang didukung');
+          }
+
+          if (zipEntries.length > MAX_ZIP_TOTAL_ENTRIES) {
+            throw createUploadBadRequest(`Arsip ZIP melebihi batas maksimal ${MAX_ZIP_TOTAL_ENTRIES} entri`);
+          }
+
+          for (const entry of zipEntries) {
+            if (hasUnsafeArchivePath(entry.entryName)) {
+              throw createUploadBadRequest('Arsip ZIP mengandung jalur berkas tidak aman');
+            }
+          }
+
+          const audioEntries = zipEntries.filter(
+            (entry) => !entry.isDirectory && AUDIO_EXT_REGEX.test(entry.entryName)
+          );
+
+          if (audioEntries.length === 0) {
+            throw createUploadBadRequest('Arsip ZIP tidak memuat berkas audio yang didukung');
+          }
+
+          if (filesToIngest.length + audioEntries.length > MAX_UPLOAD_FILES) {
+            throw createUploadBadRequest('Maksimal 50 berkas audio per sesi');
+          }
+
+          let zipDeclaredBytes = 0;
+          let zipCompressedBytes = 0;
+          for (const entry of audioEntries) {
+            const declaredEntrySize = Number(entry.header?.size || 0);
+            const compressedEntrySize = Number(entry.header?.compressedSize || 0);
+            if (declaredEntrySize > MAX_SINGLE_FILE_BYTES) {
+              throw createUploadBadRequest('Ukuran berkas dalam arsip ZIP melebihi batas maksimal 250 MB');
+            }
+            zipDeclaredBytes += declaredEntrySize;
+            zipCompressedBytes += compressedEntrySize;
+            if (cumulativeUncompressedBytes + zipDeclaredBytes > MAX_TOTAL_UPLOAD_BYTES) {
+              throw createUploadBadRequest('Total ukuran ekstraksi ZIP melebihi batas maksimal 500 MB');
+            }
+            if (
+              declaredEntrySize > ZIP_RATIO_CHECK_THRESHOLD_BYTES &&
+              (compressedEntrySize === 0 || declaredEntrySize / compressedEntrySize > MAX_ZIP_COMPRESSION_RATIO)
+            ) {
+              throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
+            }
+          }
+
+          if (
+            zipDeclaredBytes > ZIP_RATIO_CHECK_THRESHOLD_BYTES &&
+            (zipCompressedBytes === 0 || zipDeclaredBytes / zipCompressedBytes > MAX_ZIP_COMPRESSION_RATIO)
+          ) {
+            throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
+          }
+
+          let zipActualBytes = 0;
+          for (const entry of audioEntries) {
+            let audioBuffer;
+            try {
+              audioBuffer = entry.getData();
+            } catch {
+              throw createUploadBadRequest('Berkas audio rusak atau korup');
+            }
+
+            if (audioBuffer.length > MAX_SINGLE_FILE_BYTES) {
+              throw createUploadBadRequest('Ukuran berkas dalam arsip ZIP melebihi batas maksimal 250 MB');
+            }
+
+            zipActualBytes += audioBuffer.length;
+            cumulativeUncompressedBytes += audioBuffer.length;
+            if (cumulativeUncompressedBytes > MAX_TOTAL_UPLOAD_BYTES) {
+              throw createUploadBadRequest('Total ukuran ekstraksi ZIP melebihi batas maksimal 500 MB');
+            }
+
+            const compressedSize = Number(entry.header?.compressedSize || 0);
+            if (
+              audioBuffer.length > ZIP_RATIO_CHECK_THRESHOLD_BYTES &&
+              (compressedSize === 0 || audioBuffer.length / compressedSize > MAX_ZIP_COMPRESSION_RATIO)
+            ) {
+              throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
+            }
+
+            if (
+              zipActualBytes > ZIP_RATIO_CHECK_THRESHOLD_BYTES &&
+              (zipCompressedBytes === 0 || zipActualBytes / zipCompressedBytes > MAX_ZIP_COMPRESSION_RATIO)
+            ) {
+              throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
+            }
+
+            let meta;
+            try {
+              meta = await parseBuffer(audioBuffer);
+            } catch {
+              throw createUploadBadRequest('Berkas audio rusak atau korup');
+            }
+
+            if (!meta || !meta.format || meta.format.duration === undefined || meta.format.duration === null || isNaN(meta.format.duration)) {
+              throw createUploadBadRequest('Berkas audio rusak atau korup');
+            }
+
+            filesToIngest.push({
+              buffer: audioBuffer,
+              fileName: path.posix.basename(entry.entryName.replace(/\\/g, '/')),
+              contentType: 'audio/wav',
+              meta
+            });
+          }
+        } else {
+          const audioBuffer = await resolveUploadBuffer(file);
+          cumulativeUncompressedBytes += audioBuffer.length;
+          if (cumulativeUncompressedBytes > MAX_TOTAL_UPLOAD_BYTES) {
+            throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
           }
 
           let meta;
           try {
             meta = await parseBuffer(audioBuffer);
-          } catch (pErr) {
-            const err = new Error('Berkas audio rusak atau korup');
-            err.statusCode = 400;
-            throw err;
+          } catch {
+            throw createUploadBadRequest('Berkas audio rusak atau korup');
           }
 
           if (!meta || !meta.format || meta.format.duration === undefined || meta.format.duration === null || isNaN(meta.format.duration)) {
-            const err = new Error('Berkas audio rusak atau korup');
-            err.statusCode = 400;
-            throw err;
+            throw createUploadBadRequest('Berkas audio rusak atau korup');
           }
 
           filesToIngest.push({
             buffer: audioBuffer,
-            fileName: entry.name,
-            contentType: 'audio/wav',
+            fileName: file.originalname,
+            contentType: file.mimetype || 'audio/wav',
             meta
           });
         }
-      } else {
-        let meta;
-        try {
-          meta = await parseBuffer(file.buffer);
-        } catch (pErr) {
-          const err = new Error('Berkas audio rusak atau korup');
-          err.statusCode = 400;
-          throw err;
-        }
-
-        if (!meta || !meta.format || meta.format.duration === undefined || meta.format.duration === null || isNaN(meta.format.duration)) {
-          const err = new Error('Berkas audio rusak atau korup');
-          err.statusCode = 400;
-          throw err;
-        }
-
-        filesToIngest.push({
-          buffer: file.buffer,
-          fileName: file.originalname,
-          contentType: file.mimetype || 'audio/wav',
-          meta
-        });
-      }
-    }
-
-    if (filesToIngest.length > 50) {
-      const err = new Error('Maksimal 50 berkas audio per sesi');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Seluruh berkas valid: buat record sesi
-    const session = await prisma.session.create({
-      data: {
-        userId,
-        title: title || `Session ${new Date().toLocaleDateString()}`,
-        status: 'PROCESSING',
-        estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
-      }
-    });
-
-    const uploadedKeys = [];
-    try {
-      const tracksCreated = [];
-
-      for (const item of filesToIngest) {
-        const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        uploadedKeys.push(fileKey);
-        await s3Client.send(new PutObjectCommand({
-          Bucket: BUCKET_NAME,
-          Key: fileKey,
-          Body: item.buffer,
-          ContentType: item.contentType
-        }));
-
-        const duration = item.meta.format.duration || null;
-        const isStereo = item.meta.format.numberOfChannels === 2;
-
-        const track = await prisma.track.create({
-          data: {
-            sessionId: session.id,
-            fileName: item.fileName,
-            originalStorageKey: fileKey,
-            durationSec: duration,
-            isStereo,
-            status: 'ANALYZED'
-          }
-        });
-        tracksCreated.push(track);
       }
 
-      await prisma.session.update({
-        where: { id: session.id },
+      if (filesToIngest.length > MAX_UPLOAD_FILES) {
+        throw createUploadBadRequest('Maksimal 50 berkas audio per sesi');
+      }
+
+      // Seluruh berkas valid: buat record sesi
+      const session = await prisma.session.create({
         data: {
-          status: 'READY',
-          sampleRate: 48000,
-          bitDepth: 24
+          userId,
+          title: title || `Session ${new Date().toLocaleDateString()}`,
+          status: 'PROCESSING',
+          estimatedTokens: TOKEN_PRICING.SESSION_REPAIR
         }
       });
 
-      return {
-        session: await prisma.session.findUnique({
+      const uploadedKeys = [];
+      try {
+        const tracksCreated = [];
+
+        for (const item of filesToIngest) {
+          const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          uploadedKeys.push(fileKey);
+          await s3Client.send(new PutObjectCommand({
+            Bucket: BUCKET_NAME,
+            Key: fileKey,
+            Body: item.buffer,
+            ContentType: item.contentType
+          }));
+
+          const duration = item.meta.format.duration || null;
+          const isStereo = item.meta.format.numberOfChannels === 2;
+
+          const track = await prisma.track.create({
+            data: {
+              sessionId: session.id,
+              fileName: item.fileName,
+              originalStorageKey: fileKey,
+              durationSec: duration,
+              isStereo,
+              status: 'ANALYZED'
+            }
+          });
+          tracksCreated.push(track);
+        }
+
+        await prisma.session.update({
           where: { id: session.id },
-          include: { tracks: true }
-        })
-      };
-    } catch (error) {
-      for (const key of uploadedKeys) {
+          data: {
+            status: 'READY',
+            sampleRate: 48000,
+            bitDepth: 24
+          }
+        });
+
+        return {
+          session: await prisma.session.findUnique({
+            where: { id: session.id },
+            include: { tracks: true }
+          })
+        };
+      } catch (error) {
+        for (const key of uploadedKeys) {
+          try {
+            await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+          } catch {
+            // Cleanup is best effort and must not replace the original upload error.
+          }
+        }
         try {
-          await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+          await prisma.session.delete({ where: { id: session.id } });
         } catch {
           // Cleanup is best effort and must not replace the original upload error.
         }
+        throw error;
       }
-      try {
-        await prisma.session.delete({ where: { id: session.id } });
-      } catch {
-        // Cleanup is best effort and must not replace the original upload error.
-      }
-      throw error;
+    } finally {
+      await cleanupUploadedFiles(files);
     }
   }
 

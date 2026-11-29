@@ -1,28 +1,19 @@
 import { Router } from 'express';
-import multer from 'multer';
 import { SessionController } from '../controllers/sessionController.js';
 import { authenticate, requireAudioEngineer } from '../middlewares/auth.js';
+import { createDiskUploadMiddleware } from '../middlewares/upload.js';
 
 const router = Router();
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 500 * 1024 * 1024 } // 500MB per file
+const uploadFilesMiddleware = createDiskUploadMiddleware({
+  mode: 'array',
+  fieldName: 'files',
+  maxFiles: 50,
+  maxFileSizeBytes: 250 * 1024 * 1024,
+  maxTotalSizeBytes: 500 * 1024 * 1024,
+  fileCountErrorMessage: 'Maksimal 50 berkas audio per sesi',
+  fileSizeErrorMessage: 'Ukuran berkas melebihi batas maksimal 250 MB',
+  totalSizeErrorMessage: 'Total ukuran unggahan melebihi batas maksimal 500 MB'
 });
-
-const uploadFilesMiddleware = (req, res, next) => {
-  upload.array('files', 50)(req, res, (err) => {
-    if (err) {
-      if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
-        return res.status(400).json({ error: 'Maksimal 50 berkas audio per sesi' });
-      }
-      return res.status(400).json({ error: err.message || 'Gagal memproses unggahan berkas' });
-    }
-    if (req.files && req.files.length > 50) {
-      return res.status(400).json({ error: 'Maksimal 50 berkas audio per sesi' });
-    }
-    next();
-  });
-};
 
 router.use(authenticate);
 

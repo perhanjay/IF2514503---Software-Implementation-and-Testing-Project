@@ -1,5 +1,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
 import AdmZip from 'adm-zip'
 import { DeleteObjectCommand, HeadObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3'
 import prisma from '../src/config/prisma.js'
@@ -252,6 +255,79 @@ describe('direct session upload white-box paths', () => {
         }
       }
       await prisma.user.delete({ where: { id: user.user.id } })
+    }
+  })
+
+  it('rejects ZIP bombs (ratio, entry count, declared header size), zip-slip traversal, and reads disk-backed temp files', async () => {
+    let writes = 0
+    await withMocks([
+      [prisma.session, 'create', async () => { writes++; return { id: sessionId } }],
+      [prisma.track, 'create', async () => { writes++; return {} }],
+    ], async () => {
+      // 1. Zip-slip traversal
+      const slipZip = new AdmZip()
+      slipZip.addFile('escape.wav', makeWavBuffer())
+      slipZip.getEntries()[0].entryName = '../escape.wav'
+      await assert.rejects(
+        SessionService.uploadDirect('user-1', null, [
+          { originalname: 'slip.zip', mimetype: 'application/zip', buffer: slipZip.toBuffer() },
+        ]),
+        (err) => err.statusCode === 400
+      )
+
+      // 2. Excess total entries (> 200)
+      const manyEntriesZip = new AdmZip()
+      for (let i = 0; i < 201; i++) {
+        manyEntriesZip.addFile(`doc-${i}.txt`, Buffer.from('x'))
+      }
+      await assert.rejects(
+        SessionService.uploadDirect('user-1', null, [
+          { originalname: 'many.zip', mimetype: 'application/zip', buffer: manyEntriesZip.toBuffer() },
+        ]),
+        (err) => err.statusCode === 400
+      )
+
+      // 3. High-ratio ZIP bomb (> 10 MB zero-filled WAV compressed > 20:1)
+      const bombZip = new AdmZip()
+      bombZip.addFile('bomb.wav', makeWavBuffer(120, 48000, 1)) // ~11.5 MB uncompressed zeros
+      await assert.rejects(
+        SessionService.uploadDirect('user-1', null, [
+          { originalname: 'bomb.zip', mimetype: 'application/zip', buffer: bombZip.toBuffer() },
+        ]),
+        (err) => err.statusCode === 400
+      )
+
+      // 4. Oversized cumulative upload (> 500 MB) rejected via size metadata
+      await assert.rejects(
+        SessionService.uploadDirect('user-1', null, [
+          { originalname: 'a.wav', mimetype: 'audio/wav', size: 300 * 1024 * 1024, buffer: makeWavBuffer() },
+          { originalname: 'b.wav', mimetype: 'audio/wav', size: 250 * 1024 * 1024, buffer: makeWavBuffer() },
+        ]),
+        (err) => err.statusCode === 400
+      )
+      assert.equal(writes, 0)
+    })
+
+    // 5. Disk-backed temp file (`path` without `buffer`) ingests cleanly
+    const tempPath = path.join(os.tmpdir(), `polaris-wb-${Date.now()}.wav`)
+    await fs.writeFile(tempPath, makeWavBuffer(0.1, 48000, 1))
+    const puts = []
+    try {
+      await withMocks([
+        [prisma.session, 'create', async () => ({ id: sessionId, title: 'Disk upload' })],
+        [s3Client, 'send', async (cmd) => { puts.push(cmd); return {} }],
+        [prisma.track, 'create', async ({ data }) => ({ id: 'trk-disk', ...data })],
+        [prisma.session, 'update', async () => ({ id: sessionId, status: 'READY', tracks: [] })],
+        [prisma.session, 'findUnique', async () => ({ id: sessionId, status: 'READY', tracks: [] })],
+      ], async () => {
+        const res = await SessionService.uploadDirect('user-1', 'Disk upload', [
+          { originalname: 'disk.wav', mimetype: 'audio/wav', size: (await fs.stat(tempPath)).size, path: tempPath },
+        ])
+        assert.equal(res.session.id, sessionId)
+        assert.equal(puts.length, 1)
+      })
+    } finally {
+      await fs.unlink(tempPath).catch(() => {})
     }
   })
 })

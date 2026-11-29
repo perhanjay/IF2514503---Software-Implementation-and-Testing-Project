@@ -1,5 +1,8 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import AdmZip from 'adm-zip';
@@ -366,6 +369,32 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
         .set('Authorization', `Bearer ${userJwtToken}`);
 
       assert.equal(checkRes.status, 404);
+    });
+
+    it('SEC-01: harus menolak ZIP bomb & zip-slip serta membersihkan seluruh berkas sementara diskStorage', async () => {
+      const uploadDir = path.join(os.tmpdir(), 'polaris-uploads');
+      const beforeEntries = await fs.readdir(uploadDir).catch(() => []);
+
+      const bombZip = new AdmZip();
+      bombZip.addFile('bomb.wav', makeWavBuffer(120, 48000, 1));
+      const bombRes = await request(app)
+        .post('/api/v1/sessions/upload-direct')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .attach('files', bombZip.toBuffer(), 'bomb.zip');
+      assert.equal(bombRes.status, 400);
+
+      const slipZip = new AdmZip();
+      slipZip.addFile('traversal.wav', makeWavBuffer(0.1, 48000, 1));
+      slipZip.getEntries()[0].entryName = '../traversal.wav';
+      const slipRes = await request(app)
+        .post('/api/v1/sessions/upload-direct')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .attach('files', slipZip.toBuffer(), 'slip.zip');
+      assert.equal(slipRes.status, 400);
+
+      await new Promise((r) => setTimeout(r, 50));
+      const afterEntries = await fs.readdir(uploadDir);
+      assert.equal(afterEntries.length, beforeEntries.length);
     });
   });
 });
