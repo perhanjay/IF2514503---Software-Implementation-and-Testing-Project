@@ -305,6 +305,78 @@ describe('billing and admin views', () => {
     expect(host.querySelector('[role="status"]').textContent).toContain('Gagal memeriksa status pembayaran')
   })
 
+  it('polls order status cleanly, handles FAILED/EXPIRED/404, guards stale polls, and stops timers on cancel/unmount', async () => {
+    vi.useFakeTimers()
+    try {
+      const { host, unmount } = mountView(BillingView, (state) => {
+        state.setAuth({ id: 'member-poll', email: 'member@example.test' }, 'token', 4)
+      })
+      await settle()
+
+      // Start checkout -> begins 5s polling; verify FAILED terminates polling
+      axios.post.mockResolvedValueOnce({ data: { orderId: 'order-fail', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/fail' } })
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
+      await settle()
+      expect(host.querySelector('[data-testid="package-selector"]').dataset.order).toBe('order-fail')
+
+      axios.get.mockResolvedValueOnce({ data: { id: 'order-fail', status: 'FAILED' } })
+      await vi.advanceTimersByTimeAsync(5000)
+      await settle()
+      expect(axios.get).toHaveBeenCalledWith('/api/v1/payments/orders/order-fail/status')
+      expect(host.querySelector('[data-testid="package-selector"]').dataset.order).toBe('')
+      expect(host.querySelector('[role="status"]').textContent).toContain('kedaluwarsa atau gagal')
+
+      // Stale poll response must not clobber a newly started checkout order
+      let resolveStalePoll
+      axios.post.mockResolvedValueOnce({ data: { orderId: 'order-old', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/old' } })
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
+      await settle()
+      axios.get.mockImplementationOnce(() => new Promise((resolve) => { resolveStalePoll = resolve }))
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(3)').click()
+      await nextTick()
+
+      axios.post.mockResolvedValueOnce({ data: { orderId: 'order-new', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/new' } })
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
+      await settle()
+      resolveStalePoll({ data: { id: 'order-old', status: 'EXPIRED' } })
+      await settle()
+      expect(host.querySelector('[data-testid="package-selector"]').dataset.order).toBe('order-new')
+
+      // 404 from silent polling stops further interval polls
+      const getCallsBefore404 = axios.get.mock.calls.length
+      axios.get.mockRejectedValueOnce({ response: { status: 404 } })
+      await vi.advanceTimersByTimeAsync(5000)
+      await settle()
+      expect(axios.get.mock.calls.length).toBe(getCallsBefore404 + 1)
+      await vi.advanceTimersByTimeAsync(10000)
+      await settle()
+      expect(axios.get.mock.calls.length).toBe(getCallsBefore404 + 1)
+
+      // cancel-order clears activeOrder and stops timer
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(4)').click()
+      await nextTick()
+      expect(host.querySelector('[data-testid="package-selector"]').dataset.order).toBe('')
+      await vi.advanceTimersByTimeAsync(10000)
+      await settle()
+      expect(axios.get.mock.calls.length).toBe(getCallsBefore404 + 1)
+
+      // Unmounting while checkout is in-flight must not start an orphaned polling interval
+      let resolveInFlightCheckout
+      axios.post.mockImplementationOnce(() => new Promise((resolve) => { resolveInFlightCheckout = resolve }))
+      host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
+      await nextTick()
+      const callsAtUnmount = axios.get.mock.calls.length
+      unmount()
+      resolveInFlightCheckout({ data: { orderId: 'order-unmounted', redirectUrl: 'https://app.sandbox.midtrans.com/snap/v2/vtweb/u' } })
+      await settle()
+      await vi.advanceTimersByTimeAsync(10000)
+      await settle()
+      expect(axios.get.mock.calls.length).toBe(callsAtUnmount)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('loads admin user records, filters, paginates, clears filters, and manages a user', async () => {
     const { host } = mountView(AdminUsersView)
     await settle()

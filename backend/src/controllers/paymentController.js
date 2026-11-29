@@ -40,7 +40,7 @@ export class PaymentController {
       // Reject missing or placeholder Midtrans server keys in production (even when using Sandbox)
       getMidtransServerKey();
 
-      const orderId = `POLARIS-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const orderId = `POLARIS-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
 
       // 1. Simpan order ke database status PENDING
       const order = await prisma.tokenOrder.create({
@@ -87,6 +87,14 @@ export class PaymentController {
       } catch (gatewayErr) {
         console.warn('[Midtrans Gateway Sandbox Notice]:', gatewayErr.message);
         if (process.env.NODE_ENV === 'production') {
+          try {
+            await prisma.tokenOrder.update({
+              where: { id: order.id },
+              data: { status: 'FAILED' }
+            });
+          } catch (_) {
+            // Best-effort cleanup before returning gateway error
+          }
           return res.status(502).json({
             error: 'Gagal menginisialisasi transaksi Midtrans. Silakan coba beberapa saat lagi.'
           });
@@ -145,12 +153,14 @@ export class PaymentController {
         return res.status(401).json({ error: 'Signature key webhook wajib disertakan' });
       }
 
-      const statusCodeStr = status_code !== undefined && status_code !== null
-        ? String(status_code).trim()
-        : '';
-      const grossAmountStr = gross_amount !== undefined && gross_amount !== null
-        ? String(gross_amount).trim()
-        : '';
+      const statusCodeStr =
+        typeof status_code === 'string' || typeof status_code === 'number'
+          ? String(status_code).trim()
+          : '';
+      const grossAmountStr =
+        typeof gross_amount === 'string' || typeof gross_amount === 'number'
+          ? String(gross_amount).trim()
+          : '';
 
       if (!statusCodeStr || !grossAmountStr) {
         return res.status(400).json({ error: 'Payload webhook tidak valid' });
@@ -175,7 +185,7 @@ export class PaymentController {
       }
 
       const parsedAmount = Number(grossAmountStr);
-      if (!Number.isFinite(parsedAmount) || Math.round(parsedAmount) !== order.priceIdr) {
+      if (!Number.isFinite(parsedAmount) || parsedAmount !== order.priceIdr) {
         return res.status(400).json({ error: 'Nominal pembayaran tidak sesuai dengan total tagihan order' });
       }
 

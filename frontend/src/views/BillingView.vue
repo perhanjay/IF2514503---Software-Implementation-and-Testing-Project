@@ -29,10 +29,15 @@ const loadingPackages = ref(true)
 const packagesError = ref('')
 const selectedPackage = ref('PKG-25')
 
+const MAX_SILENT_POLL_ATTEMPTS = 120
+
 const checkoutLoading = ref(false)
 const checkingStatus = ref(false)
 const activeOrder = ref(null)
 let orderPollTimer = null
+let silentPollInFlight = false
+let silentPollCount = 0
+let isDisposed = false
 
 const notification = ref(null)
 let notificationTimeout = null
@@ -42,12 +47,23 @@ function stopOrderPolling() {
     clearInterval(orderPollTimer)
     orderPollTimer = null
   }
+  silentPollInFlight = false
+  silentPollCount = 0
 }
 
 function startOrderPolling() {
   stopOrderPolling()
-  if (!activeOrder.value?.orderId) return
+  if (isDisposed || !activeOrder.value?.orderId) return
   orderPollTimer = setInterval(() => {
+    if (isDisposed || !activeOrder.value?.orderId) {
+      stopOrderPolling()
+      return
+    }
+    if (silentPollCount >= MAX_SILENT_POLL_ATTEMPTS) {
+      stopOrderPolling()
+      return
+    }
+    silentPollCount += 1
     handleCheckOrderStatus({ silent: true })
   }, 5000)
 }
@@ -130,40 +146,64 @@ async function handleCheckout() {
   activeOrder.value = null
   try {
     const res = await axios.post('/api/v1/payments/checkout', { packageId: selectedPackage.value })
+    if (isDisposed) return
     activeOrder.value = res.data
     startOrderPolling()
   } catch (err) {
-    notify(err.response?.data?.error || 'Gagal memulai checkout Midtrans', 'error')
+    if (!isDisposed) {
+      notify(err.response?.data?.error || 'Gagal memulai checkout Midtrans', 'error')
+    }
   } finally {
-    checkoutLoading.value = false
+    if (!isDisposed) {
+      checkoutLoading.value = false
+    }
   }
 }
 
 async function handleCheckOrderStatus({ silent = false } = {}) {
   const orderId = activeOrder.value?.orderId
-  if (!orderId || checkingStatus.value) return
-  checkingStatus.value = true
+  if (!orderId || isDisposed) return
+  if (silent && silentPollInFlight) return
+  if (!silent && checkingStatus.value) return
+
+  if (silent) {
+    silentPollInFlight = true
+  } else {
+    checkingStatus.value = true
+  }
+
   try {
-    const res = await axios.get(`/api/v1/payments/orders/${orderId}/status`)
+    const res = await axios.get(`/api/v1/payments/orders/${encodeURIComponent(orderId)}/status`)
+    if (isDisposed || activeOrder.value?.orderId !== orderId) return
+
     const status = res.data?.status
     if (status === 'PAID') {
       stopOrderPolling()
       activeOrder.value = null
       notify('Pembayaran Midtrans berhasil dikonfirmasi. Token telah ditambahkan ke akun Anda.', 'success')
       await loadWallet()
-    } else if (status === 'EXPIRED') {
+    } else if (status === 'EXPIRED' || status === 'FAILED') {
       stopOrderPolling()
       activeOrder.value = null
-      notify('Pesanan pembayaran telah kedaluwarsa atau dibatalkan.', 'error')
+      notify('Pesanan pembayaran telah kedaluwarsa atau gagal. Silakan buat transaksi baru.', 'error')
     } else if (!silent) {
       notify('Pembayaran masih menunggu konfirmasi dari Midtrans Sandbox.', 'info')
     }
   } catch (err) {
+    if (isDisposed || activeOrder.value?.orderId !== orderId) return
+    const httpStatus = err.response?.status
+    if (httpStatus === 401 || httpStatus === 403 || httpStatus === 404) {
+      stopOrderPolling()
+    }
     if (!silent) {
       notify(err.response?.data?.error || 'Gagal memeriksa status pembayaran', 'error')
     }
   } finally {
-    checkingStatus.value = false
+    if (silent) {
+      silentPollInFlight = false
+    } else {
+      checkingStatus.value = false
+    }
   }
 }
 
@@ -173,6 +213,7 @@ function handleCancelOrder() {
 }
 
 onUnmounted(() => {
+  isDisposed = true
   stopOrderPolling()
   if (notificationTimeout) clearTimeout(notificationTimeout)
 })

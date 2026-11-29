@@ -52,7 +52,8 @@ try {
     if (response.url.includes('/payments/checkout')) checkoutResponses.push({ status: response.status, url: response.url });
   });
   assert.equal(await browser.clickButton('Lanjutkan ke Pembayaran Midtrans'), true);
-  await browser.waitFor("document.body.innerText.toLowerCase().includes('simulasi sandbox midtrans')", 'pending checkout preview');
+  await browser.waitFor("document.body.innerText.toLowerCase().includes('menunggu pembayaran midtrans')", 'pending checkout preview');
+  await browser.waitFor("Boolean(document.querySelector('a[href^=\"https://app.sandbox.midtrans.com/\"]')) && document.body.innerText.includes('Periksa Status Pembayaran')", 'sandbox redirect link and status button');
   const orderId = await browser.evaluate("document.body.innerText.match(/POLARIS-\\d+-\\d+/)?.[0]||null");
   assert.ok(orderId, 'created order ID is visible in the checkout preview');
   const persisted = inspectOrder(orderId);

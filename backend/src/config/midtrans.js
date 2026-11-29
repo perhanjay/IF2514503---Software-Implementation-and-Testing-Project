@@ -28,16 +28,23 @@ export function getMidtransServerKey() {
   return configured || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY;
 }
 
+const configuredServerKey = typeof process.env.MIDTRANS_SERVER_KEY === 'string'
+  ? process.env.MIDTRANS_SERVER_KEY.trim()
+  : '';
+const configuredClientKey = typeof process.env.MIDTRANS_CLIENT_KEY === 'string'
+  ? process.env.MIDTRANS_CLIENT_KEY.trim()
+  : '';
+
 export const snap = new midtransClient.Snap({
   isProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',
-  serverKey: process.env.MIDTRANS_SERVER_KEY || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
-  clientKey: process.env.MIDTRANS_CLIENT_KEY || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
+  serverKey: configuredServerKey || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
+  clientKey: configuredClientKey || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
 });
 
 export const coreApi = new midtransClient.CoreApi({
   isProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',
-  serverKey: process.env.MIDTRANS_SERVER_KEY || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
-  clientKey: process.env.MIDTRANS_CLIENT_KEY || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
+  serverKey: configuredServerKey || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
+  clientKey: configuredClientKey || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
 });
 
 export const TOKEN_PACKAGES = [

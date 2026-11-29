@@ -324,4 +324,94 @@ function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = pr
     })
     assert.equal(serviceFailure.statusCode, 500)
   })
+
+  it('marks order FAILED on production Snap 502, rejects 128-hex forged signatures and sub-rupiah mismatches, and handles deny/challenge safely', async () => {
+    // 1. Production checkout gateway failure marks the pre-created order FAILED before returning 502
+    const prevEnv = process.env.NODE_ENV
+    const prevKey = process.env.MIDTRANS_SERVER_KEY
+    process.env.NODE_ENV = 'production'
+    process.env.MIDTRANS_SERVER_KEY = 'SB-Mid-server-RealTestKey123'
+    const prodUpdates = []
+    const prodCheckoutRes = responseRecorder()
+    try {
+      await withMocks([
+        [prisma.tokenOrder, 'create', async ({ data }) => ({ ...data })],
+        [snap, 'createTransaction', async () => { throw new Error('gateway timeout') }],
+        [prisma.tokenOrder, 'update', async (args) => (prodUpdates.push(args), args.data)],
+      ], async () => {
+        const originalWarn = console.warn
+        console.warn = () => {}
+        try {
+          await PaymentController.checkout({
+            body: { packageId: 'PKG-10' },
+            user: { id: 'u1', name: 'Engineer', email: 'eng@example.test' },
+          }, prodCheckoutRes)
+        } finally {
+          console.warn = originalWarn
+        }
+      })
+    } finally {
+      process.env.NODE_ENV = prevEnv
+      if (prevKey === undefined) delete process.env.MIDTRANS_SERVER_KEY
+      else process.env.MIDTRANS_SERVER_KEY = prevKey
+    }
+    assert.equal(prodCheckoutRes.statusCode, 502)
+    assert.equal(prodUpdates.length, 1)
+    assert.equal(prodUpdates[0].data.status, 'FAILED')
+
+    // 2. Forged 128-hex signature reaches timingSafeEqual and rejects with 401
+    const order = { id: 'o-sec', userId: 'u1', packageId: 'PKG-10', tokenAmount: 10, priceIdr: 25000, status: 'PENDING' }
+    const forgedHexSig = 'a'.repeat(128)
+    const forgedRes = responseRecorder()
+    await PaymentController.handleWebhook({ body: {
+      order_id: 'o-sec', status_code: '200', gross_amount: '25000',
+      signature_key: forgedHexSig, transaction_status: 'settlement'
+    } }, forgedRes)
+    assert.equal(forgedRes.statusCode, 401)
+
+    // 3. Exact numeric gross_amount rejects sub-rupiah deviation and non-finite strings
+    for (const badAmount of ['25000.4', 'Infinity', 'NaN']) {
+      const badAmtRes = responseRecorder()
+      await withMocks([[prisma.tokenOrder, 'findUnique', async () => order]], async () => {
+        await PaymentController.handleWebhook({ body: {
+          order_id: 'o-sec', status_code: '200', gross_amount: badAmount,
+          signature_key: signMidtrans({ orderId: 'o-sec', grossAmount: badAmount }),
+          transaction_status: 'settlement'
+        } }, badAmtRes)
+      })
+      assert.equal(badAmtRes.statusCode, 400)
+    }
+
+    // 4. capture + fraud_status challenge does NOT settle or expire; transaction_status deny marks EXPIRED
+    const challengeUpdates = []
+    const challengeRes = responseRecorder()
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => order],
+      [prisma.tokenOrder, 'updateMany', async (args) => (challengeUpdates.push(args), { count: 1 })],
+    ], async () => {
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o-sec', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o-sec', grossAmount: '25000' }),
+        transaction_status: 'capture', fraud_status: 'challenge'
+      } }, challengeRes)
+    })
+    assert.equal(challengeRes.statusCode, 200)
+    assert.equal(challengeRes.body.message, 'Status transaksi dicatat')
+    assert.equal(challengeUpdates.length, 0)
+
+    const denyUpdates = []
+    const denyRes = responseRecorder()
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => order],
+      [prisma.tokenOrder, 'updateMany', async (args) => (denyUpdates.push(args), { count: 1 })],
+    ], async () => {
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o-sec', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o-sec', grossAmount: '25000' }),
+        transaction_status: 'deny'
+      } }, denyRes)
+    })
+    assert.equal(denyRes.statusCode, 200)
+    assert.equal(denyUpdates[0].data.status, 'EXPIRED')
+  })
 })
