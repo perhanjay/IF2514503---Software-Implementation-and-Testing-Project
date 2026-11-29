@@ -973,6 +973,15 @@ onUnmounted(() => {
 
               <button
                 type="button"
+                @click.stop="handleVerify(s)"
+                :disabled="verifyingSessionId === s.id"
+                class="btn-keycap btn-keycap-mini btn-keycap-blue px-3 py-1.5 text-xs"
+              >
+                <span>{{ verifyingSessionId === s.id ? 'Memverifikasi...' : 'Verifikasi Integritas' }}</span>
+              </button>
+
+              <button
+                type="button"
                 @click.stop="confirmDeleteSession(s)"
                 class="btn-keycap btn-keycap-mini btn-keycap-white px-3 py-1.5 text-xs text-rose-700 hover:text-rose-800"
                 title="Hapus Sesi Multitrack"
