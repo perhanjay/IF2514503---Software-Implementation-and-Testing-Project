@@ -18,4 +18,4 @@
 
 ## 5. End-to-End Regression Verification
 
-- [ ] 5.1 Run full backend (`POLARIS_FAST_STEM_MODE=1 npm test` in `backend/`) and frontend (`npm test && npm run build` in `frontend/`) suites cleanly with zero regressions after all changes.
+- [x] 5.1 Run full backend (`POLARIS_FAST_STEM_MODE=1 npm test` in `backend/`) and frontend (`npm test && npm run build` in `frontend/`) suites cleanly with zero regressions after all changes.
