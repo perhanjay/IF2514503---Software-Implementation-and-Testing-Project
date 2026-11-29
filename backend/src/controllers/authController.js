@@ -10,17 +10,35 @@ import { EmailVerificationService } from '../services/emailVerificationService.j
 import { createVerifiedUserWithWelcomeGrant } from '../services/verifiedUserService.js';
 
 const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
+const GUEST_EMAIL = 'guest@polaris.audio';
+const FORGOT_PASSWORD_GENERIC_MESSAGE =
+  'Jika email terdaftar, tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.';
+const RESEND_VERIFICATION_GENERIC_MESSAGE =
+  'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.';
 
 function getJwtSecret() {
   return process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
 }
 
-function signAuthToken(user, expiresIn = process.env.JWT_EXPIRES_IN || '7d') {
+function signAuthToken(user, expiresIn = process.env.JWT_EXPIRES_IN || '7d', extraClaims = {}) {
   return jwt.sign(
-    { userId: user.id, role: user.role, authTime: Date.now() },
+    { userId: user.id, role: user.role, authTime: Date.now(), ...extraClaims },
     getJwtSecret(),
     { expiresIn }
   );
+}
+
+function isValidPasswordFormat(password) {
+  return (
+    typeof password === 'string' &&
+    password.length >= 8 &&
+    password.length <= 128 &&
+    /(?=.*[a-zA-Z])(?=.*[0-9])/.test(password)
+  );
+}
+
+function hasUnsafeHtml(value) {
+  return /[<>]/.test(value);
 }
 
 function serializeAuthUser(user, extras = {}) {
@@ -67,7 +85,7 @@ export class AuthController {
         return res.status(400).json({ error: 'Nama tidak boleh melebihi 255 karakter' });
       }
 
-      if (/[<>]/.test(trimmedName) || /<[a-z/][\s\S]*>/i.test(trimmedName)) {
+      if (hasUnsafeHtml(trimmedName)) {
         return res.status(400).json({ error: 'Nama tidak boleh mengandung karakter HTML atau skrip berbahaya' });
       }
 
@@ -75,10 +93,17 @@ export class AuthController {
         return res.status(400).json({ error: 'Format email tidak valid' });
       }
 
-      if (typeof password !== 'string' || password.length < 8 || !/(?=.*[a-zA-Z])(?=.*[0-9])/.test(password)) {
+      if (typeof password !== 'string' || password.length > 128 || !isValidPasswordFormat(password)) {
         return res.status(400).json({
-          error: 'Kata sandi minimal 8 karakter dan harus mengandung kombinasi huruf serta angka'
+          error:
+            typeof password === 'string' && password.length > 128
+              ? 'Kata sandi tidak boleh melebihi 128 karakter'
+              : 'Kata sandi minimal 8 karakter dan harus mengandung kombinasi huruf serta angka'
         });
+      }
+
+      if (normalizedEmail === GUEST_EMAIL) {
+        return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
       }
 
       const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
@@ -95,11 +120,16 @@ export class AuthController {
         passwordHash
       });
 
-      await EmailDeliveryService.sendVerificationEmail({
-        to: normalizedEmail,
-        name: trimmedName,
-        token
-      });
+      try {
+        await EmailDeliveryService.sendVerificationEmail({
+          to: normalizedEmail,
+          name: trimmedName,
+          token
+        });
+      } catch (sendErr) {
+        await EmailVerificationService.rollbackPendingSignup(normalizedEmail);
+        throw sendErr;
+      }
 
       return res.status(202).json({
         message: 'Tautan verifikasi telah dikirim ke email Anda. Silakan periksa kotak masuk untuk mengaktifkan akun.',
@@ -107,6 +137,15 @@ export class AuthController {
         email: normalizedEmail
       });
     } catch (err) {
+      if (err?.statusCode === 429) {
+        if (err.retryAfterSeconds) {
+          res.set('Retry-After', String(err.retryAfterSeconds));
+        }
+        return res.status(429).json({
+          error: err.message,
+          retryAfterSeconds: err.retryAfterSeconds
+        });
+      }
       console.error('[Register Error]', err);
       return res.status(500).json({ error: 'Terjadi kesalahan pada server' });
     }
@@ -176,30 +215,29 @@ export class AuthController {
       }
 
       const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
-      if (existingUser) {
+      if (existingUser || normalizedEmail === GUEST_EMAIL) {
         return res.status(200).json({
-          message: 'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.'
+          message: RESEND_VERIFICATION_GENERIC_MESSAGE
         });
       }
 
       const rotated = await EmailVerificationService.rotateVerificationToken(normalizedEmail);
-      if (!rotated) {
-        return res.status(200).json({
-          message: 'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.'
+      if (rotated) {
+        await EmailDeliveryService.sendVerificationEmail({
+          to: normalizedEmail,
+          name: rotated.name || 'Audio Engineer',
+          token: rotated.token
         });
       }
 
-      await EmailDeliveryService.sendVerificationEmail({
-        to: normalizedEmail,
-        name: rotated.name || 'Audio Engineer',
-        token: rotated.token
-      });
-
       return res.status(200).json({
-        message: 'Tautan verifikasi baru telah dikirim ke email Anda.'
+        message: RESEND_VERIFICATION_GENERIC_MESSAGE
       });
     } catch (err) {
       if (err?.statusCode === 429) {
+        if (err.retryAfterSeconds) {
+          res.set('Retry-After', String(err.retryAfterSeconds));
+        }
         return res.status(429).json({
           error: err.message,
           retryAfterSeconds: err.retryAfterSeconds
@@ -217,11 +255,11 @@ export class AuthController {
     try {
       const { email, password, rememberMe } = req.body;
 
-      if (!email || !password) {
+      if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
         return res.status(400).json({ error: 'Email dan kata sandi wajib diisi' });
       }
 
-      const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : email;
+      const normalizedEmail = email.trim().toLowerCase();
 
       // Proteksi Brute-Force pada Login (Row 24 / UC-02)
       if (await LoginRateLimiter.isLocked(normalizedEmail)) {
@@ -327,7 +365,14 @@ export class AuthController {
     try {
       const { currentPassword, newPassword, confirmPassword } = req.body;
 
-      if (!currentPassword || !newPassword || !confirmPassword) {
+      if (
+        !currentPassword ||
+        !newPassword ||
+        !confirmPassword ||
+        typeof currentPassword !== 'string' ||
+        typeof newPassword !== 'string' ||
+        typeof confirmPassword !== 'string'
+      ) {
         return res.status(400).json({ error: 'Seluruh kolom kata sandi wajib diisi' });
       }
 
@@ -339,8 +384,13 @@ export class AuthController {
         return res.status(400).json({ error: 'Kata sandi baru tidak boleh sama dengan kata sandi lama demi alasan keamanan' });
       }
 
-      if (newPassword.length < 8 || !/(?=.*[a-zA-Z])(?=.*[0-9])/.test(newPassword)) {
-        return res.status(400).json({ error: 'Kata sandi baru minimal 8 karakter dan mengandung kombinasi huruf serta angka' });
+      if (!isValidPasswordFormat(newPassword)) {
+        return res.status(400).json({
+          error:
+            newPassword.length > 128
+              ? 'Kata sandi baru tidak boleh melebihi 128 karakter'
+              : 'Kata sandi baru minimal 8 karakter dan mengandung kombinasi huruf serta angka'
+        });
       }
 
       if (!req.user.passwordHash) {
@@ -414,11 +464,7 @@ export class AuthController {
         });
       }
 
-      const token = jwt.sign(
-        { userId: guestUser.id, role: guestUser.role, isGuest: true, authTime: Date.now() },
-        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
-        { expiresIn: '30d' }
-      );
+      const token = signAuthToken(guestUser, '30d', { isGuest: true });
 
       return res.json({
         message: 'Sesi tamu berhasil diaktifkan',
@@ -469,9 +515,9 @@ export class AuthController {
         return res.status(400).json({ error: 'Format alamat email tidak valid' });
       }
 
-      if (normalizedEmail === 'guest@polaris.audio') {
+      if (normalizedEmail === GUEST_EMAIL) {
         return res.json({
-          message: 'Jika email terdaftar, tautan pemulihan kata sandi telah dikirim'
+          message: FORGOT_PASSWORD_GENERIC_MESSAGE
         });
       }
 
@@ -482,7 +528,7 @@ export class AuthController {
       if (!user) {
         // Konsisten dan aman (mencegah enumerasi akun)
         return res.json({
-          message: 'Jika email terdaftar, tautan pemulihan kata sandi telah dikirim'
+          message: FORGOT_PASSWORD_GENERIC_MESSAGE
         });
       }
 
@@ -494,7 +540,7 @@ export class AuthController {
       });
 
       return res.json({
-        message: 'Tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.'
+        message: FORGOT_PASSWORD_GENERIC_MESSAGE
       });
     } catch (err) {
       console.error('[Forgot Password Error]', err);

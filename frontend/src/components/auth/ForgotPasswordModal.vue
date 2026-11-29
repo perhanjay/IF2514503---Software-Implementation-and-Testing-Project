@@ -40,10 +40,10 @@ function handleKeyDown(e) {
 }
 
 watch(
-  () => props.isOpen,
-  (open) => {
+  [() => props.isOpen, () => props.initialResetToken],
+  ([open, tokenParam]) => {
     if (open) {
-      const presetToken = (props.initialResetToken || '').trim()
+      const presetToken = (tokenParam || '').trim()
       resetStep.value = presetToken ? 2 : 1
       resetEmail.value = props.initialEmail || ''
       resetToken.value = presetToken

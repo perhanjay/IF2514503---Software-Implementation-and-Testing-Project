@@ -17,7 +17,7 @@
   - Add `POST /api/v1/auth/resend-verification` (`resendVerification`) enforcing `429` cooldown and non-enumerating responses.
   - Update `forgotPassword` to dispatch via `EmailDeliveryService` and omit `resetToken` from JSON responses.
   - Add null-password guards in `login`, `forgotPassword`, and `changePassword` for future passwordless OAuth users.
-  - Update & run backend auth/white-box tests (`01_auth.test.js`, `09_business_logic_lifecycle_paket3.test.js`, `10_features_paket4.test.js`, `23_whitebox_auth_controller.test.js`, `31_auth_transaction_integrity.test.js`) extracting tokens from `EmailDeliveryService` capture outbox until all pass.
+  - Update & run backend auth/white-box tests (`01_auth.test.js`, `09_business_logic_lifecycle_paket3.test.js`, `10_features_paket4.test.js`, and new `14_email_delivery_and_verification.test.js`) extracting tokens from `EmailDeliveryService` capture outbox until all pass.
 - [x] 2.5 Mount a strictly non-production, `EMAIL_TRANSPORT=capture`-only test inspection helper for live Chromium E2E test runs and verify requests to it return `404` when `NODE_ENV === 'production'` or capture mode is off.
 
 ## 3. Frontend Verification & Recovery UX

@@ -18,9 +18,10 @@ function nowMs() {
 }
 
 function isTestEnv() {
+  if (process.env.NODE_ENV === 'production') return false;
   return (
     process.env.NODE_ENV === 'test' ||
-    process.argv.some((arg) => typeof arg === 'string' && arg.includes('test'))
+    process.execArgv.includes('--test')
   );
 }
 
@@ -36,8 +37,30 @@ function createCooldownError(remainingSec) {
   const sec = Math.max(1, Math.ceil(remainingSec));
   const err = new Error(`Mohon tunggu ${sec} detik sebelum meminta email verifikasi ulang`);
   err.statusCode = 429;
+  err.retryAfterSeconds = sec;
   err.retryAfterSec = sec;
   return err;
+}
+
+async function assertNotInCooldown(normalizedEmail, currentNow) {
+  try {
+    if (!isTestEnv() && (await isRedisReady())) {
+      const cooldownUntilRaw = await redis.get(`auth:verify-cooldown:${normalizedEmail}`);
+      if (cooldownUntilRaw) {
+        const cooldownUntil = Number(cooldownUntilRaw);
+        if (Number.isFinite(cooldownUntil) && cooldownUntil > currentNow) {
+          throw createCooldownError((cooldownUntil - currentNow) / 1000);
+        }
+      }
+    }
+  } catch (err) {
+    if (err?.statusCode === 429) throw err;
+  }
+
+  const memCooldownUntil = memoryCooldownUntilByEmail.get(normalizedEmail);
+  if (memCooldownUntil && memCooldownUntil > currentNow) {
+    throw createCooldownError((memCooldownUntil - currentNow) / 1000);
+  }
 }
 
 async function storePendingPayload({ name, email, passwordHash }, { resetCooldown = true } = {}) {
@@ -94,32 +117,40 @@ async function storePendingPayload({ name, email, passwordHash }, { resetCooldow
 
 export class EmailVerificationService {
   static async createPendingSignup({ name, email, passwordHash }) {
-    return storePendingPayload({ name, email, passwordHash }, { resetCooldown: true });
+    const normalizedEmail = normalizeEmail(email);
+    await assertNotInCooldown(normalizedEmail, nowMs());
+    return storePendingPayload({ name, email: normalizedEmail, passwordHash }, { resetCooldown: true });
+  }
+
+  static async rollbackPendingSignup(email) {
+    const normalizedEmail = normalizeEmail(email);
+    const existingHash = memoryLatestHashByEmail.get(normalizedEmail);
+    if (existingHash) {
+      memoryPendingByHash.delete(existingHash);
+      redisBackedHashes.delete(existingHash);
+    }
+    memoryLatestHashByEmail.delete(normalizedEmail);
+    memoryCooldownUntilByEmail.delete(normalizedEmail);
+
+    try {
+      if (!isTestEnv() && (await isRedisReady())) {
+        const redisHash = await redis.get(`auth:verify-latest:${normalizedEmail}`);
+        if (redisHash) {
+          await redis.del(`auth:verify:${redisHash}`);
+        }
+        await redis.del(`auth:verify-latest:${normalizedEmail}`);
+        await redis.del(`auth:verify-cooldown:${normalizedEmail}`);
+      }
+    } catch {
+      // Ignore Redis rollback error
+    }
   }
 
   static async rotateVerificationToken(email) {
     const normalizedEmail = normalizeEmail(email);
     const currentNow = nowMs();
 
-    // Check cooldown in Redis first when active
-    try {
-      if (!isTestEnv() && (await isRedisReady())) {
-        const cooldownUntilRaw = await redis.get(`auth:verify-cooldown:${normalizedEmail}`);
-        if (cooldownUntilRaw) {
-          const cooldownUntil = Number(cooldownUntilRaw);
-          if (Number.isFinite(cooldownUntil) && cooldownUntil > currentNow) {
-            throw createCooldownError((cooldownUntil - currentNow) / 1000);
-          }
-        }
-      }
-    } catch (err) {
-      if (err?.statusCode === 429) throw err;
-    }
-
-    const memCooldownUntil = memoryCooldownUntilByEmail.get(normalizedEmail);
-    if (memCooldownUntil && memCooldownUntil > currentNow) {
-      throw createCooldownError((memCooldownUntil - currentNow) / 1000);
-    }
+    await assertNotInCooldown(normalizedEmail, currentNow);
 
     let existing = null;
     const latestHash = memoryLatestHashByEmail.get(normalizedEmail);

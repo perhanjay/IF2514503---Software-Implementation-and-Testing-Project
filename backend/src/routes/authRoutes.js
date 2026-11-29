@@ -6,7 +6,8 @@ import { EmailDeliveryService } from '../services/emailDeliveryService.js';
 const router = Router();
 
 function ensureTestOutboxEnabled(req, res, next) {
-  if (process.env.NODE_ENV === 'production' || !EmailDeliveryService.isCaptureEnabled()) {
+  const transport = (process.env.EMAIL_TRANSPORT || '').trim().toLowerCase();
+  if (process.env.NODE_ENV === 'production' || transport !== 'capture') {
     return res.status(404).json({ error: 'Not found' });
   }
   return next();

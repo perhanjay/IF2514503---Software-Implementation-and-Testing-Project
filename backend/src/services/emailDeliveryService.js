@@ -7,9 +7,10 @@ let cachedResendClient = null;
 let cachedApiKey = null;
 
 function isTestProcess() {
+  if (process.env.NODE_ENV === 'production') return false;
   return (
     process.env.NODE_ENV === 'test' ||
-    process.argv.some((arg) => typeof arg === 'string' && arg.includes('test'))
+    process.execArgv.includes('--test')
   );
 }
 
@@ -23,7 +24,7 @@ function escapeHtml(value) {
 }
 
 function getAppBaseUrl() {
-  const raw = process.env.APP_BASE_URL || process.env.CLIENT_URL || 'http://localhost:5174';
+  const raw = process.env.APP_BASE_URL || process.env.CLIENT_URL || 'http://localhost:5173';
   return raw.replace(/\/+$/, '');
 }
 

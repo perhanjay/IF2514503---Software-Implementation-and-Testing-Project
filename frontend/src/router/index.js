@@ -61,8 +61,8 @@ router.beforeEach((to, from, next) => {
     }
   }
 
-  // If already authenticated with a real permanent account, avoid login/register forms
-  if ((to.path === '/login' || to.path === '/register') && token && !isGuest) {
+  // If already authenticated with a real permanent account, avoid login/register forms (unless resetting password via link)
+  if ((to.path === '/login' || to.path === '/register') && token && !isGuest && !to.query?.resetToken) {
     if (user?.role === 'ADMIN') {
       return next('/admin/users');
     }

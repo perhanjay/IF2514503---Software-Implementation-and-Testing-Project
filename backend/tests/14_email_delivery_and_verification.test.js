@@ -275,6 +275,15 @@ describe('Tasks 2.4 & 2.5: AuthController Verification Endpoints, Null-Password 
       .post('/api/v1/auth/resend-verification')
       .send({ email });
     assert.equal(cooldownRes.status, 429);
+    assert.equal(Number.isInteger(cooldownRes.body.retryAfterSeconds), true);
+    assert.equal(cooldownRes.headers['retry-after'], String(cooldownRes.body.retryAfterSeconds));
+
+    // Duplicate POST /register while inside cooldown must also enforce 429
+    const duplicateRegCooldown = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ name: 'Resend User', email, password: 'ValidPassword123!' });
+    assert.equal(duplicateRegCooldown.status, 429);
+    assert.equal(Number.isInteger(duplicateRegCooldown.body.retryAfterSeconds), true);
 
     now += 60 * 1000;
     const resendOk = await request(app)
@@ -287,11 +296,18 @@ describe('Tasks 2.4 & 2.5: AuthController Verification Endpoints, Null-Password 
       .send({ token: 'bad-token' });
     assert.equal(badVerify.status, 400);
 
-    // Non-pending email returns generic 200 without leaking state
+    // Non-pending email returns the exact same HTTP 200 message without enumerating pending state
     const unknownResend = await request(app)
       .post('/api/v1/auth/resend-verification')
       .send({ email: `ghost-${Date.now()}${TEST_EMAIL_DOMAIN}` });
     assert.equal(unknownResend.status, 200);
+    assert.equal(unknownResend.body.message, resendOk.body.message);
+
+    // Reserved guest email cannot be registered even before DB seeding
+    const guestRegRes = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ name: 'Fake Guest', email: 'guest@polaris.audio', password: 'ValidPassword123!' });
+    assert.equal(guestRegRes.status, 409);
   });
 
   it('guards login and change-password safely when user.passwordHash is null (OAuth-ready)', async () => {
@@ -350,8 +366,36 @@ describe('Tasks 2.4 & 2.5: AuthController Verification Endpoints, Null-Password 
     assert.equal(prodRes.status, 404);
 
     process.env.NODE_ENV = 'test';
+    delete process.env.EMAIL_TRANSPORT;
+    const unsetTransportRes = await request(app).get('/api/v1/auth/test-outbox');
+    assert.equal(unsetTransportRes.status, 404);
+
     process.env.EMAIL_TRANSPORT = 'resend';
     const resendModeRes = await request(app).get('/api/v1/auth/test-outbox');
     assert.equal(resendModeRes.status, 404);
+  });
+
+  it('rolls back pending signup cooldown if initial email delivery fails', async () => {
+    const email = `rollback-${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    process.env.EMAIL_TRANSPORT = 'resend';
+    process.env.RESEND_API_KEY = 're_test_rollback_123';
+    EmailDeliveryService._setResendClientForTest({
+      emails: {
+        send: async () => ({ data: null, error: { message: 'Temporary outage' } })
+      }
+    });
+
+    const failedReg = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ name: 'Rollback Tester', email, password: 'ValidPassword123!' });
+    assert.equal(failedReg.status, 500);
+
+    // Switch back to capture mode and retry immediately: must NOT be stuck with 429
+    process.env.EMAIL_TRANSPORT = 'capture';
+    EmailDeliveryService._setResendClientForTest(null);
+    const retryReg = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ name: 'Rollback Tester', email, password: 'ValidPassword123!' });
+    assert.equal(retryReg.status, 202);
   });
 });

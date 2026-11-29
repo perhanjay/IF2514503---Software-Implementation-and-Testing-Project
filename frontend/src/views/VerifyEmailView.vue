@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import axios from 'axios'
 import {
@@ -20,15 +20,18 @@ const status = ref('verifying') // 'verifying' | 'success' | 'error'
 const statusMessage = ref('Memverifikasi token email dan mengaktifkan kuota 5 token studio Anda...')
 const errorMsg = ref('')
 
-onMounted(async () => {
-  const rawToken = route.query?.token
+async function claimVerificationToken(rawToken) {
   const token = typeof rawToken === 'string' ? rawToken.trim() : ''
+  errorMsg.value = ''
 
   if (!token) {
     status.value = 'error'
     errorMsg.value = 'Token verifikasi tidak ditemukan pada tautan atau tautan tidak lengkap.'
     return
   }
+
+  status.value = 'verifying'
+  statusMessage.value = 'Memverifikasi token email dan mengaktifkan kuota 5 token studio Anda...'
 
   try {
     const res = await axios.post('/api/v1/auth/verify-email', { token })
@@ -46,7 +49,20 @@ onMounted(async () => {
     errorMsg.value =
       err.response?.data?.error || 'Token verifikasi tidak valid atau telah kedaluwarsa'
   }
+}
+
+onMounted(() => {
+  claimVerificationToken(route.query?.token)
 })
+
+watch(
+  () => route.query?.token,
+  (nextToken, prevToken) => {
+    if (nextToken !== prevToken) {
+      claimVerificationToken(nextToken)
+    }
+  }
+)
 </script>
 
 <template>

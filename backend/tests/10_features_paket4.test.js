@@ -255,6 +255,10 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.equal(res.status, 200);
       assert.match(res.body.message, /tautan pemulihan/i);
       assert.equal(res.body.resetToken, undefined, 'resetToken tidak boleh diterbitkan untuk email fiktif');
+      const regRes = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({ email: userFixture.user.email });
+      assert.equal(res.body.message, regRes.body.message);
     });
 
     it('TC-PAKET4-04: reset-password dengan token fiktif/salah harus ditolak (400)', async () => {

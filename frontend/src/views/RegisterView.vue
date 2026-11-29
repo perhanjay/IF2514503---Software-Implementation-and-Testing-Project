@@ -76,10 +76,6 @@ async function handleRegister() {
         'Tautan verifikasi telah dikirim ke email Anda. Silakan periksa kotak masuk untuk mengaktifkan akun.'
       return
     }
-    if (res.data?.token && res.data?.user) {
-      authStore.setAuth(res.data.user, res.data.token, res.data.wallet?.balance ?? 0)
-      router.push('/dashboard')
-    }
   } catch (err) {
     errorMsg.value = err.response?.data?.error || 'Gagal mendaftar akun baru'
   } finally {
@@ -183,7 +179,7 @@ function resetPendingState() {
               </div>
             </div>
 
-            <div class="rounded-[10px] border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs font-mono text-[#111111] break-all">
+            <div class="rounded-[10px] border border-[#111111]/20 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#111111] break-all">
               {{ pendingVerificationEmail }}
             </div>
 
