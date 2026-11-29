@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
+import { getJwtSecret } from '../config/jwt.js';
 import { WalletService } from '../services/walletService.js';
 import LoginRateLimiter from '../services/loginRateLimiter.js';
 import TokenRevocationService from '../services/tokenRevocationService.js';
@@ -15,10 +16,6 @@ const FORGOT_PASSWORD_GENERIC_MESSAGE =
   'Jika email terdaftar, tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.';
 const RESEND_VERIFICATION_GENERIC_MESSAGE =
   'Jika pendaftaran Anda masih menunggu verifikasi, tautan verifikasi baru telah dikirim ke email Anda.';
-
-function getJwtSecret() {
-  return process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
-}
 
 function signAuthToken(user, expiresIn = process.env.JWT_EXPIRES_IN || '7d', extraClaims = {}) {
   return jwt.sign(
@@ -110,6 +107,8 @@ export class AuthController {
       if (existingUser) {
         return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
       }
+
+      const jwtSecret = getJwtSecret();
 
       const salt = await bcrypt.genSalt(10);
       const passwordHash = await bcrypt.hash(password, salt);
@@ -427,6 +426,7 @@ export class AuthController {
    */
   static async guestSession(req, res) {
     try {
+      const jwtSecret = getJwtSecret();
       let guestUser = await prisma.user.findUnique({
         where: { email: 'guest@polaris.audio' },
         include: { wallet: true }
@@ -592,21 +592,23 @@ export class AuthController {
         return res.status(404).json({ error: 'Pengguna tidak ditemukan' });
       }
 
-      // Konsumsi / hapus token reset secara atomik sebelum memperbarui kata sandi (anti-replay)
+      // Claim the single-use token atomically before mutating the password.
       const consumed = await PasswordResetService.consumeResetToken(token.trim());
-      if (!consumed) {
+      if (!consumed || consumed.userId !== user.id) {
         return res.status(400).json({ error: 'Token pemulihan tidak valid atau telah kedaluwarsa' });
       }
 
       const salt = await bcrypt.genSalt(10);
       const passwordHash = await bcrypt.hash(newPassword, salt);
 
+      const updateData = { passwordHash };
+      if (!user.emailVerifiedAt) {
+        updateData.emailVerifiedAt = new Date();
+      }
+
       await prisma.user.update({
         where: { id: user.id },
-        data: {
-          passwordHash,
-          emailVerifiedAt: user.emailVerifiedAt || new Date()
-        }
+        data: updateData
       });
 
       // Cabut seluruh sesi JWT sebelumnya

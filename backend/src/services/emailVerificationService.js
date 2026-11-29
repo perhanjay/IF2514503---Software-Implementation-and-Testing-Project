@@ -21,7 +21,8 @@ function isTestEnv() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
     process.env.NODE_ENV === 'test' ||
-    process.execArgv.includes('--test')
+    process.execArgv.includes('--test') ||
+    process.argv.includes('--test')
   );
 }
 

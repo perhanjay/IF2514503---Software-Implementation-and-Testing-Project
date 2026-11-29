@@ -5,12 +5,14 @@ const isTestEnv = () => {
   if (process.env.NODE_ENV === 'production') return false;
   return (
     process.env.NODE_ENV === 'test' ||
-    process.execArgv.includes('--test')
+    process.execArgv.includes('--test') ||
+    process.argv.includes('--test')
   );
 };
 
 // In-memory fallback token store: tokenHash -> { userId, email, expiresAt }
 const memoryResetTokens = new Map();
+const redisBackedResetTokens = new Set();
 const TOKEN_EXPIRY_MS = 60 * 60 * 1000; // 1 hour validity
 
 function hashToken(token) {
@@ -43,6 +45,7 @@ export class PasswordResetService {
           'EX',
           3600
         );
+        redisBackedResetTokens.add(tokenHash);
       }
     } catch {
       // Redis fallback ignored
@@ -63,6 +66,7 @@ export class PasswordResetService {
     if (entry) {
       if (Date.now() > entry.expiresAt) {
         memoryResetTokens.delete(tokenHash);
+        redisBackedResetTokens.delete(tokenHash);
         return null;
       }
       return entry;
@@ -94,32 +98,48 @@ export class PasswordResetService {
     if (!token || typeof token !== 'string' || !token.trim()) return null;
 
     const tokenHash = hashToken(token.trim());
+    // Claim the local copy synchronously so concurrent calls in this process
+    // cannot both fall through to the in-memory token.
     const memoryEntry = memoryResetTokens.get(tokenHash);
     memoryResetTokens.delete(tokenHash);
+    const wasRedisBacked = redisBackedResetTokens.delete(tokenHash);
+
+    const memoryEntryIsValid = memoryEntry && !(Date.now() > memoryEntry.expiresAt);
 
     if (!isTestEnv()) {
       try {
         if (await isRedisReady()) {
-          const raw = await redis.getdel(`auth:reset:${tokenHash}`);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
-              return null;
-            }
-            return parsed;
+          let raw;
+          try {
+            // Redis GETDEL makes the claim atomic across application processes.
+            raw = await redis.getdel(`auth:reset:${tokenHash}`);
+          } catch {
+            // A Redis-backed token must fail closed if its atomic claim fails.
+            return wasRedisBacked ? null : (memoryEntryIsValid ? memoryEntry : null);
           }
-          if (!memoryEntry) return null;
+
+          if (!raw) {
+            return wasRedisBacked ? null : (memoryEntryIsValid ? memoryEntry : null);
+          }
+
+          let parsed;
+          try {
+            parsed = JSON.parse(raw);
+          } catch {
+            return null;
+          }
+
+          if (parsed.expiresAt && Date.now() > parsed.expiresAt) return null;
+          return parsed;
         }
       } catch {
-        // Redis fallback handled below
+        // Redis unavailable; use the locally claimed copy when one exists.
       }
     }
 
-    if (!memoryEntry) return null;
-    if (Date.now() > memoryEntry.expiresAt) {
-      return null;
-    }
-    return memoryEntry;
+    // Tokens created while Redis was unavailable can use their local copy.
+    // Redis-backed tokens fail closed if Redis cannot atomically claim them.
+    return wasRedisBacked ? null : (memoryEntryIsValid ? memoryEntry : null);
   }
 
   /**
@@ -127,6 +147,7 @@ export class PasswordResetService {
    */
   static clearAll() {
     memoryResetTokens.clear();
+    redisBackedResetTokens.clear();
   }
 }
 

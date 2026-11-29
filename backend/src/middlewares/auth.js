@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
+import { getJwtSecret } from '../config/jwt.js';
 import TokenRevocationService from '../services/tokenRevocationService.js';
 
 export const authenticate = async (req, res, next) => {
@@ -10,7 +11,7 @@ export const authenticate = async (req, res, next) => {
 
   const token = authHeader.split(' ')[1];
   try {
-    const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
+    const JWT_SECRET = getJwtSecret();
     const decoded = jwt.verify(token, JWT_SECRET);
 
     const userId = decoded.userId || decoded.id;
@@ -44,6 +45,9 @@ export const authenticate = async (req, res, next) => {
     req.user.isGuest = Boolean(decoded.isGuest || user.email === 'guest@polaris.audio');
     next();
   } catch (err) {
+    if (err.code === 'JWT_SECRET_MISCONFIGURED') {
+      return res.status(500).json({ error: 'Authentication service is not configured' });
+    }
     if (err.name === 'TokenExpiredError') {
       return res.status(401).json({ error: 'Unauthorized: Sesi telah kedaluwarsa, silakan login ulang' });
     }
