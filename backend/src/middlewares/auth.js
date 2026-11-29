@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
 import { getJwtSecret } from '../config/jwt.js';
+import { isGuestEmail } from '../config/guest.js';
 import TokenRevocationService from '../services/tokenRevocationService.js';
 
 export const authenticate = async (req, res, next) => {
@@ -42,7 +43,7 @@ export const authenticate = async (req, res, next) => {
     }
 
     req.user = user;
-    req.user.isGuest = Boolean(decoded.isGuest || user.email === 'guest@polaris.audio');
+    req.user.isGuest = Boolean(decoded.isGuest || isGuestEmail(user.email));
     next();
   } catch (err) {
     if (err.code === 'JWT_SECRET_MISCONFIGURED') {

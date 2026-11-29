@@ -303,11 +303,16 @@ describe('Tasks 2.4 & 2.5: AuthController Verification Endpoints, Null-Password 
     assert.equal(unknownResend.status, 200);
     assert.equal(unknownResend.body.message, resendOk.body.message);
 
-    // Reserved guest email cannot be registered even before DB seeding
+    // Reserved guest emails cannot be registered even before DB seeding
     const guestRegRes = await request(app)
       .post('/api/v1/auth/register')
       .send({ name: 'Fake Guest', email: 'guest@polaris.audio', password: 'ValidPassword123!' });
     assert.equal(guestRegRes.status, 409);
+
+    const isolatedGuestRegRes = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ name: 'Fake Isolated Guest', email: 'someone@guest.polaris.audio', password: 'ValidPassword123!' });
+    assert.equal(isolatedGuestRegRes.status, 409);
   });
 
   it('guards login and change-password safely when user.passwordHash is null (OAuth-ready)', async () => {

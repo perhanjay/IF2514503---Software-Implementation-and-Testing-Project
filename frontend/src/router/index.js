@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { isGuestUser } from '../utils/guest';
 import LandingView from '../views/LandingView.vue';
 import LoginView from '../views/LoginView.vue';
 import RegisterView from '../views/RegisterView.vue';
@@ -41,7 +42,7 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('polaris_token');
   const user = JSON.parse(localStorage.getItem('polaris_user') || 'null');
-  const isGuest = !user || user.isGuest || user.email === 'guest@polaris.audio';
+  const isGuest = isGuestUser(user);
 
   if (to.meta.requiresAdmin) {
     if (!token || !user || user.role !== 'ADMIN') {

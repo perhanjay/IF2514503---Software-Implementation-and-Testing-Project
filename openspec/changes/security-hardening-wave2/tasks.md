@@ -2,7 +2,7 @@
 
 ## 1. Guest Session Isolation
 
-- [ ] 1.1 Add `backend/src/config/guest.js` (`isGuestEmail`, `createGuestEmail`, `GUEST_EMAIL_DOMAIN`, `GUEST_LEGACY_EMAIL`) and update `AuthController.guestSession`, `AuthController.register`, `AuthController.forgotPassword`, `AuthController.getMe`, `middlewares/auth.js`, `GoogleOAuthService`, `backend/tests/helpers/testDb.js`, plus frontend `isGuest` detection (`auth.js`, `router/index.js`, `AppNavbar.vue`, `DashboardView.vue`, `BillingView.vue`) so every `POST /api/v1/auth/guest-session` creates an isolated `guest-<uuid>@guest.polaris.audio` user with a `7d` JWT and 3 demo tokens; update & add isolation/IDOR tests in `01_auth.test.js`, `14_email_delivery_and_verification.test.js`, `23_whitebox_auth_controller.test.js`, and `frontend/tests/authStore.test.mjs`.
+- [x] 1.1 Add `backend/src/config/guest.js` (`isGuestEmail`, `createGuestEmail`, `GUEST_EMAIL_DOMAIN`, `GUEST_LEGACY_EMAIL`) and update `AuthController.guestSession`, `AuthController.register`, `AuthController.forgotPassword`, `AuthController.getMe`, `middlewares/auth.js`, `GoogleOAuthService`, `backend/tests/helpers/testDb.js`, plus frontend `isGuest` detection (`auth.js`, `router/index.js`, `AppNavbar.vue`, `DashboardView.vue`, `BillingView.vue`) so every `POST /api/v1/auth/guest-session` creates an isolated `guest-<uuid>@guest.polaris.audio` user with a `7d` JWT and 3 demo tokens; update & add isolation/IDOR tests in `01_auth.test.js`, `14_email_delivery_and_verification.test.js`, `23_whitebox_auth_controller.test.js`, and `frontend/tests/authStore.test.mjs`.
 
 ## 2. Upload DoS & ZIP Bomb Protection
 

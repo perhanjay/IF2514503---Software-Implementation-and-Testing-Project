@@ -2,6 +2,7 @@ import prisma from '../../src/config/prisma.js';
 import bcrypt from 'bcryptjs';
 import LoginRateLimiter from '../../src/services/loginRateLimiter.js';
 import TokenRevocationService from '../../src/services/tokenRevocationService.js';
+import { GUEST_EMAIL_DOMAIN, GUEST_LEGACY_EMAIL } from '../../src/config/guest.js';
 
 export const TEST_EMAIL_DOMAIN = '@polaris-test.local';
 
@@ -54,7 +55,8 @@ export async function cleanupTestData() {
       where: {
         OR: [
           { email: { endsWith: TEST_EMAIL_DOMAIN } },
-          { email: 'guest@polaris.audio' }
+          { email: GUEST_LEGACY_EMAIL },
+          { email: { endsWith: GUEST_EMAIL_DOMAIN } }
         ]
       }
     });

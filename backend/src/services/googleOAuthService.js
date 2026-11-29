@@ -2,11 +2,11 @@ import crypto from 'crypto';
 import { OAuth2Client } from 'google-auth-library';
 import redis, { isRedisReady } from '../config/redis.js';
 import prisma from '../config/prisma.js';
+import { isGuestEmail } from '../config/guest.js';
 import { createVerifiedUserWithWelcomeGrant } from './verifiedUserService.js';
 
 const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_ISSUERS = new Set(['https://accounts.google.com', 'accounts.google.com']);
-const GUEST_EMAIL = 'guest@polaris.audio';
 const STATE_TTL_MS = 10 * 60 * 1000;
 const STATE_TTL_SEC = 600;
 const EXCHANGE_TTL_MS = 2 * 60 * 1000;
@@ -295,7 +295,7 @@ export class GoogleOAuthService {
       });
     }
 
-    if (payload.email_verified !== true || normalizedEmail === GUEST_EMAIL) {
+    if (payload.email_verified !== true || isGuestEmail(normalizedEmail)) {
       throw createOAuthError('Alamat email Google belum terverifikasi atau tidak diizinkan.', {
         statusCode: 400,
         code: 'unverified_email'
@@ -331,6 +331,12 @@ export class GoogleOAuthService {
    * Resolves, auto-links by verified email, or provisions a Google OAuth user atomically without mutating suspended accounts.
    */
   static async resolveOrProvisionGoogleUser(profile, db = prisma) {
+    if (isGuestEmail(profile?.email)) {
+      throw createOAuthError('Akun tamu tidak dapat diakses melalui Google OAuth', {
+        statusCode: 403,
+        code: 'oauth_guest_forbidden'
+      });
+    }
     const provider = 'google';
     const findLinkedAccount = () =>
       db.authAccount.findUnique({

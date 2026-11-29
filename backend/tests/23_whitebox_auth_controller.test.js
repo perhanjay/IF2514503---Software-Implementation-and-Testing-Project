@@ -366,33 +366,41 @@ describe('auth controller white-box branches', () => {
     })
   })
 
-  it('creates or reuses the guest account and returns current user wallet state', async () => {
-    let guest = { id: 'guest', name: 'Guest', email: 'guest@polaris.audio', role: 'AUDIO_ENGINEER', wallet: null }
+  it('creates an isolated guest account with 7d JWT and detects guest email patterns in getMe', async () => {
+    const createdEmails = []
     const tokens = []
+    const expiresArgs = []
     await withMocks([
-      [prisma.user, 'findUnique', async () => guest],
       [prisma, '$transaction', async (callback) => callback({
-        user: { create: async () => ({ id: 'guest-new', name: 'Guest Studio Engineer', email: 'guest@polaris.audio', role: 'AUDIO_ENGINEER' }) },
+        user: {
+          create: async ({ data }) => {
+            createdEmails.push(data.email)
+            return { id: `guest-${createdEmails.length}`, name: data.name, email: data.email, role: 'AUDIO_ENGINEER' }
+          }
+        },
         wallet: { create: async () => ({ id: 'wallet-guest', balance: 3 }) },
         tokenTransaction: { create: async () => ({}) },
       })],
-      [jwt, 'sign', (payload) => (tokens.push(payload), 'guest-token')],
+      [jwt, 'sign', (payload, _secret, opts) => (tokens.push(payload), expiresArgs.push(opts?.expiresIn), 'guest-token')],
       [prisma.wallet, 'findUnique', async () => null],
     ], async () => {
-      const reused = capture()
-      await AuthController.guestSession({}, reused)
-      assert.equal(reused.body.wallet.balance, 3)
-      assert.equal(tokens[0].isGuest, true)
-
-      guest = null
       const created = capture()
       await AuthController.guestSession({}, created)
-      assert.equal(created.body.user.id, 'guest-new')
+      assert.equal(created.statusCode, 200)
+      assert.equal(created.body.user.id, 'guest-1')
+      assert.match(created.body.user.email, /^guest-[0-9a-f-]+@guest\.polaris\.audio$/)
+      assert.equal(created.body.wallet.balance, 3)
+      assert.equal(tokens[0].isGuest, true)
+      assert.equal(expiresArgs[0], '7d')
 
-      const me = capture()
-      await AuthController.getMe({ user: { id: 'guest', name: 'Guest', email: 'guest@polaris.audio', role: 'AUDIO_ENGINEER', status: 'ACTIVE' } }, me)
-      assert.equal(me.body.user.isGuest, true)
-      assert.equal(me.body.wallet.balance, 0)
+      const meLegacy = capture()
+      await AuthController.getMe({ user: { id: 'guest', name: 'Guest', email: 'guest@polaris.audio', role: 'AUDIO_ENGINEER', status: 'ACTIVE' } }, meLegacy)
+      assert.equal(meLegacy.body.user.isGuest, true)
+      assert.equal(meLegacy.body.wallet.balance, 0)
+
+      const meIsolated = capture()
+      await AuthController.getMe({ user: { id: 'guest-1', name: 'Guest', email: 'guest-abc@guest.polaris.audio', role: 'AUDIO_ENGINEER', status: 'ACTIVE' } }, meIsolated)
+      assert.equal(meIsolated.body.user.isGuest, true)
     })
   })
 
@@ -427,7 +435,7 @@ describe('auth controller white-box branches', () => {
     })
 
     await withMocks([
-      [prisma.user, 'findUnique', async () => { throw failure }],
+      [prisma, '$transaction', async () => { throw failure }],
     ], async () => {
       const res = capture()
       await AuthController.guestSession({}, res)

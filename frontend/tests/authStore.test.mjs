@@ -65,6 +65,7 @@ describe('auth store state and persistence', () => {
     [null, true],
     [{ isGuest: true }, true],
     [{ email: 'guest@polaris.audio' }, true],
+    [{ email: 'guest-123@guest.polaris.audio' }, true],
     [{ email: 'user@example.test' }, false],
   ])('classifies guest state for user %j', (user, expected) => {
     store.user = user

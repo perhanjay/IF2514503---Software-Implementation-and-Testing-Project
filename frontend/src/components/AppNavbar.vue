@@ -15,6 +15,7 @@ import {
   ArrowUpRight
 } from 'lucide-vue-next'
 import { useAuthStore } from '../stores/auth'
+import { isGuestUser } from '../utils/guest'
 
 const router = useRouter()
 const route = useRoute()
@@ -53,9 +54,7 @@ const securityLoading = ref(false)
 const securityError = ref('')
 const securitySuccess = ref('')
 
-const isGuest = computed(() => {
-  return !authStore.user || authStore.user?.isGuest || authStore.user?.email === 'guest@polaris.audio'
-})
+const isGuest = computed(() => isGuestUser(authStore.user))
 
 const hasLocalPassword = computed(() => {
   return authStore.user?.hasPassword !== false

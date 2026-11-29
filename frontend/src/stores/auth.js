@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import axios from 'axios';
+import { isGuestUser } from '../utils/guest';
 
 const initialToken = localStorage.getItem('polaris_token');
 if (initialToken) {
@@ -14,7 +15,7 @@ export const useAuthStore = defineStore('auth', {
   }),
   getters: {
     isAuthenticated: (state) => !!state.token,
-    isGuest: (state) => !state.user || state.user?.isGuest === true || state.user?.email === 'guest@polaris.audio',
+    isGuest: (state) => isGuestUser(state.user),
   },
   actions: {
     setAuth(user, token, balance) {

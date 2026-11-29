@@ -8,13 +8,12 @@ import WalletBalanceCard from '../components/billing/WalletBalanceCard.vue'
 import TokenPackageSelector from '../components/billing/TokenPackageSelector.vue'
 import TokenLedgerCard from '../components/billing/TokenLedgerCard.vue'
 import { useAuthStore } from '../stores/auth'
+import { isGuestUser } from '../utils/guest'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-const isGuest = computed(() => {
-  return !authStore.user || authStore.user?.isGuest || authStore.user?.email === 'guest@polaris.audio'
-})
+const isGuest = computed(() => isGuestUser(authStore.user))
 
 const walletDetails = ref(null)
 const loadingWallet = ref(true)

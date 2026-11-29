@@ -11,9 +11,9 @@ import { EmailVerificationService } from '../services/emailVerificationService.j
 import { createVerifiedUserWithWelcomeGrant } from '../services/verifiedUserService.js';
 import { GoogleOAuthService } from '../services/googleOAuthService.js';
 import { TurnstileService } from '../services/turnstileService.js';
+import { createGuestEmail, isGuestEmail } from '../config/guest.js';
 
 const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
-const GUEST_EMAIL = 'guest@polaris.audio';
 const FORGOT_PASSWORD_GENERIC_MESSAGE =
   'Jika email terdaftar, tautan pemulihan kata sandi telah dikirim ke email Anda. Silakan periksa kotak masuk.';
 const RESEND_VERIFICATION_GENERIC_MESSAGE =
@@ -101,7 +101,7 @@ export class AuthController {
         });
       }
 
-      if (normalizedEmail === GUEST_EMAIL) {
+      if (isGuestEmail(normalizedEmail)) {
         return res.status(409).json({ error: 'Alamat email sudah terdaftar. Silakan login' });
       }
 
@@ -216,7 +216,7 @@ export class AuthController {
       }
 
       const existingUser = await prisma.user.findUnique({ where: { email: normalizedEmail } });
-      if (existingUser || normalizedEmail === GUEST_EMAIL) {
+      if (existingUser || isGuestEmail(normalizedEmail)) {
         return res.status(200).json({
           message: RESEND_VERIFICATION_GENERIC_MESSAGE
         });
@@ -274,7 +274,7 @@ export class AuthController {
         include: { wallet: true }
       });
 
-      if (!user) {
+      if (!user || isGuestEmail(user.email)) {
         await LoginRateLimiter.recordFailedAttempt(normalizedEmail);
         return res.status(401).json({ error: 'Email atau kata sandi tidak valid. Silakan periksa kembali' });
       }
@@ -424,49 +424,44 @@ export class AuthController {
   }
 
   /**
-   * Sesi Tamu / Guest Session (Instant Studio Access tanpa wajib login)
+   * Sesi Tamu / Guest Session (Instant Studio Access terisolasi per pengunjung)
    */
   static async guestSession(req, res) {
     try {
-      const jwtSecret = getJwtSecret();
-      let guestUser = await prisma.user.findUnique({
-        where: { email: 'guest@polaris.audio' },
-        include: { wallet: true }
+      getJwtSecret();
+      const guestEmail = createGuestEmail();
+
+      const guestUser = await prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: {
+            name: 'Guest Studio Engineer',
+            email: guestEmail,
+            passwordHash: null,
+            role: 'AUDIO_ENGINEER'
+          }
+        });
+
+        const wallet = await tx.wallet.create({
+          data: {
+            userId: user.id,
+            balance: 3
+          }
+        });
+
+        await tx.tokenTransaction.create({
+          data: {
+            userId: user.id,
+            walletId: wallet.id,
+            amount: 3,
+            type: 'WELCOME_GRANT',
+            description: 'Bonus Kuota Sesi Tamu / Instant Demo'
+          }
+        });
+
+        return { ...user, wallet };
       });
 
-      if (!guestUser) {
-        guestUser = await prisma.$transaction(async (tx) => {
-          const user = await tx.user.create({
-            data: {
-              name: 'Guest Studio Engineer',
-              email: 'guest@polaris.audio',
-              passwordHash: 'GUEST_NO_PASSWORD',
-              role: 'AUDIO_ENGINEER'
-            }
-          });
-
-          const wallet = await tx.wallet.create({
-            data: {
-              userId: user.id,
-              balance: 3
-            }
-          });
-
-          await tx.tokenTransaction.create({
-            data: {
-              userId: user.id,
-              walletId: wallet.id,
-              amount: 3,
-              type: 'WELCOME_GRANT',
-              description: 'Bonus Kuota Sesi Tamu / Instant Demo'
-            }
-          });
-
-          return { ...user, wallet };
-        });
-      }
-
-      const token = signAuthToken(guestUser, '30d', { isGuest: true });
+      const token = signAuthToken(guestUser, '7d', { isGuest: true });
 
       return res.json({
         message: 'Sesi tamu berhasil diaktifkan',
@@ -493,7 +488,7 @@ export class AuthController {
    */
   static async getMe(req, res) {
     const wallet = await prisma.wallet.findUnique({ where: { userId: req.user.id } });
-    const isGuest = req.user.email === 'guest@polaris.audio';
+    const isGuest = Boolean(req.user.isGuest || isGuestEmail(req.user.email));
     return res.json({
       user: serializeAuthUser(req.user, { isGuest }),
       wallet: {
@@ -517,7 +512,7 @@ export class AuthController {
         return res.status(400).json({ error: 'Format alamat email tidak valid' });
       }
 
-      if (normalizedEmail === GUEST_EMAIL) {
+      if (isGuestEmail(normalizedEmail)) {
         return res.json({
           message: FORGOT_PASSWORD_GENERIC_MESSAGE
         });

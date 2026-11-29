@@ -32,14 +32,13 @@ import InsufficientTokenModal from '../components/workspace/InsufficientTokenMod
 import RetroSelect from '../components/ui/RetroSelect.vue'
 import { useAuthStore } from '../stores/auth'
 import { useStemAudioPlayer } from '../composables/useStemAudioPlayer'
+import { isGuestUser } from '../utils/guest'
 
 const router = useRouter()
 const authStore = useAuthStore()
 const stemPlayer = useStemAudioPlayer()
 
-const isGuest = computed(() => {
-  return !authStore.user || authStore.user?.isGuest || authStore.user?.email === 'guest@polaris.audio'
-})
+const isGuest = computed(() => isGuestUser(authStore.user))
 
 const walletDetails = ref(null)
 const claiming = ref(false)

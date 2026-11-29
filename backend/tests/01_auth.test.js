@@ -159,14 +159,44 @@ describe('Phase T1: Auth, User Security & Guest Session (UC-01, UC-02, UC-04, UC
       assert.match(res.body.error, /nama lengkap wajib diisi/i);
     });
 
-    it('ED-03: harus menerbitkan sesi Tamu instan (Guest Session) dengan jatah saldo demo 3 token', async () => {
-      const res = await request(app).post('/api/v1/auth/guest-session');
+    it('ED-03: harus menerbitkan sesi Tamu instan terisolasi per pengunjung dengan jatah saldo demo 3 token', async () => {
+      const resA = await request(app).post('/api/v1/auth/guest-session');
+      const resB = await request(app).post('/api/v1/auth/guest-session');
 
-      assert.equal(res.status, 200);
-      assert.ok(res.body.token);
-      assert.equal(res.body.user.isGuest, true);
-      assert.equal(res.body.user.email, 'guest@polaris.audio');
-      assert.equal(res.body.wallet.balance, 3);
+      assert.equal(resA.status, 200);
+      assert.equal(resB.status, 200);
+      assert.ok(resA.body.token);
+      assert.ok(resB.body.token);
+      assert.equal(resA.body.user.isGuest, true);
+      assert.equal(resB.body.user.isGuest, true);
+      assert.match(resA.body.user.email, /^guest-[0-9a-f-]+@guest\.polaris\.audio$/);
+      assert.match(resB.body.user.email, /^guest-[0-9a-f-]+@guest\.polaris\.audio$/);
+      assert.notEqual(resA.body.user.id, resB.body.user.id);
+      assert.notEqual(resA.body.user.email, resB.body.user.email);
+      assert.equal(resA.body.wallet.balance, 3);
+      assert.equal(resB.body.wallet.balance, 3);
+
+      // Guest A creates a session; Guest B must not see or access it
+      const initRes = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${resA.body.token}`)
+        .send({
+          title: 'Guest A Private Mix',
+          files: [{ name: 'kick.wav', fileName: 'kick.wav', size: 1024, type: 'audio/wav' }]
+        });
+      assert.equal(initRes.status, 201);
+      const guestASessionId = initRes.body.session.id;
+
+      const listB = await request(app)
+        .get('/api/v1/sessions')
+        .set('Authorization', `Bearer ${resB.body.token}`);
+      assert.equal(listB.status, 200);
+      assert.equal(listB.body.sessions.some((s) => s.id === guestASessionId), false);
+
+      const getB = await request(app)
+        .get(`/api/v1/sessions/${guestASessionId}`)
+        .set('Authorization', `Bearer ${resB.body.token}`);
+      assert.ok(getB.status === 403 || getB.status === 404);
     });
   });
 
