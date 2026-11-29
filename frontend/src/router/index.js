@@ -12,6 +12,8 @@ const routes = [
   { path: '/register', component: RegisterView },
   { path: '/verify-email', component: () => import('../views/VerifyEmailView.vue') },
   { path: '/auth/google/callback', component: () => import('../views/GoogleCallbackView.vue') },
+  { path: '/privacy', component: () => import('../views/PrivacyView.vue') },
+  { path: '/terms', component: () => import('../views/TermsView.vue') },
   { path: '/dashboard', component: DashboardView },
   {
     path: '/workbench',

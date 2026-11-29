@@ -1507,7 +1507,15 @@ onUnmounted(() => {
 
         <!-- Subtle Metadata Bar Above Giant Wordmark -->
         <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-medium text-[#a1a1aa]">
-          <span>&copy; {{ new Date().getFullYear() }} Polaris Audio &middot; Siap untuk sesi mixing Anda.</span>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+            <span>&copy; {{ new Date().getFullYear() }} Polaris Audio &middot; Siap untuk sesi mixing Anda.</span>
+            <router-link to="/privacy" class="hover:text-[#ffda40] transition-colors">
+              Kebijakan Privasi
+            </router-link>
+            <router-link to="/terms" class="hover:text-[#ffda40] transition-colors">
+              Syarat &amp; Ketentuan
+            </router-link>
+          </div>
           <button
             type="button"
             @click="scrollToTop"
