@@ -1,6 +1,16 @@
 import { SessionService, isValidUuid } from '../services/sessionService.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 
+function sendSessionError(res, err, status, fallbackMsg) {
+  const effectiveStatus = status || err?.statusCode || 500;
+  const isProd = process.env.NODE_ENV === 'production';
+  const message =
+    isProd && effectiveStatus >= 500
+      ? fallbackMsg
+      : (err?.message || fallbackMsg);
+  return res.status(effectiveStatus).json({ error: message });
+}
+
 export class SessionController {
   /**
    * UC-10: Inisialisasi Presigned URL Upload Sesi
@@ -51,7 +61,7 @@ export class SessionController {
       const errorMessage = isZipParseError
         ? 'Arsip ZIP tidak memuat berkas audio yang didukung'
         : (err.message || 'Gagal mengunggah berkas sesi');
-      return res.status(status).json({ error: errorMessage });
+      return sendSessionError(res, { message: errorMessage }, status, 'Gagal mengunggah berkas sesi');
     }
   }
 
@@ -68,7 +78,7 @@ export class SessionController {
       const isNotFound = err.message === 'Sesi tidak ditemukan';
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 400 : 400));
-      return res.status(status).json({ error: err.message || 'Gagal memverifikasi sesi' });
+      return sendSessionError(res, err, status, 'Gagal memverifikasi sesi');
     }
   }
 
@@ -80,7 +90,8 @@ export class SessionController {
       const sessions = await SessionService.getUserSessions(req.user.id);
       return res.json({ sessions });
     } catch (err) {
-      return res.status(500).json({ error: 'Gagal memuat daftar sesi' });
+      console.error('[List Sessions Error]', err);
+      return sendSessionError(res, err, 500, 'Gagal memuat daftar sesi');
     }
   }
 
@@ -97,7 +108,8 @@ export class SessionController {
       }
       return res.json({ ...session, session });
     } catch (err) {
-      return res.status(500).json({ error: 'Gagal memuat detail sesi' });
+      console.error('[Get Session Details Error]', err);
+      return sendSessionError(res, err, 500, 'Gagal memuat detail sesi');
     }
   }
 
@@ -121,7 +133,7 @@ export class SessionController {
       const isForbidden = err.message?.includes('Akses ditolak');
       const isBadRequest = err.message?.includes('belum memiliki');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal menjalankan klasifikasi AI' });
+      return sendSessionError(res, err, status, 'Gagal menjalankan klasifikasi AI');
     }
   }
 
@@ -146,7 +158,7 @@ export class SessionController {
       const isNotFound = err.message?.includes('tidak ditemukan');
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : 500));
-      return res.status(status).json({ error: err.message || 'Gagal memperbarui label instrumen' });
+      return sendSessionError(res, err, status, 'Gagal memperbarui label instrumen');
     }
   }
 
@@ -193,7 +205,7 @@ export class SessionController {
                            err.message?.includes('tidak valid') ||
                            err.message?.includes('wajib ditentukan');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal membuat pasangan trek' });
+      return sendSessionError(res, err, status, 'Gagal membuat pasangan trek');
     }
   }
 
@@ -216,7 +228,7 @@ export class SessionController {
       const isNotFound = err.message?.includes('tidak ditemukan');
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : 500));
-      return res.status(status).json({ error: err.message || 'Gagal melepas pasangan trek' });
+      return sendSessionError(res, err, status, 'Gagal melepas pasangan trek');
     }
   }
 
@@ -236,7 +248,7 @@ export class SessionController {
       const isNotFound = err.message?.includes('tidak ditemukan');
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : 500));
-      return res.status(status).json({ error: err.message || 'Gagal mengonfirmasi klasifikasi' });
+      return sendSessionError(res, err, status, 'Gagal mengonfirmasi klasifikasi');
     }
   }
 
@@ -260,7 +272,7 @@ export class SessionController {
       const isForbidden = err.message?.includes('Akses ditolak');
       const isBadRequest = err.message?.includes('belum memiliki');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal menjalankan diagnostik DSP' });
+      return sendSessionError(res, err, status, 'Gagal menjalankan diagnostik DSP');
     }
   }
 
@@ -278,7 +290,7 @@ export class SessionController {
       const isNotFound = err.message === 'Sesi tidak ditemukan' || err.message?.includes('tidak ditemukan');
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : 500));
-      return res.status(status).json({ error: err.message || 'Gagal mengambil data diagnostik sesi' });
+      return sendSessionError(res, err, status, 'Gagal mengambil data diagnostik sesi');
     }
   }
 
@@ -300,9 +312,7 @@ export class SessionController {
     } catch (err) {
       console.error('[Update Session Title Error]', err);
       const isNotFound = err.message === 'Sesi tidak ditemukan';
-      return res.status(isNotFound ? 404 : 400).json({
-        error: err.message || 'Gagal mengubah judul sesi'
-      });
+      return sendSessionError(res, err, isNotFound ? 404 : 400, 'Gagal mengubah judul sesi');
     }
   }
 
@@ -317,9 +327,7 @@ export class SessionController {
     } catch (err) {
       console.error('[Delete Session Error]', err);
       const isNotFound = err.message === 'Sesi tidak ditemukan';
-      return res.status(isNotFound ? 404 : 500).json({
-        error: err.message || 'Gagal menghapus sesi'
-      });
+      return sendSessionError(res, err, isNotFound ? 404 : 500, 'Gagal menghapus sesi');
     }
   }
 
@@ -343,7 +351,7 @@ export class SessionController {
                            err.message?.includes('terlebih dahulu') ||
                            err.message?.includes('kedaluwarsa');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal mengeksekusi perbaikan otomatis' });
+      return sendSessionError(res, err, status, 'Gagal mengeksekusi perbaikan otomatis');
     }
   }
 
@@ -384,7 +392,7 @@ export class SessionController {
                            err.message?.includes('terlebih dahulu') ||
                            err.message?.includes('kedaluwarsa');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal mengeksekusi perbaikan kustom' });
+      return sendSessionError(res, err, status, 'Gagal mengeksekusi perbaikan kustom');
     }
   }
 
@@ -401,7 +409,7 @@ export class SessionController {
       const isNotFound = err.message === 'Sesi tidak ditemukan';
       const isForbidden = err.message?.includes('Akses ditolak');
       const status = isNotFound ? 404 : (isForbidden ? 403 : 500);
-      return res.status(status).json({ error: err.message || 'Gagal mengambil URL audio sesi' });
+      return sendSessionError(res, err, status, 'Gagal mengambil URL audio sesi');
     }
   }
 
@@ -422,7 +430,7 @@ export class SessionController {
       const isForbidden = err.message?.includes('Akses ditolak');
       const isBadRequest = err.message?.includes('belum melalui') || err.message?.includes('belum memiliki');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal mengunduh berkas perbaikan sesi' });
+      return sendSessionError(res, err, status, 'Gagal mengunduh berkas perbaikan sesi');
     }
   }
 
@@ -445,7 +453,7 @@ export class SessionController {
       const isForbidden = err.message?.includes('Akses ditolak');
       const isBadRequest = err.message?.includes('belum memiliki') || err.message?.includes('belum melalui');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
-      return res.status(status).json({ error: err.message || 'Gagal mengunduh laporan diagnostik sesi' });
+      return sendSessionError(res, err, status, 'Gagal mengunduh laporan diagnostik sesi');
     }
   }
 }

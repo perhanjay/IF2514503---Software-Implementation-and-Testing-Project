@@ -1,11 +1,19 @@
 import redis, { isRedisReady } from '../config/redis.js';
 
-const isTestEnv = () => process.env.NODE_ENV === 'test' || process.argv.some(arg => typeof arg === 'string' && arg.includes('test'));
+const isTestEnv = () => {
+  if (process.env.NODE_ENV === 'production') return false;
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.execArgv.includes('--test') ||
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test')
+  );
+};
 
 // In-memory fallback map: compositeKey (normalizedEmail or normalizedEmail|ip) -> { count, lockedUntil, lastAttemptAt }
 const memoryAttempts = new Map();
 
 const LOCK_DURATION_MS = 15 * 60 * 1000; // 15 minutes (900,000 ms)
+const LOCK_DURATION_SEC = 900;
 const MAX_FAILED_ATTEMPTS = 5;
 
 export class LoginRateLimiter {
@@ -22,7 +30,7 @@ export class LoginRateLimiter {
 
   /**
    * Check if the (email, clientIp) pair is currently locked out due to brute-force protection.
-   * When clientIp is omitted, also inspects any active per-IP lock for the email in memory.
+   * When clientIp is omitted, checks both unscoped key and any per-IP locks for that email.
    */
   static async isLocked(email, clientIp = null) {
     const normalizedEmail = this.normalizeEmail(email);
@@ -32,7 +40,6 @@ export class LoginRateLimiter {
     const hasIpScope = typeof clientIp === 'string' && clientIp.trim().length > 0;
     const now = Date.now();
 
-    // 1. Check in-memory map
     const mem = memoryAttempts.get(key);
     if (mem && mem.lockedUntil) {
       if (now < mem.lockedUntil) {
@@ -53,13 +60,19 @@ export class LoginRateLimiter {
       }
     }
 
-    // 2. Check Redis if available (bypassed in test environment to prevent hanging TCP sockets)
     try {
       if (!isTestEnv() && (await isRedisReady())) {
         const locked = await redis.get(`login:lock:${key}`);
         if (locked) return true;
+        if (!hasIpScope && typeof redis.keys === 'function') {
+          const scopedPrefix = `login:lock:${normalizedEmail}|`;
+          const matchingKeys = await redis.keys(`${scopedPrefix}*`);
+          if (Array.isArray(matchingKeys) && matchingKeys.some((k) => k.startsWith(scopedPrefix))) {
+            return true;
+          }
+        }
       }
-    } catch (e) {
+    } catch {
       // Redis fallback ignored
     }
 
@@ -89,23 +102,39 @@ export class LoginRateLimiter {
     }
     memoryAttempts.set(key, mem);
 
+    let effectiveCount = mem.count;
     try {
       if (!isTestEnv() && (await isRedisReady())) {
-        const attempts = await redis.incr(`login:attempts:${key}`);
+        const attemptsKey = `login:attempts:${key}`;
+        const attempts = await redis.incr(attemptsKey);
         if (attempts === 1) {
-          await redis.expire(`login:attempts:${key}`, 900);
+          await redis.expire(attemptsKey, LOCK_DURATION_SEC);
+        } else {
+          try {
+            const ttl = await redis.ttl(attemptsKey);
+            if (ttl < 0) {
+              await redis.expire(attemptsKey, LOCK_DURATION_SEC);
+            }
+          } catch {
+            // Ignore ttl probe errors so lock enforcement below still proceeds
+          }
         }
+        effectiveCount = Math.max(effectiveCount, Number(attempts) || 0);
         if (attempts >= MAX_FAILED_ATTEMPTS) {
-          await redis.set(`login:lock:${key}`, '1', 'EX', 900);
+          await redis.set(`login:lock:${key}`, '1', 'EX', LOCK_DURATION_SEC);
         }
       }
-    } catch (e) {
+    } catch {
       // Redis fallback ignored
     }
 
+    if (effectiveCount >= MAX_FAILED_ATTEMPTS) {
+      mem.lockedUntil = mem.lockedUntil || (now + LOCK_DURATION_MS);
+    }
+
     return {
-      count: mem.count,
-      isLocked: mem.count >= MAX_FAILED_ATTEMPTS
+      count: effectiveCount,
+      isLocked: effectiveCount >= MAX_FAILED_ATTEMPTS
     };
   }
 
@@ -133,8 +162,19 @@ export class LoginRateLimiter {
       if (!isTestEnv() && (await isRedisReady())) {
         await redis.del(`login:attempts:${key}`);
         await redis.del(`login:lock:${key}`);
+        if (!hasIpScope && typeof redis.keys === 'function') {
+          const scopedAttemptsPrefix = `login:attempts:${normalizedEmail}|`;
+          const scopedLockPrefix = `login:lock:${normalizedEmail}|`;
+          const extraKeys = [
+            ...(await redis.keys(`${scopedAttemptsPrefix}*`)),
+            ...(await redis.keys(`${scopedLockPrefix}*`))
+          ].filter((k) => k.startsWith(scopedAttemptsPrefix) || k.startsWith(scopedLockPrefix));
+          if (extraKeys.length > 0) {
+            await redis.del(...extraKeys);
+          }
+        }
       }
-    } catch (e) {
+    } catch {
       // Redis fallback ignored
     }
   }
@@ -151,7 +191,7 @@ export class LoginRateLimiter {
           await redis.del(...keys);
         }
       }
-    } catch (e) {
+    } catch {
       // Redis fallback ignored
     }
   }

@@ -90,4 +90,50 @@ describe('Workbench upload validation white-box branches', () => {
       await fs.unlink(validPath).catch(() => {});
     }
   });
+
+  it('cleans temporary uploaded files when HTTP /api/v1/workbench/separate fails validation or billing', async () => {
+    const request = (await import('supertest')).default;
+    const jwt = (await import('jsonwebtoken')).default;
+    const { default: app } = await import('../src/app.js');
+    const { default: prisma } = await import('../src/config/prisma.js');
+    const { getJwtSecret } = await import('../src/config/jwt.js');
+    const { UPLOAD_TEMP_DIR } = await import('../src/middlewares/upload.js');
+
+    const beforeFiles = await fs.readdir(UPLOAD_TEMP_DIR).catch(() => []);
+    const origFindUnique = prisma.user.findUnique;
+    const origCheck = WalletService.ensureSufficientBalance;
+    try {
+      prisma.user.findUnique = async () => ({
+        id: 'wb-http-1',
+        email: 'wb@example.test',
+        role: 'AUDIO_ENGINEER',
+        status: 'ACTIVE'
+      });
+      WalletService.ensureSufficientBalance = async () => {
+        const err = new Error('Saldo tidak mencukupi');
+        err.statusCode = 402;
+        throw err;
+      };
+      const token = jwt.sign({ userId: 'wb-http-1', role: 'AUDIO_ENGINEER', authTime: Date.now() }, getJwtSecret());
+
+      const res402 = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('audio', makeMiniWavBuffer(), 'test-sep.wav');
+      assert.equal(res402.status, 402);
+
+      const res400 = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${token}`)
+        .attach('audio', Buffer.from('not-audio'), 'bad.txt');
+      assert.equal(res400.status, 400);
+
+      await new Promise((r) => setTimeout(r, 40));
+      const afterFiles = await fs.readdir(UPLOAD_TEMP_DIR).catch(() => []);
+      assert.equal(afterFiles.length, beforeFiles.length);
+    } finally {
+      prisma.user.findUnique = origFindUnique;
+      WalletService.ensureSufficientBalance = origCheck;
+    }
+  });
 });

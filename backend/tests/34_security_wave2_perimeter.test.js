@@ -254,4 +254,169 @@ describe('Wave 2 API perimeter: CORS, Socket.IO auth, security headers, and prod
       prisma.$transaction = origTx;
     }
   });
+
+  it('prevents IP spoofing via CF-Connecting-IP and leftmost X-Forwarded-For, separates polling limits, and enforces live Socket.IO + 5xx sanitization', async () => {
+    const { clearAllRateLimitStores } = await import('../src/middlewares/rateLimit.js');
+    const { createDiskUploadMiddleware, UPLOAD_TEMP_DIR } = await import('../src/middlewares/upload.js');
+    const express = (await import('express')).default;
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const http = await import('node:http');
+    const { io } = await import('../src/server.js');
+    const { SessionController } = await import('../src/controllers/sessionController.js');
+    const { WorkbenchController } = await import('../src/controllers/workbenchController.js');
+    const { SessionService } = await import('../src/services/sessionService.js');
+    const { WorkbenchService } = await import('../src/services/workbenchService.js');
+
+    const prevRateTest = process.env.ENABLE_RATE_LIMIT_IN_TESTS;
+    const prevEnv = process.env.NODE_ENV;
+    process.env.ENABLE_RATE_LIMIT_IN_TESTS = '1';
+    clearAllRateLimitStores();
+
+    const origTx = prisma.$transaction;
+    const origFindUnique = prisma.user.findUnique;
+    const origGetStatus = WorkbenchService.getJobStatus;
+    try {
+      // 1. Spoofing CF-Connecting-IP or prepending spoofed X-Forwarded-For MUST NOT bypass rate limit
+      prisma.$transaction = async (cb) =>
+        cb({
+          user: { create: async ({ data }) => ({ id: 'g-spoof', ...data }) },
+          wallet: { create: async () => ({ id: 'w-spoof', balance: 3 }) },
+          tokenTransaction: { create: async () => ({}) }
+        });
+
+      for (let i = 0; i < 5; i++) {
+        const res = await request(app)
+          .post('/api/v1/auth/guest-session')
+          .set('CF-Connecting-IP', `198.51.100.${10 + i}`)
+          .set('X-Forwarded-For', `198.51.100.${50 + i}, 203.0.113.99`);
+        assert.equal(res.status, 200);
+      }
+      const blockedSpoof = await request(app)
+        .post('/api/v1/auth/guest-session')
+        .set('CF-Connecting-IP', '198.51.100.250')
+        .set('X-Forwarded-For', '198.51.100.251, 203.0.113.99');
+      assert.equal(blockedSpoof.status, 429);
+
+      // 2. Polling endpoints do not get starved by globalApiLimiter 300/15m cap
+      prisma.user.findUnique = async () => ({
+        id: 'poll-user-1',
+        email: 'poll@example.test',
+        role: 'AUDIO_ENGINEER',
+        status: 'ACTIVE'
+      });
+      WorkbenchService.getJobStatus = async () => ({ jobId: 'j-poll', status: 'PROCESSING', progress: 50 });
+      const pollToken = jwt.sign({ userId: 'poll-user-1', role: 'AUDIO_ENGINEER', authTime: Date.now() }, getJwtSecret());
+      for (let i = 0; i < 305; i++) {
+        const pollRes = await request(app)
+          .get('/api/v1/workbench/jobs/j-poll')
+          .set('X-Forwarded-For', '203.0.113.105')
+          .set('Authorization', `Bearer ${pollToken}`);
+        assert.equal(pollRes.status, 200);
+      }
+
+      // 3. /register, /resend-verification, /reset-password enforce per-IP rate limits (10 / 15m)
+      for (const [endpoint, payload] of [
+        ['/api/v1/auth/register', { name: '', email: 'bad' }],
+        ['/api/v1/auth/resend-verification', { email: 'bad' }],
+        ['/api/v1/auth/reset-password', { token: '' }]
+      ]) {
+        const ip = `203.0.113.${endpoint.length}`;
+        for (let i = 0; i < 10; i++) {
+          const r = await request(app).post(endpoint).set('X-Forwarded-For', ip).send(payload);
+          assert.equal(r.status, 400);
+        }
+        const throttled = await request(app).post(endpoint).set('X-Forwarded-For', ip).send(payload);
+        assert.equal(throttled.status, 429);
+      }
+
+      // 4. Streaming bounded disk upload aborts cumulative > maxTotalSizeBytes mid-stream and leaves 0 orphan files
+      const beforeUploadFiles = await fs.readdir(UPLOAD_TEMP_DIR).catch(() => []);
+      const uploadTestApp = express();
+      uploadTestApp.post(
+        '/upload',
+        createDiskUploadMiddleware({
+          mode: 'array',
+          fieldName: 'files',
+          maxFiles: 5,
+          maxFileSizeBytes: 10000,
+          maxTotalSizeBytes: 4000,
+          totalSizeErrorMessage: 'Total ukuran unggahan melebihi batas maksimal test'
+        }),
+        (_req, res) => res.status(200).json({ ok: true })
+      );
+      const streamRes = await request(uploadTestApp)
+        .post('/upload')
+        .attach('files', Buffer.alloc(3000, 1), 'a.wav')
+        .attach('files', Buffer.alloc(3000, 2), 'b.wav');
+      assert.equal(streamRes.status, 400);
+      await new Promise((r) => setTimeout(r, 40));
+      const afterUploadFiles = await fs.readdir(UPLOAD_TEMP_DIR).catch(() => []);
+      assert.equal(afterUploadFiles.length, beforeUploadFiles.length);
+
+      // 5. Production 5xx sanitization in SessionController and WorkbenchController
+      process.env.NODE_ENV = 'production';
+      const origList = SessionService.getUserSessions;
+      const origGetSplitZip = WorkbenchService.downloadSplitZip;
+      const rec = () => ({ statusCode: 200, body: null, status(c) { this.statusCode = c; return this; }, json(b) { this.body = b; return this; } });
+      const origErr = console.error;
+      console.error = () => {};
+      try {
+        SessionService.getUserSessions = async () => { throw new Error('LEAK_PRISMA_HOST_SECRET'); };
+        const sRes = rec();
+        await SessionController.listSessions({ user: { id: 'u1' } }, sRes);
+        assert.equal(sRes.statusCode, 500);
+        assert.equal(JSON.stringify(sRes.body).includes('LEAK_'), false);
+
+        WorkbenchService.downloadSplitZip = async () => { throw new Error('LEAK_MINIO_ENDPOINT_SECRET'); };
+        const wRes = rec();
+        await WorkbenchController.downloadSplitZip({ params: { splitId: 's1' }, user: { id: 'u1' } }, wRes);
+        assert.equal(wRes.statusCode, 500);
+        assert.equal(JSON.stringify(wRes.body).includes('LEAK_'), false);
+      } finally {
+        console.error = origErr;
+        SessionService.getUserSessions = origList;
+        WorkbenchService.downloadSplitZip = origGetSplitZip;
+      }
+
+      // 6. Live Socket.IO server CORS & JWT handshake rejection over HTTP Engine.IO polling
+      process.env.NODE_ENV = prevEnv;
+      const liveServer = http.createServer(app);
+      io.attach(liveServer);
+      await new Promise((resolve) => liveServer.listen(0, '127.0.0.1', resolve));
+      const port = liveServer.address().port;
+      try {
+        const evilOriginRes = await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling`, {
+          headers: { Origin: 'https://evil.example' }
+        });
+        assert.equal(evilOriginRes.headers.get('access-control-allow-origin'), null);
+
+        const allowedHandshakeOpen = await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling`, {
+          headers: { Origin: 'http://localhost:5174' }
+        });
+        assert.equal(allowedHandshakeOpen.headers.get('access-control-allow-origin'), 'http://localhost:5174');
+        const openBody = await allowedHandshakeOpen.text();
+        const sidMatch = openBody.match(/"sid":"([^"]+)"/);
+        assert.ok(sidMatch?.[1]);
+
+        // Send Engine.IO namespace connect packet WITHOUT auth token -> expect Socket.IO auth error packet (44...)
+        await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sidMatch[1]}`, {
+          method: 'POST',
+          body: '40'
+        });
+        const pollErr = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sidMatch[1]}`)).text();
+        assert.match(pollErr, /44\{.*"message":"Unauthorized/);
+      } finally {
+        await new Promise((resolve) => io.close(() => liveServer.close(() => resolve())));
+      }
+    } finally {
+      process.env.NODE_ENV = prevEnv;
+      if (prevRateTest === undefined) delete process.env.ENABLE_RATE_LIMIT_IN_TESTS;
+      else process.env.ENABLE_RATE_LIMIT_IN_TESTS = prevRateTest;
+      clearAllRateLimitStores();
+      prisma.$transaction = origTx;
+      prisma.user.findUnique = origFindUnique;
+      WorkbenchService.getJobStatus = origGetStatus;
+    }
+  });
 });

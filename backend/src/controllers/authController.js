@@ -12,6 +12,7 @@ import { createVerifiedUserWithWelcomeGrant } from '../services/verifiedUserServ
 import { GoogleOAuthService } from '../services/googleOAuthService.js';
 import { TurnstileService } from '../services/turnstileService.js';
 import { createGuestEmail, isGuestEmail } from '../config/guest.js';
+import { resolveClientIp } from '../utils/clientIp.js';
 
 const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
 const FORGOT_PASSWORD_GENERIC_MESSAGE =
@@ -261,7 +262,7 @@ export class AuthController {
       }
 
       const normalizedEmail = email.trim().toLowerCase();
-      const clientIp = TurnstileService.extractClientIp(req) || 'unknown';
+      const clientIp = resolveClientIp(req);
 
       // Proteksi Brute-Force pada Login (scoped per email + client IP)
       if (await LoginRateLimiter.isLocked(normalizedEmail, clientIp)) {
@@ -538,11 +539,16 @@ export class AuthController {
       }
 
       const { token } = await PasswordResetService.createResetToken(user);
-      await EmailDeliveryService.sendPasswordResetEmail({
-        to: user.email,
-        name: user.name,
-        token
-      });
+      try {
+        await EmailDeliveryService.sendPasswordResetEmail({
+          to: user.email,
+          name: user.name,
+          token
+        });
+      } catch (sendErr) {
+        await PasswordResetService.clearEmailCooldown(normalizedEmail);
+        throw sendErr;
+      }
 
       return res.json({
         message: FORGOT_PASSWORD_GENERIC_MESSAGE

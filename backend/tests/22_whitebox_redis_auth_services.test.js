@@ -5,6 +5,7 @@ import redis from '../src/config/redis.js'
 import { LoginRateLimiter } from '../src/services/loginRateLimiter.js'
 import { PasswordResetService } from '../src/services/passwordResetService.js'
 import TokenRevocationService from '../src/services/tokenRevocationService.js'
+import { createRateLimiter, clearAllRateLimitStores } from '../src/middlewares/rateLimit.js'
 
 async function withRedisStubs(stubs, callback, { status = 'ready', nodeEnv = 'production', argv } = {}) {
   const originals = Object.entries(stubs).map(([name, implementation]) => {
@@ -405,6 +406,92 @@ describe('Redis-backed authentication service branches', () => {
     } finally {
       Date.now = originalNow
       await TokenRevocationService.clearAll()
+    }
+  })
+
+  it('uses Redis atomically for rate limits, forgot-password cooldowns, and 2-arg (email, clientIp) login lockouts', async () => {
+    const storeValues = new Map()
+    const evalCalls = []
+    await LoginRateLimiter.clearAll()
+    PasswordResetService.clearAll()
+    clearAllRateLimitStores()
+
+    try {
+      await withRedisStubs({
+        get: async (key) => storeValues.get(key) ?? null,
+        set: async (...args) => {
+          if (args.includes('NX') && storeValues.has(args[0])) return null
+          storeValues.set(args[0], args[1])
+          return 'OK'
+        },
+        incr: async (key) => {
+          const nextVal = Number(storeValues.get(key) || 0) + 1
+          storeValues.set(key, String(nextVal))
+          return nextVal
+        },
+        decr: async (key) => {
+          const nextVal = Math.max(0, Number(storeValues.get(key) || 0) - 1)
+          storeValues.set(key, String(nextVal))
+          return nextVal
+        },
+        expire: async () => 1,
+        ttl: async () => 900,
+        pexpire: async () => 1,
+        pttl: async () => 60_000,
+        del: async (...keys) => { keys.forEach((k) => storeValues.delete(k)); return keys.length },
+        keys: async (pattern) => {
+          const prefix = pattern.replace(/\*$/, '')
+          return [...storeValues.keys()].filter((k) => k.startsWith(prefix))
+        },
+        eval: async (script, numKeys, key, ttlArg) => {
+          evalCalls.push({ key, ttlArg, script })
+          const nextVal = Number(storeValues.get(key) || 0) + 1
+          storeValues.set(key, String(nextVal))
+          return [nextVal, Number(ttlArg)]
+        },
+      }, async () => {
+        // 1. 2-arg (email, clientIp) LoginRateLimiter in Redis mode
+        for (let i = 0; i < 5; i++) {
+          await LoginRateLimiter.recordFailedAttempt('victim@example.com', '203.0.113.10')
+        }
+        assert.equal(await LoginRateLimiter.isLocked('victim@example.com', '203.0.113.10'), true)
+        assert.equal(await LoginRateLimiter.isLocked('victim@example.com', '198.51.100.20'), false)
+        assert.equal(await LoginRateLimiter.isLocked('victim@example.com'), true)
+
+        // 2. PasswordResetService.claimEmailCooldown in Redis SET NX EX mode
+        assert.equal(await PasswordResetService.claimEmailCooldown('User@Example.com'), true)
+        assert.equal(await PasswordResetService.claimEmailCooldown('user@example.com'), false)
+
+        // 3. HybridRedisMemoryStore atomic rate limiter in Redis mode
+        const prevRateFlag = process.env.ENABLE_RATE_LIMIT_IN_TESTS
+        process.env.ENABLE_RATE_LIMIT_IN_TESTS = '1'
+        try {
+          const limiter = createRateLimiter({ windowMs: 60_000, max: 2, prefix: 'rl:test:', message: 'Too many' })
+          const runMw = (ip) => new Promise((resolve) => {
+            const res = {
+              headers: {},
+              statusCode: 200,
+              set(k, v) { this.headers[k.toLowerCase()] = v; return this },
+              setHeader(k, v) { this.headers[k.toLowerCase()] = v },
+              getHeader(k) { return this.headers[k.toLowerCase()] },
+              status(c) { this.statusCode = c; return this },
+              json(b) { this.body = b; resolve(this); return this },
+            }
+            limiter({ ip, headers: {}, socket: { remoteAddress: ip }, app: { get: () => 1 } }, res, () => resolve({ statusCode: 200 }))
+          })
+          assert.equal((await runMw('203.0.113.5')).statusCode, 200)
+          assert.equal((await runMw('203.0.113.5')).statusCode, 200)
+          assert.equal((await runMw('203.0.113.5')).statusCode, 429)
+          assert.equal(evalCalls.length, 3)
+        } finally {
+          if (prevRateFlag === undefined) delete process.env.ENABLE_RATE_LIMIT_IN_TESTS
+          else process.env.ENABLE_RATE_LIMIT_IN_TESTS = prevRateFlag
+        }
+      })
+    } finally {
+      await LoginRateLimiter.clearAll()
+      PasswordResetService.clearAll()
+      clearAllRateLimitStores()
     }
   })
 })

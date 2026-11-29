@@ -1,9 +1,10 @@
-import { describe, it, beforeEach, afterEach } from 'node:test';
+import { describe, it, beforeEach, afterEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import { redis } from '../src/config/redis.js';
 import { EmailDeliveryService } from '../src/services/emailDeliveryService.js';
 import { EmailVerificationService } from '../src/services/emailVerificationService.js';
 import { createVerifiedUserWithWelcomeGrant } from '../src/services/verifiedUserService.js';
@@ -402,5 +403,13 @@ describe('Tasks 2.4 & 2.5: AuthController Verification Endpoints, Null-Password 
       .post('/api/v1/auth/register')
       .send({ name: 'Rollback Tester', email, password: 'ValidPassword123!' });
     assert.equal(retryReg.status, 202);
+  });
+
+  after(async () => {
+    await cleanupTestData();
+    if (redis.status === 'ready' || redis.status === 'connecting') {
+      await redis.quit().catch(() => redis.disconnect());
+    }
+    await prisma.$disconnect();
   });
 });

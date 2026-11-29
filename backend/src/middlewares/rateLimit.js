@@ -1,15 +1,30 @@
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import redis, { isRedisReady } from '../config/redis.js';
-import { TurnstileService } from '../services/turnstileService.js';
+import { resolveClientIp } from '../utils/clientIp.js';
 
 const registeredStores = new Set();
+const MAX_MEMORY_RATE_LIMIT_ENTRIES = 10_000;
+
+const ATOMIC_INCR_WITH_PEXPIRE_LUA = `
+local current = redis.call('INCR', KEYS[1])
+if current == 1 then
+  redis.call('PEXPIRE', KEYS[1], ARGV[1])
+  return {current, tonumber(ARGV[1])}
+end
+local ttl = redis.call('PTTL', KEYS[1])
+if ttl < 0 then
+  redis.call('PEXPIRE', KEYS[1], ARGV[1])
+  ttl = tonumber(ARGV[1])
+end
+return {current, ttl}
+`;
 
 function isTestRuntime() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
     process.env.NODE_ENV === 'test' ||
     process.execArgv.includes('--test') ||
-    process.argv.some((arg) => typeof arg === 'string' && arg.includes('test'))
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test')
   );
 }
 
@@ -25,22 +40,47 @@ class HybridRedisMemoryStore {
     this.windowMs = options.windowMs;
   }
 
+  pruneExpired(now = Date.now()) {
+    for (const [entryKey, entry] of this.memoryHits.entries()) {
+      if (!entry || entry.resetAt <= now) {
+        this.memoryHits.delete(entryKey);
+      }
+    }
+  }
+
   async increment(key) {
     const namespacedKey = `${this.prefix}${key}`;
     const now = Date.now();
 
     try {
       if (!isTestRuntime() && (await isRedisReady())) {
+        if (typeof redis.eval === 'function') {
+          const result = await redis.eval(ATOMIC_INCR_WITH_PEXPIRE_LUA, 1, namespacedKey, String(this.windowMs));
+          const totalHits = Number(result?.[0] ?? 1);
+          const ttlMs = Number(result?.[1] ?? this.windowMs);
+          return {
+            totalHits,
+            resetTime: new Date(now + (ttlMs > 0 ? ttlMs : this.windowMs))
+          };
+        }
+
         const totalHits = await redis.incr(namespacedKey);
         if (totalHits === 1) {
           await redis.pexpire(namespacedKey, this.windowMs);
         }
-        const ttlMs = await redis.pttl(namespacedKey);
-        const resetTime = new Date(now + (ttlMs > 0 ? ttlMs : this.windowMs));
-        return { totalHits, resetTime };
+        let ttlMs = await redis.pttl(namespacedKey);
+        if (ttlMs < 0) {
+          await redis.pexpire(namespacedKey, this.windowMs);
+          ttlMs = this.windowMs;
+        }
+        return { totalHits, resetTime: new Date(now + (ttlMs > 0 ? ttlMs : this.windowMs)) };
       }
     } catch {
       // Fallback to bounded in-memory counter when Redis is unavailable
+    }
+
+    if (this.memoryHits.size >= MAX_MEMORY_RATE_LIMIT_ENTRIES) {
+      this.pruneExpired(now);
     }
 
     const existing = this.memoryHits.get(namespacedKey);
@@ -62,7 +102,10 @@ class HybridRedisMemoryStore {
     }
     try {
       if (!isTestRuntime() && (await isRedisReady())) {
-        await redis.decr(namespacedKey);
+        const val = await redis.get(namespacedKey);
+        if (val !== null && Number(val) > 0) {
+          await redis.decr(namespacedKey);
+        }
       }
     } catch {
       // Ignore Redis errors
@@ -92,7 +135,16 @@ export function clearAllRateLimitStores() {
   }
 }
 
-export function createRateLimiter({ windowMs, max, prefix, message }) {
+export function isStatusPollingRequest(req) {
+  if (req?.method !== 'GET') return false;
+  const pathStr = req.path || '';
+  return (
+    /^\/workbench\/jobs\/[^/]+$/.test(pathStr) ||
+    /^\/payments\/orders\/[^/]+\/status$/.test(pathStr)
+  );
+}
+
+export function createRateLimiter({ windowMs, max, prefix, message, skipFn = null }) {
   const store = new HybridRedisMemoryStore(prefix);
   return rateLimit({
     windowMs,
@@ -100,11 +152,13 @@ export function createRateLimiter({ windowMs, max, prefix, message }) {
     standardHeaders: 'draft-7',
     legacyHeaders: true,
     store,
-    keyGenerator: (req) => {
-      const rawIp = TurnstileService.extractClientIp(req) || req.ip || '127.0.0.1';
-      return ipKeyGenerator(rawIp);
+    keyGenerator: (req) => ipKeyGenerator(resolveClientIp(req)),
+    skip: (req) => {
+      if (isTestRuntime() && process.env.ENABLE_RATE_LIMIT_IN_TESTS !== '1') {
+        return true;
+      }
+      return typeof skipFn === 'function' ? Boolean(skipFn(req)) : false;
     },
-    skip: () => isTestRuntime() && process.env.ENABLE_RATE_LIMIT_IN_TESTS !== '1',
     handler: (req, res) => {
       const retryAfterSec = req.rateLimit?.resetTime
         ? Math.max(1, Math.ceil((req.rateLimit.resetTime.getTime() - Date.now()) / 1000))
@@ -122,7 +176,15 @@ export const globalApiLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   max: 300,
   prefix: 'rl:global:',
-  message: 'Terlalu banyak permintaan dari IP Anda. Silakan coba beberapa saat lagi.'
+  message: 'Terlalu banyak permintaan dari IP Anda. Silakan coba beberapa saat lagi.',
+  skipFn: isStatusPollingRequest
+});
+
+export const statusPollingLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 1800,
+  prefix: 'rl:polling:',
+  message: 'Terlalu banyak permintaan pemeriksaan status. Silakan tunggu beberapa detik.'
 });
 
 export const authLoginLimiter = createRateLimiter({

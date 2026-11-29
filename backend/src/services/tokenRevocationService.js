@@ -1,6 +1,13 @@
 import redis, { isRedisReady } from '../config/redis.js';
 
-const isTestEnv = () => process.env.NODE_ENV === 'test' || process.argv.some(arg => typeof arg === 'string' && arg.includes('test'));
+const isTestEnv = () => {
+  if (process.env.NODE_ENV === 'production') return false;
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.execArgv.includes('--test') ||
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test')
+  );
+};
 
 // In-memory fallback map: userId -> timestamp (ms)
 const passwordChangedAtMap = new Map();

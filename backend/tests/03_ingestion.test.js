@@ -395,6 +395,19 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       await new Promise((r) => setTimeout(r, 50));
       const afterEntries = await fs.readdir(uploadDir);
       assert.equal(afterEntries.length, beforeEntries.length);
+
+      // Multer LIMIT_FILE_COUNT (> 50 files) rejects cleanly and cleans temp dir
+      const reqCount = request(app)
+        .post('/api/v1/sessions/upload-direct')
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      const miniWav = makeWavBuffer(0.05, 48000, 1);
+      for (let i = 0; i < 51; i++) {
+        reqCount.attach('files', miniWav, `track-${i}.wav`);
+      }
+      const countRes = await reqCount;
+      assert.equal(countRes.status, 400);
+      await new Promise((r) => setTimeout(r, 50));
+      assert.equal((await fs.readdir(uploadDir)).length, beforeEntries.length);
     });
   });
 });

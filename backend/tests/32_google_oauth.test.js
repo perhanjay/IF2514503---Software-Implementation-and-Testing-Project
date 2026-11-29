@@ -689,5 +689,17 @@ describe('Review Fixes: Race Handling, Suspension Non-Mutation, Redis Store, & O
     const ghostCode = await GoogleOAuthService.createExchangeCode({ userId: '00000000-0000-0000-0000-000000000000' });
     const ex404 = await request(app).post('/api/v1/auth/google/exchange').send({ code: ghostCode });
     assert.equal(ex404.status, 404);
+
+    // Reserved guest emails (legacy and isolated @guest.polaris.audio) are blocked with 403
+    for (const guestEmail of ['guest@polaris.audio', 'guest-123@guest.polaris.audio']) {
+      await assert.rejects(
+        GoogleOAuthService.resolveOrProvisionGoogleUser({
+          providerAccountId: 'g-guest',
+          email: guestEmail,
+          name: 'Guest'
+        }),
+        (err) => err.statusCode === 403 && err.code === 'oauth_guest_forbidden'
+      );
+    }
   });
 });

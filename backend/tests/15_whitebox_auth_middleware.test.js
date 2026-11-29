@@ -243,6 +243,7 @@ describe('authentication middleware white-box branches', () => {
     const guestCases = [
       [{ id: 'guest-claim', status: 'ACTIVE', email: 'user@example.com' }, { userId: 'guest-claim', isGuest: true }, true],
       [{ id: 'guest-email', status: 'ACTIVE', email: 'guest@polaris.audio' }, { id: 'guest-email' }, true],
+      [{ id: 'guest-subdomain', status: 'ACTIVE', email: 'guest-x@guest.polaris.audio' }, { id: 'guest-subdomain' }, true],
       [{ id: 'regular', status: 'ACTIVE', email: 'user@example.com' }, { userId: 'regular' }, false],
     ]
     for (const [user, claims, expectedGuest] of guestCases) {

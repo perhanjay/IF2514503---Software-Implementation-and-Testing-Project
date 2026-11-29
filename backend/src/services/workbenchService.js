@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import fsSync from 'fs';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'url';
 import { spawn } from 'child_process';
 import { PutObjectCommand, GetObjectCommand, CopyObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { parseBuffer } from 'music-metadata';
+import { parseBuffer, parseFile } from 'music-metadata';
 import AdmZip from 'adm-zip';
 import prisma from '../config/prisma.js';
 import redis, { isRedisReady } from '../config/redis.js';
@@ -143,6 +144,8 @@ async function validateUploadedAudio(file) {
   if (file.size > MAX_FILE_SIZE_BYTES || (file.buffer && file.buffer.length > MAX_FILE_SIZE_BYTES)) {
     throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
   }
+
+  let diskSize = null;
   if (!file.buffer && file.path) {
     const stat = await fs.stat(file.path);
     if (stat.size === 0) {
@@ -151,9 +154,8 @@ async function validateUploadedAudio(file) {
     if (stat.size > MAX_FILE_SIZE_BYTES) {
       throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
     }
-    file.buffer = await fs.readFile(file.path);
-  }
-  if (!file.buffer || file.buffer.length === 0) {
+    diskSize = stat.size;
+  } else if (!file.buffer || file.buffer.length === 0) {
     throw createHttpError(400, 'Berkas audio kosong (0 byte)');
   }
 
@@ -167,7 +169,7 @@ async function validateUploadedAudio(file) {
 
   let meta;
   try {
-    meta = await parseBuffer(file.buffer);
+    meta = file.buffer ? await parseBuffer(file.buffer) : await parseFile(file.path);
   } catch {
     throw createHttpError(400, 'Berkas audio rusak atau format tidak didukung');
   }
@@ -180,6 +182,10 @@ async function validateUploadedAudio(file) {
     meta.format.duration <= 0
   ) {
     throw createHttpError(400, 'Berkas audio rusak atau format tidak didukung');
+  }
+
+  if (diskSize !== null) {
+    file.size = diskSize;
   }
 
   return detectSourceFormat(file, meta);
@@ -489,7 +495,8 @@ export class WorkbenchService {
         new PutObjectCommand({
           Bucket: BUCKET_NAME,
           Key: sourceStorageKey,
-          Body: file.buffer,
+          Body: file.buffer || fsSync.createReadStream(file.path),
+          ContentLength: file.buffer ? file.buffer.length : Number(file.size),
           ContentType: file.mimetype || 'audio/wav'
         })
       );
@@ -649,7 +656,8 @@ export class WorkbenchService {
           new PutObjectCommand({
             Bucket: BUCKET_NAME,
             Key: sourceStorageKey,
-            Body: file.buffer,
+            Body: file.buffer || fsSync.createReadStream(file.path),
+            ContentLength: file.buffer ? file.buffer.length : Number(file.size),
             ContentType: file.mimetype || 'audio/wav'
           })
         );

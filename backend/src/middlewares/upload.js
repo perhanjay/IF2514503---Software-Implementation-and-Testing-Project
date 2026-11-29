@@ -3,12 +3,15 @@ import fsSync from 'fs';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
+import { Transform } from 'stream';
 import multer from 'multer';
 
 export const UPLOAD_TEMP_DIR = path.join(os.tmpdir(), 'polaris-uploads');
+const UPLOAD_BYTES_SYM = Symbol('polarisUploadCumulativeBytes');
+const UPLOAD_PATHS_SYM = Symbol('polarisUploadPaths');
 
 /**
- * Best-effort asynchronous deletion of temporary files created by Multer diskStorage.
+ * Best-effort asynchronous deletion of temporary files created by Multer diskStorage or ZIP extraction.
  */
 export async function cleanupUploadedFiles(target) {
   if (!target) return;
@@ -18,33 +21,105 @@ export async function cleanupUploadedFiles(target) {
   } else if (typeof target === 'object') {
     if (target.file) files.push(target.file);
     if (Array.isArray(target.files)) files.push(...target.files);
-    if (!target.file && !target.files && target.path) files.push(target);
+    if (Array.isArray(target[UPLOAD_PATHS_SYM])) {
+      for (const trackedPath of target[UPLOAD_PATHS_SYM]) {
+        files.push({ path: trackedPath });
+      }
+    }
+    if (!target.file && !target.files && !target[UPLOAD_PATHS_SYM] && target.path) {
+      files.push(target);
+    }
   }
 
-  await Promise.all(
+  const uniquePaths = new Set(
     files
-      .map((f) => f?.path)
+      .map((f) => (typeof f === 'string' ? f : f?.path))
       .filter((p) => typeof p === 'string' && p.length > 0)
-      .map((filePath) => fs.unlink(filePath).catch(() => {}))
+  );
+
+  await Promise.all(
+    [...uniquePaths].map((filePath) => fs.unlink(filePath).catch(() => {}))
   );
 }
 
-const diskStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    try {
-      fsSync.mkdirSync(UPLOAD_TEMP_DIR, { recursive: true });
-      cb(null, UPLOAD_TEMP_DIR);
-    } catch (err) {
-      cb(err);
+/**
+ * Custom bounded disk storage that tracks cumulative bytes across all files in a request
+ * as chunks arrive, aborting immediately before excessive temp disk space is consumed.
+ */
+function createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage) {
+  return {
+    _handleFile(req, file, cb) {
+      try {
+        fsSync.mkdirSync(UPLOAD_TEMP_DIR, { recursive: true });
+      } catch (dirErr) {
+        return cb(dirErr);
+      }
+
+      const filename = `${Date.now()}-${crypto.randomUUID()}.upload`;
+      const finalPath = path.join(UPLOAD_TEMP_DIR, filename);
+      if (!Array.isArray(req[UPLOAD_PATHS_SYM])) {
+        req[UPLOAD_PATHS_SYM] = [];
+      }
+      req[UPLOAD_PATHS_SYM].push(finalPath);
+      if (typeof req[UPLOAD_BYTES_SYM] !== 'number') {
+        req[UPLOAD_BYTES_SYM] = 0;
+      }
+
+      const outStream = fsSync.createWriteStream(finalPath);
+      let fileSize = 0;
+      let aborted = false;
+
+      const failAndCleanup = (err) => {
+        if (aborted) return;
+        aborted = true;
+        file.stream.unpipe(byteLimiter);
+        byteLimiter.unpipe(outStream);
+        outStream.destroy();
+        fs.unlink(finalPath).catch(() => {});
+        cb(err);
+      };
+
+      const byteLimiter = new Transform({
+        transform(chunk, _encoding, done) {
+          fileSize += chunk.length;
+          req[UPLOAD_BYTES_SYM] += chunk.length;
+          if (maxTotalSizeBytes && req[UPLOAD_BYTES_SYM] > maxTotalSizeBytes) {
+            const limitErr = new Error(totalSizeErrorMessage);
+            limitErr.code = 'LIMIT_TOTAL_SIZE';
+            limitErr.statusCode = 400;
+            done(limitErr);
+            return;
+          }
+          done(null, chunk);
+        }
+      });
+
+      file.stream.on('error', failAndCleanup);
+      byteLimiter.on('error', failAndCleanup);
+      outStream.on('error', failAndCleanup);
+      outStream.on('finish', () => {
+        if (aborted) return;
+        cb(null, {
+          destination: UPLOAD_TEMP_DIR,
+          filename,
+          path: finalPath,
+          size: fileSize
+        });
+      });
+
+      file.stream.pipe(byteLimiter).pipe(outStream);
+    },
+
+    _removeFile(_req, file, cb) {
+      const targetPath = file?.path;
+      if (!targetPath) return cb(null);
+      fs.unlink(targetPath).then(() => cb(null), (err) => cb(err?.code === 'ENOENT' ? null : err));
     }
-  },
-  filename: (_req, _file, cb) => {
-    cb(null, `${Date.now()}-${crypto.randomUUID()}.upload`);
-  }
-});
+  };
+}
 
 /**
- * Builds an Express upload middleware backed by bounded disk storage and automatic temp-file cleanup.
+ * Builds an Express upload middleware backed by streaming-bounded disk storage and guaranteed cleanup.
  */
 export function createDiskUploadMiddleware({
   mode = 'array',
@@ -57,7 +132,7 @@ export function createDiskUploadMiddleware({
   totalSizeErrorMessage = 'Total ukuran unggahan melebihi batas maksimal'
 }) {
   const uploader = multer({
-    storage: diskStorage,
+    storage: createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage),
     limits: {
       fileSize: maxFileSizeBytes,
       files: maxFiles
@@ -68,6 +143,17 @@ export function createDiskUploadMiddleware({
     mode === 'single' ? uploader.single(fieldName) : uploader.array(fieldName, maxFiles);
 
   return (req, res, next) => {
+    const contentLength = Number(req.headers?.['content-length']);
+    // Reject obvious multi-part over-limit payloads up front before streaming to disk
+    const multipartOverheadAllowance = 4 * 1024 * 1024;
+    if (
+      maxTotalSizeBytes &&
+      Number.isFinite(contentLength) &&
+      contentLength > maxTotalSizeBytes + multipartOverheadAllowance
+    ) {
+      return res.status(400).json({ error: totalSizeErrorMessage });
+    }
+
     let cleaned = false;
     const runCleanup = () => {
       if (cleaned) return;
@@ -86,6 +172,9 @@ export function createDiskUploadMiddleware({
         }
         if (err.code === 'LIMIT_FILE_SIZE') {
           return res.status(400).json({ error: fileSizeErrorMessage });
+        }
+        if (err.code === 'LIMIT_TOTAL_SIZE') {
+          return res.status(400).json({ error: totalSizeErrorMessage });
         }
         return res.status(400).json({ error: err.message || 'Gagal memproses unggahan berkas' });
       }

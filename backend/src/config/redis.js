@@ -17,10 +17,14 @@ redis.on('error', (err) => {
   }
 });
 
-const isTestProcess = () =>
-  process.env.NODE_ENV === 'test' ||
-  process.execArgv.includes('--test') ||
-  process.argv.some((arg) => typeof arg === 'string' && arg.includes('test'));
+const isTestProcess = () => {
+  if (process.env.NODE_ENV === 'production') return false;
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.execArgv.includes('--test') ||
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test')
+  );
+};
 
 redis.on('ready', () => {
   if (isTestProcess()) {

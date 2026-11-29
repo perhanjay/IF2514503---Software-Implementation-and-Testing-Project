@@ -1,7 +1,9 @@
+import crypto from 'crypto';
+import fsSync from 'fs';
 import fs from 'fs/promises';
 import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { parseBuffer } from 'music-metadata';
+import { parseBuffer, parseFile } from 'music-metadata';
 import AdmZip from 'adm-zip';
 import { buildAuditReportPdf } from './pdfReportBuilder.js';
 import { spawn } from 'child_process';
@@ -11,7 +13,7 @@ import prisma from '../config/prisma.js';
 import { s3Client, s3PublicClient, BUCKET_NAME } from '../config/s3.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
-import { cleanupUploadedFiles } from '../middlewares/upload.js';
+import { cleanupUploadedFiles, UPLOAD_TEMP_DIR } from '../middlewares/upload.js';
 
 const MAX_UPLOAD_FILES = 50;
 const MAX_SINGLE_FILE_BYTES = 250 * 1024 * 1024;
@@ -32,19 +34,21 @@ function hasUnsafeArchivePath(entryName) {
   return entryName.split(/[\\/]+/).some((segment) => segment === '..');
 }
 
-async function resolveUploadBuffer(file) {
-  if (file?.buffer) {
-    if (file.buffer.length > MAX_SINGLE_FILE_BYTES) {
-      throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
-    }
-    return file.buffer;
-  }
+async function resolveUploadMetadata(file) {
   if (file?.path) {
     const stat = await fs.stat(file.path);
     if (stat.size > MAX_SINGLE_FILE_BYTES) {
       throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
     }
-    return fs.readFile(file.path);
+    const meta = await parseFile(file.path);
+    return { filePath: file.path, contentLength: stat.size, meta };
+  }
+  if (file?.buffer) {
+    if (file.buffer.length > MAX_SINGLE_FILE_BYTES) {
+      throw createUploadBadRequest('Ukuran berkas melebihi batas maksimal 250 MB');
+    }
+    const meta = await parseBuffer(file.buffer);
+    return { buffer: file.buffer, contentLength: file.buffer.length, meta };
   }
   throw createUploadBadRequest('Berkas audio rusak atau korup');
 }
@@ -199,6 +203,7 @@ export class SessionService {
     const AUDIO_EXT_REGEX = /\.(wav|flac|aiff|mp3)$/i;
     const ZIP_EXT_REGEX = /\.zip$/i;
 
+    const extractedTempPaths = [];
     try {
       const filesToIngest = [];
       let cumulativeUncompressedBytes = 0;
@@ -251,8 +256,8 @@ export class SessionService {
           let zipDeclaredBytes = 0;
           let zipCompressedBytes = 0;
           for (const entry of audioEntries) {
-            const declaredEntrySize = Number(entry.header?.size || 0);
-            const compressedEntrySize = Number(entry.header?.compressedSize || 0);
+            const declaredEntrySize = Math.max(0, Number(entry.header?.size) || 0);
+            const compressedEntrySize = Math.max(0, Number(entry.header?.compressedSize) || 0);
             if (declaredEntrySize > MAX_SINGLE_FILE_BYTES) {
               throw createUploadBadRequest('Ukuran berkas dalam arsip ZIP melebihi batas maksimal 250 MB');
             }
@@ -276,6 +281,7 @@ export class SessionService {
             throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
           }
 
+          await fs.mkdir(UPLOAD_TEMP_DIR, { recursive: true });
           let zipActualBytes = 0;
           for (const entry of audioEntries) {
             let audioBuffer;
@@ -295,7 +301,7 @@ export class SessionService {
               throw createUploadBadRequest('Total ukuran ekstraksi ZIP melebihi batas maksimal 500 MB');
             }
 
-            const compressedSize = Number(entry.header?.compressedSize || 0);
+            const compressedSize = Math.max(0, Number(entry.header?.compressedSize) || 0);
             if (
               audioBuffer.length > ZIP_RATIO_CHECK_THRESHOLD_BYTES &&
               (compressedSize === 0 || audioBuffer.length / compressedSize > MAX_ZIP_COMPRESSION_RATIO)
@@ -310,9 +316,14 @@ export class SessionService {
               throw createUploadBadRequest('Rasio kompresi arsip ZIP mencurigakan (indikasi ZIP bomb)');
             }
 
+            const entryTempPath = path.join(UPLOAD_TEMP_DIR, `zip-${Date.now()}-${crypto.randomUUID()}.audio`);
+            extractedTempPaths.push(entryTempPath);
+            await fs.writeFile(entryTempPath, audioBuffer);
+            const entryLength = audioBuffer.length;
+
             let meta;
             try {
-              meta = await parseBuffer(audioBuffer);
+              meta = await parseFile(entryTempPath);
             } catch {
               throw createUploadBadRequest('Berkas audio rusak atau korup');
             }
@@ -322,32 +333,36 @@ export class SessionService {
             }
 
             filesToIngest.push({
-              buffer: audioBuffer,
+              filePath: entryTempPath,
+              contentLength: entryLength,
               fileName: path.posix.basename(entry.entryName.replace(/\\/g, '/')),
               contentType: 'audio/wav',
               meta
             });
           }
         } else {
-          const audioBuffer = await resolveUploadBuffer(file);
-          cumulativeUncompressedBytes += audioBuffer.length;
+          let resolved;
+          try {
+            resolved = await resolveUploadMetadata(file);
+          } catch (err) {
+            if (err?.statusCode === 400) throw err;
+            throw createUploadBadRequest('Berkas audio rusak atau korup');
+          }
+
+          cumulativeUncompressedBytes += resolved.contentLength;
           if (cumulativeUncompressedBytes > MAX_TOTAL_UPLOAD_BYTES) {
             throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
           }
 
-          let meta;
-          try {
-            meta = await parseBuffer(audioBuffer);
-          } catch {
-            throw createUploadBadRequest('Berkas audio rusak atau korup');
-          }
-
+          const { meta } = resolved;
           if (!meta || !meta.format || meta.format.duration === undefined || meta.format.duration === null || isNaN(meta.format.duration)) {
             throw createUploadBadRequest('Berkas audio rusak atau korup');
           }
 
           filesToIngest.push({
-            buffer: audioBuffer,
+            filePath: resolved.filePath,
+            buffer: resolved.buffer,
+            contentLength: resolved.contentLength,
             fileName: file.originalname,
             contentType: file.mimetype || 'audio/wav',
             meta
@@ -370,16 +385,27 @@ export class SessionService {
       });
 
       const uploadedKeys = [];
+      const activeStreams = [];
       try {
         const tracksCreated = [];
 
         for (const item of filesToIngest) {
           const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           uploadedKeys.push(fileKey);
+          let uploadBody;
+          if (item.filePath) {
+            const stream = fsSync.createReadStream(item.filePath);
+            stream.on('error', () => {});
+            activeStreams.push(stream);
+            uploadBody = stream;
+          } else {
+            uploadBody = item.buffer;
+          }
           await s3Client.send(new PutObjectCommand({
             Bucket: BUCKET_NAME,
             Key: fileKey,
-            Body: item.buffer,
+            Body: uploadBody,
+            ContentLength: item.contentLength,
             ContentType: item.contentType
           }));
 
@@ -428,9 +454,17 @@ export class SessionService {
           // Cleanup is best effort and must not replace the original upload error.
         }
         throw error;
+      } finally {
+        for (const stream of activeStreams) {
+          try {
+            stream.destroy();
+          } catch {
+            // Ignore stream cleanup failures
+          }
+        }
       }
     } finally {
-      await cleanupUploadedFiles(files);
+      await cleanupUploadedFiles([...files, ...extractedTempPaths]);
     }
   }
 

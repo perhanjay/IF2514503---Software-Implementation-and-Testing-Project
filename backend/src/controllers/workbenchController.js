@@ -5,7 +5,11 @@ function handleError(res, err, fallbackMsg) {
   if (status >= 500) {
     console.error('[Workbench Error]', err);
   }
-  return res.status(status).json({ error: err.message || fallbackMsg });
+  const message =
+    process.env.NODE_ENV === 'production' && status >= 500
+      ? fallbackMsg
+      : (err.message || fallbackMsg);
+  return res.status(status).json({ error: message });
 }
 
 export class WorkbenchController {

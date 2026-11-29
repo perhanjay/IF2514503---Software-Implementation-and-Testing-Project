@@ -151,7 +151,7 @@ async function startUpload() {
             Tarik &amp; jatuhkan stem ke sini, atau <span class="underline decoration-[#20afff] decoration-2 underline-offset-4">pilih berkas</span>
           </p>
           <p class="text-xs text-[#60605e] mt-1 font-normal">
-            Maksimal <span class="font-telemetry font-semibold text-[#111111]">2 GB</span> per sesi multitrack &middot; Presisi <span class="font-telemetry font-semibold text-[#111111]">24/32-bit</span> float terjaga
+            Maksimal <span class="font-telemetry font-semibold text-[#111111]">500 MB</span> per sesi (<span class="font-telemetry font-semibold text-[#111111]">250 MB</span> per berkas) &middot; Presisi <span class="font-telemetry font-semibold text-[#111111]">24/32-bit</span> float terjaga
           </p>
         </div>
 

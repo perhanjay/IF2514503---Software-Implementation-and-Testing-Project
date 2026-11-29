@@ -6,7 +6,7 @@ const isTestEnv = () => {
   return (
     process.env.NODE_ENV === 'test' ||
     process.execArgv.includes('--test') ||
-    process.argv.includes('--test')
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test')
   );
 };
 
@@ -164,12 +164,34 @@ export class PasswordResetService {
       // Fall back to in-memory cooldown tracking when Redis is unavailable
     }
 
+    if (memoryForgotCooldowns.size >= 10_000) {
+      for (const [k, exp] of memoryForgotCooldowns.entries()) {
+        if (!exp || now >= exp) {
+          memoryForgotCooldowns.delete(k);
+        }
+      }
+    }
+
     const expiresAt = memoryForgotCooldowns.get(emailHash);
     if (expiresAt && now < expiresAt) {
       return false;
     }
     memoryForgotCooldowns.set(emailHash, now + cooldownMs);
     return true;
+  }
+
+  static async clearEmailCooldown(email) {
+    const normalized = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    if (!normalized) return;
+    const emailHash = hashToken(normalized);
+    memoryForgotCooldowns.delete(emailHash);
+    try {
+      if (!isTestEnv() && (await isRedisReady())) {
+        await redis.del(`auth:reset:cooldown:${emailHash}`);
+      }
+    } catch {
+      // Ignore Redis cleanup failures
+    }
   }
 
   /**
