@@ -592,3 +592,80 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     expect(appRouter.currentRoute.value.query.oauthError).toBe('suspended')
   })
 })
+
+describe('Cloudflare Turnstile Composable & Widget', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+    delete window.turnstile
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+  })
+
+  afterEach(() => {
+    delete window.turnstile
+    document.head.innerHTML = ''
+    document.body.innerHTML = ''
+  })
+
+  it('Turnstile Task 3.1: deduplicates concurrent /providers requests and manages explicit light TurnstileWidget lifecycle', async () => {
+    const { loadAuthProviders } = await import('../src/composables/useAuthProviders.js')
+    const { default: TurnstileWidget } = await import('../src/components/auth/TurnstileWidget.vue')
+
+    const getSpy = vi.spyOn(axios, 'get').mockResolvedValue({
+      data: {
+        googleEnabled: true,
+        turnstileEnabled: true,
+        turnstileSiteKey: '1x00000000000000000000AA'
+      }
+    })
+
+    const [p1, p2] = await Promise.all([loadAuthProviders(), loadAuthProviders()])
+    expect(getSpy).toHaveBeenCalledTimes(1)
+    expect(p1).toEqual({
+      googleEnabled: true,
+      turnstileEnabled: true,
+      turnstileSiteKey: '1x00000000000000000000AA'
+    })
+    expect(p2).toEqual(p1)
+
+    let capturedOptions = null
+    window.turnstile = {
+      render: vi.fn((_el, opts) => {
+        capturedOptions = opts
+        return 'widget-123'
+      }),
+      reset: vi.fn(),
+      remove: vi.fn()
+    }
+
+    const wrapper = mount(TurnstileWidget, {
+      props: {
+        siteKey: '1x00000000000000000000AA',
+        action: 'login',
+        modelValue: ''
+      }
+    })
+    await flushPromises()
+
+    expect(window.turnstile.render).toHaveBeenCalledTimes(1)
+    expect(capturedOptions.sitekey).toBe('1x00000000000000000000AA')
+    expect(capturedOptions.action).toBe('login')
+    expect(capturedOptions.theme).toBe('light')
+    expect(capturedOptions.appearance).toBe('always')
+    expect(capturedOptions.size).toBe('flexible')
+
+    capturedOptions.callback('cf-solved-token-1')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['cf-solved-token-1'])
+
+    capturedOptions['expired-callback']()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([''])
+
+    capturedOptions.callback('cf-solved-token-2')
+    wrapper.vm.reset()
+    expect(window.turnstile.reset).toHaveBeenCalledWith('widget-123')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([''])
+
+    wrapper.unmount()
+    expect(window.turnstile.remove).toHaveBeenCalledWith('widget-123')
+  })
+})

@@ -1,6 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
-import axios from 'axios'
+import { useAuthProviders } from '../../composables/useAuthProviders'
 
 defineProps({
   label: {
@@ -9,16 +8,7 @@ defineProps({
   }
 })
 
-const googleEnabled = ref(false)
-
-onMounted(async () => {
-  try {
-    const res = await axios.get('/api/v1/auth/providers')
-    googleEnabled.value = Boolean(res?.data?.googleEnabled)
-  } catch {
-    googleEnabled.value = false
-  }
-})
+const { googleEnabled } = useAuthProviders()
 </script>
 
 <template>
