@@ -36,6 +36,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Coverage outputs
+coverage/
+.coverage
+htmlcov/
+
 # Editor & OS artifacts
 .DS_Store
 .idea/
@@ -53,3 +58,10 @@ storage/
 temp/
 .superpowers/
 .worktrees/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

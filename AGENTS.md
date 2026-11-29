@@ -168,7 +168,7 @@ python scripts/generate_sample_stems.py
   - Sample-rate compliance: Always resample or verify 48 kHz standard.
   - True-Peak calculation must use $\ge 4\times$ oversampling conforming to ITU-R BS.1770-4.
   - Headroom staging targets $-3.0\text{ dBFS}$ Peak.
-  - Sub-rumble high-pass cutoff is $25\text{ Hz}$ (Butterworth).
+  - Official sub-rumble detection and Butterworth high-pass cutoff is $35\text{ Hz}$, confirmed by the project owner on 2026-11-28 and aligned with `worker/src/dsp/signal_metrics.py` and `worker/src/dsp/repair_engine.py`.
 - **Non-Destructive Processing**: Raw original stems in S3 (`originalStorageKey`) are immutable. Repaired audio must always be saved as separate files under `repairedStorageKey` with `FIXED_` prefix.
 
 ### Frontend & Web Audio

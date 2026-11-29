@@ -29,5 +29,5 @@
 
 ## 4. End-to-End Integration Verification
 
-- [ ] 4.1 Update the live browser E2E signup helper (`frontend/scripts/e2e/`) to complete email verification through the capture flow and pass `E2E-01` and `E2E-08` against live PostgreSQL, Redis, and MinIO. *(Deferred on this branch: `frontend/scripts/e2e/` is not tracked on base `143e458`)*
+- [x] 4.1 Update the live browser E2E signup helper (`frontend/scripts/e2e/`) to complete email verification through the capture flow and pass `E2E-01` and `E2E-08` against live PostgreSQL, Redis, and MinIO.
 - [x] 4.2 Run full backend (`npm test` in `backend/`) and frontend (`npm test` + `npm run build` in `frontend/`) suites cleanly after all changes.
