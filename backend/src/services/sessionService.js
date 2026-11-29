@@ -21,7 +21,15 @@ const MAX_TOTAL_UPLOAD_BYTES = 500 * 1024 * 1024;
 const MAX_ZIP_TOTAL_ENTRIES = 200;
 const MAX_ZIP_COMPRESSION_RATIO = 20;
 const ZIP_RATIO_CHECK_THRESHOLD_BYTES = 10 * 1024 * 1024;
+const HEADER_INSPECTION_BYTES = 512 * 1024;
 const ALLOWED_STANDALONE_AUDIO_EXTS = new Set(['.wav', '.flac', '.mp3', '.aiff']);
+const ALLOWED_AUDIO_CONTAINERS = new Set(['WAVE', 'FLAC', 'MPEG', 'AIFF']);
+const AUDIO_MIME_BY_EXT = {
+  '.wav': 'audio/wav',
+  '.flac': 'audio/flac',
+  '.mp3': 'audio/mpeg',
+  '.aiff': 'audio/aiff'
+};
 
 function createUploadStatusError(message, statusCode = 400) {
   const err = new Error(message);
@@ -35,16 +43,17 @@ function assertSessionReadyForProcessing(session) {
   }
 }
 
+function encodeRfc3986Component(value) {
+  return encodeURIComponent(value).replace(/[!'()*]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`);
+}
+
 function encodeCopySource(bucket, key) {
-  const encodedKey = key.split('/').map((segment) => encodeURIComponent(segment)).join('/');
+  const encodedKey = key.split('/').map((segment) => encodeRfc3986Component(segment)).join('/');
   return `${bucket}/${encodedKey}`;
 }
 
-async function parseS3AudioMetadata(storageKey, knownSize, contentType) {
-  const s3Res = await s3Client.send(new GetObjectCommand({
-    Bucket: BUCKET_NAME,
-    Key: storageKey
-  }));
+async function readMetadataFromS3Command(params, knownSize) {
+  const s3Res = await s3Client.send(new GetObjectCommand(params));
   const body = s3Res?.Body;
   if (!body) {
     throw createUploadBadRequest('Objek audio tidak memiliki konten yang dapat dibaca');
@@ -53,23 +62,49 @@ async function parseS3AudioMetadata(storageKey, knownSize, contentType) {
     body.on('error', () => {});
   }
   try {
-    let meta;
     if (typeof body.pipe === 'function') {
-      meta = await parseStream(body, { mimeType: contentType || undefined, size: knownSize });
-    } else if (typeof body.transformToByteArray === 'function') {
-      const bytes = await body.transformToByteArray();
-      meta = await parseBuffer(Buffer.from(bytes), { mimeType: contentType || undefined, size: knownSize });
-    } else if (Buffer.isBuffer(body) || body instanceof Uint8Array) {
-      meta = await parseBuffer(Buffer.from(body), { mimeType: contentType || undefined, size: knownSize });
-    } else {
-      throw createUploadBadRequest('Stream objek audio tidak valid');
+      return await parseStream(body, { size: knownSize });
     }
-    return meta;
+    if (typeof body.transformToByteArray === 'function') {
+      const bytes = await body.transformToByteArray();
+      return await parseBuffer(Buffer.from(bytes), { size: knownSize });
+    }
+    if (Buffer.isBuffer(body) || body instanceof Uint8Array) {
+      return await parseBuffer(Buffer.from(body), { size: knownSize });
+    }
+    throw createUploadBadRequest('Stream objek audio tidak valid');
   } finally {
     if (typeof body.destroy === 'function') {
       body.destroy();
     }
   }
+}
+
+async function parseS3AudioMetadata(storageKey, knownSize) {
+  if (knownSize > HEADER_INSPECTION_BYTES) {
+    try {
+      const boundedMeta = await readMetadataFromS3Command({
+        Bucket: BUCKET_NAME,
+        Key: storageKey,
+        Range: `bytes=0-${HEADER_INSPECTION_BYTES - 1}`
+      }, knownSize);
+      const boundedDuration = boundedMeta?.format?.duration;
+      if (
+        ALLOWED_AUDIO_CONTAINERS.has(boundedMeta?.format?.container) &&
+        Number.isFinite(boundedDuration) &&
+        boundedDuration > 0
+      ) {
+        return boundedMeta;
+      }
+    } catch {
+      // Fallback to full object inspection when bounded header range lacks duration metadata
+    }
+  }
+
+  return await readMetadataFromS3Command({
+    Bucket: BUCKET_NAME,
+    Key: storageKey
+  }, knownSize);
 }
 
 async function cleanupSessionStorageKeys(tracks = []) {
@@ -238,7 +273,7 @@ export class SessionService {
 
       return {
         fileName,
-        contentType: declaredType || 'audio/wav',
+        contentType: declaredType || AUDIO_MIME_BY_EXT[ext] || 'audio/wav',
         size: declaredSize
       };
     });
@@ -338,119 +373,153 @@ export class SessionService {
       throw createUploadStatusError('Sesi belum memiliki berkas trek audio', 400);
     }
 
-    let cumulativeBytes = 0;
-    const inspectedTracks = [];
-
-    for (const track of session.tracks) {
-      const key = track.originalStorageKey;
-      if (!key) {
-        throw createUploadBadRequest(`Berkas "${track.fileName}" tidak memiliki lokasi penyimpanan`);
-      }
-
-      const alreadyPromoted = track.status === 'ANALYZED' && key.startsWith(`sessions/${session.id}/raw/`);
-      let headRes;
-      try {
-        headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
-      } catch (err) {
-        if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
-          throw createUploadBadRequest(`Berkas "${track.fileName}" belum selesai diunggah ke object storage`);
+    if (typeof prisma.session.updateMany === 'function') {
+      const claimed = await prisma.session.updateMany({
+        where: { id: session.id, status: 'UPLOADING' },
+        data: { status: 'PROCESSING' }
+      });
+      if (claimed.count === 0) {
+        const latest = await prisma.session.findUnique({
+          where: { id: session.id },
+          include: { tracks: true }
+        });
+        if (latest?.status === 'READY' || latest?.status === 'REPAIRED') {
+          return { session: latest, alreadyCompleted: true };
         }
-        throw err;
+        throw createUploadStatusError('Sesi sedang dalam proses penyelesaian unggahan lain', 409);
       }
+    }
 
-      const actualSize = Number(headRes?.ContentLength ?? 0);
-      if (!Number.isFinite(actualSize) || actualSize <= 0) {
-        throw createUploadBadRequest(`Berkas "${track.fileName}" kosong atau rusak`);
-      }
-      if (actualSize > MAX_SINGLE_FILE_BYTES) {
-        throw createUploadBadRequest(`Ukuran berkas "${track.fileName}" melebihi batas maksimal 250 MB`);
-      }
+    try {
+      let cumulativeBytes = 0;
+      const inspectedTracks = [];
 
-      cumulativeBytes += actualSize;
-      if (cumulativeBytes > MAX_TOTAL_UPLOAD_BYTES) {
-        throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
-      }
+      for (const track of session.tracks) {
+        const key = track.originalStorageKey;
+        if (!key) {
+          throw createUploadBadRequest(`Berkas "${track.fileName}" tidak memiliki lokasi penyimpanan`);
+        }
 
-      if (alreadyPromoted) {
+        const alreadyPromoted = track.status === 'ANALYZED' && key.startsWith(`sessions/${session.id}/raw/`);
+        let headRes;
+        try {
+          headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+        } catch (err) {
+          if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
+            throw createUploadBadRequest(`Berkas "${track.fileName}" belum selesai diunggah ke object storage`);
+          }
+          throw err;
+        }
+
+        const actualSize = Number(headRes?.ContentLength ?? 0);
+        if (!Number.isFinite(actualSize) || actualSize <= 0) {
+          throw createUploadBadRequest(`Berkas "${track.fileName}" kosong atau rusak`);
+        }
+        if (actualSize > MAX_SINGLE_FILE_BYTES) {
+          throw createUploadBadRequest(`Ukuran berkas "${track.fileName}" melebihi batas maksimal 250 MB`);
+        }
+
+        cumulativeBytes += actualSize;
+        if (cumulativeBytes > MAX_TOTAL_UPLOAD_BYTES) {
+          throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
+        }
+
+        if (alreadyPromoted) {
+          inspectedTracks.push({
+            track,
+            alreadyPromoted: true,
+            durationSec: track.durationSec,
+            isStereo: track.isStereo,
+            sampleRate: session.sampleRate || 48000,
+            bitDepth: session.bitDepth || 24
+          });
+          continue;
+        }
+
+        let meta;
+        try {
+          meta = await parseS3AudioMetadata(key, actualSize);
+        } catch (err) {
+          if (err?.statusCode === 400) throw err;
+          throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
+        }
+
+        const durationSec = meta?.format?.duration;
+        const container = meta?.format?.container;
+        if (
+          !ALLOWED_AUDIO_CONTAINERS.has(container) ||
+          durationSec === undefined ||
+          durationSec === null ||
+          !Number.isFinite(durationSec) ||
+          durationSec <= 0
+        ) {
+          throw createUploadBadRequest(`Berkas audio "${track.fileName}" tidak valid atau rusak`);
+        }
+
         inspectedTracks.push({
           track,
-          alreadyPromoted: true,
-          durationSec: track.durationSec,
-          isStereo: track.isStereo,
-          sampleRate: session.sampleRate || 48000,
-          bitDepth: session.bitDepth || 24
+          alreadyPromoted: false,
+          stagingKey: key,
+          durationSec,
+          isStereo: meta.format.numberOfChannels === 2,
+          sampleRate: meta.format.sampleRate || 48000,
+          bitDepth: meta.format.bitsPerSample || 24
         });
-        continue;
       }
 
-      let meta;
-      try {
-        meta = await parseS3AudioMetadata(key, actualSize, headRes?.ContentType);
-      } catch (err) {
-        if (err?.statusCode === 400) throw err;
-        throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
-      }
+      for (const item of inspectedTracks) {
+        if (item.alreadyPromoted) continue;
 
-      const durationSec = meta?.format?.duration;
-      if (durationSec === undefined || durationSec === null || Number.isNaN(durationSec)) {
-        throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
-      }
+        const safeName = item.track.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const rawKey = `sessions/${session.id}/raw/${Date.now()}-${item.track.id.slice(0, 8)}-${safeName}`;
 
-      inspectedTracks.push({
-        track,
-        alreadyPromoted: false,
-        stagingKey: key,
-        durationSec,
-        isStereo: meta.format.numberOfChannels === 2,
-        sampleRate: meta.format.sampleRate || 48000,
-        bitDepth: meta.format.bitsPerSample || 24
-      });
-    }
-
-    for (const item of inspectedTracks) {
-      if (item.alreadyPromoted) continue;
-
-      const safeName = item.track.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
-      const rawKey = `sessions/${session.id}/raw/${Date.now()}-${item.track.id.slice(0, 8)}-${safeName}`;
-
-      await s3Client.send(new CopyObjectCommand({
-        Bucket: BUCKET_NAME,
-        Key: rawKey,
-        CopySource: encodeCopySource(BUCKET_NAME, item.stagingKey)
-      }));
-
-      await prisma.track.update({
-        where: { id: item.track.id },
-        data: {
-          originalStorageKey: rawKey,
-          durationSec: item.durationSec,
-          isStereo: item.isStereo,
-          status: 'ANALYZED'
-        }
-      });
-
-      try {
-        await s3Client.send(new DeleteObjectCommand({
+        await s3Client.send(new CopyObjectCommand({
           Bucket: BUCKET_NAME,
-          Key: item.stagingKey
+          Key: rawKey,
+          CopySource: encodeCopySource(BUCKET_NAME, item.stagingKey)
         }));
-      } catch (cleanupErr) {
-        console.warn(`[Staging Cleanup Warning] Gagal menghapus ${item.stagingKey}:`, cleanupErr.message);
+
+        await prisma.track.update({
+          where: { id: item.track.id },
+          data: {
+            originalStorageKey: rawKey,
+            durationSec: item.durationSec,
+            isStereo: item.isStereo,
+            status: 'ANALYZED'
+          }
+        });
+
+        try {
+          await s3Client.send(new DeleteObjectCommand({
+            Bucket: BUCKET_NAME,
+            Key: item.stagingKey
+          }));
+        } catch (cleanupErr) {
+          console.warn(`[Staging Cleanup Warning] Gagal menghapus ${item.stagingKey}:`, cleanupErr.message);
+        }
       }
+
+      const firstMeta = inspectedTracks[0];
+      const updatedSession = await prisma.session.update({
+        where: { id: session.id },
+        data: {
+          status: 'READY',
+          sampleRate: firstMeta?.sampleRate || 48000,
+          bitDepth: firstMeta?.bitDepth || 24
+        },
+        include: { tracks: true }
+      });
+
+      return { session: updatedSession };
+    } catch (err) {
+      if (typeof prisma.session.updateMany === 'function') {
+        await prisma.session.updateMany({
+          where: { id: session.id, status: 'PROCESSING' },
+          data: { status: 'UPLOADING' }
+        }).catch(() => {});
+      }
+      throw err;
     }
-
-    const firstMeta = inspectedTracks[0];
-    const updatedSession = await prisma.session.update({
-      where: { id: session.id },
-      data: {
-        status: 'READY',
-        sampleRate: firstMeta?.sampleRate || 48000,
-        bitDepth: firstMeta?.bitDepth || 24
-      },
-      include: { tracks: true }
-    });
-
-    return { session: updatedSession };
   }
 
   /**
@@ -765,7 +834,7 @@ export class SessionService {
 
     const tracks = session.tracks;
     for (const track of tracks) {
-      if (track.status === 'PENDING' || !track.originalStorageKey) {
+      if (!track.originalStorageKey || track.originalStorageKey.startsWith(`sessions/${session.id}/staging/`)) {
         throw createUploadStatusError('Unggahan sesi belum selesai. Selesaikan unggahan sebelum verifikasi sesi.', 409);
       }
       try {
@@ -902,9 +971,13 @@ export class SessionService {
     let deletedSessions = 0;
     let deletedObjects = 0;
     for (const session of abandoned) {
-      deletedObjects += await cleanupSessionStorageKeys(session.tracks);
-      await prisma.session.delete({ where: { id: session.id } });
-      deletedSessions += 1;
+      const removed = await prisma.session.deleteMany({
+        where: { id: session.id, status: 'UPLOADING' }
+      });
+      if (removed.count > 0) {
+        deletedSessions += removed.count;
+        deletedObjects += await cleanupSessionStorageKeys(session.tracks);
+      }
     }
     return { deletedSessions, deletedObjects };
   }

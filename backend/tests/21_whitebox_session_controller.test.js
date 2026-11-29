@@ -297,8 +297,14 @@ describe('session controller white-box branches', () => {
       assert.equal(adminPdf.headers['X-Tokens-Charged'], '0')
     })
 
-    await withService({
-      getSessionAudioSources: async () => { throw new Error('Akses ditolak') },
+      await withService({ getSessionAudioSources: async () => { throw Object.assign(new Error('Unggahan belum selesai'), { statusCode: 409 }) } }, async () => {
+        const res = response()
+        await SessionController.getAudioSources(req(), res)
+        assert.equal(res.statusCode, 409)
+      })
+
+      await withService({
+        getSessionAudioSources: async () => { throw new Error('Akses ditolak') },
       downloadSessionRepairedZip: async () => { throw Object.assign(new Error('belum memiliki hasil'), { statusCode: 422 }) },
       generateSessionReportPdf: async () => { throw new Error('Sesi tidak ditemukan') },
       repairSession: async () => { throw new Error('belum memiliki token yang cukup') },

@@ -293,17 +293,51 @@ describe('session service lifecycle and repair white-box branches', () => {
     })
 
     const deletedKeys = []
-    const deletedSessions = []
+    const deleteManyCalls = []
     await withMocks([
       [prisma.session, 'findMany', async () => [uploading]],
-      [prisma.session, 'delete', async ({ where }) => { deletedSessions.push(where.id); return uploading }],
+      [prisma.session, 'deleteMany', async (args) => { deleteManyCalls.push(args); return { count: 1 } }],
       [s3Client, 'send', async (cmd) => { deletedKeys.push(cmd.input.Key); return {} }],
     ], async () => {
       const summary = await SessionService.cleanupAbandonedUploads({ maxAgeHours: 24 })
       assert.equal(summary.deletedSessions, 1)
       assert.equal(summary.deletedObjects, 1)
-      assert.deepEqual(deletedSessions, [sessionId])
+      assert.equal(deleteManyCalls[0].where.status, 'UPLOADING')
       assert.deepEqual(deletedKeys, [`sessions/${sessionId}/staging/t1-kick.wav`])
+
+      // Conditional deleteMany returning count 0 skips S3 deletion cleanly (concurrent complete-upload race guard)
+      deletedKeys.length = 0
+      prisma.session.deleteMany = async () => ({ count: 0 })
+      const raced = await SessionService.cleanupAbandonedUploads({ maxAgeHours: 24 })
+      assert.equal(raced.deletedSessions, 0)
+      assert.equal(raced.deletedObjects, 0)
+      assert.deepEqual(deletedKeys, [])
+    })
+  })
+
+  it('rejects spoofed containers in completeUpload and allows verifySession on READY sessions with PENDING tracks (Workbench handoff)', async () => {
+    const handoff = readySession({
+      status: 'READY',
+      tracks: [{ id: 't1', fileName: 'vocals.wav', originalStorageKey: `sessions/${sessionId}/raw/vocals.wav`, durationSec: 1.0, status: 'PENDING' }],
+    })
+    await withMocks([
+      [prisma.session, 'findUnique', async () => handoff],
+      [s3Client, 'send', async () => ({ ContentLength: 1024 })],
+    ], async () => {
+      const res = await SessionService.verifySession(sessionId, 'user-1')
+      assert.equal(res.verificationSummary.status, 'PASSED')
+    })
+
+    // Concurrency claim failure -> 409
+    const uploading = readySession({
+      status: 'UPLOADING',
+      tracks: [{ id: 't1', fileName: 'kick.wav', originalStorageKey: `sessions/${sessionId}/staging/t1-kick.wav`, status: 'PENDING' }],
+    })
+    await withMocks([
+      [prisma.session, 'findUnique', async () => uploading],
+      [prisma.session, 'updateMany', async () => ({ count: 0 })],
+    ], async () => {
+      await assert.rejects(() => SessionService.completeUpload(sessionId, 'user-1'), (err) => err.statusCode === 409)
     })
   })
 })

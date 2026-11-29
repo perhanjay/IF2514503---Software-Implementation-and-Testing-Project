@@ -41,6 +41,34 @@ function makeWavBuffer(durationSec = 1.0, sampleRate = 48000, numChannels = 1) {
   return buffer;
 }
 
+function makeAiffBuffer(durationSec = 0.2, sampleRate = 48000, numChannels = 1) {
+  const numSampleFrames = Math.floor(durationSec * sampleRate);
+  const bytesPerSample = 2;
+  const dataSize = numSampleFrames * numChannels * bytesPerSample;
+  const totalPayload = 4 + 26 + 16 + dataSize;
+  const buffer = Buffer.alloc(8 + totalPayload);
+
+  buffer.write('FORM', 0);
+  buffer.writeUInt32BE(totalPayload, 4);
+  buffer.write('AIFF', 8);
+
+  buffer.write('COMM', 12);
+  buffer.writeUInt32BE(18, 16);
+  buffer.writeInt16BE(numChannels, 20);
+  buffer.writeUInt32BE(numSampleFrames, 22);
+  buffer.writeInt16BE(16, 26);
+  // 80-bit IEEE 754 extended for 48000 Hz (0x400E 0xBB80 ...)
+  const srBytes = [0x40, 0x0e, 0xbb, 0x80, 0, 0, 0, 0, 0, 0];
+  srBytes.forEach((b, idx) => buffer.writeUInt8(b, 28 + idx));
+
+  buffer.write('SSND', 38);
+  buffer.writeUInt32BE(8 + dataSize, 42);
+  buffer.writeUInt32BE(0, 46);
+  buffer.writeUInt32BE(0, 50);
+
+  return buffer;
+}
+
 describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)', () => {
   let userFixture;
   let userJwtToken;
@@ -279,6 +307,8 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(res.body.presignedUrls[0].fileName, '01_Kick.wav');
       const uploadUrl = new URL(res.body.presignedUrls[0].uploadUrl);
       assert.equal(uploadUrl.searchParams.get('X-Amz-Expires'), '3600');
+      assert.equal(uploadUrl.searchParams.has('x-amz-checksum-crc32'), false);
+      assert.equal(uploadUrl.searchParams.has('x-amz-sdk-checksum-algorithm'), false);
       assert.equal(res.body.presignedUrls[0].fileKey.startsWith(`sessions/${res.body.session.id}/staging/`), true);
       assert.ok(decodeURIComponent(uploadUrl.pathname).endsWith(res.body.presignedUrls[0].fileKey));
 
@@ -470,6 +500,23 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
         .set('Authorization', `Bearer ${userJwtToken}`);
       assert.equal(earlyVerify.status, 409);
 
+      const earlyAudioSources = await request(app)
+        .get(`/api/v1/sessions/${session.id}/audio-sources`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(earlyAudioSources.status, 409);
+
+      // Pengguna lain ditolak (403) pada complete-upload
+      const otherUser = await createTestUser({ email: `other-complete-${Date.now()}${TEST_EMAIL_DOMAIN}` });
+      const otherToken = jwt.sign(
+        { userId: otherUser.user.id, role: otherUser.user.role },
+        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
+        { expiresIn: '1h' }
+      );
+      const foreignComplete = await request(app)
+        .post(`/api/v1/sessions/${session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${otherToken}`);
+      assert.equal(foreignComplete.status, 403);
+
       // Gagal complete-upload jika file staging belum ada di S3/R2
       const missingRes = await request(app)
         .post(`/api/v1/sessions/${session.id}/complete-upload`)
@@ -577,6 +624,71 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(corruptComplete.status, 400);
       await request(app)
         .delete(`/api/v1/sessions/${corruptInit.body.session.id}`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+
+      // Zero-duration WAV ditolak (400)
+      const zeroDurInit = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ title: 'Zero Duration WAV', files: [{ name: 'zero.wav', size: 44, type: 'audio/wav' }] });
+      await fetch(zeroDurInit.body.presignedUrls[0].uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: makeWavBuffer(0, 48000, 1),
+      });
+      const zeroDurComplete = await request(app)
+        .post(`/api/v1/sessions/${zeroDurInit.body.session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(zeroDurComplete.status, 400);
+      await request(app)
+        .delete(`/api/v1/sessions/${zeroDurInit.body.session.id}`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+
+      // Non-WAV AIFF dengan type kosong berhasil melalui complete-upload & memakai Content-Type audio/aiff
+      const aiffBuf = makeAiffBuffer(0.25, 48000, 1);
+      const aiffInit = await request(app)
+        .post('/api/v1/sessions/upload-init')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ title: 'AIFF Empty Type Session', files: [{ name: 'lead_vocal.aiff', size: aiffBuf.length, type: '' }] });
+      assert.equal(aiffInit.status, 201);
+      assert.equal(aiffInit.body.presignedUrls[0].contentType, 'audio/aiff');
+      const aiffPut = await fetch(aiffInit.body.presignedUrls[0].uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/aiff' },
+        body: aiffBuf,
+      });
+      assert.equal(aiffPut.ok, true);
+      const aiffComplete = await request(app)
+        .post(`/api/v1/sessions/${aiffInit.body.session.id}/complete-upload`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(aiffComplete.status, 200);
+      assert.equal(aiffComplete.body.session.status, 'READY');
+      assert.ok(aiffComplete.body.session.tracks[0].durationSec > 0.2);
+
+      // Sesi READY dengan Track PENDING (pola Workbench send-to-session) harus lolos verify-integrity bila objek raw ada
+      const workbenchHandoffSession = await prisma.session.create({
+        data: {
+          userId: userFixture.user.id,
+          title: 'Workbench Handoff Session',
+          status: 'READY',
+          tracks: {
+            create: [{
+              fileName: 'vocals.wav',
+              originalStorageKey: aiffComplete.body.session.tracks[0].originalStorageKey,
+              durationSec: 0.25,
+              status: 'PENDING',
+            }]
+          }
+        }
+      });
+      const handoffVerify = await request(app)
+        .post(`/api/v1/sessions/${workbenchHandoffSession.id}/verify-integrity`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(handoffVerify.status, 200);
+      assert.equal(handoffVerify.body.verificationSummary.status, 'PASSED');
+
+      await request(app)
+        .delete(`/api/v1/sessions/${aiffInit.body.session.id}`)
         .set('Authorization', `Bearer ${userJwtToken}`);
     });
   });

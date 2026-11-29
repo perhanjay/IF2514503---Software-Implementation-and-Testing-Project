@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import axios from 'axios'
-import { uploadFileToPresignedUrl, classifySelectedSessionFiles } from '../utils/presignedUpload.js'
+import { uploadFileToPresignedUrl, classifySelectedSessionFiles, inferAudioContentType } from '../utils/presignedUpload.js'
 
 const emit = defineEmits(['close', 'uploaded'])
 
@@ -31,9 +31,24 @@ const uploadProgress = computed(() => {
   return Math.min(100, Math.round((loadedBytes / totalBytes) * 100))
 })
 
+function cleanupAbandonedActiveSession() {
+  const sessionId = activeSessionId.value
+  if (!sessionId) return
+  activeSessionId.value = null
+  if (typeof axios.delete === 'function') {
+    axios.delete(`/api/v1/sessions/${sessionId}`).catch(() => {})
+  }
+}
+
+function closeModal() {
+  if (uploading.value) return
+  cleanupAbandonedActiveSession()
+  emit('close')
+}
+
 function handleKeyDown(e) {
   if (e.key === 'Escape' && !uploading.value) {
-    emit('close')
+    closeModal()
   }
 }
 
@@ -48,6 +63,7 @@ onUnmounted(() => {
 function applyFileSelection(files) {
   const list = Array.from(files || [])
   if (!list.length) return
+  cleanupAbandonedActiveSession()
   selectedFiles.value = list
   fileEntries.value = list.map((file, idx) => ({
     key: `${idx}-${file.name}-${file.size}`,
@@ -58,10 +74,9 @@ function applyFileSelection(files) {
     status: 'queued',
     trackId: null,
     uploadUrl: null,
-    contentType: file.type || 'audio/wav',
+    contentType: inferAudioContentType(file),
     error: ''
   }))
-  activeSessionId.value = null
   activeMode.value = null
   zipProgress.value = 0
   errorMsg.value = ''
@@ -74,6 +89,17 @@ function handleFileSelect(e) {
 function handleDrop(e) {
   isDragging.value = false
   applyFileSelection(e.dataTransfer.files)
+}
+
+function resetAllEntriesForFreshSession(failedEntry, message) {
+  cleanupAbandonedActiveSession()
+  for (const item of fileEntries.value) {
+    item.loadedBytes = 0
+    item.trackId = null
+    item.uploadUrl = null
+    item.status = item === failedEntry ? 'failed' : 'queued'
+    item.error = item === failedEntry ? message : ''
+  }
 }
 
 async function uploadSingleEntry(entry) {
@@ -92,15 +118,17 @@ async function uploadSingleEntry(entry) {
     })
     entry.loadedBytes = entry.size
     entry.status = 'uploaded'
-    return true
+    return { ok: true, expired: false }
   } catch (err) {
+    const message = err?.message || `Gagal mengunggah ${entry.name}`
+    if (err?.isExpired) {
+      resetAllEntriesForFreshSession(entry, message)
+      return { ok: false, expired: true, message }
+    }
     entry.loadedBytes = 0
     entry.status = 'failed'
-    entry.error = err?.message || `Gagal mengunggah ${entry.name}`
-    if (err?.isExpired) {
-      activeSessionId.value = null
-    }
-    return false
+    entry.error = message
+    return { ok: false, expired: false, message }
   }
 }
 
@@ -115,16 +143,52 @@ async function finalizeDirectSession() {
   }
 }
 
+async function initDirectSession() {
+  for (const entry of fileEntries.value) {
+    if (entry.status !== 'uploaded') {
+      entry.loadedBytes = 0
+    }
+  }
+  const initRes = await axios.post('/api/v1/sessions/upload-init', {
+    title: sessionTitle.value || 'New Mixing Session',
+    files: fileEntries.value.map((entry) => ({
+      name: entry.name,
+      size: entry.size,
+      type: entry.contentType
+    }))
+  })
+
+  activeSessionId.value = initRes.data.session.id
+  const urls = initRes.data.presignedUrls || []
+  fileEntries.value.forEach((entry, index) => {
+    const matched = urls[index] || urls.find((u) => u.fileName === entry.name)
+    if (matched) {
+      entry.trackId = matched.trackId
+      entry.uploadUrl = matched.uploadUrl
+      entry.contentType = matched.contentType || entry.contentType
+    }
+  })
+}
+
 async function uploadEntriesAndFinalize(targetEntries) {
-  let allSucceeded = true
+  let expiredTriggered = false
+  let expiredMessage = ''
+
   for (const entry of targetEntries) {
-    const ok = await uploadSingleEntry(entry)
-    if (!ok) {
-      allSucceeded = false
+    const outcome = await uploadSingleEntry(entry)
+    if (outcome.expired) {
+      expiredTriggered = true
+      expiredMessage = outcome.message
+      break
     }
   }
 
-  if (!allSucceeded || !fileEntries.value.every((entry) => entry.status === 'uploaded')) {
+  if (expiredTriggered) {
+    errorMsg.value = `${expiredMessage} Sesi baru akan dibuat untuk seluruh berkas saat Anda mengulang.`
+    return
+  }
+
+  if (!fileEntries.value.every((entry) => entry.status === 'uploaded')) {
     const failedCount = fileEntries.value.filter((entry) => entry.status === 'failed').length
     errorMsg.value = `${failedCount} berkas gagal diunggah ke object storage. Anda dapat mengulang berkas yang gagal tanpa mengunggah ulang berkas lain.`
     return
@@ -133,18 +197,64 @@ async function uploadEntriesAndFinalize(targetEntries) {
   await finalizeDirectSession()
 }
 
+async function runUploadFlow() {
+  const classification = classifySelectedSessionFiles(selectedFiles.value)
+  if (classification.mode === 'invalid') {
+    errorMsg.value = classification.error
+    return
+  }
+
+  activeMode.value = classification.mode
+
+  if (classification.mode === 'zip') {
+    zipProgress.value = 15
+    const formData = new FormData()
+    formData.append('title', sessionTitle.value || 'New Mixing Session')
+    for (const f of selectedFiles.value) {
+      formData.append('files', f)
+    }
+
+    const res = await axios.post('/api/v1/sessions/upload-direct', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (evt) => {
+        if (evt?.total) {
+          zipProgress.value = Math.min(95, Math.round((evt.loaded / evt.total) * 100))
+        }
+      }
+    })
+
+    zipProgress.value = 100
+    emit('uploaded', res.data.session)
+    return
+  }
+
+  if (!activeSessionId.value) {
+    await initDirectSession()
+  }
+
+  const pendingEntries = fileEntries.value.filter((entry) => entry.status !== 'uploaded')
+  if (pendingEntries.length === 0 && activeSessionId.value) {
+    await finalizeDirectSession()
+    return
+  }
+
+  await uploadEntriesAndFinalize(pendingEntries)
+}
+
 async function retrySingleFile(entry) {
   if (uploading.value) return
   errorMsg.value = ''
   uploading.value = true
   try {
     if (!activeSessionId.value || !entry.uploadUrl) {
-      await startUpload()
+      await runUploadFlow()
       return
     }
-    const ok = await uploadSingleEntry(entry)
-    if (!ok) {
-      errorMsg.value = entry.error
+    const outcome = await uploadSingleEntry(entry)
+    if (!outcome.ok) {
+      errorMsg.value = outcome.expired
+        ? `${outcome.message} Sesi baru akan dibuat untuk seluruh berkas saat Anda mengulang.`
+        : outcome.message
       return
     }
     if (fileEntries.value.every((item) => item.status === 'uploaded')) {
@@ -167,65 +277,8 @@ async function startUpload() {
 
   errorMsg.value = ''
   uploading.value = true
-  activeMode.value = classification.mode
-
   try {
-    if (classification.mode === 'zip') {
-      zipProgress.value = 15
-      const formData = new FormData()
-      formData.append('title', sessionTitle.value || 'New Mixing Session')
-      for (const f of selectedFiles.value) {
-        formData.append('files', f)
-      }
-
-      const res = await axios.post('/api/v1/sessions/upload-direct', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-        onUploadProgress: (evt) => {
-          if (evt?.total) {
-            zipProgress.value = Math.min(95, Math.round((evt.loaded / evt.total) * 100))
-          }
-        }
-      })
-
-      zipProgress.value = 100
-      emit('uploaded', res.data.session)
-      return
-    }
-
-    if (!activeSessionId.value) {
-      for (const entry of fileEntries.value) {
-        if (entry.status !== 'uploaded') {
-          entry.loadedBytes = 0
-        }
-      }
-      const initRes = await axios.post('/api/v1/sessions/upload-init', {
-        title: sessionTitle.value || 'New Mixing Session',
-        files: fileEntries.value.map((entry) => ({
-          name: entry.name,
-          size: entry.size,
-          type: entry.contentType
-        }))
-      })
-
-      activeSessionId.value = initRes.data.session.id
-      const urls = initRes.data.presignedUrls || []
-      fileEntries.value.forEach((entry, index) => {
-        const matched = urls[index] || urls.find((u) => u.fileName === entry.name)
-        if (matched) {
-          entry.trackId = matched.trackId
-          entry.uploadUrl = matched.uploadUrl
-          entry.contentType = matched.contentType || entry.contentType
-        }
-      })
-    }
-
-    const pendingEntries = fileEntries.value.filter((entry) => entry.status !== 'uploaded')
-    if (pendingEntries.length === 0 && activeSessionId.value) {
-      await finalizeDirectSession()
-      return
-    }
-
-    await uploadEntriesAndFinalize(pendingEntries)
+    await runUploadFlow()
   } catch (err) {
     errorMsg.value = err.response?.data?.error || err?.message || 'Gagal mengunggah berkas sesi ke object storage'
   } finally {
@@ -243,7 +296,7 @@ function formatEntryStatus(status) {
 
 <template>
   <div
-    @click.self="!uploading && $emit('close')"
+    @click.self="closeModal"
     class="fixed inset-0 z-50 bg-[#111111]/55 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
   >
     <div
@@ -266,7 +319,7 @@ function formatEntryStatus(status) {
           </p>
         </div>
         <button
-          @click="$emit('close')"
+          @click="closeModal"
           :disabled="uploading"
           type="button"
           aria-label="Tutup Dialog"
@@ -383,7 +436,7 @@ function formatEntryStatus(status) {
       <div class="flex justify-end gap-3 pt-3 border-t border-[#111111]/12">
         <button
           type="button"
-          @click="$emit('close')"
+          @click="closeModal"
           :disabled="uploading"
           class="btn-keycap btn-keycap-sm btn-keycap-white px-5 py-2.5 text-xs"
         >

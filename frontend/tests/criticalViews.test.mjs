@@ -735,14 +735,90 @@ describe('UploadSessionModal direct-to-R2 & ZIP routing', () => {
     expect(emitted.uploaded).toEqual([])
     expect(host.textContent).toContain('02_Snare.wav')
 
-    // Click Retry -> uploads ONLY 02_Snare.wav, then calls complete-upload
-    const retryBtn = host.querySelector('[data-testid="upload-retry-all"]') || host.querySelector('[data-testid="upload-submit-btn"]')
-    retryBtn.click()
+    // Click inline "Ulangi" on failed row -> uploads ONLY 02_Snare.wav, then calls complete-upload
+    const inlineRetryBtn = Array.from(host.querySelectorAll('button')).find((b) => b.textContent.trim() === 'Ulangi')
+    expect(inlineRetryBtn).toBeTruthy()
+    inlineRetryBtn.click()
     await new Promise((r) => setTimeout(r, 25))
     await nextTick()
 
     expect(uploadedUrls).toEqual(['01_Kick.wav', '02_Snare.wav', '03_Bass.wav', '02_Snare.wav'])
     expect(axios.post).toHaveBeenCalledWith('/api/v1/sessions/sess-direct-1/complete-upload')
     expect(emitted.uploaded).toEqual([{ id: 'sess-direct-1', status: 'READY' }])
+  })
+
+  it('recovers cleanly from 403 expired presigned URL via inline Ulangi without deadlocking or stranding completed stems, and infers empty MIME for .flac', async () => {
+    const { host, emitted } = mountModal()
+    const f1 = new File(['a'.repeat(50)], '01_Kick.flac', { type: '' })
+    const f2 = new File(['b'.repeat(50)], '02_Snare.flac', { type: '' })
+
+    let attempt = 0
+    let initCalls = 0
+    const uploadedTargets = []
+    vi.spyOn(presignedUploadUtil, 'uploadFileToPresignedUrl').mockImplementation(async ({ file, uploadUrl, contentType, onProgress }) => {
+      uploadedTargets.push({ name: file.name, url: uploadUrl, contentType })
+      if (attempt === 1 && file.name === '02_Snare.flac') {
+        attempt += 1
+        throw Object.assign(new Error('Expired'), { statusCode: 403, isExpired: true })
+      }
+      attempt += 1
+      onProgress?.({ loaded: file.size, total: file.size })
+      return { status: 200 }
+    })
+
+    axios.delete = vi.fn().mockResolvedValue({ data: {} })
+    let failCompleteOnce = true
+    axios.post.mockImplementation(async (url, body) => {
+      if (url === '/api/v1/sessions/upload-init') {
+        initCalls += 1
+        expect(body.files.every((f) => f.type === 'audio/flac')).toBe(true)
+        const sid = `sess-${initCalls}`
+        return {
+          data: {
+            session: { id: sid, status: 'UPLOADING' },
+            presignedUrls: [
+              { trackId: `t1-${sid}`, fileName: '01_Kick.flac', fileKey: `sessions/${sid}/staging/t1-01_Kick.flac`, contentType: 'audio/flac', uploadUrl: `https://r2.test/${sid}/1` },
+              { trackId: `t2-${sid}`, fileName: '02_Snare.flac', fileKey: `sessions/${sid}/staging/t2-02_Snare.flac`, contentType: 'audio/flac', uploadUrl: `https://r2.test/${sid}/2` },
+            ],
+          },
+        }
+      }
+      if (url === '/api/v1/sessions/sess-2/complete-upload') {
+        if (failCompleteOnce) {
+          failCompleteOnce = false
+          const e = new Error('Transient completion glitch')
+          e.response = { data: { error: 'Finalisasi sementara gagal' } }
+          throw e
+        }
+        return { data: { session: { id: 'sess-2', status: 'READY' } } }
+      }
+      throw new Error(`Unexpected POST ${url}`)
+    })
+
+    selectFiles(host, [f1, f2])
+    await nextTick()
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await new Promise((r) => setTimeout(r, 25))
+    await nextTick()
+
+    // 403 triggered full reset & best-effort cleanup of sess-1; user clicks inline "Ulangi" without deadlock
+    expect(axios.delete).toHaveBeenCalledWith('/api/v1/sessions/sess-1')
+    const inlineRetry = Array.from(host.querySelectorAll('button')).find((b) => b.textContent.trim() === 'Ulangi')
+    expect(inlineRetry).toBeTruthy()
+    inlineRetry.click()
+    await new Promise((r) => setTimeout(r, 30))
+    await nextTick()
+
+    // Both stems re-uploaded to sess-2; complete-upload failed transiently -> "Selesaikan Unggahan" finishes without re-uploading
+    expect(initCalls).toBe(2)
+    expect(uploadedTargets.filter((u) => u.url.startsWith('https://r2.test/sess-2/')).map((u) => u.name)).toEqual(['01_Kick.flac', '02_Snare.flac'])
+    expect(host.querySelector('[data-testid="upload-submit-btn"]').textContent).toContain('Selesaikan Unggahan')
+
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await new Promise((r) => setTimeout(r, 25))
+    await nextTick()
+
+    expect(uploadedTargets.length).toBe(4)
+    expect(emitted.uploaded).toEqual([{ id: 'sess-2', status: 'READY' }])
   })
 })

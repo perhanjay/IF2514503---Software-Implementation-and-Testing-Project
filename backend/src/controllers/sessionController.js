@@ -422,7 +422,7 @@ export class SessionController {
       console.error('[Get Audio Sources Error]', err);
       const isNotFound = err.message === 'Sesi tidak ditemukan';
       const isForbidden = err.message?.includes('Akses ditolak');
-      const status = isNotFound ? 404 : (isForbidden ? 403 : 500);
+      const status = err.statusCode || (isNotFound ? 404 : (isForbidden ? 403 : 500));
       return sendSessionError(res, err, status, 'Gagal mengambil URL audio sesi');
     }
   }

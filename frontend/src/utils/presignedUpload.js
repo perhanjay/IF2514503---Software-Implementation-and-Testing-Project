@@ -3,10 +3,27 @@ export const MAX_SINGLE_FILE_BYTES = 250 * 1024 * 1024
 export const MAX_TOTAL_UPLOAD_BYTES = 500 * 1024 * 1024
 
 const AUDIO_EXTENSIONS = ['.wav', '.flac', '.mp3', '.aiff']
+const AUDIO_MIME_BY_EXT = {
+  '.wav': 'audio/wav',
+  '.flac': 'audio/flac',
+  '.mp3': 'audio/mpeg',
+  '.aiff': 'audio/aiff',
+}
 
 function getExtension(name = '') {
-  const idx = String(name).lastIndexOf('.')
-  return idx >= 0 ? String(name).slice(idx).toLowerCase() : ''
+  const str = String(name)
+  const idx = str.lastIndexOf('.')
+  // Match Node path.extname semantics so dotfiles like ".wav" have empty extension
+  return idx > 0 ? str.slice(idx).toLowerCase() : ''
+}
+
+export function inferAudioContentType(file) {
+  const declared = typeof file?.type === 'string' ? file.type.trim().toLowerCase() : ''
+  if (declared && declared.startsWith('audio/')) {
+    return declared
+  }
+  const ext = getExtension(file?.name)
+  return AUDIO_MIME_BY_EXT[ext] || 'audio/wav'
 }
 
 export function classifySelectedSessionFiles(files) {
@@ -66,7 +83,7 @@ export function uploadFileToPresignedUrl({
 } = {}) {
   return new Promise((resolve, reject) => {
     const xhr = createXhr()
-    const resolvedType = contentType || file?.type || 'audio/wav'
+    const resolvedType = contentType || inferAudioContentType(file)
 
     xhr.open('PUT', uploadUrl, true)
     xhr.setRequestHeader('Content-Type', resolvedType)

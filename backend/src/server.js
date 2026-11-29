@@ -8,6 +8,7 @@ import { getJwtSecret } from './config/jwt.js';
 import { isGuestEmail } from './config/guest.js';
 import { createCorsOptions } from './config/cors.js';
 import TokenRevocationService from './services/tokenRevocationService.js';
+import { SessionService } from './services/sessionService.js';
 
 function createSocketAuthError(message) {
   return new Error(message);
@@ -86,7 +87,11 @@ io.on('connection', (socket) => {
 
 const PORT = process.env.PORT || 5000;
 
-const isTest = process.env.NODE_ENV === 'test' || process.argv.some(arg => typeof arg === 'string' && arg.includes('test'));
+const isTest =
+  process.env.NODE_ENV !== 'production' &&
+  (process.env.NODE_ENV === 'test' ||
+    process.execArgv.includes('--test') ||
+    process.argv.some((arg) => /(?:^|[\\/]).*\.test\.m?js$/.test(arg) || arg === '--test'));
 
 if (!isTest) {
   // Refuse to expose authentication routes with the known development key.
@@ -98,6 +103,15 @@ if (!isTest) {
     } catch (err) {
       console.warn(`[Storage Initialization]`, err.message);
     }
+    SessionService.cleanupAbandonedUploads({ maxAgeHours: 24 }).catch((err) => {
+      console.warn('[Abandoned Upload Cleanup]', err.message);
+    });
+    const cleanupTimer = setInterval(() => {
+      SessionService.cleanupAbandonedUploads({ maxAgeHours: 24 }).catch((err) => {
+        console.warn('[Abandoned Upload Cleanup]', err.message);
+      });
+    }, 6 * 60 * 60 * 1000);
+    cleanupTimer.unref?.();
   });
 }
 

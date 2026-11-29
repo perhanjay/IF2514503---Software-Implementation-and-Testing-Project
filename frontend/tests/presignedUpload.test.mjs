@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest'
-import { uploadFileToPresignedUrl, classifySelectedSessionFiles } from '../src/utils/presignedUpload.js'
+import { describe, expect, it } from 'vitest'
+import { uploadFileToPresignedUrl, classifySelectedSessionFiles, inferAudioContentType } from '../src/utils/presignedUpload.js'
 
-function makeFakeXhr({ status = 200, etag = '"abc123"', triggerError = false } = {}) {
+function makeFakeXhr({ status = 200, etag = '"abc123"', triggerError = false, triggerAbort = false } = {}) {
   const headers = {}
   let openArgs = null
   let sentBody = null
@@ -20,6 +20,10 @@ function makeFakeXhr({ status = 200, etag = '"abc123"', triggerError = false } =
     send(body) {
       sentBody = body
       queueMicrotask(() => {
+        if (triggerAbort) {
+          xhr.onabort?.()
+          return
+        }
         if (triggerError) {
           xhr.onerror?.(new Error('Network error'))
           return
@@ -57,43 +61,69 @@ describe('presignedUpload helper', () => {
     expect(res).toEqual({ status: 200, etag: '"etag-1"' })
   })
 
-  it('flags 403 responses as expired presigned URLs and surfaces network/CORS errors cleanly', async () => {
-    const file = new File(['RIFF'], '02_Snare.wav', { type: 'audio/wav' })
+  it('infers container Content-Type by extension when browser file.type is empty and handles 403/500/network/abort', async () => {
+    expect(inferAudioContentType({ name: 'mix.flac', type: '' })).toBe('audio/flac')
+    expect(inferAudioContentType({ name: 'mix.mp3', type: '' })).toBe('audio/mpeg')
+    expect(inferAudioContentType({ name: 'mix.aiff', type: '' })).toBe('audio/aiff')
+    expect(inferAudioContentType({ name: 'mix.wav', type: '' })).toBe('audio/wav')
+
+    const file = new File(['RIFF'], '02_Snare.flac', { type: '' })
     const expiredFake = makeFakeXhr({ status: 403 })
     await expect(
       uploadFileToPresignedUrl({
         file,
         uploadUrl: 'https://r2.example.com/expired',
-        contentType: 'audio/wav',
         createXhr: () => expiredFake.xhr,
       })
     ).rejects.toMatchObject({ statusCode: 403, isExpired: true })
+    expect(expiredFake.getHeaders()['Content-Type']).toBe('audio/flac')
+
+    const serverErrFake = makeFakeXhr({ status: 500 })
+    await expect(
+      uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.com/500', createXhr: () => serverErrFake.xhr })
+    ).rejects.toMatchObject({ statusCode: 500 })
 
     const networkFake = makeFakeXhr({ triggerError: true })
     await expect(
-      uploadFileToPresignedUrl({
-        file,
-        uploadUrl: 'https://r2.example.com/cors-fail',
-        contentType: 'audio/wav',
-        createXhr: () => networkFake.xhr,
-      })
+      uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.com/cors-fail', createXhr: () => networkFake.xhr })
     ).rejects.toMatchObject({ statusCode: 0, isNetworkError: true })
+
+    const abortFake = makeFakeXhr({ triggerAbort: true })
+    await expect(
+      uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.com/abort', createXhr: () => abortFake.xhr })
+    ).rejects.toMatchObject({ statusCode: 0, isAborted: true })
   })
 
-  it('classifies standalone audio, single zip, and rejects mixed or invalid selections', () => {
+  it('classifies standalone audio, single zip, and rejects dotfiles, empty, multi-zip, >50 files, >250MB, >500MB, or mixed selections', () => {
     const wavA = new File(['a'], 'kick.wav', { type: 'audio/wav' })
-    const flacB = new File(['b'], 'bass.flac', { type: 'audio/flac' })
+    const flacB = new File(['b'], 'bass.flac', { type: '' })
     const zipFile = new File(['z'], 'mix.zip', { type: 'application/zip' })
     const txtFile = new File(['t'], 'readme.txt', { type: 'text/plain' })
+    const dotWav = new File(['d'], '.wav', { type: 'audio/wav' })
+    const emptyWav = new File([], 'empty.wav', { type: 'audio/wav' })
 
     expect(classifySelectedSessionFiles([wavA, flacB]).mode).toBe('direct-r2')
     expect(classifySelectedSessionFiles([zipFile]).mode).toBe('zip')
     expect(classifySelectedSessionFiles([zipFile, wavA]).mode).toBe('invalid')
+    expect(classifySelectedSessionFiles([zipFile, zipFile]).mode).toBe('invalid')
     expect(classifySelectedSessionFiles([txtFile]).mode).toBe('invalid')
+    expect(classifySelectedSessionFiles([dotWav]).mode).toBe('invalid')
+    expect(classifySelectedSessionFiles([emptyWav]).mode).toBe('invalid')
     expect(classifySelectedSessionFiles([]).mode).toBe('invalid')
+
+    const tooMany = Array.from({ length: 51 }, (_, i) => new File(['x'], `t-${i}.wav`, { type: 'audio/wav' }))
+    expect(classifySelectedSessionFiles(tooMany).mode).toBe('invalid')
 
     const tooBig = new File(['x'], 'huge.wav', { type: 'audio/wav' })
     Object.defineProperty(tooBig, 'size', { value: 251 * 1024 * 1024 })
     expect(classifySelectedSessionFiles([tooBig]).mode).toBe('invalid')
+
+    const largeA = new File(['a'], 'a.wav', { type: 'audio/wav' })
+    const largeB = new File(['b'], 'b.wav', { type: 'audio/wav' })
+    const largeC = new File(['c'], 'c.wav', { type: 'audio/wav' })
+    Object.defineProperty(largeA, 'size', { value: 200 * 1024 * 1024 })
+    Object.defineProperty(largeB, 'size', { value: 200 * 1024 * 1024 })
+    Object.defineProperty(largeC, 'size', { value: 150 * 1024 * 1024 })
+    expect(classifySelectedSessionFiles([largeA, largeB, largeC]).mode).toBe('invalid')
   })
 })

@@ -710,6 +710,12 @@ function handleFolderTabKeyDown(e, sessionId, currentStep) {
 }
 
 function getSessionStatusPill(session) {
+  if (session.status === 'UPLOADING') {
+    return {
+      label: 'Unggahan Tertunda',
+      classes: 'bg-[#f1f0eb] text-[#60605e] border-[#111111] shadow-[1px_1.5px_0_#111111]'
+    }
+  }
   if (session.status === 'REPAIRED') {
     return {
       label: 'Siap Mixing',
