@@ -21,10 +21,12 @@ describe('Wave 2 API perimeter: CORS, Socket.IO auth, security headers, and prod
     const prevEnv = process.env.NODE_ENV;
     const prevAllowed = process.env.ALLOWED_ORIGINS;
     const prevClient = process.env.CLIENT_URL;
+    const origConnect = redis.connect;
     try {
       process.env.NODE_ENV = 'production';
       process.env.ALLOWED_ORIGINS = 'https://studio.polaris.audio';
       process.env.CLIENT_URL = 'https://studio.polaris.audio';
+      redis.connect = async () => {};
 
       const allowed = await request(app)
         .get('/api/v1/auth/providers')
@@ -41,6 +43,7 @@ describe('Wave 2 API perimeter: CORS, Socket.IO auth, security headers, and prod
         .set('Origin', 'http://localhost:5174');
       assert.equal(rejectedLocalhostInProd.headers['access-control-allow-origin'], undefined);
     } finally {
+      redis.connect = origConnect;
       process.env.NODE_ENV = prevEnv;
       if (prevAllowed === undefined) delete process.env.ALLOWED_ORIGINS;
       else process.env.ALLOWED_ORIGINS = prevAllowed;
@@ -171,6 +174,84 @@ describe('Wave 2 API perimeter: CORS, Socket.IO auth, security headers, and prod
     } finally {
       prisma.user.findUnique = origFindUnique;
       TokenRevocationService.isTokenRevoked = origIsRevoked;
+    }
+  });
+
+  it('enforces IP rate limits on guest-session, forgot-password, and login plus silent per-email forgot-password cooldown', async () => {
+    const { clearAllRateLimitStores } = await import('../src/middlewares/rateLimit.js');
+    const { EmailDeliveryService } = await import('../src/services/emailDeliveryService.js');
+    const prevRateTest = process.env.ENABLE_RATE_LIMIT_IN_TESTS;
+    process.env.ENABLE_RATE_LIMIT_IN_TESTS = '1';
+    clearAllRateLimitStores();
+    EmailDeliveryService.clearCapturedEmails();
+
+    const createdGuestEmails = [];
+    const origFindUnique = prisma.user.findUnique;
+    const origTx = prisma.$transaction;
+    try {
+      // 1. guest-session limited to 5 req / 15 min per IP
+      prisma.$transaction = async (cb) =>
+        cb({
+          user: { create: async ({ data }) => (createdGuestEmails.push(data.email), { id: `g-${createdGuestEmails.length}`, ...data }) },
+          wallet: { create: async () => ({ id: 'w-g', balance: 3 }) },
+          tokenTransaction: { create: async () => ({}) }
+        });
+
+      for (let i = 0; i < 5; i++) {
+        const okRes = await request(app)
+          .post('/api/v1/auth/guest-session')
+          .set('X-Forwarded-For', '203.0.113.81');
+        assert.equal(okRes.status, 200);
+      }
+      const throttledGuest = await request(app)
+        .post('/api/v1/auth/guest-session')
+        .set('X-Forwarded-For', '203.0.113.81');
+      assert.equal(throttledGuest.status, 429);
+      assert.ok(throttledGuest.headers['retry-after']);
+
+      // 2. forgot-password limited to 5 req / 15 min per IP + silent per-email cooldown (1 email per 60s)
+      prisma.user.findUnique = async ({ where }) => ({
+        id: 'fp-u1',
+        name: 'FP User',
+        email: where.email,
+        status: 'ACTIVE'
+      });
+      for (let i = 0; i < 5; i++) {
+        const okFp = await request(app)
+          .post('/api/v1/auth/forgot-password')
+          .set('X-Forwarded-For', '203.0.113.82')
+          .send({ email: 'cooldown-target@example.test' });
+        assert.equal(okFp.status, 200);
+      }
+      assert.equal(EmailDeliveryService.getCapturedEmails({ to: 'cooldown-target@example.test' }).length, 1);
+
+      const throttledFp = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .set('X-Forwarded-For', '203.0.113.82')
+        .send({ email: 'another@example.test' });
+      assert.equal(throttledFp.status, 429);
+
+      // 3. credential stuffing across 20 distinct emails from one IP throttles the 21st request
+      prisma.user.findUnique = async () => null;
+      for (let i = 0; i < 20; i++) {
+        const res = await request(app)
+          .post('/api/v1/auth/login')
+          .set('X-Forwarded-For', '203.0.113.83')
+          .send({ email: `stuff-${i}@example.test`, password: 'WrongPassword1!' });
+        assert.equal(res.status, 401);
+      }
+      const stuffed429 = await request(app)
+        .post('/api/v1/auth/login')
+        .set('X-Forwarded-For', '203.0.113.83')
+        .send({ email: 'stuff-21@example.test', password: 'WrongPassword1!' });
+      assert.equal(stuffed429.status, 429);
+    } finally {
+      if (prevRateTest === undefined) delete process.env.ENABLE_RATE_LIMIT_IN_TESTS;
+      else process.env.ENABLE_RATE_LIMIT_IN_TESTS = prevRateTest;
+      clearAllRateLimitStores();
+      EmailDeliveryService.clearCapturedEmails();
+      prisma.user.findUnique = origFindUnique;
+      prisma.$transaction = origTx;
     }
   });
 });

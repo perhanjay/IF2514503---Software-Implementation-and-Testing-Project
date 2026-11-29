@@ -17,8 +17,13 @@ redis.on('error', (err) => {
   }
 });
 
+const isTestProcess = () =>
+  process.env.NODE_ENV === 'test' ||
+  process.execArgv.includes('--test') ||
+  process.argv.some((arg) => typeof arg === 'string' && arg.includes('test'));
+
 redis.on('ready', () => {
-  if (process.env.NODE_ENV === 'test') {
+  if (isTestProcess()) {
     redis.stream?.unref();
     redis.connector?.stream?.unref();
   }
@@ -31,7 +36,7 @@ export async function isRedisReady() {
   if (redis.status === 'wait') {
     try {
       await redis.connect();
-      if (process.env.NODE_ENV === 'test') {
+      if (isTestProcess()) {
         redis.stream?.unref();
         redis.connector?.stream?.unref();
       }

@@ -2,6 +2,14 @@ import { Router } from 'express';
 import { AuthController } from '../controllers/authController.js';
 import { authenticate } from '../middlewares/auth.js';
 import { requireTurnstile } from '../middlewares/turnstile.js';
+import {
+  authForgotPasswordLimiter,
+  authGuestSessionLimiter,
+  authLoginLimiter,
+  authRegisterLimiter,
+  authResendVerificationLimiter,
+  authResetPasswordLimiter
+} from '../middlewares/rateLimit.js';
 import { EmailDeliveryService } from '../services/emailDeliveryService.js';
 
 const router = Router();
@@ -18,13 +26,13 @@ router.get('/providers', AuthController.getAuthProviders);
 router.get('/google', AuthController.googleInit);
 router.get('/google/callback', AuthController.googleCallback);
 router.post('/google/exchange', AuthController.googleExchange);
-router.post('/register', requireTurnstile('register'), AuthController.register);
+router.post('/register', authRegisterLimiter, requireTurnstile('register'), AuthController.register);
 router.post('/verify-email', AuthController.verifyEmail);
-router.post('/resend-verification', requireTurnstile('resend_verification'), AuthController.resendVerification);
-router.post('/login', requireTurnstile('login'), AuthController.login);
-router.post('/guest-session', AuthController.guestSession);
-router.post('/forgot-password', requireTurnstile('forgot_password'), AuthController.forgotPassword);
-router.post('/reset-password', AuthController.resetPassword);
+router.post('/resend-verification', authResendVerificationLimiter, requireTurnstile('resend_verification'), AuthController.resendVerification);
+router.post('/login', authLoginLimiter, requireTurnstile('login'), AuthController.login);
+router.post('/guest-session', authGuestSessionLimiter, AuthController.guestSession);
+router.post('/forgot-password', authForgotPasswordLimiter, requireTurnstile('forgot_password'), AuthController.forgotPassword);
+router.post('/reset-password', authResetPasswordLimiter, AuthController.resetPassword);
 router.get('/me', authenticate, AuthController.getMe);
 router.put('/profile', authenticate, AuthController.updateProfile);
 router.patch('/profile', authenticate, AuthController.updateProfile);

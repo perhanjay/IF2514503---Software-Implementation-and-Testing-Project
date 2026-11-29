@@ -161,6 +161,41 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
       const isLockedAfter = await LoginRateLimiter.isLocked(safeEmail);
       assert.equal(isLockedAfter, false);
     });
+
+    it('TC-BIZ-04B: brute-force 5x dari IP penyerang tidak boleh mengunci login sah dari IP lain (Anti-Lockout DoS)', async () => {
+      const victimEmail = `victim-ip-${Date.now()}${TEST_EMAIL_DOMAIN}`;
+      const victimPassword = 'VictimRealPass2026!';
+      await createTestUser({
+        name: 'Victim IP User',
+        email: victimEmail,
+        password: victimPassword,
+        balance: 5
+      });
+
+      const attackerIp = '203.0.113.55';
+      const victimIp = '198.51.100.77';
+
+      for (let i = 0; i < 5; i++) {
+        const badRes = await request(app)
+          .post('/api/v1/auth/login')
+          .set('X-Forwarded-For', attackerIp)
+          .send({ email: victimEmail, password: 'WrongPassword!' });
+        assert.equal(badRes.status, 401);
+      }
+
+      const attackerBlocked = await request(app)
+        .post('/api/v1/auth/login')
+        .set('X-Forwarded-For', attackerIp)
+        .send({ email: victimEmail, password: victimPassword });
+      assert.equal(attackerBlocked.status, 429);
+
+      const victimAllowed = await request(app)
+        .post('/api/v1/auth/login')
+        .set('X-Forwarded-For', victimIp)
+        .send({ email: victimEmail, password: victimPassword });
+      assert.equal(victimAllowed.status, 200);
+      assert.ok(victimAllowed.body.token);
+    });
   });
 
   // ============================================================================

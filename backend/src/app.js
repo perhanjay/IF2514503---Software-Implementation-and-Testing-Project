@@ -6,6 +6,7 @@ import prisma from './config/prisma.js';
 import redis from './config/redis.js';
 import { ensureBucketExists } from './config/s3.js';
 import { createCorsOptions } from './config/cors.js';
+import { globalApiLimiter } from './middlewares/rateLimit.js';
 import authRoutes from './routes/authRoutes.js';
 import walletRoutes from './routes/walletRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
@@ -26,6 +27,7 @@ app.use(
 );
 app.use(cors(createCorsOptions()));
 app.use(express.json({ limit: '2mb' }));
+app.use('/api/v1', globalApiLimiter);
 
 // Routes API
 app.use('/api/v1/auth', authRoutes);

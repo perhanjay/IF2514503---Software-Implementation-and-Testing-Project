@@ -13,7 +13,9 @@ const isTestEnv = () => {
 // In-memory fallback token store: tokenHash -> { userId, email, expiresAt }
 const memoryResetTokens = new Map();
 const redisBackedResetTokens = new Set();
+const memoryForgotCooldowns = new Map();
 const TOKEN_EXPIRY_MS = 60 * 60 * 1000; // 1 hour validity
+const FORGOT_COOLDOWN_MS = 60 * 1000; // 60 seconds silent email cooldown
 
 function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
@@ -143,11 +145,40 @@ export class PasswordResetService {
   }
 
   /**
-   * Clears all tokens (useful for testing)
+   * Claims a 60-second silent per-email cooldown for password reset emails.
+   * Returns true if email dispatch may proceed, false if still within cooldown.
+   */
+  static async claimEmailCooldown(email, cooldownMs = FORGOT_COOLDOWN_MS) {
+    const normalized = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    if (!normalized) return false;
+    const now = Date.now();
+    const emailHash = hashToken(normalized);
+
+    try {
+      if (!isTestEnv() && (await isRedisReady())) {
+        const ttlSec = Math.max(1, Math.ceil(cooldownMs / 1000));
+        const ok = await redis.set(`auth:reset:cooldown:${emailHash}`, '1', 'EX', ttlSec, 'NX');
+        return ok === 'OK';
+      }
+    } catch {
+      // Fall back to in-memory cooldown tracking when Redis is unavailable
+    }
+
+    const expiresAt = memoryForgotCooldowns.get(emailHash);
+    if (expiresAt && now < expiresAt) {
+      return false;
+    }
+    memoryForgotCooldowns.set(emailHash, now + cooldownMs);
+    return true;
+  }
+
+  /**
+   * Clears all tokens and cooldowns (useful for testing)
    */
   static clearAll() {
     memoryResetTokens.clear();
     redisBackedResetTokens.clear();
+    memoryForgotCooldowns.clear();
   }
 }
 

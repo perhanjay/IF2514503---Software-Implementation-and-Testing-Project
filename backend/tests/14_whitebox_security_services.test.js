@@ -109,4 +109,21 @@ it('token revocation compares auth time and issued-at timestamps at the revocati
   await TokenRevocationService.clearAll()
   assert.equal(await TokenRevocationService.isTokenRevoked('user-3', Math.floor(renewedChangedAt / 1000) + 1), false)
 })
+
+it('login limiter isolates lockouts per (email, clientIp) to prevent cross-IP Account Lockout DoS', async () => {
+  await LoginRateLimiter.clearAll()
+  const attackerIp = '203.0.113.10'
+  const victimIp = '198.51.100.20'
+
+  for (let i = 0; i < 5; i++) {
+    await LoginRateLimiter.recordFailedAttempt('victim@example.com', attackerIp)
+  }
+
+  assert.equal(await LoginRateLimiter.isLocked('victim@example.com', attackerIp), true)
+  assert.equal(await LoginRateLimiter.isLocked('victim@example.com', victimIp), false)
+  assert.equal((await LoginRateLimiter.recordFailedAttempt('victim@example.com', victimIp)).count, 1)
+
+  await LoginRateLimiter.resetAttempts('victim@example.com', attackerIp)
+  assert.equal(await LoginRateLimiter.isLocked('victim@example.com', attackerIp), false)
+})
 })

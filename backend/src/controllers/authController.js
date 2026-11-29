@@ -261,9 +261,10 @@ export class AuthController {
       }
 
       const normalizedEmail = email.trim().toLowerCase();
+      const clientIp = TurnstileService.extractClientIp(req) || 'unknown';
 
-      // Proteksi Brute-Force pada Login (Row 24 / UC-02)
-      if (await LoginRateLimiter.isLocked(normalizedEmail)) {
+      // Proteksi Brute-Force pada Login (scoped per email + client IP)
+      if (await LoginRateLimiter.isLocked(normalizedEmail, clientIp)) {
         return res.status(429).json({
           error: 'Terlalu banyak percobaan login gagal. Akun dikunci sementara selama 15 menit.'
         });
@@ -275,7 +276,7 @@ export class AuthController {
       });
 
       if (!user || isGuestEmail(user.email)) {
-        await LoginRateLimiter.recordFailedAttempt(normalizedEmail);
+        await LoginRateLimiter.recordFailedAttempt(normalizedEmail, clientIp);
         return res.status(401).json({ error: 'Email atau kata sandi tidak valid. Silakan periksa kembali' });
       }
 
@@ -287,12 +288,12 @@ export class AuthController {
 
       const isMatch = await bcrypt.compare(password, user.passwordHash);
       if (!isMatch) {
-        await LoginRateLimiter.recordFailedAttempt(normalizedEmail);
+        await LoginRateLimiter.recordFailedAttempt(normalizedEmail, clientIp);
         return res.status(401).json({ error: 'Email atau kata sandi tidak valid. Silakan periksa kembali' });
       }
 
       // Reset counter percobaan gagal saat login berhasil
-      await LoginRateLimiter.resetAttempts(normalizedEmail);
+      await LoginRateLimiter.resetAttempts(normalizedEmail, clientIp);
 
       if (user.status === 'SUSPENDED') {
         return res.status(403).json({
@@ -524,6 +525,13 @@ export class AuthController {
 
       if (!user) {
         // Konsisten dan aman (mencegah enumerasi akun)
+        return res.json({
+          message: FORGOT_PASSWORD_GENERIC_MESSAGE
+        });
+      }
+
+      const canSendReset = await PasswordResetService.claimEmailCooldown(normalizedEmail);
+      if (!canSendReset) {
         return res.json({
           message: FORGOT_PASSWORD_GENERIC_MESSAGE
         });

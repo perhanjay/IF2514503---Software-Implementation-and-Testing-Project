@@ -2,6 +2,8 @@ import prisma from '../../src/config/prisma.js';
 import bcrypt from 'bcryptjs';
 import LoginRateLimiter from '../../src/services/loginRateLimiter.js';
 import TokenRevocationService from '../../src/services/tokenRevocationService.js';
+import PasswordResetService from '../../src/services/passwordResetService.js';
+import { clearAllRateLimitStores } from '../../src/middlewares/rateLimit.js';
 import { GUEST_EMAIL_DOMAIN, GUEST_LEGACY_EMAIL } from '../../src/config/guest.js';
 
 export const TEST_EMAIL_DOMAIN = '@polaris-test.local';
@@ -51,6 +53,8 @@ export async function cleanupTestData() {
   try {
     await LoginRateLimiter.clearAll();
     await TokenRevocationService.clearAll();
+    PasswordResetService.clearAll();
+    clearAllRateLimitStores();
     await prisma.user.deleteMany({
       where: {
         OR: [

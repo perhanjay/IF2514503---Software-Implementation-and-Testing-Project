@@ -14,7 +14,7 @@
 
 ## 4. Rate Limiting & Anti-Lockout DoS
 
-- [ ] 4.1 Add `backend/src/middlewares/rateLimit.js` (`express-rate-limit` with Redis store outside tests and deterministic `ENABLE_RATE_LIMIT_IN_TESTS=1` opt-in for tests), apply global `/api/v1` and strict auth rate limits on `/login`, `/register`, `/resend-verification`, `/forgot-password`, `/reset-password`, and `/guest-session` in `app.js` & `authRoutes.js`, add silent 60s per-email cooldown on `AuthController.forgotPassword`, and update `LoginRateLimiter` + `AuthController.login` to scope failed login lockouts by `(email, clientIp)`; verify with tests in `14_whitebox_security_services.test.js`, `22_whitebox_redis_auth_services.test.js`, `09_business_logic_lifecycle_paket3.test.js`, and `34_security_wave2_perimeter.test.js`.
+- [x] 4.1 Add `backend/src/middlewares/rateLimit.js` (`express-rate-limit` with Redis store outside tests and deterministic `ENABLE_RATE_LIMIT_IN_TESTS=1` opt-in for tests), apply global `/api/v1` and strict auth rate limits on `/login`, `/register`, `/resend-verification`, `/forgot-password`, `/reset-password`, and `/guest-session` in `app.js` & `authRoutes.js`, add silent 60s per-email cooldown on `AuthController.forgotPassword`, and update `LoginRateLimiter` + `AuthController.login` to scope failed login lockouts by `(email, clientIp)`; verify with tests in `14_whitebox_security_services.test.js`, `22_whitebox_redis_auth_services.test.js`, `09_business_logic_lifecycle_paket3.test.js`, and `34_security_wave2_perimeter.test.js`.
 
 ## 5. End-to-End Regression Verification
 
