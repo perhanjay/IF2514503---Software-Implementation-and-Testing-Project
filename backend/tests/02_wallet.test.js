@@ -161,6 +161,34 @@ describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-0
       assert.equal(secondClaimRes.status, 400);
       assert.match(secondClaimRes.body.error, /sudah mengklaim jatah token gratis untuk hari ini/i);
     });
+
+    it('NV-08: Concurrency Race: klaim harian paralel untuk user yang sama hanya boleh berhasil tepat satu kali', async () => {
+      const raceUser = await createTestUser({
+        name: 'Daily Race Tester',
+        email: `daily-race-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+        password: 'RaceUser2026!',
+        balance: 0
+      });
+      const raceJwt = jwt.sign(
+        { userId: raceUser.user.id, role: raceUser.user.role },
+        process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
+        { expiresIn: '1d' }
+      );
+
+      const responses = await Promise.all([
+        request(app).post('/api/v1/wallet/claim-daily').set('Authorization', `Bearer ${raceJwt}`),
+        request(app).post('/api/v1/wallet/claim-daily').set('Authorization', `Bearer ${raceJwt}`),
+        request(app).post('/api/v1/wallet/claim-daily').set('Authorization', `Bearer ${raceJwt}`)
+      ]);
+
+      const successes = responses.filter((r) => r.status === 200);
+      const rejects = responses.filter((r) => r.status === 400);
+      assert.equal(successes.length, 1);
+      assert.equal(rejects.length, 2);
+
+      const dbWallet = await prisma.wallet.findUnique({ where: { userId: raceUser.user.id } });
+      assert.equal(dbWallet.balance, 2);
+    });
   });
 
   // ==========================================

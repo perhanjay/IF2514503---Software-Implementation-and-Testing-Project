@@ -10,7 +10,7 @@
 
 ## 3. Atomic Daily Token Claim Locking
 
-- [ ] 3.1 Move `WalletService.claimDailyTokens` in `backend/src/services/walletService.js` inside a single `prisma.$transaction` protected by a per-user `pg_advisory_xact_lock` before checking the 24-hour window and crediting tokens; update and expand concurrency + boundary tests in `backend/tests/18_whitebox_wallet_service.test.js` and `backend/tests/02_wallet.test.js` to verify parallel `POST /api/v1/wallet/claim-daily` requests succeed at most once per 24 hours.
+- [x] 3.1 Move `WalletService.claimDailyTokens` in `backend/src/services/walletService.js` inside a single `prisma.$transaction` protected by a per-user `pg_advisory_xact_lock` before checking the 24-hour window and crediting tokens; update and expand concurrency + boundary tests in `backend/tests/18_whitebox_wallet_service.test.js` and `backend/tests/02_wallet.test.js` to verify parallel `POST /api/v1/wallet/claim-daily` requests succeed at most once per 24 hours.
 
 ## 4. Midtrans Sandbox Billing UI Flow
 

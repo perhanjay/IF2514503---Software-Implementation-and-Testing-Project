@@ -169,30 +169,52 @@ describe('wallet service white-box branches', () => {
     }
   })
 
-  it('claims a daily grant only when no matching recent transaction exists', async () => {
+  it('claims a daily grant atomically inside prisma.$transaction with advisory lock and rejects recent claims', async () => {
     let query
-    let restoreFind = replace(prisma.tokenTransaction, 'findFirst', async (args) => (query = args, null))
-    let credited
-    let restoreCredit = replace(WalletService, 'creditToken', async (...args) => (credited = args, { wallet, transaction: ledgerEntry }))
+    let lockAcquired = false
+    const tx = {
+      $executeRaw: async () => { lockAcquired = true },
+      wallet: {
+        findUnique: async () => wallet,
+        update: async () => creditedWallet,
+      },
+      tokenTransaction: {
+        findFirst: async (args) => (query = args, null),
+        create: async (args) => ({ ...ledgerEntry, ...args.data }),
+      },
+    }
+    let restoreTx = replace(prisma, '$transaction', async (callback) => callback(tx))
     try {
       const result = await WalletService.claimDailyTokens('user-1')
-      assert.deepEqual(result, { wallet, transaction: ledgerEntry })
+      assert.equal(lockAcquired, true)
+      assert.equal(result.wallet.balance, 15)
       assert.equal(query.where.userId, 'user-1')
       assert.equal(query.where.OR.length, 3)
       assert.equal(query.where.createdAt.gt instanceof Date, true)
-      assert.deepEqual(credited.slice(0, 4), ['user-1', 2, 'WELCOME_GRANT', '[Klaim Harian] Jatah Token Gratis'])
+      assert.equal(result.transaction.amount, 2)
+      assert.equal(result.transaction.type, 'WELCOME_GRANT')
+      assert.equal(result.transaction.description, '[Klaim Harian] Jatah Token Gratis')
     } finally {
-      restoreCredit()
-      restoreFind()
+      restoreTx()
     }
 
-    restoreFind = replace(prisma.tokenTransaction, 'findFirst', async () => ({ id: 'existing-claim' }))
-    restoreCredit = replace(WalletService, 'creditToken', async () => assert.fail('duplicate daily claim must not credit'))
+    let updateCalled = false
+    restoreTx = replace(prisma, '$transaction', async (callback) => callback({
+      $executeRaw: async () => {},
+      tokenTransaction: {
+        findFirst: async () => ({ id: 'existing-claim' }),
+        create: async () => assert.fail('duplicate daily claim must not write ledger'),
+      },
+      wallet: {
+        findUnique: async () => wallet,
+        update: async () => { updateCalled = true },
+      },
+    }))
     try {
       await assert.rejects(WalletService.claimDailyTokens('user-1'), /sudah mengklaim/)
+      assert.equal(updateCalled, false)
     } finally {
-      restoreCredit()
-      restoreFind()
+      restoreTx()
     }
   })
 
@@ -202,21 +224,24 @@ describe('wallet service white-box branches', () => {
     let priorClaim = new Date(now - (23 * 60 + 59) * 60_000)
     const creditCalls = []
     Date.now = () => now
-    let restoreFind = replace(prisma.tokenTransaction, 'findFirst', async ({ where }) => (
-      priorClaim > where.createdAt.gt ? { id: 'recent-claim' } : null
-    ))
-    let restoreCredit = replace(WalletService, 'creditToken', async (...args) => {
-      creditCalls.push(args)
-      return { wallet, transaction: ledgerEntry }
-    })
+    const restoreTx = replace(prisma, '$transaction', async (callback) => callback({
+      $executeRaw: async () => {},
+      wallet: {
+        findUnique: async () => wallet,
+        update: async (args) => (creditCalls.push(args), creditedWallet),
+      },
+      tokenTransaction: {
+        findFirst: async ({ where }) => (priorClaim > where.createdAt.gt ? { id: 'recent-claim' } : null),
+        create: async () => ledgerEntry,
+      },
+    }))
     try {
       await assert.rejects(WalletService.claimDailyTokens('user-1'), /sudah mengklaim/)
       priorClaim = new Date(now - 24 * 60 * 60_000)
       await WalletService.claimDailyTokens('user-1')
       assert.equal(creditCalls.length, 1)
     } finally {
-      restoreCredit()
-      restoreFind()
+      restoreTx()
       Date.now = originalNow
     }
   })

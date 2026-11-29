@@ -18,31 +18,38 @@ export class WalletService {
   }
 
   /**
+   * Shared transactional credit primitive (reused across creditToken & claimDailyTokens)
+   */
+  static async _creditInTransaction(tx, userId, amount, type, description, referenceId = null) {
+    const wallet = await tx.wallet.findUnique({ where: { userId } });
+    if (!wallet) throw new Error('Dompet tidak ditemukan');
+
+    const updatedWallet = await tx.wallet.update({
+      where: { id: wallet.id },
+      data: { balance: { increment: amount } }
+    });
+
+    const txRecord = await tx.tokenTransaction.create({
+      data: {
+        userId,
+        walletId: wallet.id,
+        amount,
+        type,
+        description,
+        referenceId
+      }
+    });
+
+    return { wallet: updatedWallet, transaction: txRecord };
+  }
+
+  /**
    * Menambahkan saldo token (Credit) secara ACID Transaction
    */
   static async creditToken(userId, amount, type, description, referenceId = null) {
-    return await prisma.$transaction(async (tx) => {
-      const wallet = await tx.wallet.findUnique({ where: { userId } });
-      if (!wallet) throw new Error('Dompet tidak ditemukan');
-
-      const updatedWallet = await tx.wallet.update({
-        where: { id: wallet.id },
-        data: { balance: { increment: amount } }
-      });
-
-      const txRecord = await tx.tokenTransaction.create({
-        data: {
-          userId,
-          walletId: wallet.id,
-          amount,
-          type,
-          description,
-          referenceId
-        }
-      });
-
-      return { wallet: updatedWallet, transaction: txRecord };
-    });
+    return await prisma.$transaction(async (tx) =>
+      this._creditInTransaction(tx, userId, amount, type, description, referenceId)
+    );
   }
 
   /**
@@ -134,27 +141,35 @@ export class WalletService {
   static async claimDailyTokens(userId) {
     const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const alreadyClaimed = await prisma.tokenTransaction.findFirst({
-      where: {
-        userId,
-        OR: [
-          { description: '[Klaim Harian] Jatah Token Gratis' },
-          { description: 'DAILY_FREE_CLAIM' },
-          { description: { contains: 'Klaim Harian' } }
-        ],
-        createdAt: { gt: cutoff }
+    return await prisma.$transaction(async (tx) => {
+      if (typeof tx.$executeRaw === 'function') {
+        const lockKey = `daily_claim:${userId}`;
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
       }
+
+      const alreadyClaimed = await tx.tokenTransaction.findFirst({
+        where: {
+          userId,
+          OR: [
+            { description: '[Klaim Harian] Jatah Token Gratis' },
+            { description: 'DAILY_FREE_CLAIM' },
+            { description: { contains: 'Klaim Harian' } }
+          ],
+          createdAt: { gt: cutoff }
+        }
+      });
+
+      if (alreadyClaimed) {
+        throw new Error('Anda sudah mengklaim jatah token gratis untuk hari ini');
+      }
+
+      return await this._creditInTransaction(
+        tx,
+        userId,
+        2,
+        'WELCOME_GRANT',
+        '[Klaim Harian] Jatah Token Gratis'
+      );
     });
-
-    if (alreadyClaimed) {
-      throw new Error('Anda sudah mengklaim jatah token gratis untuk hari ini');
-    }
-
-    return await this.creditToken(
-      userId,
-      2,
-      'WELCOME_GRANT',
-      '[Klaim Harian] Jatah Token Gratis'
-    );
   }
 }
