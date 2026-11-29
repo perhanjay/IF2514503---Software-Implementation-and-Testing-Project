@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { AuthController } from '../controllers/authController.js';
 import { authenticate } from '../middlewares/auth.js';
+import { requireTurnstile } from '../middlewares/turnstile.js';
 import { EmailDeliveryService } from '../services/emailDeliveryService.js';
 
 const router = Router();
@@ -17,12 +18,12 @@ router.get('/providers', AuthController.getAuthProviders);
 router.get('/google', AuthController.googleInit);
 router.get('/google/callback', AuthController.googleCallback);
 router.post('/google/exchange', AuthController.googleExchange);
-router.post('/register', AuthController.register);
+router.post('/register', requireTurnstile('register'), AuthController.register);
 router.post('/verify-email', AuthController.verifyEmail);
-router.post('/resend-verification', AuthController.resendVerification);
-router.post('/login', AuthController.login);
+router.post('/resend-verification', requireTurnstile('resend_verification'), AuthController.resendVerification);
+router.post('/login', requireTurnstile('login'), AuthController.login);
 router.post('/guest-session', AuthController.guestSession);
-router.post('/forgot-password', AuthController.forgotPassword);
+router.post('/forgot-password', requireTurnstile('forgot_password'), AuthController.forgotPassword);
 router.post('/reset-password', AuthController.resetPassword);
 router.get('/me', authenticate, AuthController.getMe);
 router.put('/profile', authenticate, AuthController.updateProfile);

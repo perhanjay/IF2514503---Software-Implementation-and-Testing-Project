@@ -1,6 +1,12 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import request from 'supertest';
+import app from '../src/app.js';
+import { EmailDeliveryService } from '../src/services/emailDeliveryService.js';
+import { EmailVerificationService } from '../src/services/emailVerificationService.js';
+import { GoogleOAuthService } from '../src/services/googleOAuthService.js';
 import { TurnstileService } from '../src/services/turnstileService.js';
+import { TEST_EMAIL_DOMAIN, cleanupTestData } from './helpers/testDb.js';
 
 describe('Task 2.1: TurnstileService configuration, siteverify, action binding, & outage handling', () => {
   const originalEnv = { ...process.env };
@@ -172,5 +178,163 @@ describe('Task 2.1: TurnstileService configuration, siteverify, action binding, 
       }),
       '192.0.2.4'
     );
+  });
+});
+
+describe('Task 2.2: Turnstile /providers exposure, route guards, & non-interference', () => {
+  const originalEnv = { ...process.env };
+  const createdEmails = [];
+
+  beforeEach(async () => {
+    TurnstileService._setFetchForTest(null);
+    EmailDeliveryService.clearCapturedEmails();
+    await EmailVerificationService.clearAll();
+    await GoogleOAuthService.clearAll();
+    delete process.env.TURNSTILE_SITE_KEY;
+    delete process.env.TURNSTILE_SECRET_KEY;
+    process.env.EMAIL_TRANSPORT = 'capture';
+  });
+
+  afterEach(async () => {
+    process.env = { ...originalEnv };
+    TurnstileService._setFetchForTest(null);
+    EmailDeliveryService.clearCapturedEmails();
+    await EmailVerificationService.clearAll();
+    await GoogleOAuthService.clearAll();
+    if (createdEmails.length > 0) {
+      await cleanupTestData({ emails: createdEmails.splice(0, createdEmails.length) });
+    }
+  });
+
+  it('GET /api/v1/auth/providers exposes turnstileEnabled and turnstileSiteKey safely', async () => {
+    const offRes = await request(app).get('/api/v1/auth/providers');
+    assert.equal(offRes.status, 200);
+    assert.equal(offRes.body.turnstileEnabled, false);
+    assert.equal(offRes.body.turnstileSiteKey, null);
+
+    process.env.TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+    process.env.TURNSTILE_SECRET_KEY = 'turnstile-super-secret-value';
+
+    const onRes = await request(app).get('/api/v1/auth/providers');
+    assert.equal(onRes.status, 200);
+    assert.equal(onRes.body.turnstileEnabled, true);
+    assert.equal(onRes.body.turnstileSiteKey, '1x00000000000000000000AA');
+    assert.equal('turnstileSecretKey' in onRes.body, false);
+    assert.equal(JSON.stringify(onRes.body).includes('turnstile-super-secret-value'), false);
+  });
+
+  it('guards register, resend-verification, forgot-password, and login across missing (400), failed/mismatched (403), and partial-config/outage (503)', async () => {
+    process.env.TURNSTILE_SITE_KEY = 'site-key-live';
+    process.env.TURNSTILE_SECRET_KEY = 'secret-key-live';
+
+    const targets = [
+      { path: '/api/v1/auth/register', action: 'register', body: { name: 'Bot', email: `bot${TEST_EMAIL_DOMAIN}`, password: 'Password123!' } },
+      { path: '/api/v1/auth/resend-verification', action: 'resend_verification', body: { email: `bot${TEST_EMAIL_DOMAIN}` } },
+      { path: '/api/v1/auth/forgot-password', action: 'forgot_password', body: { email: `bot${TEST_EMAIL_DOMAIN}` } },
+      { path: '/api/v1/auth/login', action: 'login', body: { email: `bot${TEST_EMAIL_DOMAIN}`, password: 'Password123!' } }
+    ];
+
+    for (const target of targets) {
+      const missingRes = await request(app).post(target.path).send(target.body);
+      assert.equal(missingRes.status, 400, `${target.path} should reject missing token with 400`);
+    }
+
+    TurnstileService._setFetchForTest(async () =>
+      new Response(JSON.stringify({ success: false, 'error-codes': ['invalid-input-response'] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+    );
+    for (const target of targets) {
+      const failRes = await request(app)
+        .post(target.path)
+        .send({ ...target.body, turnstileToken: 'bad-token' });
+      assert.equal(failRes.status, 403, `${target.path} should reject invalid token with 403`);
+    }
+
+    TurnstileService._setFetchForTest(async () =>
+      new Response(JSON.stringify({ success: true, action: 'wrong_action' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+    );
+    for (const target of targets) {
+      const mismatchRes = await request(app)
+        .post(target.path)
+        .send({ ...target.body, turnstileToken: 'mismatch-token' });
+      assert.equal(mismatchRes.status, 403, `${target.path} should reject action mismatch with 403`);
+    }
+
+    TurnstileService._setFetchForTest(async () => new Response('Unavailable', { status: 503 }));
+    const outageRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ ...targets[3].body, turnstileToken: 'token-during-outage' });
+    assert.equal(outageRes.status, 503);
+
+    delete process.env.TURNSTILE_SECRET_KEY;
+    const partialRes = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ ...targets[0].body, turnstileToken: 'token-partial' });
+    assert.equal(partialRes.status, 503);
+    assert.equal(EmailDeliveryService.getCapturedEmails().length, 0);
+  });
+
+  it('forwards valid tokens with matching action into all 4 auth endpoints and leaves guest-session & Google OAuth ungated', async () => {
+    process.env.TURNSTILE_SITE_KEY = 'site-key-live';
+    process.env.TURNSTILE_SECRET_KEY = 'secret-key-live';
+    process.env.GOOGLE_CLIENT_ID = 'google-client-id-test';
+    process.env.GOOGLE_CLIENT_SECRET = 'google-client-secret-test';
+    process.env.GOOGLE_REDIRECT_URI = 'http://localhost:5000/api/v1/auth/google/callback';
+
+    TurnstileService._setFetchForTest(async (_url, options) => {
+      const params = new URLSearchParams(options.body);
+      const token = params.get('response') || '';
+      const action = token.replace(/^valid-/, '');
+      return new Response(JSON.stringify({ success: true, action }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    });
+
+    const signupEmail = `turnstile_pass_${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    createdEmails.push(signupEmail);
+
+    const registerRes = await request(app).post('/api/v1/auth/register').send({
+      name: 'Turnstile User',
+      email: signupEmail,
+      password: 'Password123!',
+      turnstileToken: 'valid-register'
+    });
+    assert.equal(registerRes.status, 202);
+    assert.equal(EmailDeliveryService.getCapturedEmails({ to: signupEmail, type: 'verification' }).length, 1);
+
+    const resendEmail = `turnstile_resend_${Date.now()}${TEST_EMAIL_DOMAIN}`;
+    const resendRes = await request(app).post('/api/v1/auth/resend-verification').send({
+      email: resendEmail,
+      turnstileToken: 'valid-resend_verification'
+    });
+    assert.equal(resendRes.status, 200);
+
+    const forgotRes = await request(app).post('/api/v1/auth/forgot-password').send({
+      email: signupEmail,
+      turnstileToken: 'valid-forgot_password'
+    });
+    assert.equal(forgotRes.status, 200);
+
+    const loginRes = await request(app).post('/api/v1/auth/login').send({
+      email: signupEmail,
+      password: 'WrongPassword123!',
+      turnstileToken: 'valid-login'
+    });
+    // Middleware allowed through; AuthController rejected unverified/nonexistent user with 401
+    assert.equal(loginRes.status, 401);
+
+    // Non-interference: guest-session and Google OAuth do not require Turnstile
+    const guestRes = await request(app).post('/api/v1/auth/guest-session').send({});
+    assert.equal(guestRes.status, 200);
+    assert.ok(guestRes.body.token);
+
+    const googleRes = await request(app).get('/api/v1/auth/google');
+    assert.equal(googleRes.status, 302);
   });
 });

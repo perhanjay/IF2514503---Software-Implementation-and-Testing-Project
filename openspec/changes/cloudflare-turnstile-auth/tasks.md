@@ -7,7 +7,7 @@
 ## 2. Backend Turnstile Service & Auth Route Guard
 
 - [x] 2.1 Implement `backend/src/services/turnstileService.js` (configuration/partial-config state checks, bounded 5s `fetch` call to `https://challenges.cloudflare.com/turnstile/v0/siteverify`, client IP extraction, expected `action` validation, and injectable verifier test hook); verify unit tests pass covering unconfigured bypass, partial-config `503`, valid token pass, action mismatch rejection (`403`), failed challenge (`403`), and upstream timeout/error (`503`).
-- [ ] 2.2 Implement `requireTurnstile(expectedAction)` middleware in `backend/src/middlewares/turnstile.js`, extend `AuthController.getAuthProviders` (`GET /api/v1/auth/providers`) to return `{ googleEnabled, turnstileEnabled, turnstileSiteKey }`, and attach `requireTurnstile` to `POST /register`, `POST /resend-verification`, `POST /forgot-password`, and `POST /login` in `backend/src/routes/authRoutes.js` (leaving `/google` and `/guest-session` ungated); verify supertest integration tests cover all 4 protected routes, `/providers`, and non-regression of `guest-session` / Google OAuth.
+- [x] 2.2 Implement `requireTurnstile(expectedAction)` middleware in `backend/src/middlewares/turnstile.js`, extend `AuthController.getAuthProviders` (`GET /api/v1/auth/providers`) to return `{ googleEnabled, turnstileEnabled, turnstileSiteKey }`, and attach `requireTurnstile` to `POST /register`, `POST /resend-verification`, `POST /forgot-password`, and `POST /login` in `backend/src/routes/authRoutes.js` (leaving `/google` and `/guest-session` ungated); verify supertest integration tests cover all 4 protected routes, `/providers`, and non-regression of `guest-session` / Google OAuth.
 
 ## 3. Frontend Turnstile Widget & Auth Views
 

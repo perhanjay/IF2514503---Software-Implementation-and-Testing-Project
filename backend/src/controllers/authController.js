@@ -10,6 +10,7 @@ import { EmailDeliveryService } from '../services/emailDeliveryService.js';
 import { EmailVerificationService } from '../services/emailVerificationService.js';
 import { createVerifiedUserWithWelcomeGrant } from '../services/verifiedUserService.js';
 import { GoogleOAuthService } from '../services/googleOAuthService.js';
+import { TurnstileService } from '../services/turnstileService.js';
 
 const EMAIL_REGEX = /^[\w.-]+@([\w-]+\.)+[a-zA-Z0-9-]{2,}$/;
 const GUEST_EMAIL = 'guest@polaris.audio';
@@ -627,7 +628,8 @@ export class AuthController {
    */
   static getAuthProviders(_req, res) {
     return res.json({
-      googleEnabled: GoogleOAuthService.isConfigured()
+      googleEnabled: GoogleOAuthService.isConfigured(),
+      ...TurnstileService.getPublicConfig()
     });
   }
 
