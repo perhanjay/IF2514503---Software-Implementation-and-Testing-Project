@@ -461,6 +461,47 @@ describe('Paket 1: Keamanan, Akses Kontrol & IDOR Integration Tests', () => {
       assert.equal(dbOrder.status, 'PENDING');
     });
 
+    it('TC-WH-SIG-01B: harus tolak webhook tanpa signature_key atau signed pending+accept tanpa kredit token', async () => {
+      const balanceBefore = (
+        await prisma.wallet.findUnique({ where: { userId: ownerFixture.user.id } })
+      ).balance;
+
+      const missingSig = await request(app)
+        .post('/api/v1/wallet/webhook')
+        .send({
+          order_id: webhookOrder.id,
+          status_code: '200',
+          gross_amount: '25000',
+          transaction_status: 'settlement'
+        });
+      assert.equal(missingSig.status, 401);
+
+      const serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123';
+      const pendingSig = crypto
+        .createHash('sha512')
+        .update(`${webhookOrder.id}20125000${serverKey}`)
+        .digest('hex');
+
+      const pendingAccept = await request(app)
+        .post('/api/v1/wallet/webhook')
+        .send({
+          order_id: webhookOrder.id,
+          status_code: '201',
+          gross_amount: '25000',
+          transaction_status: 'pending',
+          fraud_status: 'accept',
+          signature_key: pendingSig
+        });
+      assert.equal(pendingAccept.status, 200);
+
+      const balanceAfter = (
+        await prisma.wallet.findUnique({ where: { userId: ownerFixture.user.id } })
+      ).balance;
+      assert.equal(balanceAfter, balanceBefore);
+      const dbOrder = await prisma.tokenOrder.findUnique({ where: { id: webhookOrder.id } });
+      assert.equal(dbOrder.status, 'PENDING');
+    });
+
     it('TC-WH-SIG-02: harus menerima webhook jika signature_key SHA-512 sah dan mengkredit token (200)', async () => {
       const serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123';
       const validSignature = crypto

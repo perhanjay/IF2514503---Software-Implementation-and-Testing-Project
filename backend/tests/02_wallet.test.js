@@ -1,10 +1,19 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
+
+function signWebhook({ order_id, status_code = '200', gross_amount }) {
+  const serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123';
+  return crypto
+    .createHash('sha512')
+    .update(`${order_id}${status_code}${gross_amount}${serverKey}`)
+    .digest('hex');
+}
 
 describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-06, UC-07, UC-08)', () => {
   let userFixture;
@@ -69,12 +78,15 @@ describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-0
     });
 
     it('NV-04: harus menolak webhook dengan order_id yang tidak terdaftar di sistem (404 Not Found)', async () => {
+      const orderId = 'POLARIS-NONEXISTENT-ORDER-999';
       const res = await request(app)
         .post('/api/v1/payments/webhook')
         .send({
-          order_id: 'POLARIS-NONEXISTENT-ORDER-999',
+          order_id: orderId,
+          status_code: '200',
           transaction_status: 'settlement',
-          gross_amount: '50000'
+          gross_amount: '50000',
+          signature_key: signWebhook({ order_id: orderId, status_code: '200', gross_amount: '50000' })
         });
 
       assert.equal(res.status, 404);
@@ -98,13 +110,36 @@ describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-0
           order_id: orderId,
           transaction_status: 'settlement',
           gross_amount: '10000', // Mismatch!
-          status_code: '200'
+          status_code: '200',
+          signature_key: signWebhook({ order_id: orderId, status_code: '200', gross_amount: '10000' })
         });
 
       assert.equal(tamperedRes.status, 400);
       assert.match(tamperedRes.body.error, /tidak sesuai dengan total tagihan order/i);
 
       // Verifikasi status order di DB tetap PENDING (tidak terbobol)
+      const dbOrder = await prisma.tokenOrder.findUnique({ where: { id: orderId } });
+      assert.equal(dbOrder.status, 'PENDING');
+    });
+
+    it('NV-07: harus menolak webhook tanpa signature_key (401 Unauthorized) tanpa membocorkan atau meluluskan settlement', async () => {
+      const checkoutRes = await request(app)
+        .post('/api/v1/payments/checkout')
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .send({ packageId: 'PKG-10' });
+      const orderId = checkoutRes.body.orderId;
+
+      const unsignedRes = await request(app)
+        .post('/api/v1/payments/webhook')
+        .send({
+          order_id: orderId,
+          transaction_status: 'settlement',
+          gross_amount: '25000',
+          status_code: '200'
+        });
+
+      assert.equal(unsignedRes.status, 401);
+      assert.match(unsignedRes.body.error, /signature/i);
       const dbOrder = await prisma.tokenOrder.findUnique({ where: { id: orderId } });
       assert.equal(dbOrder.status, 'PENDING');
     });
@@ -154,31 +189,52 @@ describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-0
 
       const orderId = checkoutRes.body.orderId;
 
-      // 2. Eksekusi webhook sukses pertama
-      const webhook1 = await request(app)
-        .post('/api/v1/payments/webhook')
-        .send({
-          order_id: orderId,
-          transaction_status: 'settlement',
-          gross_amount: '25000',
-          status_code: '200'
-        });
-      assert.equal(webhook1.status, 200);
+      const validSig = signWebhook({ order_id: orderId, status_code: '200', gross_amount: '25000' });
 
-      // Cek saldo setelah settlement pertama
+      // 2. Eksekusi webhook sukses pertama + paralel race
+      const [webhook1, webhookRace] = await Promise.all([
+        request(app)
+          .post('/api/v1/payments/webhook')
+          .send({
+            order_id: orderId,
+            transaction_status: 'settlement',
+            gross_amount: '25000',
+            status_code: '200',
+            signature_key: validSig
+          }),
+        request(app)
+          .post('/api/v1/payments/webhook')
+          .send({
+            order_id: orderId,
+            transaction_status: 'settlement',
+            gross_amount: '25000',
+            status_code: '200',
+            signature_key: validSig
+          })
+      ]);
+      assert.equal(webhook1.status, 200);
+      assert.equal(webhookRace.status, 200);
+
+      // Cek saldo setelah settlement paralel: harus bertambah TEPAT 10 token (sekali saja!)
+      const topupLedgerEntries = await prisma.tokenTransaction.findMany({
+        where: { referenceId: orderId }
+      });
+      assert.equal(topupLedgerEntries.length, 1);
+
       const walletAfterFirst = await prisma.wallet.findUnique({
         where: { userId: userFixture.user.id }
       });
       const expectedBalance = walletAfterFirst.balance;
 
-      // 3. Replay attack: kirim webhook yang sama persis untuk kedua kalinya
+      // 3. Replay attack: kirim webhook yang sama persis untuk ketiga kalinya
       const webhook2 = await request(app)
         .post('/api/v1/payments/webhook')
         .send({
           order_id: orderId,
           transaction_status: 'settlement',
           gross_amount: '25000',
-          status_code: '200'
+          status_code: '200',
+          signature_key: validSig
         });
 
       assert.equal(webhook2.status, 200);
@@ -255,7 +311,8 @@ describe('Phase T2: Virtual Wallet, Daily Claim & Midtrans Payment Gateway (UC-0
           status_code: '200',
           gross_amount: '100000',
           transaction_status: 'settlement',
-          payment_type: 'qris_sandbox'
+          payment_type: 'qris_sandbox',
+          signature_key: signWebhook({ order_id: checkoutOrderId, status_code: '200', gross_amount: '100000' })
         });
 
       assert.equal(res.status, 200);

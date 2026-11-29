@@ -91,14 +91,28 @@ describe('payment controller white-box branches', () => {
     assert.match(fallback.body.redirectUrl, /sandbox\.midtrans\.com/)
   })
 
-  it('rejects malformed, missing, tampered, mismatched, and already-paid webhooks', async () => {
+function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123' }) {
+  return crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest('hex')
+}
+
+  it('rejects malformed, missing, unsigned, tampered, mismatched, and already-paid webhooks, plus production placeholder keys', async () => {
     const missingId = responseRecorder()
     await PaymentController.handleWebhook({ body: {} }, missingId)
     assert.equal(missingId.statusCode, 400)
 
+    const missingSignature = responseRecorder()
+    await PaymentController.handleWebhook({ body: {
+      order_id: 'o1', status_code: '200', gross_amount: '25000', transaction_status: 'settlement'
+    } }, missingSignature)
+    assert.equal(missingSignature.statusCode, 401)
+    assert.match(missingSignature.body.error, /signature/i)
+
     const missingOrder = responseRecorder()
     await withMocks([[prisma.tokenOrder, 'findUnique', async () => null]], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'absent' } }, missingOrder)
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'absent', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'absent', grossAmount: '25000' })
+      } }, missingOrder)
     })
     assert.equal(missingOrder.statusCode, 404)
 
@@ -113,13 +127,24 @@ describe('payment controller white-box branches', () => {
 
     const wrongAmount = responseRecorder()
     await withMocks([[prisma.tokenOrder, 'findUnique', async () => pendingOrder]], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'o1', gross_amount: '25001' } }, wrongAmount)
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25001',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25001' })
+      } }, wrongAmount)
     })
     assert.equal(wrongAmount.statusCode, 400)
 
     const paid = responseRecorder()
-    await withMocks([[prisma.tokenOrder, 'findUnique', async () => ({ ...pendingOrder, status: 'PAID' })]], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'o1', transaction_status: 'settlement' } }, paid)
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => ({ ...pendingOrder, status: 'PAID' })],
+      [prisma, '$transaction', async (callback) => callback({
+        tokenOrder: { updateMany: async () => ({ count: 0 }) }
+      })],
+    ], async () => {
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25000', transaction_status: 'settlement',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' })
+      } }, paid)
     })
     assert.equal(paid.statusCode, 200)
     assert.match(paid.body.message, /sudah diproses/)
@@ -129,19 +154,48 @@ describe('payment controller white-box branches', () => {
       const original = console.error
       console.error = () => {}
       try {
-        await PaymentController.handleWebhook({ body: { order_id: 'o1' } }, serviceFailure)
+        await PaymentController.handleWebhook({ body: {
+          order_id: 'o1', status_code: '200', gross_amount: '25000',
+          signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' })
+        } }, serviceFailure)
       } finally {
         console.error = original
       }
     })
     assert.equal(serviceFailure.statusCode, 500)
+
+    // Fails closed with 503 when NODE_ENV=production uses placeholder/empty MIDTRANS_SERVER_KEY (even in Sandbox)
+    const prevEnv = process.env.NODE_ENV
+    const prevKey = process.env.MIDTRANS_SERVER_KEY
+    const prevIsProd = process.env.MIDTRANS_IS_PRODUCTION
+    process.env.NODE_ENV = 'production'
+    process.env.MIDTRANS_IS_PRODUCTION = 'false'
+    process.env.MIDTRANS_SERVER_KEY = 'SB-Mid-server-DemoPolarisAudioKey123'
+    try {
+      const prodMisconfigWebhook = responseRecorder()
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' })
+      } }, prodMisconfigWebhook)
+      assert.equal(prodMisconfigWebhook.statusCode, 503)
+
+      const prodMisconfigCheckout = responseRecorder()
+      await PaymentController.checkout({ body: { packageId: 'PKG-10' }, user: { id: 'u1' } }, prodMisconfigCheckout)
+      assert.equal(prodMisconfigCheckout.statusCode, 503)
+    } finally {
+      process.env.NODE_ENV = prevEnv
+      if (prevKey === undefined) delete process.env.MIDTRANS_SERVER_KEY
+      else process.env.MIDTRANS_SERVER_KEY = prevKey
+      if (prevIsProd === undefined) delete process.env.MIDTRANS_IS_PRODUCTION
+      else process.env.MIDTRANS_IS_PRODUCTION = prevIsProd
+    }
   })
 
-  it('settles, expires, and records non-terminal webhook statuses', async () => {
+  it('settles atomically, enforces capture+fraud_status, ignores pending+accept, and records terminal/non-terminal statuses', async () => {
     const order = { id: 'o1', userId: 'u1', packageId: 'PKG-10', tokenAmount: 10, priceIdr: 25000, status: 'PENDING' }
     const transactionCalls = []
     const tx = {
-      tokenOrder: { update: async (args) => transactionCalls.push(['order', args]) },
+      tokenOrder: { updateMany: async (args) => (transactionCalls.push(['order', args]), { count: 1 }) },
       wallet: {
         findUnique: async () => ({ id: 'w1', balance: 2 }),
         update: async (args) => transactionCalls.push(['wallet', args]),
@@ -157,7 +211,9 @@ describe('payment controller white-box branches', () => {
       console.log = () => {}
       try {
         await PaymentController.handleWebhook({ body: {
-          order_id: 'o1', transaction_status: 'capture', payment_type: 'card',
+          order_id: 'o1', status_code: '200', gross_amount: '25000',
+          signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' }),
+          transaction_status: 'capture', fraud_status: 'accept', payment_type: 'card',
         } }, settled)
       } finally {
         console.log = original
@@ -170,27 +226,45 @@ describe('payment controller white-box branches', () => {
     const expired = responseRecorder()
     await withMocks([
       [prisma.tokenOrder, 'findUnique', async () => order],
-      [prisma.tokenOrder, 'update', async (args) => expirationUpdate.push(args)],
+      [prisma.tokenOrder, 'updateMany', async (args) => (expirationUpdate.push(args), { count: 1 })],
     ], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'o1', transaction_status: 'expire' } }, expired)
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' }),
+        transaction_status: 'expire'
+      } }, expired)
     })
     assert.equal(expired.statusCode, 200)
     assert.equal(expirationUpdate[0].data.status, 'EXPIRED')
 
-    const pending = responseRecorder()
-    await withMocks([[prisma.tokenOrder, 'findUnique', async () => order]], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'o1', transaction_status: 'pending' } }, pending)
+    // pending + fraud_status=accept MUST NOT settle!
+    const pendingTxCalls = []
+    const pendingAccept = responseRecorder()
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => order],
+      [prisma, '$transaction', async () => { pendingTxCalls.push('tx'); }]
+    ], async () => {
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' }),
+        transaction_status: 'pending', fraud_status: 'accept'
+      } }, pendingAccept)
     })
-    assert.equal(pending.statusCode, 200)
-    assert.equal(pending.body.message, 'Status transaksi dicatat')
+    assert.equal(pendingAccept.statusCode, 200)
+    assert.equal(pendingAccept.body.message, 'Status transaksi dicatat')
+    assert.equal(pendingTxCalls.length, 0)
 
     const cancelUpdates = []
     const canceled = responseRecorder()
     await withMocks([
       [prisma.tokenOrder, 'findUnique', async () => order],
-      [prisma.tokenOrder, 'update', async (args) => cancelUpdates.push(args)],
+      [prisma.tokenOrder, 'updateMany', async (args) => (cancelUpdates.push(args), { count: 1 })],
     ], async () => {
-      await PaymentController.handleWebhook({ body: { order_id: 'o1', transaction_status: 'cancel' } }, canceled)
+      await PaymentController.handleWebhook({ body: {
+        order_id: 'o1', status_code: '200', gross_amount: '25000',
+        signature_key: signMidtrans({ orderId: 'o1', grossAmount: '25000' }),
+        transaction_status: 'cancel'
+      } }, canceled)
     })
     assert.equal(canceled.statusCode, 200)
     assert.equal(cancelUpdates[0].data.status, 'EXPIRED')
@@ -198,12 +272,10 @@ describe('payment controller white-box branches', () => {
     const fallbackPaymentTypeCalls = []
     const acceptedOrder = { ...order, id: 'o2' }
     const accepted = responseRecorder()
-    const serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123'
-    const signature = crypto.createHash('sha512').update(`o2${'200'}${'25000'}${serverKey}`).digest('hex')
     await withMocks([
       [prisma.tokenOrder, 'findUnique', async () => acceptedOrder],
       [prisma, '$transaction', async (callback) => callback({
-        tokenOrder: { update: async (args) => fallbackPaymentTypeCalls.push(args) },
+        tokenOrder: { updateMany: async (args) => (fallbackPaymentTypeCalls.push(args), { count: 1 }) },
         wallet: { findUnique: async () => ({ id: 'w1' }), update: async () => {} },
         tokenTransaction: { create: async () => {} },
       })],
@@ -212,8 +284,9 @@ describe('payment controller white-box branches', () => {
       console.log = () => {}
       try {
         await PaymentController.handleWebhook({ body: {
-          order_id: 'o2', status_code: '200', gross_amount: '25000', signature_key: signature,
-          transaction_status: 'pending', fraud_status: 'accept',
+          order_id: 'o2', status_code: '200', gross_amount: '25000',
+          signature_key: signMidtrans({ orderId: 'o2', grossAmount: '25000' }),
+          transaction_status: 'settlement'
         } }, accepted)
       } finally {
         console.log = original

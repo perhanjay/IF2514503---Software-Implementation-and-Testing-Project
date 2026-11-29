@@ -3,16 +3,41 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+export const MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY = 'SB-Mid-server-DemoPolarisAudioKey123';
+export const MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY = 'SB-Mid-client-DemoPolarisAudioKey123';
+
+/**
+ * Resolves the Midtrans server key, failing closed in production when unset or placeholder.
+ * Midtrans Sandbox (MIDTRANS_IS_PRODUCTION=false) remains supported in all environments.
+ */
+export function getMidtransServerKey() {
+  const configured = typeof process.env.MIDTRANS_SERVER_KEY === 'string'
+    ? process.env.MIDTRANS_SERVER_KEY.trim()
+    : '';
+
+  if (process.env.NODE_ENV === 'production') {
+    if (!configured || configured === MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY) {
+      const err = new Error('Konfigurasi Midtrans server key belum tersedia');
+      err.statusCode = 503;
+      err.code = 'midtrans_misconfigured';
+      throw err;
+    }
+    return configured;
+  }
+
+  return configured || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY;
+}
+
 export const snap = new midtransClient.Snap({
   isProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',
-  serverKey: process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123',
-  clientKey: process.env.MIDTRANS_CLIENT_KEY || 'SB-Mid-client-DemoPolarisAudioKey123'
+  serverKey: process.env.MIDTRANS_SERVER_KEY || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
+  clientKey: process.env.MIDTRANS_CLIENT_KEY || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
 });
 
 export const coreApi = new midtransClient.CoreApi({
   isProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',
-  serverKey: process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123',
-  clientKey: process.env.MIDTRANS_CLIENT_KEY || 'SB-Mid-client-DemoPolarisAudioKey123'
+  serverKey: process.env.MIDTRANS_SERVER_KEY || MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY,
+  clientKey: process.env.MIDTRANS_CLIENT_KEY || MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY
 });
 
 export const TOKEN_PACKAGES = [

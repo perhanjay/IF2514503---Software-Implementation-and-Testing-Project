@@ -1,7 +1,19 @@
 import crypto from 'crypto';
 import prisma from '../config/prisma.js';
-import { snap, TOKEN_PACKAGES } from '../config/midtrans.js';
-import { WalletService } from '../services/walletService.js';
+import { snap, TOKEN_PACKAGES, getMidtransServerKey } from '../config/midtrans.js';
+
+const SHA512_HEX_REGEX = /^[a-f0-9]{128}$/i;
+
+function verifyConstantTimeSha512(expectedHex, providedHex) {
+  if (typeof providedHex !== 'string') return false;
+  const trimmed = providedHex.trim().toLowerCase();
+  if (!SHA512_HEX_REGEX.test(trimmed)) return false;
+
+  const expectedBuf = Buffer.from(expectedHex, 'hex');
+  const providedBuf = Buffer.from(trimmed, 'hex');
+  if (expectedBuf.length !== providedBuf.length) return false;
+  return crypto.timingSafeEqual(expectedBuf, providedBuf);
+}
 
 export class PaymentController {
   /**
@@ -18,12 +30,15 @@ export class PaymentController {
    */
   static async checkout(req, res) {
     try {
-      const { packageId } = req.body;
+      const { packageId } = req.body || {};
       const pkg = TOKEN_PACKAGES.find(p => p.id === packageId);
 
       if (!pkg) {
         return res.status(400).json({ error: 'Paket token tidak valid' });
       }
+
+      // Reject missing or placeholder Midtrans server keys in production (even when using Sandbox)
+      getMidtransServerKey();
 
       const orderId = `POLARIS-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
@@ -65,14 +80,18 @@ export class PaymentController {
         snapToken = transaction.token;
         snapRedirectUrl = transaction.redirect_url;
 
-        // Update snap details ke order
         await prisma.tokenOrder.update({
           where: { id: order.id },
           data: { snapToken, snapRedirectUrl }
         });
       } catch (gatewayErr) {
         console.warn('[Midtrans Gateway Sandbox Notice]:', gatewayErr.message);
-        // Fallback demo snap token jika sandbox key placeholder
+        if (process.env.NODE_ENV === 'production') {
+          return res.status(502).json({
+            error: 'Gagal menginisialisasi transaksi Midtrans. Silakan coba beberapa saat lagi.'
+          });
+        }
+        // Development/test offline fallback when using sandbox placeholder keys
         snapToken = `DEMO-SNAP-TOKEN-${order.id}`;
         snapRedirectUrl = `https://app.sandbox.midtrans.com/snap/v2/vtweb/${snapToken}`;
         await prisma.tokenOrder.update({
@@ -89,6 +108,9 @@ export class PaymentController {
         package: pkg
       });
     } catch (err) {
+      if (err?.statusCode === 503) {
+        return res.status(503).json({ error: err.message });
+      }
       console.error('[Payment Checkout Error]', err);
       return res.status(500).json({ error: 'Gagal membuat tagihan pembayaran' });
     }
@@ -99,6 +121,11 @@ export class PaymentController {
    */
   static async handleWebhook(req, res) {
     try {
+      const body =
+        req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+          ? req.body
+          : {};
+
       const {
         order_id,
         status_code,
@@ -107,61 +134,80 @@ export class PaymentController {
         transaction_status,
         payment_type,
         fraud_status
-      } = req.body;
+      } = body;
 
-      if (!order_id) {
+      const orderId = typeof order_id === 'string' ? order_id.trim() : '';
+      if (!orderId) {
         return res.status(400).json({ error: 'Payload webhook tidak valid' });
       }
 
+      if (typeof signature_key !== 'string' || !signature_key.trim()) {
+        return res.status(401).json({ error: 'Signature key webhook wajib disertakan' });
+      }
+
+      const statusCodeStr = status_code !== undefined && status_code !== null
+        ? String(status_code).trim()
+        : '';
+      const grossAmountStr = gross_amount !== undefined && gross_amount !== null
+        ? String(gross_amount).trim()
+        : '';
+
+      if (!statusCodeStr || !grossAmountStr) {
+        return res.status(400).json({ error: 'Payload webhook tidak valid' });
+      }
+
+      const serverKey = getMidtransServerKey();
+      const expectedSignature = crypto
+        .createHash('sha512')
+        .update(`${orderId}${statusCodeStr}${grossAmountStr}${serverKey}`)
+        .digest('hex');
+
+      if (!verifyConstantTimeSha512(expectedSignature, signature_key)) {
+        return res.status(401).json({ error: 'Signature key tidak valid (Invalid signature key)' });
+      }
+
       const order = await prisma.tokenOrder.findUnique({
-        where: { id: order_id }
+        where: { id: orderId }
       });
 
       if (!order) {
         return res.status(404).json({ error: 'Order tidak ditemukan' });
       }
 
-      // Validasi Signature Key jika signature_key disertakan (Row 110)
-      const serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123';
-      if (signature_key) {
-        const expectedSignature = crypto
-          .createHash('sha512')
-          .update(`${order_id}${status_code}${gross_amount}${serverKey}`)
-          .digest('hex');
-
-        if (signature_key !== expectedSignature) {
-          return res.status(401).json({ error: 'Signature key tidak valid (Invalid signature key)' });
-        }
-      }
-
-      // Validasi nominal gross_amount terhadap tagihan order asli (Anti-Tampering)
-      if (gross_amount && Math.round(parseFloat(gross_amount)) !== order.priceIdr) {
+      const parsedAmount = Number(grossAmountStr);
+      if (!Number.isFinite(parsedAmount) || Math.round(parsedAmount) !== order.priceIdr) {
         return res.status(400).json({ error: 'Nominal pembayaran tidak sesuai dengan total tagihan order' });
       }
 
-      // Cek apakah order sudah diselesaikan sebelumnya (Idempotency Guard)
-      if (order.status === 'PAID') {
-        return res.status(200).json({ message: 'Order sudah diproses sebelumnya' });
-      }
-
-      const isSuccess =
-        transaction_status === 'capture' ||
-        transaction_status === 'settlement' ||
-        (fraud_status && fraud_status === 'accept');
+      const isCaptureSuccess =
+        transaction_status === 'capture' && (!fraud_status || fraud_status === 'accept');
+      const isSuccess = transaction_status === 'settlement' || isCaptureSuccess;
 
       if (isSuccess) {
-        // Atomic ACID Transaction: Update order & kreditkan saldo token
-        await prisma.$transaction(async (tx) => {
-          await tx.tokenOrder.update({
-            where: { id: order.id },
+        const result = await prisma.$transaction(async (tx) => {
+          const claimed = await tx.tokenOrder.updateMany({
+            where: { id: order.id, status: 'PENDING' },
             data: {
               status: 'PAID',
-              paymentType: payment_type || 'MIDTRANS_SANDBOX',
+              paymentType:
+                typeof payment_type === 'string' && payment_type.trim()
+                  ? payment_type.trim()
+                  : 'MIDTRANS_SANDBOX',
               paidAt: new Date()
             }
           });
 
+          if (claimed.count === 0) {
+            return { alreadyProcessed: true };
+          }
+
           const wallet = await tx.wallet.findUnique({ where: { userId: order.userId } });
+          if (!wallet) {
+            const err = new Error('Dompet tidak ditemukan');
+            err.statusCode = 404;
+            throw err;
+          }
+
           await tx.wallet.update({
             where: { id: wallet.id },
             data: { balance: { increment: order.tokenAmount } }
@@ -177,13 +223,25 @@ export class PaymentController {
               referenceId: order.id
             }
           });
+
+          return { alreadyProcessed: false };
         });
+
+        if (result.alreadyProcessed) {
+          return res.status(200).json({ message: 'Order sudah diproses sebelumnya' });
+        }
 
         console.log(`[Webhook Success] Order ${order.id} PAID. Credited ${order.tokenAmount} tokens.`);
         return res.status(200).json({ message: 'Pembayaran berhasil dikonfirmasi' });
-      } else if (transaction_status === 'expire' || transaction_status === 'cancel') {
-        await prisma.tokenOrder.update({
-          where: { id: order.id },
+      }
+
+      if (
+        transaction_status === 'expire' ||
+        transaction_status === 'cancel' ||
+        transaction_status === 'deny'
+      ) {
+        await prisma.tokenOrder.updateMany({
+          where: { id: order.id, status: 'PENDING' },
           data: { status: 'EXPIRED' }
         });
         return res.status(200).json({ message: 'Order kedaluwarsa atau dibatalkan' });
@@ -191,6 +249,9 @@ export class PaymentController {
 
       return res.status(200).json({ message: 'Status transaksi dicatat' });
     } catch (err) {
+      if (err?.statusCode === 503 || err?.statusCode === 404) {
+        return res.status(err.statusCode).json({ error: err.message });
+      }
       console.error('[Payment Webhook Error]', err);
       return res.status(500).json({ error: 'Gagal memproses webhook pembayaran' });
     }
@@ -210,13 +271,13 @@ export class PaymentController {
         return res.status(404).json({ error: 'Order tidak ditemukan' });
       }
 
-      // Proteksi IDOR (Row 96): Pengguna hanya boleh melihat order miliknya sendiri
       if (order.userId !== req.user.id && req.user.role !== 'ADMIN') {
-        return res.status(403).json({ error: 'Akses ditolak: Anda tidak memiliki izin untuk melihat pesanan ini' });
+        return res.status(403).json({ error: 'Akses ditolak' });
       }
 
       return res.json(order);
     } catch (err) {
+      console.error('[Order Status Error]', err);
       return res.status(500).json({ error: 'Gagal memuat status order' });
     }
   }
