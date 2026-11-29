@@ -15,7 +15,12 @@ from workbench.silence_trimmer import (
     detect_active_regions,
     split_audio_by_regions,
 )
-from workbench.stem_separator import STEM_ORDER, separate_audio_stems
+from workbench.stem_separator import (
+    STEM_ORDER,
+    _align_sample_length,
+    _fast_crossover_separate,
+    separate_audio_stems,
+)
 
 
 def _make_sine(freq: float, duration_sec: float, sr: int = 48000, amp: float = 0.5) -> np.ndarray:
@@ -182,6 +187,41 @@ def test_stem_separator_produces_four_zero_aligned_stems_fast_mode():
         assert data.ndim == 2 and data.shape[1] == 2
         durations.append(len(data))
     assert len(set(durations)) == 1
+
+
+def test_stem_separator_fast_mode_handles_short_input_and_sample_alignment():
+    short_audio = np.array([[0.25, -0.5], [0.75, 0.1]], dtype=np.float64)
+    stems = _fast_crossover_separate(short_audio, 48000)
+    assert np.array_equal(stems["bass"], short_audio)
+    assert np.array_equal(stems["vocals"], short_audio)
+    assert np.count_nonzero(stems["drums"]) == 0
+    assert np.count_nonzero(stems["other"]) == 0
+
+    padded = _align_sample_length(short_audio, 4)
+    assert padded.shape == (4, 2)
+    assert padded.dtype == np.float32
+    assert np.array_equal(padded[:2], short_audio.astype(np.float32))
+    assert np.count_nonzero(padded[2:]) == 0
+
+    trimmed = _align_sample_length(np.ones((5, 2)), 3)
+    assert trimmed.shape == (3, 2)
+    assert trimmed.dtype == np.float32
+
+
+def test_stem_separator_reads_fast_mode_from_environment_and_reports_progress(monkeypatch):
+    monkeypatch.setenv("POLARIS_FAST_STEM_MODE", "1")
+    progress = []
+    audio = _make_sine(220.0, 0.1, 48000, amp=0.2)
+
+    result = separate_audio_stems(
+        _to_wav_bytes(audio),
+        "short.wav",
+        progress_callback=lambda value, message: progress.append((value, message)),
+    )
+
+    assert result["sample_rate"] == 48000
+    assert set(result["stems"]) == set(STEM_ORDER)
+    assert progress == [(35, "Separating Stems")]
 
 
 def test_decode_audio_bytes_resamples_mono_44100_to_stereo_48000():
