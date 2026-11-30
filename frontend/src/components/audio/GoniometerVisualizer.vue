@@ -21,8 +21,11 @@ const correlationValue = ref(1.0)
 let animId = null
 
 const bufferSize = 512
+const pointCount = Math.ceil(bufferSize / 2)
 const leftBuffer = new Float32Array(bufferSize)
 const rightBuffer = new Float32Array(bufferSize)
+const normX = new Float32Array(pointCount)
+const normY = new Float32Array(pointCount)
 
 function draw() {
   if (!canvasRef.value) return
@@ -48,18 +51,9 @@ function draw() {
       let sumLR = 0
       let sumLL = 0
       let sumRR = 0
-      const SQRT2 = Math.SQRT2
+      let maxNormMag = 1.0
 
-      ctx.save()
-      ctx.lineWidth = 1.2
-      ctx.lineJoin = 'round'
-      ctx.lineCap = 'round'
-
-      // Hitung korelasi fase dan gambar titik/garis Lissajous
-      ctx.beginPath()
-      let hasValidPoints = false
-
-      for (let i = 0; i < bufferSize; i += 2) {
+      for (let i = 0, p = 0; i < bufferSize; i += 2, p++) {
         const l = leftBuffer[i]
         const r = rightBuffer[i]
 
@@ -67,22 +61,42 @@ function draw() {
         sumLL += l * l
         sumRR += r * r
 
-        // Rotasi 45 derajat (Sumbu Mid/Side):
-        // X = (L - R) / sqrt(2) -> Stereo width (Side)
-        // Y = (L + R) / sqrt(2) -> Mono energy (Mid)
-        const xRot = (l - r) / SQRT2
-        const yRot = (l + r) / SQRT2
+        // Rotasi 45° ternormalisasi (M/S): ((L-R)/2)^2 + ((L+R)/2)^2 = (L^2+R^2)/2 <= 1 untuk |L|,|R| <= 1
+        const x = (l - r) * 0.5
+        const y = (l + r) * 0.5
+        normX[p] = x
+        normY[p] = y
 
+        const mag = Math.hypot(x, y)
+        if (mag > maxNormMag) {
+          maxNormMag = mag
+        }
+      }
+
+      const traceScale = (radius - 2) / maxNormMag
+
+      ctx.save()
+      // Clip trace di dalam lingkaran graticule agar sinyal puncak tidak meluber keluar label +M/S
+      ctx.beginPath()
+      ctx.arc(halfW, halfH, radius, 0, Math.PI * 2)
+      ctx.clip?.()
+
+      ctx.lineWidth = 1.2
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+
+      // Gambar titik/garis Lissajous
+      ctx.beginPath()
+      for (let p = 0; p < pointCount; p++) {
         // Skala ke canvas (Y dibalik karena canvas 0 ada di atas)
-        const px = halfW + xRot * radius * 1.3
-        const py = halfH - yRot * radius * 1.3
+        const px = halfW + normX[p] * traceScale
+        const py = halfH - normY[p] * traceScale
 
-        if (i === 0) {
+        if (p === 0) {
           ctx.moveTo(px, py)
         } else {
           ctx.lineTo(px, py)
         }
-        hasValidPoints = true
       }
 
       // Hitung koefisien korelasi Pearson r [-1 s.d. +1]

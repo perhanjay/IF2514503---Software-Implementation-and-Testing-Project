@@ -13,6 +13,7 @@ function makeCanvasContext() {
     fill: vi.fn(),
     moveTo: vi.fn(),
     lineTo: vi.fn(),
+    clip: vi.fn(),
     setLineDash: vi.fn(),
     fillText: vi.fn(),
   }
@@ -136,5 +137,26 @@ describe('GoniometerVisualizer component', () => {
     expect(unavailable).toHaveBeenCalledOnce()
     expect(secondMount.host.textContent).toContain('+1.00')
     secondMount.unmount()
+  })
+
+  it('clips and rescales hot multitrack signals so the trace never overflows the reticle circle', () => {
+    const getData = vi.fn((left, right) => {
+      left.fill(2.0)
+      right.fill(2.0)
+      return true
+    })
+    const { unmount } = mount({ getData, isPlaying: true, size: 240 })
+
+    expect(context.clip).toHaveBeenCalledOnce()
+
+    const center = 120
+    const radius = center - 18
+    const traceStartCall = context.moveTo.mock.calls.at(-1)
+    const traceDrawCalls = [traceStartCall, ...context.lineTo.mock.calls.slice(-(256 - 1))]
+    for (const [px, py] of traceDrawCalls) {
+      expect(Math.hypot(px - center, py - center)).toBeLessThanOrEqual(radius)
+    }
+
+    unmount()
   })
 })
