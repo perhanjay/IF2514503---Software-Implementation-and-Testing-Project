@@ -12,7 +12,7 @@ const props = defineProps({
   },
   size: {
     type: Number,
-    default: 220
+    default: 240
   }
 })
 
@@ -32,7 +32,7 @@ function draw() {
   const height = canvas.height
   const halfW = width / 2
   const halfH = height / 2
-  const radius = Math.min(halfW, halfH) - 16
+  const radius = Math.min(halfW, halfH) - 18
 
   // 1. Semi-transparent clear untuk phosphor trail persistence di kanvas kertas studio
   ctx.fillStyle = 'rgba(252, 252, 251, 0.34)'
@@ -171,15 +171,16 @@ function drawReticle(ctx, cx, cy, r) {
   ctx.setLineDash([])
 
   // Label sumbu
+  const labelSize = Math.max(10, Math.round(r * 0.1))
   ctx.fillStyle = '#111111'
-  ctx.font = '700 9px "JetBrains Mono", ui-monospace, monospace'
+  ctx.font = `700 ${labelSize}px "JetBrains Mono", ui-monospace, monospace`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
 
-  ctx.fillText('+M', cx, cy - r - 8)
-  ctx.fillText('S', cx + r + 8, cy)
-  ctx.fillText('+L', cx - diagOffset - 6, cy - diagOffset - 6)
-  ctx.fillText('+R', cx + diagOffset + 6, cy - diagOffset - 6)
+  ctx.fillText('+M', cx, cy - r - 9)
+  ctx.fillText('S', cx + r + 9, cy)
+  ctx.fillText('+L', cx - diagOffset - 7, cy - diagOffset - 7)
+  ctx.fillText('+R', cx + diagOffset + 7, cy - diagOffset - 7)
 
   ctx.restore()
 }
@@ -197,7 +198,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#fcfcfb] shadow-[2px_3px_0_#111111] p-4 flex flex-col items-center select-none w-full max-w-[244px]">
+  <div class="rounded-[14px] border-[1.5px] border-[#111111] bg-[#fcfcfb] shadow-[2px_3px_0_#111111] p-4 flex flex-col items-center justify-between select-none w-full h-full">
     <div class="w-full flex items-center justify-between mb-2.5">
       <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-[#60605e]">
         Goniometer (Lissajous)
@@ -205,12 +206,12 @@ onUnmounted(() => {
     </div>
 
     <!-- Crisp Light Studio Scope Viewport -->
-    <div class="relative rounded-[12px] border-[1.5px] border-[#111111] bg-[#fcfcfb] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+    <div class="relative w-full max-w-[260px] aspect-square flex items-center justify-center rounded-[12px] border-[1.5px] border-[#111111] bg-[#fcfcfb] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
       <canvas 
         ref="canvasRef" 
         :width="size" 
         :height="size" 
-        class="rounded-[10px] bg-[#fcfcfb] block"
+        class="w-full h-full rounded-[10px] bg-[#fcfcfb] block"
       />
     </div>
 

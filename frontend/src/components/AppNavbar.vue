@@ -204,12 +204,17 @@ function handleLogout() {
       :class="isFluid ? 'w-full max-w-[1800px] 2xl:max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12' : 'max-w-[1200px] mx-auto px-6'"
       class="h-16 grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"
     >
-      <!-- Left: Logo Branding (Text only) -->
+      <!-- Left: Logo Branding -->
       <router-link
         :to="authStore.user?.role === 'ADMIN' ? '/admin/users' : '/'"
-        class="justify-self-start inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-black"
+        class="justify-self-start inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-[6px]"
+        aria-label="Polaris Audio"
       >
-        <span class="font-editorial font-bold text-base text-black tracking-tight whitespace-nowrap">Polaris Audio</span>
+        <img
+          src="../assets/polaris-logo.svg"
+          alt="Polaris Audio"
+          class="h-10 sm:h-11 w-auto select-none"
+        />
       </router-link>
 
       <!-- Center: Primary Navigation (Strictly centered, no underlines) -->
