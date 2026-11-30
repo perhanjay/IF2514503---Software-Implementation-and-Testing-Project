@@ -1,4 +1,5 @@
 import { WorkbenchService } from '../services/workbenchService.js';
+import { pipeZipStreamToResponse } from '../utils/zipStream.js';
 
 function handleError(res, err, fallbackMsg) {
   const status = err.statusCode || 500;
@@ -13,9 +14,18 @@ function handleError(res, err, fallbackMsg) {
 }
 
 export class WorkbenchController {
+  static async initUpload(req, res) {
+    try {
+      const result = await WorkbenchService.initUpload(req.user.id, req.body || {});
+      return res.status(200).json(result);
+    } catch (err) {
+      return handleError(res, err, 'Gagal menginisialisasi unggahan audio workbench');
+    }
+  }
+
   static async separate(req, res) {
     try {
-      const result = await WorkbenchService.startSeparation(req.user.id, req.file);
+      const result = await WorkbenchService.startSeparation(req.user.id, req.file, req.body || {});
       return res.status(202).json(result);
     } catch (err) {
       return handleError(res, err, 'Gagal memulai pemisahan stem audio');
@@ -34,10 +44,12 @@ export class WorkbenchController {
 
   static async split(req, res) {
     try {
-      const { jobId, stemName, regions, fadeMs } = req.body || {};
+      const { jobId, stemName, regions, fadeMs, sourceStorageKey, fileName } = req.body || {};
       const result = await WorkbenchService.splitAudio({
         userId: req.user.id,
         file: req.file,
+        sourceStorageKey,
+        fileName,
         jobId,
         stemName,
         regions,
@@ -53,9 +65,12 @@ export class WorkbenchController {
     try {
       const { splitId } = req.params;
       const { format } = req.query || {};
-      const { filename, buffer } = await WorkbenchService.downloadSplitZip(splitId, req.user.id, format);
+      const { filename, stream, buffer } = await WorkbenchService.downloadSplitZip(splitId, req.user.id, format, { stream: true });
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      if (stream) {
+        return await pipeZipStreamToResponse(stream, res);
+      }
       res.setHeader('Content-Length', buffer.length);
       return res.send(buffer);
     } catch (err) {
@@ -67,9 +82,12 @@ export class WorkbenchController {
     try {
       const { jobId } = req.params;
       const { format } = req.query || {};
-      const { filename, buffer } = await WorkbenchService.downloadJobZip(jobId, req.user.id, format);
+      const { filename, stream, buffer } = await WorkbenchService.downloadJobZip(jobId, req.user.id, format, { stream: true });
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      if (stream) {
+        return await pipeZipStreamToResponse(stream, res);
+      }
       res.setHeader('Content-Length', buffer.length);
       return res.send(buffer);
     } catch (err) {

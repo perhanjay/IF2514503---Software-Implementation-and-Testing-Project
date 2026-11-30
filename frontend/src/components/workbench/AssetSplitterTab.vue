@@ -603,7 +603,8 @@ function toggleRegionClipPlay(region) {
 }
 
 function toggleResultAssetPreview(asset) {
-  if (!asset?.audioUrl || !asset?.storageKey) return
+  const previewUrl = asset?.previewAudioUrl || asset?.audioUrl
+  if (!previewUrl || !asset?.storageKey) return
   if (playingResultKey.value === asset.storageKey) {
     stopResultAudioPreview()
     return
@@ -612,7 +613,7 @@ function toggleResultAssetPreview(asset) {
   stopMainPlayback(false)
   stopResultAudioPreview()
 
-  const audio = new Audio(asset.audioUrl)
+  const audio = new Audio(previewUrl)
   audio.preload = 'auto'
   playingResultKey.value = asset.storageKey
   resultAudioEl = audio
@@ -1534,7 +1535,9 @@ defineExpose({
             <Scissors v-else class="w-4 h-4" :stroke-width="2.2" />
             <span>
               {{ workbenchStore.isSplitting
-                ? 'Memotong & Mengunggah Aset...'
+                ? (workbenchStore.uploadProgress > 0 && workbenchStore.uploadProgress < 100
+                  ? `Mengunggah Audio (${workbenchStore.uploadProgress}%)...`
+                  : 'Memotong & Mengunggah Aset...')
                 : `Proses & Potong ${sortedRegions.length} Aset (${WORKBENCH_TOKEN_COSTS.split} Token)` }}
             </span>
           </button>
@@ -1589,7 +1592,7 @@ defineExpose({
               <button
                 type="button"
                 @click="toggleResultAssetPreview(asset)"
-                :disabled="!asset.audioUrl"
+                :disabled="!(asset.previewAudioUrl || asset.audioUrl)"
                 :class="playingResultKey === asset.storageKey ? 'btn-keycap-yellow' : 'btn-keycap-white'"
                 class="btn-keycap btn-keycap-mini px-2.5 py-1 text-[11px]"
               >

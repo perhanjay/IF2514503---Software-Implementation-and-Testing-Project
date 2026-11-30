@@ -51,6 +51,8 @@ describe('session service export white-box branches', () => {
       })
       assert.equal(result.tracks[0].rawAudioUrl, null)
       assert.equal(result.tracks[0].repairedAudioUrl, null)
+      assert.equal(result.tracks[0].rawPreviewUrl, null)
+      assert.equal(result.tracks[0].repairedPreviewUrl, null)
       assert.equal(result.tracks[0].label, 'Other')
       assert.equal(result.tracks[1].label, 'Snare')
       assert.equal(result.tracks[1].diagnostic.peak, -1)
@@ -106,6 +108,7 @@ describe('session service export white-box branches', () => {
   it('enforces ZIP download prerequisites before storage access', async () => {
     const session = { id: sessionId, userId: 'user-1', status: 'READY', tracks: [] }
     await assert.rejects(SessionService.downloadSessionRepairedZip('bad-id', 'user-1'), /Sesi tidak ditemukan/)
+    await assert.rejects(SessionService.downloadSessionRepairedZip(sessionId, 'user-1', { format: 'ogg_bad' }), /Format ekspor tidak valid/)
     await withMocks([
       [prisma.session, 'findUnique', async () => session],
     ], async () => {

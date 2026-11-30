@@ -173,13 +173,25 @@ describe('session controller white-box branches', () => {
 
     await withService({
       classifySession: async () => ({ labels: 2 }),
+      getSessionJobStatus: async (_id, _user, isAdmin) => ({ status: 'PROCESSING', progress: 40, isAdmin }),
       updateTrackLabel: async (...args) => ({ args }),
       createTrackPair: async (...args) => ({ args }),
       deleteTrackPair: async () => undefined,
     }, async () => {
       const classified = response()
       await SessionController.classifySession(req(), classified)
+      assert.equal(classified.statusCode, 202)
       assert.equal(classified.body.labels, 2)
+
+      const badJobId = response()
+      await SessionController.getJobStatus(req({ id: 'bad-id' }), badJobId)
+      assert.equal(badJobId.statusCode, 404)
+
+      const jobStatus = response()
+      await SessionController.getJobStatus(req({ role: 'ADMIN' }), jobStatus)
+      assert.equal(jobStatus.statusCode, 200)
+      assert.equal(jobStatus.body.status, 'PROCESSING')
+      assert.equal(jobStatus.body.isAdmin, true)
 
       const unlabeled = response()
       await SessionController.updateTrackLabel(req({ params: { trackId: trackAId } }), unlabeled)
@@ -235,6 +247,7 @@ describe('session controller white-box branches', () => {
       assert.equal(invalidDiagnosis.statusCode, 404)
       const diagnosed = response()
       await SessionController.diagnoseSession(req(), diagnosed)
+      assert.equal(diagnosed.statusCode, 202)
       assert.equal(diagnosed.body.score, 90)
 
       const blankTitle = response()
@@ -258,6 +271,7 @@ describe('session controller white-box branches', () => {
       assert.equal(invalidSession.statusCode, 404)
       const custom = response()
       await SessionController.repairCustom(req({ body: { customSettings: { removeDc: true } } }), custom)
+      assert.equal(custom.statusCode, 202)
       assert.equal(custom.body.mode, 'CUSTOM')
 
       await withService({ repairSession: async () => { throw new Error('Akses ditolak') } }, async () => {
@@ -268,7 +282,15 @@ describe('session controller white-box branches', () => {
 
       const automatic = response()
       await SessionController.repairAuto(req(), automatic)
+      assert.equal(automatic.statusCode, 202)
       assert.equal(automatic.body.mode, 'AUTO')
+
+      await withService({ repairSession: async () => ({ isIdempotent: true, mode: 'AUTO' }) }, async () => {
+        const idem = response()
+        await SessionController.repairAuto(req(), idem)
+        assert.equal(idem.statusCode, 200)
+        assert.equal(idem.body.isIdempotent, true)
+      })
     })
   })
 

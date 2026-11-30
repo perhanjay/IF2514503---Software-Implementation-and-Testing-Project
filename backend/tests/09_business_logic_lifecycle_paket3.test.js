@@ -46,6 +46,21 @@ function makeWavBuffer(freq = 220, durationSec = 0.5, sampleRate = 44100, invert
   return buffer;
 }
 
+async function pollSessionJobUntilDone(sessionId, token, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = await request(app)
+      .get(`/api/v1/sessions/${sessionId}/job-status`)
+      .set('Authorization', `Bearer ${token}`);
+    assert.equal(res.status, 200);
+    if (res.body.status === 'COMPLETED' || res.body.status === 'FAILED') {
+      return res.body;
+    }
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  throw new Error(`Timed out waiting for session job ${sessionId}`);
+}
+
 describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Blackbox)', () => {
   before(async () => {
     await cleanupTestData();
@@ -456,20 +471,25 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
       liveSession = uploadRes.body.session;
 
       // Jalankan klasifikasi & finalisasi
-      await request(app)
+      const clsDispatch = await request(app)
         .post(`/api/v1/sessions/${liveSession.id}/classify`)
         .set('Authorization', `Bearer ${audioUserToken}`);
+      assert.equal(clsDispatch.status, 202);
+      const clsJob = await pollSessionJobUntilDone(liveSession.id, audioUserToken);
+      assert.equal(clsJob.status, 'COMPLETED');
 
       await request(app)
         .post(`/api/v1/sessions/${liveSession.id}/finalize-classification`)
         .set('Authorization', `Bearer ${audioUserToken}`);
 
       // Jalankan diagnostik DSP (UC-13)
-      const diagRes = await request(app)
+      const diagDispatch = await request(app)
         .post(`/api/v1/sessions/${liveSession.id}/diagnose`)
         .set('Authorization', `Bearer ${audioUserToken}`);
 
-      assert.equal(diagRes.status, 200);
+      assert.equal(diagDispatch.status, 202);
+      const diagJob = await pollSessionJobUntilDone(liveSession.id, audioUserToken);
+      assert.equal(diagJob.status, 'COMPLETED');
     });
 
     it('TC-BIZ-12: eksekusi perbaikan pertama harus memotong 5 token dan mengubah status menjadi REPAIRED', async () => {
@@ -481,8 +501,10 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
         .post(`/api/v1/sessions/${liveSession.id}/repair-auto`)
         .set('Authorization', `Bearer ${audioUserToken}`);
 
-      assert.equal(res.status, 200);
-      assert.equal(res.body.session.status, 'REPAIRED');
+      assert.equal(res.status, 202);
+      const job = await pollSessionJobUntilDone(liveSession.id, audioUserToken);
+      assert.equal(job.status, 'COMPLETED');
+      assert.equal(job.session.status, 'REPAIRED');
 
       const balanceAfter = (
         await prisma.wallet.findUnique({ where: { userId: audioUser.user.id } })
@@ -535,8 +557,10 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
         .set('Authorization', `Bearer ${audioUserToken}`)
         .send({ customSettings });
 
-      assert.equal(res.status, 200);
-      assert.equal(res.body.session.status, 'REPAIRED');
+      assert.equal(res.status, 202);
+      const customJob = await pollSessionJobUntilDone(liveSession.id, audioUserToken);
+      assert.equal(customJob.status, 'COMPLETED');
+      assert.equal(customJob.session.status, 'REPAIRED');
 
       // Proteksi Double Token Deduction: Saldo tidak boleh berkurang
       const balanceAfter = (
@@ -612,8 +636,11 @@ describe('Paket 3: Logika Bisnis, Idempotensi & Penegakan Prasyarat (16 Kasus Bl
         .post(`/api/v1/sessions/${failingSession.id}/repair-auto`)
         .set('Authorization', `Bearer ${refundUserToken}`);
 
-      // Repair harus gagal karena berkas audio tidak ditemukan di S3
-      assert.ok(res.status >= 400);
+      // Async dispatch returns 202, then background worker fails because audio missing in S3
+      assert.equal(res.status, 202);
+      const failedJob = await pollSessionJobUntilDone(failingSession.id, refundUserToken);
+      assert.equal(failedJob.status, 'FAILED');
+      assert.equal(failedJob.refunded, true);
 
       // Verifikasi saldo dompet: Harus dikembalikan utuh (Auto-Refund)
       const balanceAfter = (

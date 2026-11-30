@@ -18,22 +18,30 @@ _MIN_REGION_DURATION_SEC = 0.01
 _END_BOUND_TOLERANCE_SEC = 0.05
 
 
-def _ensure_stereo_2d(audio_data: np.ndarray) -> np.ndarray:
-    """Normalize 1D or multi-channel audio array to contiguous float32 stereo (N, 2)."""
+def _normalize_audio_channels(audio_data: np.ndarray, preserve_mono: bool = True) -> np.ndarray:
+    """Normalize audio array to float32 1D mono (when preserve_mono=True) or 2D stereo (N, 2)."""
     arr = np.asarray(audio_data, dtype=np.float32)
     if arr.ndim == 1:
-        arr = np.column_stack([arr, arr])
-    elif arr.ndim == 2:
+        if preserve_mono:
+            return np.ascontiguousarray(arr, dtype=np.float32)
+        return np.ascontiguousarray(np.column_stack([arr, arr]), dtype=np.float32)
+    if arr.ndim == 2:
         if arr.shape[1] == 1:
-            arr = np.repeat(arr, 2, axis=1)
-        elif arr.shape[1] > 2:
+            if preserve_mono:
+                return np.ascontiguousarray(arr[:, 0], dtype=np.float32)
+            return np.ascontiguousarray(np.repeat(arr, 2, axis=1), dtype=np.float32)
+        if arr.shape[1] > 2:
             arr = arr[:, :2]
-    else:
-        raise ValueError(_CORRUPT_AUDIO_MSG)
-    return np.ascontiguousarray(arr, dtype=np.float32)
+        return np.ascontiguousarray(arr, dtype=np.float32)
+    raise ValueError(_CORRUPT_AUDIO_MSG)
 
 
-def _decode_with_ffmpeg(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, int]:
+def _ensure_stereo_2d(audio_data: np.ndarray) -> np.ndarray:
+    """Normalize 1D or multi-channel audio array to contiguous float32 stereo (N, 2)."""
+    return _normalize_audio_channels(audio_data, preserve_mono=False)
+
+
+def _decode_with_ffmpeg(raw_bytes: bytes, file_name: str, preserve_mono: bool = False) -> tuple[np.ndarray, int]:
     """Decode compressed/unsupported containers via ffmpeg subprocess into float32 WAV."""
     ext = os.path.splitext(file_name or "")[1].lower()
     if not re.fullmatch(r"\.[a-z0-9]{1,8}", ext):
@@ -48,25 +56,27 @@ def _decode_with_ffmpeg(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, i
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as out_tmp:
             out_path = out_tmp.name
 
+        cmd = [
+            "ffmpeg",
+            "-nostdin",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            in_path,
+            "-f",
+            "wav",
+            "-acodec",
+            "pcm_f32le",
+            "-ar",
+            str(TARGET_SAMPLE_RATE),
+        ]
+        if not preserve_mono:
+            cmd.extend(["-ac", "2"])
+        cmd.append(out_path)
+
         proc = subprocess.run(
-            [
-                "ffmpeg",
-                "-nostdin",
-                "-y",
-                "-loglevel",
-                "error",
-                "-i",
-                in_path,
-                "-f",
-                "wav",
-                "-acodec",
-                "pcm_f32le",
-                "-ar",
-                str(TARGET_SAMPLE_RATE),
-                "-ac",
-                "2",
-                out_path,
-            ],
+            cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             check=False,
@@ -94,41 +104,70 @@ def _decode_with_ffmpeg(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, i
                     pass
 
 
-def decode_audio_bytes(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, int]:
-    """Decode audio bytes into float32 stereo (N, 2) array at 48000 Hz."""
+def _decode_audio_core(
+    raw_bytes: bytes,
+    file_name: str,
+    preserve_mono: bool = False,
+) -> tuple[np.ndarray, int]:
+    """Decode audio bytes into float32 array at 48000 Hz, optionally preserving mono channels."""
     if not raw_bytes:
         raise ValueError(_CORRUPT_AUDIO_MSG)
 
     try:
         audio, sr = sf.read(io.BytesIO(raw_bytes), dtype="float32", always_2d=True)
     except Exception:
-        audio, sr = _decode_with_ffmpeg(raw_bytes, file_name)
+        audio, sr = _decode_with_ffmpeg(raw_bytes, file_name, preserve_mono=preserve_mono)
 
     if audio.size == 0 or sr <= 0:
         raise ValueError(_CORRUPT_AUDIO_MSG)
 
-    stereo = _ensure_stereo_2d(audio)
+    normalized = _normalize_audio_channels(audio, preserve_mono=preserve_mono)
     if sr != TARGET_SAMPLE_RATE:
         divisor = math.gcd(TARGET_SAMPLE_RATE, int(sr))
         up = TARGET_SAMPLE_RATE // divisor
         down = int(sr) // divisor
-        stereo = resample_poly(stereo, up, down, axis=0).astype(np.float32)
+        normalized = resample_poly(normalized, up, down, axis=0).astype(np.float32)
 
-    stereo = np.nan_to_num(stereo, nan=0.0, posinf=1.0, neginf=-1.0)
-    return np.ascontiguousarray(stereo, dtype=np.float32), TARGET_SAMPLE_RATE
+    normalized = np.nan_to_num(normalized, nan=0.0, posinf=1.0, neginf=-1.0)
+    return np.ascontiguousarray(normalized, dtype=np.float32), TARGET_SAMPLE_RATE
+
+
+def decode_audio_bytes(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, int]:
+    """Decode audio bytes into float32 stereo (N, 2) array at 48000 Hz."""
+    return _decode_audio_core(raw_bytes, file_name, preserve_mono=False)
+
+
+def decode_audio_preserving_channels(raw_bytes: bytes, file_name: str) -> tuple[np.ndarray, int]:
+    """Decode audio bytes at 48000 Hz while keeping 1-channel mono or 2-channel stereo."""
+    return _decode_audio_core(raw_bytes, file_name, preserve_mono=True)
 
 
 def encode_wav_bytes(
     audio_data: np.ndarray,
     sample_rate: int = TARGET_SAMPLE_RATE,
     subtype: str = "PCM_24",
+    preserve_mono: bool = False,
 ) -> bytes:
-    """Encode stereo audio array into lossless WAV bytes (24-bit PCM by default)."""
-    stereo = _ensure_stereo_2d(audio_data)
+    """Encode audio array into lossless WAV bytes (24-bit PCM by default)."""
+    normalized = _normalize_audio_channels(audio_data, preserve_mono=preserve_mono)
     if subtype != "FLOAT":
-        stereo = np.clip(stereo, -1.0, 1.0)
+        normalized = np.clip(normalized, -1.0, 1.0)
     buf = io.BytesIO()
-    sf.write(buf, stereo, int(sample_rate), format="WAV", subtype=subtype)
+    sf.write(buf, normalized, int(sample_rate), format="WAV", subtype=subtype)
+    return buf.getvalue()
+
+
+def encode_flac_bytes(
+    audio_data: np.ndarray,
+    sample_rate: int = TARGET_SAMPLE_RATE,
+    subtype: str = "PCM_24",
+    preserve_mono: bool = True,
+) -> bytes:
+    """Encode audio array into lossless compressed FLAC bytes (24-bit PCM by default)."""
+    normalized = _normalize_audio_channels(audio_data, preserve_mono=preserve_mono)
+    normalized = np.clip(normalized, -1.0, 1.0)
+    buf = io.BytesIO()
+    sf.write(buf, normalized, int(sample_rate), format="FLAC", subtype=subtype)
     return buf.getvalue()
 
 
@@ -160,26 +199,32 @@ def _slice_and_fade(
     start_sample: int,
     end_sample: int,
     fade_ms: float = 15.0,
+    preserve_mono: bool = False,
 ) -> dict:
     """Slice audio to [start_sample, end_sample), apply raised-cosine edge fades, and build result metrics."""
-    stereo = _ensure_stereo_2d(audio_data)
-    total_samples = len(stereo)
+    normalized = _normalize_audio_channels(audio_data, preserve_mono=preserve_mono)
+    total_samples = len(normalized)
 
     if not (0 <= start_sample < end_sample):
         raise ValueError(_INVALID_BOUNDS_MSG)
 
     if end_sample > total_samples:
-        pad = np.zeros((end_sample - total_samples, 2), dtype=np.float32)
-        stereo = np.vstack([stereo, pad])
-        total_samples = len(stereo)
+        if normalized.ndim == 1:
+            pad = np.zeros(end_sample - total_samples, dtype=np.float32)
+            normalized = np.concatenate([normalized, pad])
+        else:
+            pad = np.zeros((end_sample - total_samples, normalized.shape[1]), dtype=np.float32)
+            normalized = np.vstack([normalized, pad])
+        total_samples = len(normalized)
 
-    sliced = stereo[start_sample:end_sample].copy()
+    sliced = normalized[start_sample:end_sample].copy()
     fade_samples = max(0, int(round((float(fade_ms) / 1000.0) * sample_rate)))
     fade_samples = min(fade_samples, len(sliced) // 2)
 
     if fade_samples > 0:
         n = np.arange(fade_samples, dtype=np.float32)
-        fade_in = (0.5 * (1.0 - np.cos(np.pi * n / fade_samples)))[:, None]
+        fade_1d = 0.5 * (1.0 - np.cos(np.pi * n / fade_samples))
+        fade_in = fade_1d if sliced.ndim == 1 else fade_1d[:, None]
         fade_out = fade_in[::-1]
         sliced[:fade_samples] *= fade_in
         sliced[-fade_samples:] *= fade_out
@@ -307,18 +352,25 @@ def split_audio_by_regions(
     sample_rate: int,
     regions: list[dict],
     fade_ms: float = 15.0,
+    output_format: str = "flac24",
+    preserve_channels: bool = True,
 ) -> list[dict]:
-    """Slice audio into 1..100 validated regions with sanitized deduplicated names and 24-bit PCM WAV output."""
+    """Slice audio into 1..100 validated regions with sanitized deduplicated names and 24-bit FLAC (or WAV) output."""
     if not isinstance(regions, list) or not (1 <= len(regions) <= 100):
         raise ValueError(_INVALID_REGION_COUNT_MSG)
 
     if not math.isfinite(float(fade_ms)) or float(fade_ms) < 0.0:
         raise ValueError(_INVALID_BOUNDS_MSG)
 
-    stereo = _ensure_stereo_2d(audio_data)
-    total_samples = len(stereo)
+    normalized = _normalize_audio_channels(audio_data, preserve_mono=preserve_channels)
+    total_samples = len(normalized)
     if total_samples == 0 or sample_rate <= 0:
         raise ValueError(_CORRUPT_AUDIO_MSG)
+
+    fmt = (output_format or "flac24").strip().lower()
+    use_wav = fmt in ("wav", "wav24", "wav16")
+    ext = ".wav" if use_wav else ".flac"
+    subtype = "PCM_16" if fmt in ("wav16", "flac16") else "PCM_24"
 
     total_duration = total_samples / sample_rate
     used_names: set[str] = set()
@@ -359,13 +411,31 @@ def split_audio_by_regions(
             suffix_num += 1
         used_names.add(candidate.lower())
 
-        sliced_res = _slice_and_fade(stereo, sample_rate, start_sample, end_sample, fade_ms=float(fade_ms))
-        wav_bytes = encode_wav_bytes(sliced_res["trimmed_audio"], int(sample_rate), subtype="PCM_24")
+        sliced_res = _slice_and_fade(
+            normalized,
+            sample_rate,
+            start_sample,
+            end_sample,
+            fade_ms=float(fade_ms),
+            preserve_mono=preserve_channels,
+        )
+        trimmed = sliced_res["trimmed_audio"]
+        if use_wav:
+            encoded_bytes = encode_wav_bytes(
+                trimmed, int(sample_rate), subtype=subtype, preserve_mono=preserve_channels
+            )
+        else:
+            encoded_bytes = encode_flac_bytes(
+                trimmed, int(sample_rate), subtype=subtype, preserve_mono=preserve_channels
+            )
 
         assets.append({
             "name": candidate,
-            "file_name": f"{candidate}.wav",
-            "wav_bytes": wav_bytes,
+            "file_name": f"{candidate}{ext}",
+            "audio_bytes": encoded_bytes,
+            "wav_bytes": encoded_bytes,
+            "trimmed_audio": trimmed,
+            "sample_rate": int(sample_rate),
             "start_sec": round(float(start_sample / sample_rate), 6),
             "end_sec": round(float(end_sample / sample_rate), 6),
             "duration_sec": round(float(sliced_res["trimmed_duration_sec"]), 6),

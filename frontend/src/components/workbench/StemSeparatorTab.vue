@@ -362,8 +362,9 @@ async function loadAllStemBuffers(stemsList) {
     const ctx = ensureAudioContext()
     const entries = await Promise.all(
       stemsList.map(async (stem) => {
-        if (!stem.audioUrl) return [stem.name, null]
-        const res = await fetch(stem.audioUrl, { cache: 'no-store' })
+        const streamUrl = stem.previewAudioUrl || stem.audioUrl
+        if (!streamUrl) return [stem.name, null]
+        const res = await fetch(streamUrl, { cache: 'no-store' })
         if (!res.ok) {
           throw new Error(`Gagal memuat stem ${stem.name} (HTTP ${res.status})`)
         }
@@ -543,7 +544,7 @@ defineExpose({
         >
           <Loader2 v-if="isBusy" class="w-4 h-4 animate-spin" :stroke-width="2.2" />
           <Music2 v-else class="w-4 h-4" :stroke-width="2.2" />
-          <span>{{ workbenchStore.isUploading ? 'Mengunggah Audio...' : workbenchStore.isJobRunning ? 'Memisahkan Stem...' : `Mulai Pemisahan Stem (${WORKBENCH_TOKEN_COSTS.separation} Token)` }}</span>
+          <span>{{ workbenchStore.isUploading ? (workbenchStore.uploadProgress > 0 ? `Mengunggah Audio (${workbenchStore.uploadProgress}%)...` : 'Mengunggah Audio...') : workbenchStore.isJobRunning ? 'Memisahkan Stem...' : `Mulai Pemisahan Stem (${WORKBENCH_TOKEN_COSTS.separation} Token)` }}</span>
         </button>
       </div>
 

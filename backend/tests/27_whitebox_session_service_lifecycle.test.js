@@ -83,7 +83,9 @@ describe('session service lifecycle and repair white-box branches', () => {
         [prisma.session, 'findUnique', async () => session],
         [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
       ], async () => {
-        await assert.rejects(SessionService.classifySession(sessionId, 'user-1'), /Failed to parse worker output/)
+        const queued = await SessionService.classifySession(sessionId, 'user-1')
+        assert.equal(queued.status, 'QUEUED')
+        await SessionService.waitForSessionJob(sessionId)
       })
 
       assert.deepEqual(statusWrites, ['PROCESSING', 'READY'])
@@ -113,7 +115,9 @@ describe('session service lifecycle and repair white-box branches', () => {
         [prisma.session, 'findUnique', async () => session],
         [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
       ], async () => {
-        await assert.rejects(SessionService.diagnoseSession(sessionId, 'user-1'), /Failed to parse worker output/)
+        const queued = await SessionService.diagnoseSession(sessionId, 'user-1')
+        assert.equal(queued.status, 'QUEUED')
+        await SessionService.waitForSessionJob(sessionId)
       })
 
       assert.deepEqual(statusWrites, ['PROCESSING', 'READY'])
@@ -253,7 +257,9 @@ describe('session service lifecycle and repair white-box branches', () => {
         [WalletService, 'debitToken', async () => {}],
         [WalletService, 'creditToken', async (...args) => { credits.push(args); return {} }],
       ], async () => {
-        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /Worker exited with code 2/)
+        const queued = await SessionService.repairSession(sessionId, 'user-1')
+        assert.equal(queued.status, 'QUEUED')
+        await SessionService.waitForSessionJob(sessionId)
       })
 
       assert.equal(upserts.length, 1)
@@ -338,6 +344,17 @@ describe('session service lifecycle and repair white-box branches', () => {
       [prisma.session, 'updateMany', async () => ({ count: 0 })],
     ], async () => {
       await assert.rejects(() => SessionService.completeUpload(sessionId, 'user-1'), (err) => err.statusCode === 409)
+    })
+
+    // Job status owner/admin/404 validation
+    await assert.rejects(() => SessionService.getSessionJobStatus('bad-id', 'user-1'), (err) => err.statusCode === 404)
+    await withMocks([
+      [prisma.session, 'findUnique', async () => readySession({ status: 'PROCESSING', userId: 'owner-1' })],
+    ], async () => {
+      await assert.rejects(() => SessionService.getSessionJobStatus(sessionId, 'intruder-1', false), (err) => err.statusCode === 403)
+      const adminView = await SessionService.getSessionJobStatus(sessionId, 'admin-1', true)
+      assert.equal(adminView.sessionId, sessionId)
+      assert.ok(['PROCESSING', 'FAILED', 'COMPLETED'].includes(adminView.status))
     })
   })
 })

@@ -140,6 +140,25 @@ describe('Phase 6 (Part 1): A/B Multitrack Auditioning Player Audio Sources (UC-
       assert.equal(repairedAudioUrl.searchParams.get('X-Amz-Expires'), '3600');
       assert.match(decodeURIComponent(repairedAudioUrl.pathname), /FIXED_01_Snare\.wav$/);
 
+      // Verifikasi fallback preview URL ke audio master jika preview key belum dibuat
+      assert.equal(track.rawPreviewUrl, track.rawAudioUrl);
+      assert.equal(track.repairedPreviewUrl, track.repairedAudioUrl);
+
+      // Verifikasi jika preview key tersedia, rawPreviewUrl & repairedPreviewUrl menunjuk ke proxy MP3
+      await prisma.track.update({
+        where: { id: testTrack.id },
+        data: {
+          rawPreviewKey: `sessions/${testSession.id}/preview/raw_${testTrack.id}.mp3`,
+          repairedPreviewKey: `sessions/${testSession.id}/preview/repaired_${testTrack.id}.mp3`
+        }
+      });
+      const resWithPreviews = await request(app)
+        .get(`/api/v1/sessions/${testSession.id}/audio-sources`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(resWithPreviews.status, 200);
+      assert.match(decodeURIComponent(new URL(resWithPreviews.body.tracks[0].rawPreviewUrl).pathname), /preview\/raw_.*\.mp3$/);
+      assert.match(decodeURIComponent(new URL(resWithPreviews.body.tracks[0].repairedPreviewUrl).pathname), /preview\/repaired_.*\.mp3$/);
+
       // Verifikasi keberadaan diagnostic
       assert.ok(track.diagnostic);
       assert.equal(track.diagnostic.healthStatus, 'Clean');

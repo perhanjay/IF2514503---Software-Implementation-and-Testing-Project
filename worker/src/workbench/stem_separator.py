@@ -5,9 +5,11 @@ import numpy as np
 from scipy.signal import butter, sosfiltfilt
 
 try:
-    from .silence_trimmer import TARGET_SAMPLE_RATE, decode_audio_bytes, encode_wav_bytes
+    from .silence_trimmer import TARGET_SAMPLE_RATE, decode_audio_bytes, encode_flac_bytes
+    from .audio_exporter import encode_preview_mp3_bytes
 except (ImportError, ValueError):
-    from workbench.silence_trimmer import TARGET_SAMPLE_RATE, decode_audio_bytes, encode_wav_bytes
+    from workbench.silence_trimmer import TARGET_SAMPLE_RATE, decode_audio_bytes, encode_flac_bytes
+    from workbench.audio_exporter import encode_preview_mp3_bytes
 
 STEM_ORDER = ("vocals", "drums", "bass", "other")
 _DEMUCS_MODEL = None
@@ -138,13 +140,21 @@ def separate_audio_stems(
     else:
         stems_arrays = _demucs_separate(audio_data, sr, progress_callback=progress_callback)
 
-    encoded_stems = {
-        name: encode_wav_bytes(_align_sample_length(stems_arrays[name], total_samples), TARGET_SAMPLE_RATE)
-        for name in STEM_ORDER
-    }
+    encoded_stems = {}
+    preview_stems = {}
+    for name in STEM_ORDER:
+        aligned = _align_sample_length(stems_arrays[name], total_samples)
+        encoded_stems[name] = encode_flac_bytes(aligned, TARGET_SAMPLE_RATE, preserve_mono=False)
+        preview_bytes = encode_preview_mp3_bytes(aligned, TARGET_SAMPLE_RATE, bitrate_kbps=192, best_effort=True)
+        if preview_bytes:
+            preview_stems[name] = preview_bytes
 
     return {
         "sample_rate": TARGET_SAMPLE_RATE,
         "duration_sec": duration_sec,
+        "format": "flac24",
+        "ext": ".flac",
+        "mime": "audio/flac",
         "stems": encoded_stems,
+        "previews": preview_stems,
     }

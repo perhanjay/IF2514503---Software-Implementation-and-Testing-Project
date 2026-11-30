@@ -3,10 +3,22 @@ import { createPinia, setActivePinia } from 'pinia'
 import axios from 'axios'
 import { useAuthStore } from '../src/stores/auth.js'
 import { useWorkbenchStore } from '../src/stores/workbench.js'
+import { uploadFileToPresignedUrl } from '../src/utils/presignedUpload.js'
 
 vi.mock('axios', () => ({
   default: { get: vi.fn(), post: vi.fn(), defaults: { headers: { common: {} } } },
 }))
+
+vi.mock('../src/utils/presignedUpload.js', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    uploadFileToPresignedUrl: vi.fn(async ({ onProgress }) => {
+      onProgress?.({ loaded: 50, total: 100 })
+      return { status: 200, etag: '"mock-etag"' }
+    }),
+  }
+})
 
 describe('workbench store actions', () => {
   let store
@@ -19,6 +31,7 @@ describe('workbench store actions', () => {
     auth = useAuthStore()
     axios.get.mockReset()
     axios.post.mockReset()
+    uploadFileToPresignedUrl.mockClear()
     axios.get.mockResolvedValue({ data: { jobId: 'job-1', status: 'PROCESSING', progress: 1 } })
   })
 
@@ -35,20 +48,39 @@ describe('workbench store actions', () => {
     expect(axios.post).not.toHaveBeenCalled()
   })
 
-  it('starts a separation job, updates wallet, and schedules polling', async () => {
+  it('starts a separation job via direct-to-R2 upload-init, updates wallet, and schedules polling', async () => {
     const file = new File(['audio'], 'mix.wav', { type: 'audio/wav' })
-    axios.post.mockResolvedValue({
-      data: { jobId: 'job-1', fileName: 'server.wav', walletBalance: 17 },
-    })
+    axios.post
+      .mockResolvedValueOnce({
+        data: {
+          uploadId: 'up-1',
+          storageKey: 'workbench/u1/staging/up-1-mix.wav',
+          uploadUrl: 'https://r2.example.test/put',
+          contentType: 'audio/wav',
+        },
+      })
+      .mockResolvedValueOnce({
+        data: { jobId: 'job-1', fileName: 'server.wav', walletBalance: 17 },
+      })
 
     const result = await store.startSeparation(file)
     await vi.advanceTimersByTimeAsync(0)
 
     expect(result.jobId).toBe('job-1')
-    expect(axios.post).toHaveBeenCalledWith('/api/v1/workbench/separate', expect.any(FormData))
+    expect(axios.post).toHaveBeenNthCalledWith(1, '/api/v1/workbench/upload-init', {
+      fileName: 'mix.wav',
+      size: file.size,
+      contentType: 'audio/wav',
+    })
+    expect(uploadFileToPresignedUrl).toHaveBeenCalledOnce()
+    expect(axios.post).toHaveBeenNthCalledWith(2, '/api/v1/workbench/separate', {
+      sourceStorageKey: 'workbench/u1/staging/up-1-mix.wav',
+      fileName: 'mix.wav',
+    })
     expect(store.job).toMatchObject({ jobId: 'job-1', fileName: 'server.wav', status: 'PROCESSING', progress: 1 })
     expect(auth.walletBalance).toBe(17)
     expect(store.isUploading).toBe(false)
+    expect(store.uploadProgress).toBe(0)
     expect(store.polling).toBe(true)
   })
 
@@ -62,6 +94,7 @@ describe('workbench store actions', () => {
     expect(store.error).toBe('File too large')
     expect(store.errorStatus).toBe(413)
     expect(store.isUploading).toBe(false)
+    expect(store.uploadProgress).toBe(0)
   })
 
   it('validates splitter source and non-empty regions before posting', async () => {
@@ -75,28 +108,45 @@ describe('workbench store actions', () => {
     expect(store.isSplitting).toBe(false)
   })
 
-  it('normalizes regions and exports a local file split', async () => {
-    const file = new File(['audio'], 'mix.wav')
+  it('normalizes regions and exports a local file split via direct-to-R2 staging', async () => {
+    const file = new File(['audio'], 'mix.wav', { type: 'audio/wav' })
     store.loadLocalFileInSplitter(file, 12)
-    axios.post.mockResolvedValue({
-      data: { splitId: 'split-1', walletBalance: 8, assets: [{ name: 'verse' }] },
-    })
+    axios.post
+      .mockResolvedValueOnce({
+        data: {
+          uploadId: 'up-2',
+          storageKey: 'workbench/u1/staging/up-2-mix.wav',
+          uploadUrl: 'https://r2.example.test/split-put',
+          contentType: 'audio/wav',
+        },
+      })
+      .mockResolvedValueOnce({
+        data: { splitId: 'split-1', walletBalance: 8, assets: [{ name: 'verse' }] },
+      })
 
     const result = await store.executeSplit({
       regions: [{ name: 'verse', startSec: '1.25', endSec: '4.5' }, { startSec: 5, endSec: 6 }],
     })
 
-    const form = axios.post.mock.calls[0][1]
-    expect(axios.post.mock.calls[0][0]).toBe('/api/v1/workbench/split')
-    expect(form.get('audio')).toBeInstanceOf(File)
-    expect(JSON.parse(form.get('regions'))).toEqual([
-      { name: 'verse', startSec: 1.25, endSec: 4.5 },
-      { name: '', startSec: 5, endSec: 6 },
-    ])
-    expect(form.get('fadeMs')).toBe('15')
+    expect(axios.post).toHaveBeenNthCalledWith(1, '/api/v1/workbench/upload-init', {
+      fileName: 'mix.wav',
+      size: file.size,
+      contentType: 'audio/wav',
+    })
+    expect(uploadFileToPresignedUrl).toHaveBeenCalledOnce()
+    expect(axios.post).toHaveBeenNthCalledWith(2, '/api/v1/workbench/split', {
+      sourceStorageKey: 'workbench/u1/staging/up-2-mix.wav',
+      fileName: 'mix.wav',
+      regions: [
+        { name: 'verse', startSec: 1.25, endSec: 4.5 },
+        { name: '', startSec: 5, endSec: 6 },
+      ],
+      fadeMs: 15,
+    })
     expect(result).toMatchObject({ splitId: 'split-1', sourceFileName: 'mix.wav', totalAssets: 1, fadeMs: 15 })
     expect(auth.walletBalance).toBe(8)
     expect(store.isSplitting).toBe(false)
+    expect(store.uploadProgress).toBe(0)
   })
 
   it('submits a workbench stem split and uses the source format fallback', async () => {
@@ -232,8 +282,19 @@ describe('workbench store actions', () => {
     store.setSplitterDuration('15')
     expect(store.splitterSource.rawDurationSec).toBe(15)
 
-    store.openStemInSplitter({ name: 'drums', audioUrl: 'https://example.test/drums.wav', durationSec: '20' })
-    expect(store.splitterSource).toMatchObject({ file: null, stemName: 'drums', jobId: null, rawDurationSec: 20 })
+    store.openStemInSplitter({
+      name: 'drums',
+      audioUrl: 'https://example.test/drums.flac',
+      previewAudioUrl: 'https://example.test/drums-preview.mp3',
+      durationSec: '20',
+    })
+    expect(store.splitterSource).toMatchObject({
+      file: null,
+      stemName: 'drums',
+      jobId: null,
+      rawUrl: 'https://example.test/drums-preview.mp3',
+      rawDurationSec: 20,
+    })
     expect(store.activeTab).toBe('splitter')
   })
 

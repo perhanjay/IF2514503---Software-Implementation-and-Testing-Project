@@ -1,19 +1,26 @@
 import crypto from 'crypto';
 import fsSync from 'fs';
 import fs from 'fs/promises';
+import os from 'os';
 import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand, HeadObjectCommand, CopyObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { parseBuffer, parseFile, parseStream } from 'music-metadata';
+import { parseBuffer, parseFile } from 'music-metadata';
 import AdmZip from 'adm-zip';
 import { buildAuditReportPdf } from './pdfReportBuilder.js';
-import { spawn } from 'child_process';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import prisma from '../config/prisma.js';
+import redis, { isRedisReady } from '../config/redis.js';
 import { s3Client, s3PublicClient, BUCKET_NAME } from '../config/s3.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
 import { cleanupUploadedFiles, UPLOAD_TEMP_DIR } from '../middlewares/upload.js';
+import { runWithConcurrency } from '../utils/concurrency.js';
+import { runPythonWorker } from './pythonWorkerClient.js';
+import { createStreamingZip, collectZipBuffer, s3BodyToArchiveSource } from '../utils/zipStream.js';
+import { ALLOWED_AUDIO_CONTAINERS, parseS3AudioMetadata } from '../utils/s3AudioMeta.js';
+import { emitToUser } from '../utils/socketEmitter.js';
+
+const S3_CONCURRENCY = 4;
 
 const MAX_UPLOAD_FILES = 50;
 const MAX_SINGLE_FILE_BYTES = 250 * 1024 * 1024;
@@ -21,15 +28,136 @@ const MAX_TOTAL_UPLOAD_BYTES = 500 * 1024 * 1024;
 const MAX_ZIP_TOTAL_ENTRIES = 200;
 const MAX_ZIP_COMPRESSION_RATIO = 20;
 const ZIP_RATIO_CHECK_THRESHOLD_BYTES = 10 * 1024 * 1024;
-const HEADER_INSPECTION_BYTES = 512 * 1024;
 const ALLOWED_STANDALONE_AUDIO_EXTS = new Set(['.wav', '.flac', '.mp3', '.aiff']);
-const ALLOWED_AUDIO_CONTAINERS = new Set(['WAVE', 'FLAC', 'MPEG', 'AIFF']);
 const AUDIO_MIME_BY_EXT = {
   '.wav': 'audio/wav',
   '.flac': 'audio/flac',
   '.mp3': 'audio/mpeg',
   '.aiff': 'audio/aiff'
 };
+const SESSION_EXPORT_FORMATS = new Set(['auto', 'flac24', 'wav24', 'mp3_320']);
+const SESSION_EXPORT_META = {
+  flac24: { ext: '.flac', mime: 'audio/flac' },
+  wav24: { ext: '.wav', mime: 'audio/wav' },
+  mp3_320: { ext: '.mp3', mime: 'audio/mpeg' }
+};
+
+const STUDIO_JOB_PREFIX = 'studio:job:';
+const STUDIO_JOB_TTL_SECONDS = 86400;
+const activeStudioJobs = new Set();
+const pendingStudioJobPromises = new Map();
+let studioJobChain = Promise.resolve();
+
+function studioJobRedisKey(sessionId) {
+  return `${STUDIO_JOB_PREFIX}${sessionId}`;
+}
+
+async function saveStudioJobState(sessionId, payload) {
+  const record = {
+    ...payload,
+    sessionId,
+    updatedAt: new Date().toISOString()
+  };
+  if (isRedisReady()) {
+    try {
+      await redis.set(studioJobRedisKey(sessionId), JSON.stringify(record), 'EX', STUDIO_JOB_TTL_SECONDS);
+    } catch (err) {
+      console.warn(`[Studio Job Redis Warning] ${sessionId}:`, err.message);
+    }
+  }
+  return record;
+}
+
+async function emitAndSaveStudioProgress(userId, sessionId, state) {
+  if (state?.status === 'COMPLETED' || state?.status === 'FAILED') {
+    activeStudioJobs.delete(sessionId);
+  }
+  const record = await saveStudioJobState(sessionId, state);
+  const eventName =
+    record.status === 'COMPLETED'
+      ? 'session:completed'
+      : record.status === 'FAILED'
+        ? 'session:failed'
+        : 'session:progress';
+  emitToUser(userId, eventName, record);
+  return record;
+}
+
+async function restoreSessionStatusSafe(sessionId, status) {
+  try {
+    await prisma.session.update({
+      where: { id: sessionId },
+      data: { status }
+    });
+  } catch (err) {
+    console.warn(`[Studio Status Restore Warning] ${sessionId}:`, err.message);
+  }
+}
+
+function enqueueStudioBackgroundJob(sessionId, runner) {
+  activeStudioJobs.add(sessionId);
+  const jobPromise = studioJobChain
+    .then(() => runner(), () => runner())
+    .finally(() => {
+      activeStudioJobs.delete(sessionId);
+      if (pendingStudioJobPromises.get(sessionId) === jobPromise) {
+        pendingStudioJobPromises.delete(sessionId);
+      }
+    });
+  studioJobChain = jobPromise.catch(() => {});
+  pendingStudioJobPromises.set(sessionId, jobPromise);
+  return jobPromise;
+}
+
+async function validateSessionForAsyncJob(
+  sessionId,
+  userId = null,
+  { emptyTracksMsg = 'Sesi belum memiliki berkas trek audio', includeDiagnostic = false } = {}
+) {
+  if (!isValidUuid(sessionId)) {
+    const err = new Error('Sesi tidak ditemukan');
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const session = await prisma.session.findUnique({
+    where: { id: sessionId },
+    include: {
+      tracks: includeDiagnostic ? { include: { diagnosticResult: true } } : true,
+      trackPairs: true
+    }
+  });
+
+  if (!session) {
+    const err = new Error('Sesi tidak ditemukan');
+    err.statusCode = 404;
+    throw err;
+  }
+  if (userId && session.userId !== userId) {
+    const err = new Error('Akses ditolak: Anda bukan pemilik sesi ini');
+    err.statusCode = 403;
+    throw err;
+  }
+  if (!session.tracks || session.tracks.length === 0) {
+    const err = new Error(emptyTracksMsg);
+    err.statusCode = 400;
+    throw err;
+  }
+
+  assertSessionReadyForProcessing(session);
+  if (session.status === 'PROCESSING' || activeStudioJobs.has(sessionId)) {
+    const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
+    err.statusCode = 409;
+    throw err;
+  }
+  if (session.status === 'EXPIRED') {
+    const err = new Error('Sesi telah kedaluwarsa dan tidak dapat diproses lagi');
+    err.statusCode = 400;
+    throw err;
+  }
+
+  return session;
+}
 
 function createUploadStatusError(message, statusCode = 400) {
   const err = new Error(message);
@@ -52,74 +180,22 @@ function encodeCopySource(bucket, key) {
   return `${bucket}/${encodedKey}`;
 }
 
-async function readMetadataFromS3Command(params, knownSize) {
-  const s3Res = await s3Client.send(new GetObjectCommand(params));
-  const body = s3Res?.Body;
-  if (!body) {
-    throw createUploadBadRequest('Objek audio tidak memiliki konten yang dapat dibaca');
-  }
-  if (typeof body.on === 'function') {
-    body.on('error', () => {});
-  }
-  try {
-    if (typeof body.pipe === 'function') {
-      return await parseStream(body, { size: knownSize });
-    }
-    if (typeof body.transformToByteArray === 'function') {
-      const bytes = await body.transformToByteArray();
-      return await parseBuffer(Buffer.from(bytes), { size: knownSize });
-    }
-    if (Buffer.isBuffer(body) || body instanceof Uint8Array) {
-      return await parseBuffer(Buffer.from(body), { size: knownSize });
-    }
-    throw createUploadBadRequest('Stream objek audio tidak valid');
-  } finally {
-    if (typeof body.destroy === 'function') {
-      body.destroy();
-    }
-  }
-}
-
-async function parseS3AudioMetadata(storageKey, knownSize) {
-  if (knownSize > HEADER_INSPECTION_BYTES) {
-    try {
-      const boundedMeta = await readMetadataFromS3Command({
-        Bucket: BUCKET_NAME,
-        Key: storageKey,
-        Range: `bytes=0-${HEADER_INSPECTION_BYTES - 1}`
-      }, knownSize);
-      const boundedDuration = boundedMeta?.format?.duration;
-      if (
-        ALLOWED_AUDIO_CONTAINERS.has(boundedMeta?.format?.container) &&
-        Number.isFinite(boundedDuration) &&
-        boundedDuration > 0
-      ) {
-        return boundedMeta;
-      }
-    } catch {
-      // Fallback to full object inspection when bounded header range lacks duration metadata
-    }
-  }
-
-  return await readMetadataFromS3Command({
-    Bucket: BUCKET_NAME,
-    Key: storageKey
-  }, knownSize);
-}
-
 async function cleanupSessionStorageKeys(tracks = []) {
-  let deletedObjects = 0;
+  const keys = [];
   for (const track of tracks || []) {
-    for (const key of [track.originalStorageKey, track.repairedStorageKey]) {
-      if (!key) continue;
-      try {
-        await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
-        deletedObjects += 1;
-      } catch (err) {
-        console.warn(`[Storage Cleanup Warning] Gagal menghapus objek ${key}:`, err.message);
-      }
+    for (const key of [track.originalStorageKey, track.repairedStorageKey, track.rawPreviewKey, track.repairedPreviewKey]) {
+      if (key) keys.push(key);
     }
   }
+  let deletedObjects = 0;
+  await runWithConcurrency(keys, S3_CONCURRENCY, async (key) => {
+    try {
+      await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+      deletedObjects += 1;
+    } catch (err) {
+      console.warn(`[Storage Cleanup Warning] Gagal menghapus objek ${key}:`, err.message);
+    }
+  });
   return deletedObjects;
 }
 
@@ -181,48 +257,7 @@ function makeFallbackWav(sampleRate = 48000, durationSec = 0.5) {
   return buffer;
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '../../../');
-
 export const isValidUuid = (id) => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-
-function runPythonWorker(payload, mode = '--classify-stdin') {
-  return new Promise((resolve, reject) => {
-    const py = spawn('python3', ['-m', 'worker.src.worker', mode], {
-      cwd: projectRoot,
-      env: process.env
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    py.stdout.on('data', (chunk) => {
-      stdout += chunk.toString();
-    });
-
-    py.stderr.on('data', (chunk) => {
-      stderr += chunk.toString();
-    });
-
-    py.on('close', (code) => {
-      if (code !== 0) {
-        return reject(new Error(`Worker exited with code ${code}: ${stderr}`));
-      }
-      try {
-        const jsonMatch = stdout.match(/(\{[\s\S]*\}|\[[\s\S]*\])/);
-        const jsonStr = jsonMatch ? jsonMatch[0] : stdout.trim();
-        const parsed = JSON.parse(jsonStr);
-        resolve(parsed);
-      } catch (err) {
-        reject(new Error(`Failed to parse worker output: ${stdout}\nStderr: ${stderr}`));
-      }
-    });
-
-    py.stdin.write(JSON.stringify(payload));
-    py.stdin.end();
-  });
-}
 
 export class SessionService {
   /**
@@ -391,87 +426,99 @@ export class SessionService {
     }
 
     try {
+      const inspectionOutcomes = await runWithConcurrency(session.tracks, S3_CONCURRENCY, async (track) => {
+        try {
+          const key = track.originalStorageKey;
+          if (!key) {
+            throw createUploadBadRequest(`Berkas "${track.fileName}" tidak memiliki lokasi penyimpanan`);
+          }
+
+          const alreadyPromoted = track.status === 'ANALYZED' && key.startsWith(`sessions/${session.id}/raw/`);
+          let headRes;
+          try {
+            headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
+          } catch (err) {
+            if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
+              throw createUploadBadRequest(`Berkas "${track.fileName}" belum selesai diunggah ke object storage`);
+            }
+            throw err;
+          }
+
+          const actualSize = Number(headRes?.ContentLength ?? 0);
+          if (!Number.isFinite(actualSize) || actualSize <= 0) {
+            throw createUploadBadRequest(`Berkas "${track.fileName}" kosong atau rusak`);
+          }
+          if (actualSize > MAX_SINGLE_FILE_BYTES) {
+            throw createUploadBadRequest(`Ukuran berkas "${track.fileName}" melebihi batas maksimal 250 MB`);
+          }
+
+          if (alreadyPromoted) {
+            return {
+              actualSize,
+              inspected: {
+                track,
+                alreadyPromoted: true,
+                durationSec: track.durationSec,
+                isStereo: track.isStereo,
+                sampleRate: session.sampleRate || 48000,
+                bitDepth: session.bitDepth || 24
+              }
+            };
+          }
+
+          let meta;
+          try {
+            meta = await parseS3AudioMetadata(key, actualSize);
+          } catch (err) {
+            if (err?.statusCode === 400) throw err;
+            throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
+          }
+
+          const durationSec = meta?.format?.duration;
+          const container = meta?.format?.container;
+          if (
+            !ALLOWED_AUDIO_CONTAINERS.has(container) ||
+            durationSec === undefined ||
+            durationSec === null ||
+            !Number.isFinite(durationSec) ||
+            durationSec <= 0
+          ) {
+            throw createUploadBadRequest(`Berkas audio "${track.fileName}" tidak valid atau rusak`);
+          }
+
+          return {
+            actualSize,
+            inspected: {
+              track,
+              alreadyPromoted: false,
+              stagingKey: key,
+              durationSec,
+              isStereo: meta.format.numberOfChannels === 2,
+              sampleRate: meta.format.sampleRate || 48000,
+              bitDepth: meta.format.bitsPerSample || 24
+            }
+          };
+        } catch (err) {
+          return { error: err };
+        }
+      });
+
       let cumulativeBytes = 0;
       const inspectedTracks = [];
-
-      for (const track of session.tracks) {
-        const key = track.originalStorageKey;
-        if (!key) {
-          throw createUploadBadRequest(`Berkas "${track.fileName}" tidak memiliki lokasi penyimpanan`);
-        }
-
-        const alreadyPromoted = track.status === 'ANALYZED' && key.startsWith(`sessions/${session.id}/raw/`);
-        let headRes;
-        try {
-          headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: key }));
-        } catch (err) {
-          if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
-            throw createUploadBadRequest(`Berkas "${track.fileName}" belum selesai diunggah ke object storage`);
-          }
-          throw err;
-        }
-
-        const actualSize = Number(headRes?.ContentLength ?? 0);
-        if (!Number.isFinite(actualSize) || actualSize <= 0) {
-          throw createUploadBadRequest(`Berkas "${track.fileName}" kosong atau rusak`);
-        }
-        if (actualSize > MAX_SINGLE_FILE_BYTES) {
-          throw createUploadBadRequest(`Ukuran berkas "${track.fileName}" melebihi batas maksimal 250 MB`);
-        }
-
-        cumulativeBytes += actualSize;
+      for (const outcome of inspectionOutcomes) {
+        if (outcome.error) throw outcome.error;
+        cumulativeBytes += outcome.actualSize;
         if (cumulativeBytes > MAX_TOTAL_UPLOAD_BYTES) {
           throw createUploadBadRequest('Total ukuran unggahan melebihi batas maksimal 500 MB');
         }
-
-        if (alreadyPromoted) {
-          inspectedTracks.push({
-            track,
-            alreadyPromoted: true,
-            durationSec: track.durationSec,
-            isStereo: track.isStereo,
-            sampleRate: session.sampleRate || 48000,
-            bitDepth: session.bitDepth || 24
-          });
-          continue;
-        }
-
-        let meta;
-        try {
-          meta = await parseS3AudioMetadata(key, actualSize);
-        } catch (err) {
-          if (err?.statusCode === 400) throw err;
-          throw createUploadBadRequest(`Berkas audio "${track.fileName}" rusak atau korup`);
-        }
-
-        const durationSec = meta?.format?.duration;
-        const container = meta?.format?.container;
-        if (
-          !ALLOWED_AUDIO_CONTAINERS.has(container) ||
-          durationSec === undefined ||
-          durationSec === null ||
-          !Number.isFinite(durationSec) ||
-          durationSec <= 0
-        ) {
-          throw createUploadBadRequest(`Berkas audio "${track.fileName}" tidak valid atau rusak`);
-        }
-
-        inspectedTracks.push({
-          track,
-          alreadyPromoted: false,
-          stagingKey: key,
-          durationSec,
-          isStereo: meta.format.numberOfChannels === 2,
-          sampleRate: meta.format.sampleRate || 48000,
-          bitDepth: meta.format.bitsPerSample || 24
-        });
+        inspectedTracks.push(outcome.inspected);
       }
 
-      for (const item of inspectedTracks) {
-        if (item.alreadyPromoted) continue;
-
+      const toPromote = inspectedTracks.filter((item) => !item.alreadyPromoted);
+      const stamp = Date.now();
+      await runWithConcurrency(toPromote, S3_CONCURRENCY, async (item) => {
         const safeName = item.track.fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const rawKey = `sessions/${session.id}/raw/${Date.now()}-${item.track.id.slice(0, 8)}-${safeName}`;
+        const rawKey = `sessions/${session.id}/raw/${stamp}-${item.track.id.slice(0, 8)}-${safeName}`;
 
         await s3Client.send(new CopyObjectCommand({
           Bucket: BUCKET_NAME,
@@ -497,7 +544,7 @@ export class SessionService {
         } catch (cleanupErr) {
           console.warn(`[Staging Cleanup Warning] Gagal menghapus ${item.stagingKey}:`, cleanupErr.message);
         }
-      }
+      });
 
       const firstMeta = inspectedTracks[0];
       const updatedSession = await prisma.session.update({
@@ -510,6 +557,7 @@ export class SessionService {
         include: { tracks: true }
       });
 
+      this.scheduleRawPreviewGeneration(updatedSession.id, updatedSession.tracks);
       return { session: updatedSession };
     } catch (err) {
       if (typeof prisma.session.updateMany === 'function') {
@@ -733,10 +781,9 @@ export class SessionService {
       const uploadedKeys = [];
       const activeStreams = [];
       try {
-        const tracksCreated = [];
-
-        for (const item of filesToIngest) {
-          const fileKey = `sessions/${session.id}/raw/${Date.now()}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const uploadStamp = Date.now();
+        await runWithConcurrency(filesToIngest, S3_CONCURRENCY, async (item, idx) => {
+          const fileKey = `sessions/${session.id}/raw/${uploadStamp}-${idx}-${item.fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           uploadedKeys.push(fileKey);
           let uploadBody;
           if (item.filePath) {
@@ -758,7 +805,7 @@ export class SessionService {
           const duration = item.meta.format.duration || null;
           const isStereo = item.meta.format.numberOfChannels === 2;
 
-          const track = await prisma.track.create({
+          await prisma.track.create({
             data: {
               sessionId: session.id,
               fileName: item.fileName,
@@ -768,8 +815,7 @@ export class SessionService {
               status: 'ANALYZED'
             }
           });
-          tracksCreated.push(track);
-        }
+        });
 
         await prisma.session.update({
           where: { id: session.id },
@@ -780,11 +826,13 @@ export class SessionService {
           }
         });
 
+        const createdSession = await prisma.session.findUnique({
+          where: { id: session.id },
+          include: { tracks: true }
+        });
+        this.scheduleRawPreviewGeneration(session.id, createdSession?.tracks || []);
         return {
-          session: await prisma.session.findUnique({
-            where: { id: session.id },
-            include: { tracks: true }
-          })
+          session: createdSession
         };
       } catch (error) {
         for (const key of uploadedKeys) {
@@ -982,130 +1030,195 @@ export class SessionService {
     return { deletedSessions, deletedObjects };
   }
 
-  /**
-   * UC-12: Memicu proses klasifikasi instrumen AI & deteksi pasangan multi-mikrofon
-   */
-  static async classifySession(sessionId, userId = null) {
-    if (!isValidUuid(sessionId)) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
+  static async waitForSessionJob(sessionId) {
+    const pending = pendingStudioJobPromises.get(sessionId);
+    if (pending) {
+      await pending;
     }
+  }
+
+  static async getSessionJobStatus(sessionId, userId, isAdmin = false) {
+    if (!isValidUuid(sessionId)) {
+      throw createUploadStatusError('Sesi tidak ditemukan', 404);
+    }
+
     const session = await prisma.session.findUnique({
       where: { id: sessionId },
-      include: { tracks: true, trackPairs: true }
+      include: {
+        tracks: { include: { diagnosticResult: true } },
+        trackPairs: { include: { trackA: true, trackB: true } },
+        repairConfig: true
+      }
     });
 
     if (!session) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
+      throw createUploadStatusError('Sesi tidak ditemukan', 404);
     }
-    if (userId && session.userId !== userId) {
-      const err = new Error('Akses ditolak: Anda bukan pemilik sesi ini');
-      err.statusCode = 403;
-      throw err;
-    }
-    if (!session.tracks.length) {
-      const err = new Error('Sesi belum memiliki berkas trek audio');
-      err.statusCode = 400;
-      throw err;
+    if (!isAdmin && session.userId !== userId) {
+      throw createUploadStatusError('Akses ditolak: Anda bukan pemilik sesi ini', 403);
     }
 
-    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa
-    assertSessionReadyForProcessing(session);
-    if (session.status === 'PROCESSING') {
-      const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
-      err.statusCode = 409;
-      throw err;
-    }
-    if (session.status === 'EXPIRED') {
-      const err = new Error('Sesi telah kedaluwarsa dan tidak dapat diproses lagi');
-      err.statusCode = 400;
-      throw err;
+    if (isRedisReady()) {
+      try {
+        const raw = await redis.get(studioJobRedisKey(sessionId));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.status === 'COMPLETED' && !parsed.session) {
+            parsed.session = session;
+          }
+          return parsed;
+        }
+      } catch (err) {
+        console.warn(`[Studio Job Read Warning] ${sessionId}:`, err.message);
+      }
     }
 
-    // 1. Set status PROCESSING
+    return {
+      jobId: null,
+      sessionId: session.id,
+      operation: null,
+      status: session.status === 'PROCESSING' ? 'PROCESSING' : session.status,
+      progress: session.status === 'PROCESSING' ? 50 : 100,
+      step: session.status,
+      session,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  /**
+   * UC-12: Memicu proses klasifikasi instrumen AI & deteksi pasangan multi-mikrofon secara asinkron (202 Accepted)
+   */
+  static async classifySession(sessionId, userId = null) {
+    const session = await validateSessionForAsyncJob(sessionId, userId);
+    const previousStatus = session.status === 'REPAIRED' ? 'REPAIRED' : 'READY';
+    const jobId = crypto.randomUUID();
+    const targetUserId = userId || session.userId;
+
     await prisma.session.update({
       where: { id: sessionId },
       data: { status: 'PROCESSING' }
     });
 
-    try {
-      // 2. Dispatch job ke Python AI Worker
-      const payload = {
-        sessionId: session.id,
-        tracks: session.tracks.map(t => ({
-          id: t.id,
-          fileName: t.fileName,
-          originalStorageKey: t.originalStorageKey
-        }))
-      };
+    const initialJob = await emitAndSaveStudioProgress(targetUserId, sessionId, {
+      jobId,
+      operation: 'CLASSIFY',
+      status: 'QUEUED',
+      progress: 10,
+      step: 'QUEUED',
+      message: 'Menyiapkan antrean klasifikasi instrumen AI...'
+    });
 
-      const workerResult = await runPythonWorker(payload);
+    const payload = {
+      sessionId: session.id,
+      tracks: session.tracks.map((t) => ({
+        id: t.id,
+        fileName: t.fileName,
+        originalStorageKey: t.originalStorageKey
+      }))
+    };
 
-      // 3. Simpan hasil klasifikasi ke tabel tracks
-      for (const item of (workerResult.classifiedTracks || [])) {
-        const spectralWithConfidence = {
-          ...(item.spectralSummary || {}),
-          confidence: item.confidenceScore !== undefined ? item.confidenceScore : (item.spectralSummary?.confidence ?? 0.92),
-          needsReview: Boolean(item.needsReview)
-        };
-
-        await prisma.track.update({
-          where: { id: item.trackId },
-          data: {
-            detectedLabel: item.detectedLabel,
-            instrumentLabel: item.detectedLabel,
-            waveformPeaksJson: spectralWithConfidence,
-            status: 'ANALYZED'
-          }
+    enqueueStudioBackgroundJob(sessionId, async () => {
+      try {
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'CLASSIFY',
+          status: 'PROCESSING',
+          progress: 35,
+          step: 'ANALYZING',
+          message: 'Menjalankan klasifikasi instrumen AI & deteksi pasangan mikrofon...'
         });
-      }
 
-      // 4. Perbarui pasangan track (hapus unconfirmed auto-pairs lama, simpan hasil baru)
-      await prisma.trackPair.deleteMany({
-        where: { sessionId, isConfirmed: false }
-      });
+        const workerResult = await runPythonWorker(payload);
 
-      for (const pair of (workerResult.detectedPairs || [])) {
-        await prisma.trackPair.create({
-          data: {
-            sessionId,
-            trackAId: pair.trackAId,
-            trackBId: pair.trackBId,
-            pairType: pair.pairType,
-            isConfirmed: false
-          }
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'CLASSIFY',
+          status: 'PROCESSING',
+          progress: 80,
+          step: 'SAVING',
+          message: 'Menyimpan label instrumen dan pasangan mikrofon...'
         });
-      }
 
-      // 5. Update session status kembali ke READY
-      const updatedSession = await prisma.session.update({
-        where: { id: sessionId },
-        data: { status: 'READY' },
-        include: {
-          tracks: {
-            include: { diagnosticResult: true }
-          },
-          trackPairs: {
-            include: { trackA: true, trackB: true }
-          }
+        for (const item of (workerResult.classifiedTracks || [])) {
+          const spectralWithConfidence = {
+            ...(item.spectralSummary || {}),
+            confidence: item.confidenceScore !== undefined ? item.confidenceScore : (item.spectralSummary?.confidence ?? 0.92),
+            needsReview: Boolean(item.needsReview)
+          };
+
+          await prisma.track.update({
+            where: { id: item.trackId },
+            data: {
+              detectedLabel: item.detectedLabel,
+              instrumentLabel: item.detectedLabel,
+              waveformPeaksJson: spectralWithConfidence,
+              status: 'ANALYZED'
+            }
+          });
         }
-      });
 
-      return {
-        session: updatedSession,
-        classifiedTracks: workerResult.classifiedTracks,
-        detectedPairs: workerResult.detectedPairs
-      };
-    } catch (err) {
-      await prisma.session.update({
-        where: { id: sessionId },
-        data: { status: 'READY' }
-      });
-      throw err;
-    }
+        await prisma.trackPair.deleteMany({
+          where: { sessionId, isConfirmed: false }
+        });
+
+        for (const pair of (workerResult.detectedPairs || [])) {
+          await prisma.trackPair.create({
+            data: {
+              sessionId,
+              trackAId: pair.trackAId,
+              trackBId: pair.trackBId,
+              pairType: pair.pairType,
+              isConfirmed: false
+            }
+          });
+        }
+
+        const updatedSession = await prisma.session.update({
+          where: { id: sessionId },
+          data: { status: previousStatus },
+          include: {
+            tracks: {
+              include: { diagnosticResult: true }
+            },
+            trackPairs: {
+              include: { trackA: true, trackB: true }
+            }
+          }
+        });
+
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'CLASSIFY',
+          status: 'COMPLETED',
+          progress: 100,
+          step: 'COMPLETED',
+          message: 'Klasifikasi instrumen AI dan deteksi pasangan mikrofon selesai',
+          session: updatedSession,
+          classifiedTracks: workerResult.classifiedTracks,
+          detectedPairs: workerResult.detectedPairs
+        });
+      } catch (err) {
+        await restoreSessionStatusSafe(sessionId, previousStatus);
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'CLASSIFY',
+          status: 'FAILED',
+          progress: 100,
+          step: 'FAILED',
+          error: err.message || 'Gagal menjalankan klasifikasi AI',
+          message: err.message || 'Gagal menjalankan klasifikasi AI'
+        });
+      }
+    });
+
+    return {
+      jobId: initialJob.jobId,
+      sessionId,
+      operation: 'CLASSIFY',
+      status: 'QUEUED',
+      progress: 10,
+      session: { ...session, status: 'PROCESSING' }
+    };
   }
 
   /**
@@ -1273,152 +1386,158 @@ export class SessionService {
   }
 
   /**
-   * UC-13: Menjalankan Core DSP Diagnostic Engine & Menghitung Mix Health Score (FR-3.1 s.d. FR-4.3)
+   * UC-13: Menjalankan Core DSP Diagnostic Engine & Menghitung Mix Health Score secara asinkron (202 Accepted)
    */
   static async diagnoseSession(sessionId, userId = null) {
-    if (!isValidUuid(sessionId)) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
-    }
-    const session = await prisma.session.findUnique({
-      where: { id: sessionId },
-      include: {
-        tracks: true,
-        trackPairs: true
-      }
-    });
+    const session = await validateSessionForAsyncJob(sessionId, userId);
+    const previousStatus = session.status === 'REPAIRED' ? 'REPAIRED' : 'READY';
+    const jobId = crypto.randomUUID();
+    const targetUserId = userId || session.userId;
 
-    if (!session) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (userId && session.userId !== userId) {
-      const err = new Error('Akses ditolak: Anda bukan pemilik sesi ini');
-      err.statusCode = 403;
-      throw err;
-    }
-    if (!session.tracks.length) {
-      const err = new Error('Sesi belum memiliki berkas trek audio');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa
-    assertSessionReadyForProcessing(session);
-    if (session.status === 'PROCESSING') {
-      const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
-      err.statusCode = 409;
-      throw err;
-    }
-    if (session.status === 'EXPIRED') {
-      const err = new Error('Sesi telah kedaluwarsa dan tidak dapat diproses lagi');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // 1. Set status PROCESSING
     await prisma.session.update({
       where: { id: sessionId },
       data: { status: 'PROCESSING' }
     });
 
-    try {
-      // 2. Siapkan payload untuk Python DSP worker
-      const payload = {
-        sessionId: session.id,
-        tracks: session.tracks.map(t => ({
-          id: t.id,
-          fileName: t.fileName,
-          originalStorageKey: t.originalStorageKey,
-          instrumentLabel: t.instrumentLabel || t.detectedLabel,
-          isStereo: t.isStereo
-        })),
-        pairs: session.trackPairs.map(p => ({
-          id: p.id,
-          trackAId: p.trackAId,
-          trackBId: p.trackBId,
-          pairType: p.pairType
-        }))
-      };
+    const initialJob = await emitAndSaveStudioProgress(targetUserId, sessionId, {
+      jobId,
+      operation: 'DIAGNOSE',
+      status: 'QUEUED',
+      progress: 10,
+      step: 'QUEUED',
+      message: 'Menyiapkan antrean pemindaian diagnostik DSP...'
+    });
 
-      // 3. Eksekusi diagnostik DSP via Python worker
-      const workerResult = await runPythonWorker(payload, '--diagnose-stdin');
+    const payload = {
+      sessionId: session.id,
+      tracks: session.tracks.map((t) => ({
+        id: t.id,
+        fileName: t.fileName,
+        originalStorageKey: t.originalStorageKey,
+        instrumentLabel: t.instrumentLabel || t.detectedLabel,
+        isStereo: t.isStereo
+      })),
+      pairs: session.trackPairs.map((p) => ({
+        id: p.id,
+        trackAId: p.trackAId,
+        trackBId: p.trackBId,
+        pairType: p.pairType
+      }))
+    };
 
-      // 4. Simpan hasil diagnostik ke tabel diagnostic_results
-      for (const item of (workerResult.tracksDiagnostics || [])) {
-        await prisma.diagnosticResult.upsert({
-          where: { trackId: item.trackId },
-          update: {
-            phaseCorrelation: item.phaseCorrelation,
-            hasPolarityInvert: item.hasPolarityInvert,
-            hasCombFiltering: item.hasCombFiltering,
-            hasFakeStereo: item.hasFakeStereo,
-            truePeakDbfs: item.truePeakDbfs,
-            hasClipping: item.hasClipping,
-            crestFactor: item.crestFactor,
-            hasDcOffset: item.hasDcOffset,
-            hasSubRumble: item.hasSubRumble,
-            healthStatus: item.healthStatus,
-            rawMetrics: item.rawMetrics || {},
-            recommendations: item.recommendations || []
+    enqueueStudioBackgroundJob(sessionId, async () => {
+      try {
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'DIAGNOSE',
+          status: 'PROCESSING',
+          progress: 35,
+          step: 'DIAGNOSING',
+          message: 'Menjalankan Core DSP Diagnostic Engine (ITU-R BS.1770-4)...'
+        });
+
+        const workerResult = await runPythonWorker(payload, '--diagnose-stdin');
+
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'DIAGNOSE',
+          status: 'PROCESSING',
+          progress: 80,
+          step: 'SAVING',
+          message: 'Menyimpan metrik diagnostik & Mix Health Score...'
+        });
+
+        for (const item of (workerResult.tracksDiagnostics || [])) {
+          await prisma.diagnosticResult.upsert({
+            where: { trackId: item.trackId },
+            update: {
+              phaseCorrelation: item.phaseCorrelation,
+              hasPolarityInvert: item.hasPolarityInvert,
+              hasCombFiltering: item.hasCombFiltering,
+              hasFakeStereo: item.hasFakeStereo,
+              truePeakDbfs: item.truePeakDbfs,
+              hasClipping: item.hasClipping,
+              crestFactor: item.crestFactor,
+              hasDcOffset: item.hasDcOffset,
+              hasSubRumble: item.hasSubRumble,
+              healthStatus: item.healthStatus,
+              rawMetrics: item.rawMetrics || {},
+              recommendations: item.recommendations || []
+            },
+            create: {
+              trackId: item.trackId,
+              phaseCorrelation: item.phaseCorrelation,
+              hasPolarityInvert: item.hasPolarityInvert,
+              hasCombFiltering: item.hasCombFiltering,
+              hasFakeStereo: item.hasFakeStereo,
+              truePeakDbfs: item.truePeakDbfs,
+              hasClipping: item.hasClipping,
+              crestFactor: item.crestFactor,
+              hasDcOffset: item.hasDcOffset,
+              hasSubRumble: item.hasSubRumble,
+              healthStatus: item.healthStatus,
+              rawMetrics: item.rawMetrics || {},
+              recommendations: item.recommendations || []
+            }
+          });
+
+          await prisma.track.update({
+            where: { id: item.trackId },
+            data: { status: 'ANALYZED' }
+          });
+        }
+
+        const updatedSession = await prisma.session.update({
+          where: { id: sessionId },
+          data: {
+            status: previousStatus,
+            healthScore: workerResult.sessionHealth.health_score,
+            estimatedTokens: workerResult.sessionHealth.estimated_tokens || TOKEN_PRICING.SESSION_REPAIR
           },
-          create: {
-            trackId: item.trackId,
-            phaseCorrelation: item.phaseCorrelation,
-            hasPolarityInvert: item.hasPolarityInvert,
-            hasCombFiltering: item.hasCombFiltering,
-            hasFakeStereo: item.hasFakeStereo,
-            truePeakDbfs: item.truePeakDbfs,
-            hasClipping: item.hasClipping,
-            crestFactor: item.crestFactor,
-            hasDcOffset: item.hasDcOffset,
-            hasSubRumble: item.hasSubRumble,
-            healthStatus: item.healthStatus,
-            rawMetrics: item.rawMetrics || {},
-            recommendations: item.recommendations || []
+          include: {
+            tracks: {
+              include: { diagnosticResult: true }
+            },
+            trackPairs: {
+              include: { trackA: true, trackB: true }
+            }
           }
         });
 
-        // Update track status to ANALYZED
-        await prisma.track.update({
-          where: { id: item.trackId },
-          data: { status: 'ANALYZED' }
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'DIAGNOSE',
+          status: 'COMPLETED',
+          progress: 100,
+          step: 'COMPLETED',
+          message: 'Pemindaian diagnostik DSP dan audit kesehatan sesi selesai',
+          session: updatedSession,
+          sessionHealth: workerResult.sessionHealth,
+          tracksDiagnostics: workerResult.tracksDiagnostics,
+          pairsDiagnostics: workerResult.pairsDiagnostics
+        });
+      } catch (err) {
+        await restoreSessionStatusSafe(sessionId, previousStatus);
+        await emitAndSaveStudioProgress(targetUserId, sessionId, {
+          jobId,
+          operation: 'DIAGNOSE',
+          status: 'FAILED',
+          progress: 100,
+          step: 'FAILED',
+          error: err.message || 'Gagal menjalankan diagnostik DSP',
+          message: err.message || 'Gagal menjalankan diagnostik DSP'
         });
       }
+    });
 
-      // 5. Perbarui session healthScore & status
-      const updatedSession = await prisma.session.update({
-        where: { id: sessionId },
-        data: {
-          status: 'READY',
-          healthScore: workerResult.sessionHealth.health_score,
-          estimatedTokens: workerResult.sessionHealth.estimated_tokens || TOKEN_PRICING.SESSION_REPAIR
-        },
-        include: {
-          tracks: {
-            include: { diagnosticResult: true }
-          },
-          trackPairs: {
-            include: { trackA: true, trackB: true }
-          }
-        }
-      });
-
-      return {
-        session: updatedSession,
-        sessionHealth: workerResult.sessionHealth,
-        tracksDiagnostics: workerResult.tracksDiagnostics,
-        pairsDiagnostics: workerResult.pairsDiagnostics
-      };
-    } catch (err) {
-      await prisma.session.update({
-        where: { id: sessionId },
-        data: { status: 'READY' }
-      });
-      throw err;
-    }
+    return {
+      jobId: initialJob.jobId,
+      sessionId,
+      operation: 'DIAGNOSE',
+      status: 'QUEUED',
+      progress: 10,
+      session: { ...session, status: 'PROCESSING' }
+    };
   }
 
   /**
@@ -1461,16 +1580,10 @@ export class SessionService {
   }
 
   /**
-   * UC-14 & UC-15: Menjalankan Perbaikan Sesi Audio (Auto 1-Click & Granular Custom Fixes)
+   * UC-14 & UC-15: Menjalankan Perbaikan Sesi Audio (Auto 1-Click & Granular Custom Fixes) secara asinkron (202 Accepted)
    * Dilengkapi proteksi validasi token, mutasi DEDUCTION, dan Auto-Refund instan (NFR-09) jika worker gagal.
    */
   static async repairSession(sessionId, userId, mode = 'AUTO', customSettings = null) {
-    if (!isValidUuid(sessionId)) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
-    }
-
     if (mode === 'CUSTOM') {
       if (
         !customSettings ||
@@ -1484,54 +1597,20 @@ export class SessionService {
       }
     }
 
-    const session = await prisma.session.findUnique({
-      where: { id: sessionId },
-      include: {
-        tracks: {
-          include: { diagnosticResult: true }
-        },
-        trackPairs: true
-      }
+    const session = await validateSessionForAsyncJob(sessionId, userId, {
+      emptyTracksMsg: 'Sesi belum memiliki berkas trek audio untuk diperbaiki',
+      includeDiagnostic: true
     });
 
-    if (!session) {
-      const err = new Error('Sesi tidak ditemukan');
-      err.statusCode = 404;
-      throw err;
-    }
-    if (session.userId !== userId) {
-      const err = new Error('Akses ditolak: Anda bukan pemilik sesi ini');
-      err.statusCode = 403;
-      throw err;
-    }
-    if (!session.tracks || session.tracks.length === 0) {
-      const err = new Error('Sesi belum memiliki berkas trek audio untuk diperbaiki');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Status Transisi Sesi: Tolak jika masih UPLOADING, sedang diproses, atau kedaluwarsa (TC-BIZ-16)
-    assertSessionReadyForProcessing(session);
-    if (session.status === 'PROCESSING') {
-      const err = new Error('Sesi sedang dalam proses analisis atau perbaikan audio lain');
-      err.statusCode = 409;
-      throw err;
-    }
-    if (session.status === 'EXPIRED') {
-      const err = new Error('Sesi telah kedaluwarsa dan tidak dapat diproses lagi');
-      err.statusCode = 400;
-      throw err;
-    }
-
-    // Idempotensi Perbaikan Audio: Jika sesi sudah berstatus REPAIRED (TC-BIZ-13, TC-BIZ-14)
+    // Idempotensi Perbaikan Audio: Jika sesi sudah berstatus REPAIRED (TC-BIZ-13)
     const isAlreadyRepaired = session.status === 'REPAIRED';
+    const previousStatus = isAlreadyRepaired ? 'REPAIRED' : 'READY';
 
-    // Jika sudah REPAIRED dan mode AUTO, kembalikan hasil yang sudah ada tanpa memotong token lagi
     if (isAlreadyRepaired && mode === 'AUTO') {
       return {
         session,
         sessionHealth: { health_score: session.healthScore || 98.0 },
-        tracksRepaired: session.tracks.map(t => ({
+        tracksRepaired: session.tracks.map((t) => ({
           trackId: t.id,
           fileName: t.fileName,
           repairedStorageKey: t.repairedStorageKey,
@@ -1545,7 +1624,6 @@ export class SessionService {
     const tokensNeeded = isAlreadyRepaired ? 0 : (session.estimatedTokens || TOKEN_PRICING.SESSION_REPAIR);
 
     if (!isAlreadyRepaired) {
-      // 1. Validasi saldo token (FR-7.2)
       const wallet = await WalletService.getWalletDetails(userId);
       if (!wallet || wallet.balance < tokensNeeded) {
         const currentBalance = wallet ? wallet.balance : 0;
@@ -1554,9 +1632,8 @@ export class SessionService {
         throw err;
       }
 
-      // 2. Penegakan Prasyarat Perbaikan Audio (Wajib Diagnostik Dulu) (Row 246 / UC-14)
       const hasDiagnostics = session.healthScore !== null &&
-        session.tracks.some(t => t.diagnosticResult !== null && t.diagnosticResult !== undefined);
+        session.tracks.some((t) => t.diagnosticResult !== null && t.diagnosticResult !== undefined);
 
       if (!hasDiagnostics) {
         const err = new Error('Sesi harus melalui tahap diagnostik audio terlebih dahulu sebelum dapat diperbaiki');
@@ -1564,7 +1641,6 @@ export class SessionService {
         throw err;
       }
 
-      // 3. Pemotongan Saldo Token secara Atomik (FR-7.5, FR-7.6)
       await WalletService.debitToken(
         userId,
         tokensNeeded,
@@ -1574,10 +1650,25 @@ export class SessionService {
       );
     }
 
-    let tokenDeducted = !isAlreadyRepaired;
+    const tokenDeducted = !isAlreadyRepaired;
+    const refundTokenSafely = async () => {
+      if (!tokenDeducted) return false;
+      try {
+        await WalletService.creditToken(
+          userId,
+          tokensNeeded,
+          'REFUND',
+          `[Auto-Refund] Kegagalan Pemrosesan Sesi Audio: ${session.title}`,
+          session.id
+        );
+        return true;
+      } catch (refundErr) {
+        console.error('[SessionService Auto-Refund Failed]', refundErr);
+        return false;
+      }
+    };
 
     try {
-      // 3. Simpan konfigurasi perbaikan ke tabel repair_configs
       await prisma.repairConfig.upsert({
         where: { sessionId: session.id },
         update: {
@@ -1591,112 +1682,195 @@ export class SessionService {
         }
       });
 
-      // 4. Perbarui status sesi ke PROCESSING
       await prisma.session.update({
         where: { id: session.id },
         data: { status: 'PROCESSING' }
       });
+    } catch (setupErr) {
+      await refundTokenSafely();
+      await restoreSessionStatusSafe(session.id, previousStatus);
+      throw setupErr;
+    }
 
-      // 5. Siapkan payload untuk Python Worker
-      const payload = {
-        sessionId: session.id,
-        repairMode: mode,
-        customSettings: customSettings || {},
-        tracks: session.tracks.map(t => ({
-          id: t.id,
-          fileName: t.fileName,
-          originalStorageKey: t.originalStorageKey,
-          instrumentLabel: t.instrumentLabel || t.detectedLabel,
-          isStereo: t.isStereo,
-          diagnostic: t.diagnosticResult || {}
-        })),
-        pairs: session.trackPairs.map(p => ({
-          id: p.id,
-          trackAId: p.trackAId,
-          trackBId: p.trackBId,
-          pairType: p.pairType
-        }))
-      };
+    const jobId = crypto.randomUUID();
+    const initialJob = await emitAndSaveStudioProgress(userId, session.id, {
+      jobId,
+      operation: 'REPAIR',
+      mode,
+      status: 'QUEUED',
+      progress: 10,
+      step: 'QUEUED',
+      message: 'Menyiapkan antrean perbaikan audio DSP...'
+    });
 
-      // 6. Eksekusi DSP repair di Python worker
-      const workerResult = await runPythonWorker(payload, '--repair-stdin');
+    const payload = {
+      sessionId: session.id,
+      repairMode: mode,
+      customSettings: customSettings || {},
+      tracks: session.tracks.map((t) => ({
+        id: t.id,
+        fileName: t.fileName,
+        originalStorageKey: t.originalStorageKey,
+        instrumentLabel: t.instrumentLabel || t.detectedLabel,
+        isStereo: t.isStereo,
+        diagnostic: t.diagnosticResult || {}
+      })),
+      pairs: session.trackPairs.map((p) => ({
+        id: p.id,
+        trackAId: p.trackAId,
+        trackBId: p.trackBId,
+        pairType: p.pairType
+      }))
+    };
 
-      // 7. Simpan hasil perbaikan trek ke database
-      for (const item of (workerResult.tracksRepaired || [])) {
-        await prisma.track.update({
-          where: { id: item.trackId },
+    enqueueStudioBackgroundJob(session.id, async () => {
+      try {
+        await emitAndSaveStudioProgress(userId, session.id, {
+          jobId,
+          operation: 'REPAIR',
+          mode,
+          status: 'PROCESSING',
+          progress: 30,
+          step: 'PROCESSING',
+          message: 'Memproses perbaikan sinyal audio & enkoding FLAC 24-bit...'
+        });
+
+        const workerResult = await runPythonWorker(payload, '--repair-stdin');
+
+        await emitAndSaveStudioProgress(userId, session.id, {
+          jobId,
+          operation: 'REPAIR',
+          mode,
+          status: 'PROCESSING',
+          progress: 80,
+          step: 'SAVING',
+          message: 'Menyimpan stem hasil perbaikan & preview proxy...'
+        });
+
+        for (const item of (workerResult.tracksRepaired || [])) {
+          await prisma.track.update({
+            where: { id: item.trackId },
+            data: {
+              repairedStorageKey: item.repairedStorageKey,
+              ...(item.repairedPreviewKey ? { repairedPreviewKey: item.repairedPreviewKey } : {}),
+              status: 'REPAIRED'
+            }
+          });
+
+          await prisma.diagnosticResult.updateMany({
+            where: { trackId: item.trackId },
+            data: { healthStatus: 'Clean' }
+          });
+        }
+
+        await prisma.repairConfig.update({
+          where: { sessionId: session.id },
+          data: { isApplied: true }
+        });
+
+        const updatedSession = await prisma.session.update({
+          where: { id: session.id },
           data: {
-            repairedStorageKey: item.repairedStorageKey,
-            status: 'REPAIRED'
+            status: 'REPAIRED',
+            healthScore: workerResult.sessionHealth?.health_score || 98.0
+          },
+          include: {
+            tracks: {
+              include: { diagnosticResult: true }
+            },
+            trackPairs: {
+              include: { trackA: true, trackB: true }
+            },
+            repairConfig: true
           }
         });
 
-        // Tandai status kesehatan diagnostik menjadi Clean pasca-perbaikan
-        await prisma.diagnosticResult.updateMany({
-          where: { trackId: item.trackId },
-          data: { healthStatus: 'Clean' }
+        await emitAndSaveStudioProgress(userId, session.id, {
+          jobId,
+          operation: 'REPAIR',
+          mode,
+          status: 'COMPLETED',
+          progress: 100,
+          step: 'COMPLETED',
+          message: mode === 'CUSTOM'
+            ? 'Perbaikan kustom DSP sesi berhasil diterapkan'
+            : 'Perbaikan otomatis DSP sesi berhasil diterapkan',
+          session: updatedSession,
+          sessionHealth: workerResult.sessionHealth,
+          tracksRepaired: workerResult.tracksRepaired
+        });
+      } catch (err) {
+        const refunded = await refundTokenSafely();
+        await restoreSessionStatusSafe(session.id, previousStatus);
+        await emitAndSaveStudioProgress(userId, session.id, {
+          jobId,
+          operation: 'REPAIR',
+          mode,
+          status: 'FAILED',
+          progress: 100,
+          step: 'FAILED',
+          refunded,
+          error: err.message || 'Gagal memproses perbaikan audio DSP',
+          message: err.message || 'Gagal memproses perbaikan audio DSP'
         });
       }
+    });
 
-      // 8. Tandai RepairConfig selesai diterapkan
-      await prisma.repairConfig.update({
-        where: { sessionId: session.id },
-        data: { isApplied: true }
-      });
+    return {
+      jobId: initialJob.jobId,
+      sessionId: session.id,
+      operation: 'REPAIR',
+      mode,
+      status: 'QUEUED',
+      progress: 10,
+      tokensCharged: tokensNeeded,
+      session: { ...session, status: 'PROCESSING' }
+    };
+  }
 
-      // 9. Perbarui status Sesi menjadi REPAIRED dan update healthScore
-      const updatedSession = await prisma.session.update({
-        where: { id: session.id },
-        data: {
-          status: 'REPAIRED',
-          healthScore: workerResult.sessionHealth?.health_score || 98.0
+  static async generateRawPreviews(sessionId, tracks = []) {
+    const eligible = (tracks || []).filter((t) => t?.id && t?.originalStorageKey);
+    if (!sessionId || eligible.length === 0) return [];
+    try {
+      const workerResult = await runPythonWorker(
+        {
+          sessionId,
+          tracks: eligible.map((t) => ({
+            id: t.id,
+            originalStorageKey: t.originalStorageKey
+          }))
         },
-        include: {
-          tracks: {
-            include: { diagnosticResult: true }
-          },
-          trackPairs: {
-            include: { trackA: true, trackB: true }
-          },
-          repairConfig: true
-        }
-      });
-
-      return {
-        session: updatedSession,
-        sessionHealth: workerResult.sessionHealth,
-        tracksRepaired: workerResult.tracksRepaired
-      };
-
-    } catch (err) {
-      // 10. Auto-Refund Instan jika terjadi kegagalan rendering (NFR-09)
-      if (tokenDeducted) {
-        try {
-          await WalletService.creditToken(
-            userId,
-            tokensNeeded,
-            'REFUND',
-            `[Auto-Refund] Kegagalan Pemrosesan Sesi Audio: ${session.title}`,
-            session.id
-          );
-        } catch (refundErr) {
-          console.error('[SessionService Auto-Refund Failed]', refundErr);
+        '--preview-stdin',
+        180000
+      );
+      const previews = Array.isArray(workerResult?.previews) ? workerResult.previews : [];
+      for (const item of previews) {
+        if (item?.trackId && item?.rawPreviewKey && typeof prisma.track?.updateMany === 'function') {
+          await prisma.track.updateMany({
+            where: { id: item.trackId, sessionId },
+            data: { rawPreviewKey: item.rawPreviewKey }
+          }).catch(() => {});
         }
       }
-
-      // Kembalikan status sesi ke status semula (REPAIRED jika sudah pernah diperbaiki, atau READY)
-      await prisma.session.update({
-        where: { id: session.id },
-        data: { status: isAlreadyRepaired ? 'REPAIRED' : 'READY' }
-      });
-
-      throw err;
+      return previews;
+    } catch (err) {
+      console.warn(`[Session Raw Preview Warning] Sesi ${sessionId}:`, err.message);
+      return [];
     }
+  }
+
+  static scheduleRawPreviewGeneration(sessionId, tracks = []) {
+    if (process.env.NODE_ENV === 'test' && process.env.POLARIS_GENERATE_RAW_PREVIEWS !== 'true') {
+      return;
+    }
+    Promise.resolve()
+      .then(() => this.generateRawPreviews(sessionId, tracks))
+      .catch(() => {});
   }
 
   /**
    * UC-16: Mengambil URL streaming audio presigned untuk pemutar multitrack A/B
-   * Menyediakan rawAudioUrl dan repairedAudioUrl untuk setiap track
+   * Menyediakan rawAudioUrl, repairedAudioUrl, serta proxy ringan rawPreviewUrl/repairedPreviewUrl
    */
   static async getSessionAudioSources(sessionId, userId) {
     const session = await prisma.session.findUnique({
@@ -1715,26 +1889,23 @@ export class SessionService {
     if (session.userId !== userId) throw createUploadStatusError('Akses ditolak: Anda bukan pemilik sesi ini', 403);
     assertSessionReadyForProcessing(session);
 
+    const signKey = async (key) => {
+      if (!key) return null;
+      return getSignedUrl(
+        s3PublicClient,
+        new GetObjectCommand({ Bucket: BUCKET_NAME, Key: key }),
+        { expiresIn: 3600 }
+      );
+    };
+
     const tracksWithUrls = await Promise.all(
       session.tracks.map(async (track) => {
-        let rawAudioUrl = null;
-        let repairedAudioUrl = null;
-
-        if (track.originalStorageKey) {
-          const rawCommand = new GetObjectCommand({
-            Bucket: BUCKET_NAME,
-            Key: track.originalStorageKey
-          });
-          rawAudioUrl = await getSignedUrl(s3PublicClient, rawCommand, { expiresIn: 3600 });
-        }
-
-        if (track.repairedStorageKey) {
-          const repairedCommand = new GetObjectCommand({
-            Bucket: BUCKET_NAME,
-            Key: track.repairedStorageKey
-          });
-          repairedAudioUrl = await getSignedUrl(s3PublicClient, repairedCommand, { expiresIn: 3600 });
-        }
+        const [rawAudioUrl, repairedAudioUrl, signedRawPreviewUrl, signedRepairedPreviewUrl] = await Promise.all([
+          signKey(track.originalStorageKey),
+          signKey(track.repairedStorageKey),
+          signKey(track.rawPreviewKey),
+          signKey(track.repairedPreviewKey)
+        ]);
 
         return {
           id: track.id,
@@ -1747,6 +1918,8 @@ export class SessionService {
           status: track.status,
           rawAudioUrl,
           repairedAudioUrl,
+          rawPreviewUrl: signedRawPreviewUrl || rawAudioUrl,
+          repairedPreviewUrl: signedRepairedPreviewUrl || repairedAudioUrl,
           diagnostic: track.diagnosticResult
         };
       })
@@ -1767,13 +1940,19 @@ export class SessionService {
   }
 
   /**
-   * UC-17: Mengunduh Stems Audio Hasil Perbaikan dalam satu arsip ZIP Lossless
+   * UC-17: Mengunduh Stems Audio Hasil Perbaikan dalam satu arsip ZIP
+   * Default `auto`/`flac24` mengunduh lossless FLAC 24-bit (atau stream langsung dari S3), mendukung `?format=wav24|mp3_320`.
    */
-  static async downloadSessionRepairedZip(sessionId, userId) {
+  static async downloadSessionRepairedZip(sessionId, userId, { stream = false, format = 'auto' } = {}) {
     if (!isValidUuid(sessionId)) {
       const err = new Error('Sesi tidak ditemukan');
       err.statusCode = 404;
       throw err;
+    }
+
+    const normalizedFormat = String(format || 'auto').trim().toLowerCase();
+    if (!SESSION_EXPORT_FORMATS.has(normalizedFormat)) {
+      throw createUploadBadRequest('Format ekspor tidak valid. Gunakan: auto, flac24, wav24, atau mp3_320');
     }
 
     const session = await prisma.session.findUnique({
@@ -1808,52 +1987,124 @@ export class SessionService {
       throw err;
     }
 
-    const zip = new AdmZip();
     const usedNames = new Set();
-
-    for (const track of session.tracks) {
+    const preparedTracks = session.tracks.map((track) => {
       const storageKey = track.repairedStorageKey || track.originalStorageKey;
-      let fileBuffer = null;
-
-      if (storageKey) {
-        try {
-          const s3Res = await s3Client.send(new GetObjectCommand({
-            Bucket: BUCKET_NAME,
-            Key: storageKey
-          }));
-          const byteArray = await s3Res.Body.transformToByteArray();
-          fileBuffer = Buffer.from(byteArray);
-        } catch (e) {
-          console.warn(`[Download ZIP Warning] Could not fetch ${storageKey} from S3, using fallback:`, e.message);
-          fileBuffer = makeFallbackWav(session.sampleRate || 48000, track.durationSec || 0.5);
-        }
-      } else {
-        fileBuffer = makeFallbackWav(session.sampleRate || 48000, track.durationSec || 0.5);
-      }
-
+      const storedExt = path.extname(storageKey || '').toLowerCase();
       let baseName = path.basename(track.fileName || `track_${track.id}.wav`);
       if (track.repairedStorageKey && !baseName.startsWith('FIXED_')) {
         baseName = `FIXED_${baseName}`;
       }
-      let zipEntryName = baseName;
+      const stemBase = path.basename(baseName, path.extname(baseName) || '.wav');
+      return { track, storageKey, storedExt, stemBase };
+    });
+
+    const explicitTarget = normalizedFormat === 'auto' ? null : normalizedFormat;
+    const allMatchStoredFlac = preparedTracks.every((item) => item.storedExt === '.flac');
+    const allMatchStoredWav = preparedTracks.every((item) => item.storedExt === '.wav');
+
+    const shouldDirectStream =
+      normalizedFormat === 'auto' ||
+      (explicitTarget === 'flac24' && allMatchStoredFlac) ||
+      (explicitTarget === 'wav24' && allMatchStoredWav);
+
+    const safeTitle = (session.title || 'Session').replace(/[^a-zA-Z0-9_\-\.]/g, '_');
+    const filename = `Polaris_Session_${safeTitle}_Repaired.zip`;
+
+    const deduplicateEntryName = (desiredName) => {
+      let candidate = desiredName;
       let counter = 1;
-      while (usedNames.has(zipEntryName)) {
-        const ext = path.extname(baseName) || '.wav';
-        const namePart = path.basename(baseName, ext);
-        zipEntryName = `${namePart}_${counter}${ext}`;
-        counter++;
+      while (usedNames.has(candidate)) {
+        const ext = path.extname(desiredName) || '.flac';
+        const namePart = path.basename(desiredName, ext);
+        candidate = `${namePart}_${counter}${ext}`;
+        counter += 1;
       }
-      usedNames.add(zipEntryName);
-      zip.addFile(zipEntryName, fileBuffer);
+      usedNames.add(candidate);
+      return candidate;
+    };
+
+    if (shouldDirectStream) {
+      const zipEntries = preparedTracks.map((item) => {
+        const fallbackExt = path.extname(item.track.fileName || '') || '.wav';
+        const ext = item.storedExt === '.flac'
+          ? '.flac'
+          : (item.storedExt || fallbackExt);
+        const zipEntryName = deduplicateEntryName(`${item.stemBase}${ext}`);
+        return {
+          name: zipEntryName,
+          loadSource: async () => {
+            if (item.storageKey) {
+              try {
+                const s3Res = await s3Client.send(new GetObjectCommand({
+                  Bucket: BUCKET_NAME,
+                  Key: item.storageKey
+                }));
+                return await s3BodyToArchiveSource(s3Res.Body);
+              } catch (e) {
+                console.warn(`[Download ZIP Warning] Could not fetch ${item.storageKey} from S3, using fallback:`, e.message);
+              }
+            }
+            return makeFallbackWav(session.sampleRate || 48000, item.track.durationSec || 0.5);
+          }
+        };
+      });
+
+      if (stream) {
+        return {
+          filename,
+          stream: createStreamingZip(zipEntries)
+        };
+      }
+
+      const zipBuffer = await collectZipBuffer(zipEntries);
+      return {
+        filename,
+        buffer: zipBuffer
+      };
     }
 
-    const zipBuffer = zip.toBuffer();
-    const safeTitle = (session.title || 'Session').replace(/[^a-zA-Z0-9_\-\.]/g, '_');
+    const spec = SESSION_EXPORT_META[explicitTarget] || SESSION_EXPORT_META.flac24;
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-session-export-'));
+    try {
+      const workerItems = preparedTracks.map((item, idx) => {
+        const zipEntryName = deduplicateEntryName(`${item.stemBase}${spec.ext}`);
+        const entryBase = path.basename(zipEntryName, spec.ext);
+        return {
+          name: entryBase,
+          sourceStorageKey: item.storageKey,
+          outputPath: path.join(tmpDir, `${idx}_${zipEntryName}`),
+          targetFormat: explicitTarget,
+          bitrateKbps: explicitTarget === 'mp3_320' ? 320 : null,
+          fileName: item.track.fileName || `${entryBase}${item.storedExt || '.wav'}`
+        };
+      });
 
-    return {
-      filename: `Polaris_Session_${safeTitle}_Repaired.zip`,
-      buffer: zipBuffer
-    };
+      const result = await runPythonWorker({ items: workerItems }, '--export-stdin', 180000);
+      const outItems = result?.items || [];
+      const onCleanup = () => fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+      const zipEntries = outItems.map((entry, idx) => ({
+        name: `${entry.name || workerItems[idx].name}${entry.ext || spec.ext}`,
+        source: fsSync.createReadStream(entry.outputPath)
+      }));
+
+      if (stream) {
+        return {
+          filename,
+          stream: createStreamingZip(zipEntries, { onCleanup })
+        };
+      }
+
+      try {
+        const zipBuffer = await collectZipBuffer(zipEntries);
+        return { filename, buffer: zipBuffer };
+      } finally {
+        await onCleanup();
+      }
+    } catch (err) {
+      await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+      throw err;
+    }
   }
 
   /**

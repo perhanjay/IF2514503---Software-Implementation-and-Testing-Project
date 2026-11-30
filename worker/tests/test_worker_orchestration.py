@@ -211,7 +211,8 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
     ], [{"trackAId": "a", "trackBId": "b"}, {"trackAId": "a", "trackBId": "absent"}])
 
     assert len(result["tracksRepaired"]) == 2
-    assert result["tracksRepaired"][0]["repairedStorageKey"] == "sessions/session-1/repaired/FIXED_kick_in.wav"
+    assert result["tracksRepaired"][0]["repairedStorageKey"] == "sessions/session-1/repaired/FIXED_kick_in.flac"
+    assert result["tracksRepaired"][0]["repairedPreviewKey"] == "sessions/session-1/preview/repaired_a.mp3"
     assert result["sessionHealth"]["clean_tracks"] == 2
     assert calls[0]["options"] == {
         "flipPolarity": True,
@@ -224,8 +225,14 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
     assert calls[1]["options"]["alignDelay"] is True
     assert calls[1]["pair_lag_samples"] == 4
     assert calls[1]["instrument_label"] == "Kick"
-    assert all(item["content_type"] == "audio/wav" for item in s3.uploads.values())
-    assert all(sf.info(io.BytesIO(item["body"])).subtype == "PCM_24" for item in s3.uploads.values())
+    repaired_uploads = [item for k, item in s3.uploads.items() if "/repaired/" in k]
+    preview_uploads = [item for k, item in s3.uploads.items() if "/preview/" in k]
+    assert len(repaired_uploads) == 2
+    assert len(preview_uploads) == 2
+    assert all(item["content_type"] == "audio/flac" for item in repaired_uploads)
+    assert all(sf.info(io.BytesIO(item["body"])).format == "FLAC" for item in repaired_uploads)
+    assert all(sf.info(io.BytesIO(item["body"])).subtype == "PCM_24" for item in repaired_uploads)
+    assert all(item["content_type"] == "audio/mpeg" for item in preview_uploads)
 
 
 def test_repair_session_custom_settings_and_default_custom_options(monkeypatch):

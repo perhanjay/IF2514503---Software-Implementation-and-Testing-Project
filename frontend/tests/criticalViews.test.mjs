@@ -821,4 +821,51 @@ describe('UploadSessionModal direct-to-R2 & ZIP routing', () => {
     expect(uploadedTargets.length).toBe(4)
     expect(emitted.uploaded).toEqual([{ id: 'sess-2', status: 'READY' }])
   })
+
+  it('uploads standalone stems concurrently (bounded concurrency <= 4) and completes once all finish', async () => {
+    const { host, emitted } = mountModal()
+    const files = [1, 2, 3, 4, 5].map((i) => new File(['x'.repeat(32)], `0${i}_Stem.wav`, { type: 'audio/wav' }))
+
+    let active = 0
+    let maxActive = 0
+    vi.spyOn(presignedUploadUtil, 'uploadFileToPresignedUrl').mockImplementation(async ({ file, onProgress }) => {
+      active += 1
+      maxActive = Math.max(maxActive, active)
+      await new Promise((r) => setTimeout(r, 15))
+      active -= 1
+      onProgress?.({ loaded: file.size, total: file.size })
+      return { status: 200 }
+    })
+
+    axios.post.mockImplementation(async (url) => {
+      if (url === '/api/v1/sessions/upload-init') {
+        return {
+          data: {
+            session: { id: 'sess-conc', status: 'UPLOADING' },
+            presignedUrls: files.map((f, idx) => ({
+              trackId: `t${idx + 1}`,
+              fileName: f.name,
+              fileKey: `sessions/sess-conc/staging/t${idx + 1}-${f.name}`,
+              contentType: 'audio/wav',
+              uploadUrl: `https://r2.test/conc/${idx + 1}`,
+            })),
+          },
+        }
+      }
+      if (url === '/api/v1/sessions/sess-conc/complete-upload') {
+        return { data: { session: { id: 'sess-conc', status: 'READY' } } }
+      }
+      throw new Error(`Unexpected POST ${url}`)
+    })
+
+    selectFiles(host, files)
+    await nextTick()
+    host.querySelector('[data-testid="upload-submit-btn"]').click()
+    await new Promise((r) => setTimeout(r, 80))
+    await nextTick()
+
+    expect(maxActive).toBeGreaterThan(1)
+    expect(maxActive).toBeLessThanOrEqual(4)
+    expect(emitted.uploaded).toEqual([{ id: 'sess-conc', status: 'READY' }])
+  })
 })

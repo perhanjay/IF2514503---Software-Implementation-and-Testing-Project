@@ -3,22 +3,18 @@ import fsSync from 'fs';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import { spawn } from 'child_process';
-import { PutObjectCommand, GetObjectCommand, CopyObjectCommand } from '@aws-sdk/client-s3';
+import { PutObjectCommand, GetObjectCommand, CopyObjectCommand, HeadObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { parseBuffer, parseFile } from 'music-metadata';
-import AdmZip from 'adm-zip';
 import prisma from '../config/prisma.js';
 import redis, { isRedisReady } from '../config/redis.js';
 import { s3Client, s3PublicClient, BUCKET_NAME, ensureBucketExists } from '../config/s3.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
 import { WalletService } from './walletService.js';
 import { cleanupUploadedFiles } from '../middlewares/upload.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '../../../');
+import { runPythonWorker } from './pythonWorkerClient.js';
+import { createStreamingZip, collectZipBuffer, s3BodyToArchiveSource } from '../utils/zipStream.js';
+import { parseS3AudioMetadata } from '../utils/s3AudioMeta.js';
 
 const WORKBENCH_JOB_TTL_SEC = 86400;
 const PRESIGNED_URL_TTL_SEC = 7200;
@@ -229,6 +225,80 @@ function detectSourceFormat(file, meta) {
   };
 }
 
+function resolveWorkbenchMimeByExt(fileName) {
+  const ext = path.extname(String(fileName || '')).toLowerCase();
+  if (ext === '.flac') return 'audio/flac';
+  if (ext === '.mp3') return 'audio/mpeg';
+  return 'audio/wav';
+}
+
+function assertValidWorkbenchStorageKey(userId, storageKey) {
+  if (
+    !storageKey ||
+    typeof storageKey !== 'string' ||
+    storageKey.includes('..') ||
+    !storageKey.startsWith(`workbench/${userId}/`)
+  ) {
+    throw createHttpError(403, 'Akses ditolak: berkas bukan milik Anda');
+  }
+}
+
+async function cleanupWorkbenchStagingKey(userId, storageKey) {
+  if (typeof storageKey === 'string' && storageKey.startsWith(`workbench/${userId}/staging/`)) {
+    await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: storageKey })).catch(() => {});
+  }
+}
+
+async function validateStagedS3Audio(userId, sourceStorageKey, declaredFileName) {
+  assertValidWorkbenchStorageKey(userId, sourceStorageKey);
+
+  const resolvedFileName = path.basename(String(declaredFileName || sourceStorageKey || 'audio.wav')).trim();
+  if (!ALLOWED_EXT_REGEX.test(resolvedFileName)) {
+    throw createHttpError(400, 'Format berkas tidak didukung. Gunakan WAV, FLAC, atau MP3');
+  }
+
+  let headRes;
+  try {
+    headRes = await s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: sourceStorageKey }));
+  } catch (err) {
+    if (err?.name === 'NotFound' || err?.name === 'NoSuchKey' || err?.$metadata?.httpStatusCode === 404) {
+      throw createHttpError(400, 'Berkas audio belum selesai diunggah ke object storage');
+    }
+    throw err;
+  }
+
+  const actualSize = Number(headRes?.ContentLength ?? 0);
+  if (!Number.isFinite(actualSize) || actualSize <= 0) {
+    throw createHttpError(400, 'Berkas audio kosong (0 byte)');
+  }
+  if (actualSize > MAX_FILE_SIZE_BYTES) {
+    throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
+  }
+
+  let meta;
+  try {
+    meta = await parseS3AudioMetadata(sourceStorageKey, actualSize, new Set(['WAVE', 'FLAC', 'MPEG']));
+  } catch (err) {
+    if (err?.statusCode === 400) throw err;
+    throw createHttpError(400, 'Berkas audio rusak atau format tidak didukung');
+  }
+
+  if (
+    !meta?.format ||
+    meta.format.duration === undefined ||
+    meta.format.duration === null ||
+    Number.isNaN(meta.format.duration) ||
+    meta.format.duration <= 0
+  ) {
+    throw createHttpError(400, 'Berkas audio rusak atau format tidak didukung');
+  }
+
+  return {
+    fileName: resolvedFileName,
+    sourceFormat: detectSourceFormat({ originalname: resolvedFileName }, meta)
+  };
+}
+
 function resolveExportSpec(requestedFormat = 'auto', sourceFormat = null) {
   const normalized = String(requestedFormat || 'auto').trim().toLowerCase();
   if (!REQUESTED_EXPORT_FORMATS.has(normalized)) {
@@ -240,17 +310,109 @@ function resolveExportSpec(requestedFormat = 'auto', sourceFormat = null) {
 
   if (normalized === 'auto') {
     const srcTarget = sourceFormat?.targetFormat;
-    targetFormat = RESOLVED_FORMAT_META[srcTarget] ? srcTarget : 'wav24';
-    bitrateKbps = targetFormat === 'mp3' ? Math.min(320, Math.max(192, Number(sourceFormat?.bitrateKbps) || 320)) : null;
+    if (srcTarget === 'mp3') {
+      targetFormat = 'mp3';
+      bitrateKbps = Math.min(320, Math.max(192, Number(sourceFormat?.bitrateKbps) || 320));
+    } else if (srcTarget === 'flac16') {
+      targetFormat = 'flac16';
+    } else {
+      targetFormat = 'flac24';
+    }
   }
 
-  const meta = RESOLVED_FORMAT_META[targetFormat] || RESOLVED_FORMAT_META.wav24;
+  const meta = RESOLVED_FORMAT_META[targetFormat] || RESOLVED_FORMAT_META.flac24;
   return {
     requestedFormat: normalized,
     targetFormat,
     bitrateKbps,
     ext: meta.ext,
     mime: meta.mime
+  };
+}
+
+function itemsAlreadyMatchTargetFormat(items, spec) {
+  if (spec.targetFormat !== 'flac24' && spec.targetFormat !== 'wav24') {
+    return false;
+  }
+  return items.length > 0 && items.every((item) => String(item.sourceStorageKey || '').toLowerCase().endsWith(spec.ext));
+}
+
+async function buildStreamingOrBufferedAudioZip(items, spec, rawSourceName, suffix, { stream = false } = {}) {
+  const baseName = path.basename(rawSourceName || 'Workbench', path.extname(rawSourceName || ''));
+  const safeTitle = sanitizeFileName(baseName) || 'Workbench';
+  const filename = `Polaris_Workbench_${safeTitle}_${suffix}.zip`;
+
+  let entries;
+  let onCleanup = null;
+
+  if (itemsAlreadyMatchTargetFormat(items, spec)) {
+    const fetchItemSource = async (item) => {
+      try {
+        const s3Res = await s3Client.send(
+          new GetObjectCommand({
+            Bucket: BUCKET_NAME,
+            Key: item.sourceStorageKey
+          })
+        );
+        return await s3BodyToArchiveSource(s3Res.Body);
+      } catch (err) {
+        if (err?.name === 'NoSuchKey' || err?.$metadata?.httpStatusCode === 404) {
+          throw createHttpError(404, 'Berkas audio tidak ditemukan di penyimpanan');
+        }
+        throw err;
+      }
+    };
+
+    // Prime the first entry before starting the HTTP stream so storage errors surface as JSON status codes.
+    const firstSource = items.length > 0 ? await fetchItemSource(items[0]) : null;
+    entries = items.map((item, idx) =>
+      idx === 0
+        ? { name: `${item.name}${spec.ext}`, source: firstSource }
+        : { name: `${item.name}${spec.ext}`, loadSource: () => fetchItemSource(item) }
+    );
+  } else {
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'polaris-export-'));
+    try {
+      const workerItems = items.map((item, idx) => ({
+        name: item.name,
+        sourceStorageKey: item.sourceStorageKey,
+        outputPath: path.join(tmpDir, `${idx}_${sanitizeFileName(item.name || 'audio')}${spec.ext}`),
+        targetFormat: spec.targetFormat,
+        bitrateKbps: spec.bitrateKbps,
+        fileName: item.fileName || `${item.name || 'audio'}.flac`
+      }));
+
+      const result = await runPythonWorker(
+        { items: workerItems },
+        '--export-stdin',
+        180000
+      );
+
+      const outItems = result.items || [];
+      onCleanup = () => fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+      entries = outItems.map((entry, idx) => ({
+        name: `${entry.name || workerItems[idx].name}${entry.ext || spec.ext}`,
+        source: fsSync.createReadStream(entry.outputPath)
+      }));
+    } catch (err) {
+      await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+      throw err;
+    }
+  }
+
+  if (stream) {
+    return {
+      filename,
+      stream: createStreamingZip(entries, { onCleanup }),
+      resolvedFormat: spec.targetFormat
+    };
+  }
+
+  const buffer = await collectZipBuffer(entries, { onCleanup });
+  return {
+    filename,
+    buffer,
+    resolvedFormat: spec.targetFormat
   };
 }
 
@@ -273,12 +435,12 @@ async function fetchS3Buffer(storageKey) {
 }
 
 async function transcodeStorageItems(items, spec) {
-  if (spec.targetFormat === 'wav24') {
+  if (itemsAlreadyMatchTargetFormat(items, spec)) {
     return Promise.all(
       items.map(async (item) => ({
         name: item.name,
-        ext: '.wav',
-        mime: 'audio/wav',
+        ext: spec.ext,
+        mime: spec.mime,
         buffer: await fetchS3Buffer(item.sourceStorageKey)
       }))
     );
@@ -327,6 +489,9 @@ async function attachStemUrls(stems = []) {
   return Promise.all(
     stems.map(async (stem) => {
       const audioUrl = await signStorageUrl(stem.storageKey);
+      const previewAudioUrl = stem.previewStorageKey
+        ? await signStorageUrl(stem.previewStorageKey)
+        : audioUrl;
       const originalAudioUrl =
         stem.isTrimmed && stem.originalStorageKey
           ? await signStorageUrl(stem.originalStorageKey)
@@ -335,7 +500,9 @@ async function attachStemUrls(stems = []) {
         name: stem.name,
         label: stem.label,
         storageKey: stem.storageKey,
+        previewStorageKey: stem.previewStorageKey || null,
         audioUrl,
+        previewAudioUrl,
         originalAudioUrl,
         durationSec: stem.durationSec,
         originalDurationSec: stem.originalDurationSec ?? stem.durationSec,
@@ -343,70 +510,6 @@ async function attachStemUrls(stems = []) {
       };
     })
   );
-}
-
-function runPythonWorker(payload, mode, timeoutMs = 180000) {
-  return new Promise((resolve, reject) => {
-    const py = spawn('python3', ['-m', 'worker.src.worker', mode], {
-      cwd: projectRoot,
-      env: process.env
-    });
-
-    let stdout = '';
-    let stderr = '';
-    let settled = false;
-
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      py.kill('SIGKILL');
-      reject(new Error(`Worker ${mode} melebihi batas waktu (${timeoutMs} ms)`));
-    }, timeoutMs);
-
-    py.stdout.on('data', (chunk) => {
-      stdout += chunk.toString();
-    });
-
-    py.stderr.on('data', (chunk) => {
-      stderr += chunk.toString();
-    });
-
-    py.on('error', (err) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      reject(err);
-    });
-
-    py.on('close', (code) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-
-      if (code !== 0) {
-        const lines = stderr
-          .split(/\r?\n/)
-          .map((line) => line.trim())
-          .filter(Boolean);
-        const lastMessage = lines[lines.length - 1] || `Worker exited with code ${code}`;
-        if (/hening|rusak|tidak didukung|tidak valid|tidak boleh kosong|jumlah region|hingga 100|valueerror/i.test(lastMessage)) {
-          return reject(createHttpError(400, lastMessage));
-        }
-        return reject(new Error(`Worker exited with code ${code}: ${stderr.trim()}`));
-      }
-
-      try {
-        const jsonMatch = stdout.match(/(\{[\s\S]*\})/);
-        const jsonStr = jsonMatch ? jsonMatch[0] : stdout.trim();
-        resolve(JSON.parse(jsonStr));
-      } catch {
-        reject(new Error(`Failed to parse worker output: ${stdout}\nStderr: ${stderr}`));
-      }
-    });
-
-    py.stdin.write(JSON.stringify(payload));
-    py.stdin.end();
-  });
 }
 
 function isNumericInput(val) {
@@ -465,42 +568,85 @@ function parseSplitFadeMs(fadeMsInput) {
   return num;
 }
 
-function buildAudioZip(exportedItems, rawSourceName, suffix) {
-  const zip = new AdmZip();
-  for (const item of exportedItems) {
-    zip.addFile(`${item.name}${item.ext}`, item.buffer);
-  }
-  const baseName = path.basename(rawSourceName || 'Workbench', path.extname(rawSourceName || ''));
-  const safeTitle = sanitizeFileName(baseName) || 'Workbench';
-  return {
-    filename: `Polaris_Workbench_${safeTitle}_${suffix}.zip`,
-    buffer: zip.toBuffer()
-  };
-}
-
 export class WorkbenchService {
-  static async startSeparation(userId, file) {
+  static async initUpload(userId, { fileName, name, size, fileSize, contentType, mimeType } = {}) {
+    const resolvedName = typeof (fileName || name) === 'string' ? (fileName || name).trim() : '';
+    if (!resolvedName || !ALLOWED_EXT_REGEX.test(resolvedName)) {
+      throw createHttpError(400, 'Format berkas tidak didukung. Gunakan WAV, FLAC, atau MP3');
+    }
+
+    const rawMime = contentType ?? mimeType;
+    const declaredType = typeof rawMime === 'string' ? rawMime.trim().toLowerCase() : '';
+    if (declaredType && !ALLOWED_MIME_TYPES.has(declaredType) && !declaredType.startsWith('audio/')) {
+      throw createHttpError(400, 'Format berkas tidak didukung. Gunakan WAV, FLAC, atau MP3');
+    }
+
+    const declaredSize = Number(size ?? fileSize);
+    if (!Number.isFinite(declaredSize) || declaredSize <= 0) {
+      throw createHttpError(400, 'Ukuran berkas audio tidak valid');
+    }
+    if (declaredSize > MAX_FILE_SIZE_BYTES) {
+      throw createHttpError(400, 'Ukuran berkas melebihi batas maksimal 100 MB');
+    }
+
+    await ensureBucketExists();
+
+    const uploadId = crypto.randomUUID();
+    const safeName = sanitizeFileName(resolvedName);
+    const storageKey = `workbench/${userId}/staging/${uploadId}-${safeName}`;
+    const resolvedContentType = declaredType || resolveWorkbenchMimeByExt(resolvedName);
+
+    const command = new PutObjectCommand({
+      Bucket: BUCKET_NAME,
+      Key: storageKey,
+      ContentType: resolvedContentType
+    });
+    const uploadUrl = await getSignedUrl(s3PublicClient, command, { expiresIn: 3600 });
+
+    return {
+      uploadId,
+      storageKey,
+      uploadUrl,
+      contentType: resolvedContentType
+    };
+  }
+
+  static async startSeparation(userId, file, body = {}) {
     try {
-      const sourceFormat = await validateUploadedAudio(file);
+      let sourceFormat;
+      let originalFileName;
+      let sourceStorageKey;
+      let jobId;
       const separationCost = TOKEN_PRICING.STEM_SEPARATION;
-      await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
-      await ensureBucketExists();
 
-      const jobId = crypto.randomUUID();
-      const originalFileName = file.originalname;
-      const safeName = sanitizeFileName(originalFileName);
-      const sourceStorageKey = `workbench/${userId}/${jobId}/source/${safeName}`;
+      if (!file && body?.sourceStorageKey) {
+        const validated = await validateStagedS3Audio(userId, body.sourceStorageKey, body.fileName || body.name);
+        sourceFormat = validated.sourceFormat;
+        originalFileName = validated.fileName;
+        sourceStorageKey = body.sourceStorageKey;
+        await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
+        jobId = crypto.randomUUID();
+      } else {
+        sourceFormat = await validateUploadedAudio(file);
+        await WalletService.ensureSufficientBalance(userId, separationCost, 'pemisahan stem AI');
+        await ensureBucketExists();
 
-      await s3Client.send(
-        new PutObjectCommand({
-          Bucket: BUCKET_NAME,
-          Key: sourceStorageKey,
-          Body: file.buffer || fsSync.createReadStream(file.path),
-          ContentLength: file.buffer ? file.buffer.length : Number(file.size),
-          ContentType: file.mimetype || 'audio/wav'
-        })
-      );
-      await cleanupUploadedFiles(file);
+        jobId = crypto.randomUUID();
+        originalFileName = file.originalname;
+        const safeName = sanitizeFileName(originalFileName);
+        sourceStorageKey = `workbench/${userId}/${jobId}/source/${safeName}`;
+
+        await s3Client.send(
+          new PutObjectCommand({
+            Bucket: BUCKET_NAME,
+            Key: sourceStorageKey,
+            Body: file.buffer || fsSync.createReadStream(file.path),
+            ContentLength: file.buffer ? file.buffer.length : Number(file.size),
+            ContentType: file.mimetype || 'audio/wav'
+          })
+        );
+        await cleanupUploadedFiles(file);
+      }
 
     const initialJob = {
       jobId,
@@ -561,6 +707,7 @@ export class WorkbenchService {
           label: stem.label,
           storageKey: stem.storageKey,
           originalStorageKey: stem.storageKey,
+          previewStorageKey: stem.previewStorageKey || null,
           durationSec: stem.durationSec,
           originalDurationSec: stem.durationSec,
           isTrimmed: false
@@ -587,6 +734,8 @@ export class WorkbenchService {
           error: err.message || 'Gagal memisahkan stem audio',
           tokenRefunded: Boolean(refundRes)
         }).catch(() => {});
+      } finally {
+        await cleanupWorkbenchStagingKey(userId, sourceStorageKey);
       }
     }).catch(() => {});
 
@@ -627,6 +776,8 @@ export class WorkbenchService {
   static async splitAudio({
     userId,
     file,
+    sourceStorageKey: stagedStorageKey,
+    fileName: declaredFileName,
     jobId,
     stemName,
     regions,
@@ -664,6 +815,13 @@ export class WorkbenchService {
       } finally {
         await cleanupUploadedFiles(file);
       }
+    } else if (stagedStorageKey) {
+      const validated = await validateStagedS3Audio(userId, stagedStorageKey, declaredFileName);
+      await WalletService.ensureSufficientBalance(userId, splitCost, 'pemecahan aset audio');
+      splitId = crypto.randomUUID();
+      sourceStorageKey = stagedStorageKey;
+      sourceFileName = validated.fileName;
+      sourceFormat = validated.sourceFormat;
     } else if (jobId) {
       const job = await getJobRecord(jobId);
       if (job.userId !== userId) {
@@ -685,7 +843,7 @@ export class WorkbenchService {
       splitId = crypto.randomUUID();
       sourceStorageKey = targetStem.storageKey;
       sourceFormat = job.sourceFormat || null;
-      sourceFileName = `${stemName}.wav`;
+      sourceFileName = `${stemName}${path.extname(targetStem.storageKey) || '.flac'}`;
     } else {
       throw createHttpError(400, 'Unggah berkas audio atau sertakan jobId stem');
     }
@@ -715,8 +873,9 @@ export class WorkbenchService {
 
       const manifestAssets = (result.assets || []).map((asset) => ({
         name: asset.name,
-        fileName: asset.fileName || `${asset.name}.wav`,
+        fileName: asset.fileName || `${asset.name}.flac`,
         storageKey: asset.storageKey,
+        previewStorageKey: asset.previewStorageKey || null,
         durationSec: asset.durationSec
       }));
 
@@ -729,10 +888,17 @@ export class WorkbenchService {
       });
 
       const signedAssets = await Promise.all(
-        manifestAssets.map(async (asset) => ({
-          ...asset,
-          audioUrl: await signStorageUrl(asset.storageKey)
-        }))
+        manifestAssets.map(async (asset) => {
+          const audioUrl = await signStorageUrl(asset.storageKey);
+          const previewAudioUrl = asset.previewStorageKey
+            ? await signStorageUrl(asset.previewStorageKey)
+            : audioUrl;
+          return {
+            ...asset,
+            audioUrl,
+            previewAudioUrl
+          };
+        })
       );
 
       return {
@@ -753,10 +919,12 @@ export class WorkbenchService {
         splitId
       );
       throw err;
+    } finally {
+      await cleanupWorkbenchStagingKey(userId, stagedStorageKey);
     }
   }
 
-  static async downloadSplitZip(splitId, userId, format = 'auto') {
+  static async downloadSplitZip(splitId, userId, format = 'auto', { stream = false } = {}) {
     const split = await getSplitRecord(splitId);
     if (split.userId !== userId) {
       throw createHttpError(403, 'Akses ditolak: Anda bukan pemilik aset pemecahan ini');
@@ -766,24 +934,20 @@ export class WorkbenchService {
     }
 
     const spec = resolveExportSpec(format, split.sourceFormat);
-    const exported = await transcodeStorageItems(
+    return buildStreamingOrBufferedAudioZip(
       split.assets.map((asset) => ({
         name: asset.name,
         sourceStorageKey: asset.storageKey,
-        fileName: asset.fileName || `${asset.name}.wav`
+        fileName: asset.fileName || `${asset.name}${path.extname(asset.storageKey || '') || '.flac'}`
       })),
-      spec
+      spec,
+      split.sourceFileName,
+      'Assets',
+      { stream }
     );
-
-    const { filename, buffer } = buildAudioZip(exported, split.sourceFileName, 'Assets');
-    return {
-      filename,
-      buffer,
-      resolvedFormat: spec.targetFormat
-    };
   }
 
-  static async downloadJobZip(jobId, userId, format = 'auto') {
+  static async downloadJobZip(jobId, userId, format = 'auto', { stream = false } = {}) {
     const job = await getJobRecord(jobId);
     if (job.userId !== userId) {
       throw createHttpError(403, 'Akses ditolak: Anda bukan pemilik pekerjaan ini');
@@ -793,21 +957,17 @@ export class WorkbenchService {
     }
 
     const spec = resolveExportSpec(format, job.sourceFormat);
-    const exported = await transcodeStorageItems(
+    return buildStreamingOrBufferedAudioZip(
       job.stems.map((stem) => ({
         name: stem.name,
         sourceStorageKey: stem.storageKey,
-        fileName: `${stem.name}.wav`
+        fileName: stem.fileName || `${stem.name}${path.extname(stem.storageKey || '') || '.flac'}`
       })),
-      spec
+      spec,
+      job.fileName,
+      'Stems',
+      { stream }
     );
-
-    const { filename, buffer } = buildAudioZip(exported, job.fileName, 'Stems');
-    return {
-      filename,
-      buffer,
-      resolvedFormat: spec.targetFormat
-    };
   }
 
   static async downloadJobStem(jobId, userId, stemName, format = 'auto') {
@@ -833,7 +993,7 @@ export class WorkbenchService {
         {
           name: stem.name,
           sourceStorageKey: stem.storageKey,
-          fileName: `${stem.name}.wav`
+          fileName: stem.fileName || `${stem.name}${path.extname(stem.storageKey || '') || '.flac'}`
         }
       ],
       spec
@@ -920,7 +1080,9 @@ export class WorkbenchService {
     const sessionId = crypto.randomUUID();
     const copiedTracks = await Promise.all(
       selectedStems.map(async (stem) => {
-        const destKey = `sessions/${sessionId}/raw/${stem.name}.wav`;
+        const trackId = crypto.randomUUID();
+        const ext = path.extname(stem.storageKey || '') || '.flac';
+        const destKey = `sessions/${sessionId}/raw/${stem.name}${ext}`;
         await s3Client.send(
           new CopyObjectCommand({
             Bucket: BUCKET_NAME,
@@ -928,10 +1090,30 @@ export class WorkbenchService {
             Key: destKey
           })
         );
+
+        let rawPreviewKey = null;
+        if (stem.previewStorageKey) {
+          const previewDestKey = `sessions/${sessionId}/preview/raw_${trackId}.mp3`;
+          try {
+            await s3Client.send(
+              new CopyObjectCommand({
+                Bucket: BUCKET_NAME,
+                CopySource: `${BUCKET_NAME}/${stem.previewStorageKey}`,
+                Key: previewDestKey
+              })
+            );
+            rawPreviewKey = previewDestKey;
+          } catch {
+            rawPreviewKey = null;
+          }
+        }
+
         const label = STEM_INSTRUMENT_LABELS[stem.name] || 'Other';
         return {
-          fileName: `${stem.name}.wav`,
+          id: trackId,
+          fileName: `${stem.name}${ext}`,
           originalStorageKey: destKey,
+          rawPreviewKey,
           instrumentLabel: label,
           detectedLabel: label,
           isStereo: true,

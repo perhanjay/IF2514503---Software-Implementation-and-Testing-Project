@@ -135,18 +135,19 @@ def test_split_audio_by_regions_slices_pcm24_with_zero_crossing_fade_and_dedup_n
     )
     assert len(assets) == 3
     assert assets[0]["name"] == "sfx"
-    assert assets[0]["file_name"] == "sfx.wav"
+    assert assets[0]["file_name"] == "sfx.flac"
     assert assets[1]["name"] == "sfx_1"
-    assert assets[1]["file_name"] == "sfx_1.wav"
+    assert assets[1]["file_name"] == "sfx_1.flac"
     assert assets[2]["name"] == "asset_3"
-    assert assets[2]["file_name"] == "asset_3.wav"
+    assert assets[2]["file_name"] == "asset_3.flac"
 
     for asset in assets[:2]:
-        info = sf.info(io.BytesIO(asset["wav_bytes"]))
+        info = sf.info(io.BytesIO(asset["audio_bytes"]))
+        assert info.format == "FLAC"
         assert info.samplerate == 48000
         assert info.subtype == "PCM_24"
         assert info.channels == 2
-        sliced, _ = sf.read(io.BytesIO(asset["wav_bytes"]), dtype="float32")
+        sliced, _ = sf.read(io.BytesIO(asset["audio_bytes"]), dtype="float32")
         assert abs(float(sliced[0, 0])) < 1e-4
         assert abs(float(sliced[-1, 0])) < 1e-4
 
@@ -336,18 +337,21 @@ def test_worker_split_workbench_audio_uploads_assets_to_s3():
     assert abs(res["durationSec"] - 2.0) < 0.01
     assert len(res["assets"]) == 2
     assert res["assets"][0]["name"] == "kick"
-    assert res["assets"][0]["fileName"] == "kick.wav"
+    assert res["assets"][0]["fileName"] == "kick.flac"
     assert res["assets"][1]["name"] == "snare"
-    assert res["assets"][1]["fileName"] == "snare.wav"
+    assert res["assets"][1]["fileName"] == "snare.flac"
     for asset in res["assets"]:
         key = asset["storageKey"]
         assert key.startswith("workbench/u1/split-split-abc/")
         assert key.endswith(f"_{asset['fileName']}")
         assert key in s3_objects
         info = sf.info(io.BytesIO(s3_objects[key]))
+        assert info.format == "FLAC"
         assert info.samplerate == 48000
         assert info.subtype == "PCM_24"
         assert abs(asset["durationSec"] - info.duration) < 0.01
+        if asset.get("previewStorageKey"):
+            assert asset["previewStorageKey"] in s3_objects
 
 
 def test_decode_audio_bytes_ffmpeg_mp3_fallback():

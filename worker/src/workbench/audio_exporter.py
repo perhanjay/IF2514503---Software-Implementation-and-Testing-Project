@@ -7,9 +7,19 @@ import numpy as np
 import soundfile as sf
 
 try:
-    from .silence_trimmer import decode_audio_bytes, encode_wav_bytes
+    from .silence_trimmer import (
+        decode_audio_bytes,
+        decode_audio_preserving_channels,
+        encode_flac_bytes,
+        encode_wav_bytes,
+    )
 except (ImportError, ValueError):
-    from workbench.silence_trimmer import decode_audio_bytes, encode_wav_bytes
+    from workbench.silence_trimmer import (
+        decode_audio_bytes,
+        decode_audio_preserving_channels,
+        encode_flac_bytes,
+        encode_wav_bytes,
+    )
 
 SUPPORTED_EXPORT_FORMATS = ("wav24", "wav16", "flac24", "flac16", "mp3", "mp3_320")
 
@@ -78,28 +88,47 @@ def _encode_mp3_bytes(audio_data: np.ndarray, sample_rate: int, bitrate_kbps: in
                     pass
 
 
+def encode_preview_mp3_bytes(
+    audio_data: np.ndarray,
+    sample_rate: int,
+    bitrate_kbps: int = 192,
+    best_effort: bool = True,
+) -> bytes | None:
+    """Encode audio array into lightweight MP3 preview bytes for browser playback."""
+    if audio_data is None or np.asarray(audio_data).size == 0:
+        return None
+    try:
+        return _encode_mp3_bytes(np.asarray(audio_data, dtype=np.float32), int(sample_rate), bitrate_kbps)
+    except Exception:
+        if best_effort:
+            return None
+        raise
+
+
 def transcode_audio_bytes(
     raw_bytes: bytes,
     target_format: str,
     bitrate_kbps: int | None = None,
     file_name: str = "audio.wav",
+    preserve_channels: bool = False,
 ) -> dict:
     """Transcode workbench audio bytes to the requested export format."""
     fmt = (target_format or "wav24").lower().strip()
     if fmt not in EXPORT_FORMAT_META:
         raise ValueError(f"Format ekspor tidak didukung: {target_format}")
 
-    audio_data, sr = decode_audio_bytes(raw_bytes, file_name)
+    if preserve_channels:
+        audio_data, sr = decode_audio_preserving_channels(raw_bytes, file_name)
+    else:
+        audio_data, sr = decode_audio_bytes(raw_bytes, file_name)
     meta = EXPORT_FORMAT_META[fmt]
 
     if fmt in ("wav24", "wav16"):
         subtype = "PCM_24" if fmt == "wav24" else "PCM_16"
-        out_bytes = encode_wav_bytes(audio_data, sr, subtype=subtype)
+        out_bytes = encode_wav_bytes(audio_data, sr, subtype=subtype, preserve_mono=preserve_channels)
     elif fmt in ("flac24", "flac16"):
         subtype = "PCM_24" if fmt == "flac24" else "PCM_16"
-        buf = io.BytesIO()
-        sf.write(buf, np.clip(audio_data, -1.0, 1.0), int(sr), format="FLAC", subtype=subtype)
-        out_bytes = buf.getvalue()
+        out_bytes = encode_flac_bytes(audio_data, sr, subtype=subtype, preserve_mono=preserve_channels)
     else:
         resolved_bitrate = 320 if fmt == "mp3_320" else (bitrate_kbps or 320)
         out_bytes = _encode_mp3_bytes(audio_data, sr, resolved_bitrate)

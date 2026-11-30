@@ -140,17 +140,20 @@ def test_public_separator_defaults_to_demucs_and_forwards_progress(monkeypatch):
     monkeypatch.setattr(separator, "_demucs_separate", demucs)
     monkeypatch.setattr(
         separator,
-        "encode_wav_bytes",
-        lambda value, sample_rate: encoded.setdefault(sample_rate, []).append(value.copy()) or b"wav",
+        "encode_flac_bytes",
+        lambda value, sample_rate, **_kwargs: encoded.setdefault(sample_rate, []).append(value.copy()) or b"flac",
     )
+    monkeypatch.setattr(separator, "encode_preview_mp3_bytes", lambda *_args, **_kwargs: b"mp3")
     result = separator.separate_audio_stems(
         b"input", "session.wav", progress_callback=lambda *event: events.append(event)
     )
 
     assert events == [(15, "Loading Model")]
+    assert result["ext"] == ".flac"
+    assert result["previews"]["vocals"] == b"mp3"
     assert result["sample_rate"] == 48_000
     assert result["duration_sec"] == 6 / 48_000
     assert list(result["stems"]) == list(separator.STEM_ORDER)
-    assert all(blob == b"wav" for blob in result["stems"].values())
+    assert all(blob == b"flac" for blob in result["stems"].values())
     assert len(encoded[48_000]) == 4
     assert all(value.shape == (6, 2) for value in encoded[48_000])

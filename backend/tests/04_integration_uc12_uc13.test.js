@@ -46,9 +46,25 @@ function makeWavBufferWithTone(freq = 100, durationSec = 1.0, sampleRate = 48000
   return buffer;
 }
 
+async function pollSessionJobUntilDone(sessionId, token, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = await request(app)
+      .get(`/api/v1/sessions/${sessionId}/job-status`)
+      .set('Authorization', `Bearer ${token}`);
+    assert.equal(res.status, 200);
+    if (res.body.status === 'COMPLETED' || res.body.status === 'FAILED') {
+      return res.body;
+    }
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  throw new Error(`Timed out waiting for session job ${sessionId}`);
+}
+
 describe('Phase T6: End-to-End API Integration (UC-12 & UC-13)', () => {
   let userFixture;
   let userJwtToken;
+  let otherUserJwtToken;
 
   before(async () => {
     await cleanupTestData();
@@ -61,6 +77,17 @@ describe('Phase T6: End-to-End API Integration (UC-12 & UC-13)', () => {
 
     userJwtToken = jwt.sign(
       { userId: userFixture.user.id, role: userFixture.user.role },
+      process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
+      { expiresIn: '7d' }
+    );
+
+    const otherUser = await createTestUser({
+      name: 'Other Engineer',
+      email: `integration-other-${Date.now()}${TEST_EMAIL_DOMAIN}`,
+      password: 'SecureAudio2026!'
+    });
+    otherUserJwtToken = jwt.sign(
+      { userId: otherUser.user.id, role: otherUser.user.role },
       process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl',
       { expiresIn: '7d' }
     );
@@ -286,41 +313,62 @@ describe('Phase T6: End-to-End API Integration (UC-12 & UC-13)', () => {
     });
 
     it('HP-02: harus berhasil menjalankan inferensi klasifikasi AI dan auto-detect pasangan mikrofon (UC-12)', async () => {
-      const res = await request(app)
+      const dispatchRes = await request(app)
         .post(`/api/v1/sessions/${e2eSessionId}/classify`)
         .set('Authorization', `Bearer ${userJwtToken}`);
 
-      assert.equal(res.status, 200);
-      assert.match(res.body.message, /selesai/i);
-      assert.ok(res.body.session);
+      assert.equal(dispatchRes.status, 202);
+      assert.ok(dispatchRes.body.jobId);
+      assert.equal(dispatchRes.body.status, 'QUEUED');
+
+      // Guard 409 saat proses klasifikasi masih berjalan
+      const concurrentRes = await request(app)
+        .post(`/api/v1/sessions/${e2eSessionId}/classify`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(concurrentRes.status, 409);
+
+      // Guard Anti-IDOR pada /job-status
+      const foreignStatus = await request(app)
+        .get(`/api/v1/sessions/${e2eSessionId}/job-status`)
+        .set('Authorization', `Bearer ${otherUserJwtToken}`);
+      assert.equal(foreignStatus.status, 403);
+
+      const jobResult = await pollSessionJobUntilDone(e2eSessionId, userJwtToken);
+      assert.equal(jobResult.status, 'COMPLETED', `Classify failed: ${jobResult.error}`);
+      assert.match(jobResult.message, /selesai/i);
+      assert.ok(jobResult.session);
 
       // Verifikasi hasil klasifikasi instrumen trek
-      const updatedKick = res.body.session.tracks.find(t => t.id === trackKickId);
-      const updatedSnareTop = res.body.session.tracks.find(t => t.id === trackSnareTopId);
-      const updatedSnareBtm = res.body.session.tracks.find(t => t.id === trackSnareBtmId);
+      const updatedKick = jobResult.session.tracks.find(t => t.id === trackKickId);
+      const updatedSnareTop = jobResult.session.tracks.find(t => t.id === trackSnareTopId);
+      const updatedSnareBtm = jobResult.session.tracks.find(t => t.id === trackSnareBtmId);
 
       assert.equal(updatedKick.detectedLabel, 'Drums: Kick');
       assert.equal(updatedSnareTop.detectedLabel, 'Drums: Snare');
       assert.equal(updatedSnareBtm.detectedLabel, 'Drums: Snare');
 
       // Verifikasi pasangan otomatis multi-mic (Snare Top & Btm)
-      assert.ok(res.body.session.trackPairs.length >= 1);
-      const snarePair = res.body.session.trackPairs.find(p => p.pairType === 'DRUM_TOP_BOTTOM');
+      assert.ok(jobResult.session.trackPairs.length >= 1);
+      const snarePair = jobResult.session.trackPairs.find(p => p.pairType === 'DRUM_TOP_BOTTOM');
       assert.ok(snarePair, 'Snare Top dan Bottom harus otomatis dipasangkan sebagai DRUM_TOP_BOTTOM');
     });
 
     it('HP-03: harus berhasil menjalankan Core DSP Diagnostic Engine & Mix Health Score (UC-13)', async () => {
-      const res = await request(app)
+      const dispatchRes = await request(app)
         .post(`/api/v1/sessions/${e2eSessionId}/diagnose`)
         .set('Authorization', `Bearer ${userJwtToken}`);
 
-      assert.equal(res.status, 200);
-      assert.match(res.body.message, /selesai/i);
-      assert.ok(res.body.sessionHealth);
-      assert.ok(res.body.tracksDiagnostics);
+      assert.equal(dispatchRes.status, 202);
+      assert.ok(dispatchRes.body.jobId);
+
+      const jobResult = await pollSessionJobUntilDone(e2eSessionId, userJwtToken);
+      assert.equal(jobResult.status, 'COMPLETED', `Diagnose failed: ${jobResult.error}`);
+      assert.match(jobResult.message, /selesai/i);
+      assert.ok(jobResult.sessionHealth);
+      assert.ok(jobResult.tracksDiagnostics);
 
       // Verifikasi kesehatan sesi
-      const health = res.body.sessionHealth;
+      const health = jobResult.sessionHealth;
       assert.ok(health.health_score >= 0.0 && health.health_score <= 100.0);
       assert.equal(health.total_tracks, 3);
       assert.ok(['EXCELLENT', 'WARNING', 'CRITICAL'].includes(health.session_rating));

@@ -227,7 +227,7 @@ onUnmounted(() => {
         </div>
 
         <!-- Master Workbench Grid (A/B + Transport Left, Goniometer Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           
           <!-- Left Column (lg:col-span-8): A/B Keycaps on top, Transport Deck underneath -->
           <div class="lg:col-span-8 space-y-4">
@@ -367,11 +367,11 @@ onUnmounted(() => {
           </div>
 
           <!-- Right Column (lg:col-span-4): Goniometer Lissajous Sub-Card -->
-          <div class="lg:col-span-4 flex flex-col items-center lg:items-end justify-center lg:border-l lg:border-dashed lg:border-[#111111]/15 lg:pl-5">
+          <div class="lg:col-span-4 flex flex-col items-center justify-center lg:border-l lg:border-dashed lg:border-[#111111]/15 lg:pl-5">
             <GoniometerVisualizer 
               :get-data="player.getGoniometerData"
               :is-playing="player.isPlaying.value"
-              :size="155"
+              :size="240"
             />
           </div>
 

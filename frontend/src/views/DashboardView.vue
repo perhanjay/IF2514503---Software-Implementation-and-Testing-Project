@@ -2,6 +2,7 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
+import { io } from 'socket.io-client'
 import {
   Plus,
   RefreshCw,
@@ -63,6 +64,144 @@ const pairTypeOptions = [
   { label: 'Bass DI / Amp', value: 'BASS_DI_MIC' },
   { label: 'Stereo Split (L/R)', value: 'STEREO_SPLIT' }
 ]
+
+const studioExportFormatOptions = [
+  { label: 'FLAC 24-bit (Lossless)', value: 'flac24' },
+  { label: 'WAV 24-bit PCM', value: 'wav24' },
+  { label: 'MP3 320 kbps', value: 'mp3_320' }
+]
+const sessionDownloadFormat = ref({})
+const sessionJobProgress = ref({})
+
+let studioSocket = null
+const pendingJobWaiters = new Map()
+
+function getSessionDownloadFormat(sessionId) {
+  return sessionDownloadFormat.value[sessionId] || 'flac24'
+}
+
+function setSessionDownloadFormat(sessionId, format) {
+  sessionDownloadFormat.value[sessionId] = format || 'flac24'
+}
+
+function resolvePendingJob(sessionId, payload) {
+  const waiter = pendingJobWaiters.get(sessionId)
+  if (!waiter) return
+  clearInterval(waiter.pollTimer)
+  clearTimeout(waiter.timeoutTimer)
+  pendingJobWaiters.delete(sessionId)
+  waiter.resolve(payload)
+}
+
+function rejectPendingJob(sessionId, message) {
+  const waiter = pendingJobWaiters.get(sessionId)
+  if (!waiter) return
+  clearInterval(waiter.pollTimer)
+  clearTimeout(waiter.timeoutTimer)
+  pendingJobWaiters.delete(sessionId)
+  waiter.reject(new Error(message || 'Pemrosesan sesi audio gagal'))
+}
+
+function ensureStudioSocket() {
+  if (typeof window === 'undefined' || !authStore.token || studioSocket) return
+  try {
+    studioSocket = io(window.location.origin, {
+      auth: { token: authStore.token },
+      transports: ['websocket', 'polling']
+    })
+
+    studioSocket.on('session:progress', (payload) => {
+      if (!payload?.sessionId) return
+      sessionJobProgress.value[payload.sessionId] = {
+        operation: payload.operation || null,
+        status: payload.status || 'PROCESSING',
+        progress: Number(payload.progress ?? 0),
+        step: payload.step || 'PROCESSING',
+        message: payload.message || ''
+      }
+    })
+
+    studioSocket.on('session:completed', (payload) => {
+      if (!payload?.sessionId) return
+      sessionJobProgress.value[payload.sessionId] = {
+        operation: payload.operation || null,
+        status: 'COMPLETED',
+        progress: 100,
+        step: 'COMPLETED',
+        message: payload.message || 'Selesai'
+      }
+      resolvePendingJob(payload.sessionId, payload)
+    })
+
+    studioSocket.on('session:failed', (payload) => {
+      if (!payload?.sessionId) return
+      delete sessionJobProgress.value[payload.sessionId]
+      rejectPendingJob(payload.sessionId, payload.error || payload.message || 'Pemrosesan sesi gagal')
+    })
+  } catch (err) {
+    console.warn('Socket.IO Studio listener fallback ke polling:', err?.message)
+  }
+}
+
+function cleanupStudioSocket() {
+  for (const [, waiter] of pendingJobWaiters.entries()) {
+    clearInterval(waiter.pollTimer)
+    clearTimeout(waiter.timeoutTimer)
+  }
+  pendingJobWaiters.clear()
+  if (studioSocket) {
+    studioSocket.disconnect()
+    studioSocket = null
+  }
+}
+
+function waitForSessionCompletion(sessionId) {
+  ensureStudioSocket()
+  return new Promise((resolve, reject) => {
+    const existing = pendingJobWaiters.get(sessionId)
+    if (existing) {
+      clearInterval(existing.pollTimer)
+      clearTimeout(existing.timeoutTimer)
+      pendingJobWaiters.delete(sessionId)
+    }
+
+    let isPollingStatus = false
+    const pollJobStatus = async () => {
+      if (isPollingStatus || !pendingJobWaiters.has(sessionId)) return
+      isPollingStatus = true
+      try {
+        const res = await axios.get(`/api/v1/sessions/${sessionId}/job-status`)
+        const data = res.data
+        if (!data) return
+        if (data.status === 'COMPLETED') {
+          resolvePendingJob(sessionId, data)
+        } else if (data.status === 'FAILED') {
+          rejectPendingJob(sessionId, data.error || data.message || 'Pemrosesan sesi gagal')
+        } else {
+          sessionJobProgress.value[sessionId] = {
+            operation: data.operation || null,
+            status: data.status || 'PROCESSING',
+            progress: Number(data.progress ?? 0),
+            step: data.step || 'PROCESSING',
+            message: data.message || ''
+          }
+        }
+      } catch {
+        // Keep trying until timeout or socket completion event
+      } finally {
+        isPollingStatus = false
+      }
+    }
+
+    const pollIntervalMs = studioSocket?.connected ? 4000 : 1500
+    const pollTimer = setInterval(pollJobStatus, pollIntervalMs)
+    const timeoutTimer = setTimeout(() => {
+      rejectPendingJob(sessionId, 'Waktu tunggu pemrosesan sesi habis. Silakan muat ulang status sesi.')
+    }, 300000)
+
+    pendingJobWaiters.set(sessionId, { resolve, reject, pollTimer, timeoutTimer })
+  })
+}
 
 const diagnosingSessionId = ref(null)
 const diagnosticResults = ref({})
@@ -161,6 +300,17 @@ async function loadSessions() {
   }
 }
 
+function upsertSessionInList(updatedSession) {
+  if (!updatedSession?.id) return false
+  const idx = sessions.value.findIndex((s) => s.id === updatedSession.id)
+  if (idx !== -1) {
+    sessions.value[idx] = updatedSession
+  } else {
+    sessions.value.unshift(updatedSession)
+  }
+  return true
+}
+
 async function handleClaimDaily() {
   if (isGuest.value) {
     notify('Silakan daftar akun atau masuk untuk mengklaim bonus token harian', 'info')
@@ -254,23 +404,42 @@ function setActiveStepTab(sessionId, step) {
 
 async function handleClassify(session) {
   classifyingSessionId.value = session.id
+  sessionJobProgress.value[session.id] = {
+    operation: 'CLASSIFY',
+    status: 'QUEUED',
+    progress: 10,
+    step: 'QUEUED',
+    message: 'Menyiapkan antrean klasifikasi AI...'
+  }
   try {
-    await axios.post(`/api/v1/sessions/${session.id}/classify`)
+    const res = await axios.post(`/api/v1/sessions/${session.id}/classify`)
+    const result = (res.status === 202 || res.data?.status === 'QUEUED')
+      ? await waitForSessionCompletion(session.id)
+      : res.data
     expandedSessions.value[session.id] = true
     setActiveStepTab(session.id, 1)
-    await loadSessions()
+    if (!upsertSessionInList(result?.session)) {
+      await loadSessions()
+    }
     scrollSessionToTop(session.id)
   } catch (err) {
     await handleActionError(err, 'Gagal menjalankan klasifikasi AI')
   } finally {
+    delete sessionJobProgress.value[session.id]
     classifyingSessionId.value = null
   }
 }
 
 async function handleUpdateTrackLabel(sessionId, { trackId, label }) {
   try {
-    await axios.patch(`/api/v1/sessions/${sessionId}/tracks/${trackId}/label`, { label })
-    await loadSessions()
+    const res = await axios.patch(`/api/v1/sessions/${sessionId}/tracks/${trackId}/label`, { label })
+    const sessionObj = sessions.value.find((s) => s.id === sessionId)
+    const trackObj = sessionObj?.tracks?.find((t) => t.id === trackId)
+    if (trackObj) {
+      trackObj.instrumentLabel = res.data?.track?.instrumentLabel ?? label
+    } else {
+      await loadSessions()
+    }
   } catch (err) {
     notify('Gagal memperbarui label trek', 'error')
   }
@@ -280,7 +449,12 @@ async function handleUnpair(sessionId, pairId) {
   if (!pairId) return
   try {
     await axios.delete(`/api/v1/sessions/${sessionId}/pairs/${pairId}`)
-    await loadSessions()
+    const sessionObj = sessions.value.find((s) => s.id === sessionId)
+    if (sessionObj?.trackPairs) {
+      sessionObj.trackPairs = sessionObj.trackPairs.filter((p) => p.id !== pairId)
+    } else {
+      await loadSessions()
+    }
   } catch (err) {
     notify('Gagal melepas pasangan trek', 'error')
   }
@@ -297,14 +471,19 @@ async function handleCreatePair(sessionId) {
   }
   isPairing.value = true
   try {
-    await axios.post(`/api/v1/sessions/${sessionId}/pairs`, {
+    const res = await axios.post(`/api/v1/sessions/${sessionId}/pairs`, {
       trackAId: pairTrackA.value,
       trackBId: pairTrackB.value,
       pairType: pairType.value
     })
     pairTrackA.value = ''
     pairTrackB.value = ''
-    await loadSessions()
+    const sessionObj = sessions.value.find((s) => s.id === sessionId)
+    if (sessionObj && res.data?.pair) {
+      sessionObj.trackPairs = [...(sessionObj.trackPairs || []), res.data.pair]
+    } else {
+      await loadSessions()
+    }
   } catch (err) {
     notify(err.response?.data?.error || 'Gagal membuat pasangan trek', 'error')
   } finally {
@@ -315,7 +494,8 @@ async function handleCreatePair(sessionId) {
 async function handleFinalizeClassification(sessionId) {
   finalizingSessionId.value = sessionId
   try {
-    await axios.post(`/api/v1/sessions/${sessionId}/finalize-classification`)
+    const res = await axios.post(`/api/v1/sessions/${sessionId}/finalize-classification`)
+    upsertSessionInList(res.data?.session)
     classificationDetailsOpen.value[sessionId] = false
     setActiveStepTab(sessionId, 2)
     scrollSessionToTop(sessionId)
@@ -334,61 +514,97 @@ async function handleFinalizeClassification(sessionId) {
 
 async function handleDiagnose(session) {
   diagnosingSessionId.value = session.id
+  sessionJobProgress.value[session.id] = {
+    operation: 'DIAGNOSE',
+    status: 'QUEUED',
+    progress: 10,
+    step: 'QUEUED',
+    message: 'Menyiapkan antrean pemindaian DSP...'
+  }
   try {
     const res = await axios.post(`/api/v1/sessions/${session.id}/diagnose`)
-    diagnosticResults.value[session.id] = res.data
+    const result = (res.status === 202 || res.data?.status === 'QUEUED')
+      ? await waitForSessionCompletion(session.id)
+      : res.data
+    diagnosticResults.value[session.id] = result
     expandedSessions.value[session.id] = true
     setActiveStepTab(session.id, 2)
-    await loadSessions()
+    if (!upsertSessionInList(result?.session)) {
+      await loadSessions()
+    }
     scrollSessionToTop(session.id)
   } catch (err) {
     await handleActionError(err, 'Gagal menjalankan pemindaian diagnostik DSP')
   } finally {
+    delete sessionJobProgress.value[session.id]
     diagnosingSessionId.value = null
   }
+}
+
+async function applyRepairResult(sessionId, result, trackCount, defaultMessage) {
+  notify(result?.message || defaultMessage, 'success')
+  if (result?.session) {
+    const idx = sessions.value.findIndex(s => s.id === sessionId)
+    if (idx !== -1) sessions.value[idx] = result.session
+  }
+  if (diagnosticResults.value[sessionId]) {
+    diagnosticResults.value[sessionId].sessionHealth = {
+      health_score: result?.session?.healthScore || result?.sessionHealth?.health_score || 98,
+      session_rating: 'EXCELLENT',
+      rating_label: 'Optimal & Siap Mix',
+      total_tracks: trackCount || 0,
+      clean_tracks: trackCount || 0,
+      warning_tracks: 0,
+      critical_tracks: 0,
+      estimated_tokens: 0
+    }
+    if (diagnosticResults.value[sessionId].tracksDiagnostics) {
+      for (const diag of diagnosticResults.value[sessionId].tracksDiagnostics) {
+        diag.healthStatus = 'Clean'
+        diag.hasClipping = false
+        diag.hasDcOffset = false
+        diag.hasSubRumble = false
+        diag.hasPolarityInvert = false
+        diag.hasCombFiltering = false
+        diag.hasFakeStereo = false
+      }
+    }
+  }
+
+  const updated = upsertSessionInList(result?.session)
+  if (!updated) {
+    await loadSessions()
+  }
+  await loadWallet()
+  scrollSessionToTop(sessionId)
 }
 
 async function handleRepairAuto(session) {
   if (!session) return
   repairingSessionId.value = session.id
+  sessionJobProgress.value[session.id] = {
+    operation: 'REPAIR',
+    status: 'QUEUED',
+    progress: 10,
+    step: 'QUEUED',
+    message: 'Menyiapkan antrean perbaikan audio DSP...'
+  }
   try {
     const res = await axios.post(`/api/v1/sessions/${session.id}/repair-auto`)
-    notify(res.data.message || 'Perbaikan otomatis DSP audio berhasil diterapkan!', 'success')
-
-    if (res.data.session) {
-      const idx = sessions.value.findIndex(s => s.id === session.id)
-      if (idx !== -1) sessions.value[idx] = res.data.session
-    }
-    if (diagnosticResults.value[session.id]) {
-      diagnosticResults.value[session.id].sessionHealth = {
-        health_score: res.data.session?.healthScore || res.data.sessionHealth?.health_score || 98,
-        session_rating: 'EXCELLENT',
-        rating_label: 'Optimal & Siap Mix',
-        total_tracks: session.tracks?.length || 0,
-        clean_tracks: session.tracks?.length || 0,
-        warning_tracks: 0,
-        critical_tracks: 0,
-        estimated_tokens: 0
-      }
-      if (diagnosticResults.value[session.id].tracksDiagnostics) {
-        for (const diag of diagnosticResults.value[session.id].tracksDiagnostics) {
-          diag.healthStatus = 'Clean'
-          diag.hasClipping = false
-          diag.hasDcOffset = false
-          diag.hasSubRumble = false
-          diag.hasPolarityInvert = false
-          diag.hasCombFiltering = false
-          diag.hasFakeStereo = false
-        }
-      }
-    }
-
-    await loadSessions()
-    await loadWallet()
-    scrollSessionToTop(session.id)
+    const result = (res.status === 202 || res.data?.status === 'QUEUED')
+      ? await waitForSessionCompletion(session.id)
+      : res.data
+    await applyRepairResult(
+      session.id,
+      result,
+      session.tracks?.length || 0,
+      'Perbaikan otomatis DSP audio berhasil diterapkan!'
+    )
   } catch (err) {
     await handleActionError(err, 'Gagal menerapkan perbaikan audio')
+    await loadWallet().catch(() => {})
   } finally {
+    delete sessionJobProgress.value[session.id]
     repairingSessionId.value = null
   }
 }
@@ -414,48 +630,34 @@ function openCustomRepairModal(session) {
 async function handleRepairCustom() {
   if (!activeRepairSession.value) return
   const sessionId = activeRepairSession.value.id
+  const trackCount = activeRepairSession.value.tracks?.length || 0
   repairingSessionId.value = sessionId
+  sessionJobProgress.value[sessionId] = {
+    operation: 'REPAIR',
+    status: 'QUEUED',
+    progress: 10,
+    step: 'QUEUED',
+    message: 'Menyiapkan antrean perbaikan kustom DSP...'
+  }
   try {
     const res = await axios.post(`/api/v1/sessions/${sessionId}/repair-custom`, {
       customSettings: customRepairSettings.value
     })
-    notify(res.data.message || 'Perbaikan kustom DSP audio berhasil diterapkan!', 'success')
     showCustomRepairModal.value = false
-
-    if (res.data.session) {
-      const idx = sessions.value.findIndex(s => s.id === sessionId)
-      if (idx !== -1) sessions.value[idx] = res.data.session
-    }
-    if (diagnosticResults.value[sessionId]) {
-      diagnosticResults.value[sessionId].sessionHealth = {
-        health_score: res.data.session?.healthScore || res.data.sessionHealth?.health_score || 98,
-        session_rating: 'EXCELLENT',
-        rating_label: 'Optimal & Siap Mix',
-        total_tracks: activeRepairSession.value.tracks?.length || 0,
-        clean_tracks: activeRepairSession.value.tracks?.length || 0,
-        warning_tracks: 0,
-        critical_tracks: 0,
-        estimated_tokens: 0
-      }
-      if (diagnosticResults.value[sessionId].tracksDiagnostics) {
-        for (const diag of diagnosticResults.value[sessionId].tracksDiagnostics) {
-          diag.healthStatus = 'Clean'
-          diag.hasClipping = false
-          diag.hasDcOffset = false
-          diag.hasSubRumble = false
-          diag.hasPolarityInvert = false
-          diag.hasCombFiltering = false
-          diag.hasFakeStereo = false
-        }
-      }
-    }
-
-    await loadSessions()
-    await loadWallet()
-    scrollSessionToTop(sessionId)
+    const result = (res.status === 202 || res.data?.status === 'QUEUED')
+      ? await waitForSessionCompletion(sessionId)
+      : res.data
+    await applyRepairResult(
+      sessionId,
+      result,
+      trackCount,
+      'Perbaikan kustom DSP audio berhasil diterapkan!'
+    )
   } catch (err) {
     await handleActionError(err, 'Gagal menerapkan perbaikan kustom')
+    await loadWallet().catch(() => {})
   } finally {
+    delete sessionJobProgress.value[sessionId]
     repairingSessionId.value = null
   }
 }
@@ -466,8 +668,10 @@ const downloadingPdfId = ref(null)
 async function handleDownloadZip(session) {
   if (!session) return
   downloadingZipId.value = session.id
+  const format = getSessionDownloadFormat(session.id)
   try {
     const res = await axios.get(`/api/v1/sessions/${session.id}/download`, {
+      params: { format },
       responseType: 'blob'
     })
     const blob = new Blob([res.data], { type: 'application/zip' })
@@ -600,7 +804,8 @@ async function handleDeleteSession() {
     await axios.delete(`/api/v1/sessions/${id}`)
     notify('Sesi multitrack berhasil dihapus', 'success')
     sessionToDelete.value = null
-    await loadSessions()
+    sessions.value = sessions.value.filter((s) => s.id !== id)
+    delete diagnosticResults.value[id]
   } catch (err) {
     notify(err.response?.data?.error || 'Gagal menghapus sesi', 'error')
   } finally {
@@ -745,9 +950,13 @@ function getSessionStatusPill(session) {
   }
 }
 
-function onSessionUploaded() {
+function onSessionUploaded(uploadedSession) {
   showUploadModal.value = false
-  loadSessions()
+  if (!upsertSessionInList(uploadedSession)) {
+    loadSessions()
+    return
+  }
+  expandedSessions.value[uploadedSession.id] = true
 }
 
 onMounted(async () => {
@@ -763,9 +972,11 @@ onMounted(async () => {
   }
   await loadWallet()
   await loadSessions()
+  ensureStudioSocket()
 })
 
 onUnmounted(() => {
+  cleanupStudioSocket()
   stemPlayer.cleanup()
   if (notificationTimeout) clearTimeout(notificationTimeout)
 })
@@ -1133,8 +1344,15 @@ onUnmounted(() => {
                           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                         </svg>
-                        <span>{{ classifyingSessionId === s.id ? 'Menganalisis Audio...' : 'Mulai Deteksi AI Sekarang' }}</span>
+                        <span>{{ classifyingSessionId === s.id
+                          ? (sessionJobProgress[s.id]?.progress
+                            ? `Menganalisis Audio (${sessionJobProgress[s.id].progress}%)...`
+                            : 'Menganalisis Audio...')
+                          : 'Mulai Deteksi AI Sekarang' }}</span>
                       </button>
+                      <p v-if="classifyingSessionId === s.id && sessionJobProgress[s.id]?.message" class="text-[11px] font-telemetry text-[#60605e]">
+                        {{ sessionJobProgress[s.id].message }}
+                      </p>
                     </div>
 
                     <!-- Classified Stems List & Manual Pair Creator -->
@@ -1239,8 +1457,15 @@ onUnmounted(() => {
                           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                         </svg>
-                        <span>{{ diagnosingSessionId === s.id ? 'Memindai Audio DSP...' : 'Jalankan Audit DSP Sekarang' }}</span>
+                        <span>{{ diagnosingSessionId === s.id
+                          ? (sessionJobProgress[s.id]?.progress
+                            ? `Memindai Audio DSP (${sessionJobProgress[s.id].progress}%)...`
+                            : 'Memindai Audio DSP...')
+                          : 'Jalankan Audit DSP Sekarang' }}</span>
                       </button>
+                      <p v-if="diagnosingSessionId === s.id && sessionJobProgress[s.id]?.message" class="text-[11px] font-telemetry text-[#60605e]">
+                        {{ sessionJobProgress[s.id].message }}
+                      </p>
                     </div>
 
                     <!-- Audited Health Score + Track Diagnostic Cards + Fixer -->
@@ -1327,9 +1552,16 @@ onUnmounted(() => {
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                           </svg>
                           <span>
-                            {{ repairingSessionId === s.id ? 'Merender Audio DSP...' : `Terapkan Perbaikan (${getSessionHealthData(s).estimated_tokens} Token)` }}
+                            {{ repairingSessionId === s.id
+                              ? (sessionJobProgress[s.id]?.progress
+                                ? `Merender Audio DSP (${sessionJobProgress[s.id].progress}%)...`
+                                : 'Merender Audio DSP...')
+                              : `Terapkan Perbaikan (${getSessionHealthData(s).estimated_tokens} Token)` }}
                           </span>
                         </button>
+                        <p v-if="repairingSessionId === s.id && sessionJobProgress[s.id]?.message" class="w-full text-right text-[11px] font-telemetry text-[#60605e]">
+                          {{ sessionJobProgress[s.id].message }}
+                        </p>
                       </div>
                     </template>
                   </div>
@@ -1363,21 +1595,30 @@ onUnmounted(() => {
                   <span>{{ downloadingPdfId === s.id ? 'Membuat PDF...' : 'Unduh Laporan PDF (2 Token)' }}</span>
                 </button>
 
-                <button
-                  v-if="s.status === 'REPAIRED'"
-                  type="button"
-                  @click="handleDownloadZip(s)"
-                  :disabled="downloadingZipId === s.id"
-                  class="btn-keycap btn-keycap-sm btn-keycap-dark px-4 py-2 text-xs"
-                  title="Unduh seluruh audio stem perbaikan dalam arsip ZIP lossless"
-                >
-                  <svg v-if="downloadingZipId === s.id" class="animate-spin w-3.5 h-3.5 text-[#5ad363]" viewBox="0 0 24 24" fill="none">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                  </svg>
-                  <Download v-else class="w-3.5 h-3.5 text-[#5ad363]" :stroke-width="2" />
-                  <span>{{ downloadingZipId === s.id ? 'Mengemas ZIP...' : 'Unduh Paket ZIP (Lossless)' }}</span>
-                </button>
+                <div v-if="s.status === 'REPAIRED'" class="flex flex-wrap items-center gap-2">
+                  <div class="w-44">
+                    <RetroSelect
+                      :model-value="getSessionDownloadFormat(s.id)"
+                      @update:model-value="val => setSessionDownloadFormat(s.id, val)"
+                      :options="studioExportFormatOptions"
+                      aria-label="Pilih Format Unduhan ZIP"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    @click="handleDownloadZip(s)"
+                    :disabled="downloadingZipId === s.id"
+                    class="btn-keycap btn-keycap-sm btn-keycap-dark px-4 py-2 text-xs"
+                    title="Unduh seluruh audio stem perbaikan dalam arsip ZIP"
+                  >
+                    <svg v-if="downloadingZipId === s.id" class="animate-spin w-3.5 h-3.5 text-[#5ad363]" viewBox="0 0 24 24" fill="none">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                    <Download v-else class="w-3.5 h-3.5 text-[#5ad363]" :stroke-width="2" />
+                    <span>{{ downloadingZipId === s.id ? 'Mengemas ZIP...' : 'Unduh Paket ZIP' }}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -39,6 +39,21 @@ function makeWavBuffer(freq = 200, durationSec = 0.5, sampleRate = 44100, invert
   return buffer;
 }
 
+async function pollSessionJobUntilDone(sessionId, token, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = await request(app)
+      .get(`/api/v1/sessions/${sessionId}/job-status`)
+      .set('Authorization', `Bearer ${token}`);
+    assert.equal(res.status, 200);
+    if (res.body.status === 'COMPLETED' || res.body.status === 'FAILED') {
+      return res.body;
+    }
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  throw new Error(`Timed out waiting for session job ${sessionId}`);
+}
+
 describe('Phase 5: Automated & Granular DSP Audio Repair (UC-14 & UC-15)', () => {
   let userFixture;
   let userJwtToken;
@@ -169,42 +184,57 @@ describe('Phase 5: Automated & Granular DSP Audio Repair (UC-14 & UC-15)', () =>
       assert.ok(testSession.id);
 
       // Jalankan klasifikasi & finalisasi
-      await request(app)
+      const classifyDispatch = await request(app)
         .post(`/api/v1/sessions/${testSession.id}/classify`)
         .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(classifyDispatch.status, 202);
+      const classifyJob = await pollSessionJobUntilDone(testSession.id, userJwtToken);
+      assert.equal(classifyJob.status, 'COMPLETED');
 
       await request(app)
         .post(`/api/v1/sessions/${testSession.id}/finalize-classification`)
         .set('Authorization', `Bearer ${userJwtToken}`);
 
       // Jalankan diagnostik DSP (UC-13)
-      const diagRes = await request(app)
+      const diagDispatch = await request(app)
         .post(`/api/v1/sessions/${testSession.id}/diagnose`)
         .set('Authorization', `Bearer ${userJwtToken}`);
-
-      assert.equal(diagRes.status, 200);
-      assert.ok(diagRes.body.tracksDiagnostics.length >= 2);
+      assert.equal(diagDispatch.status, 202);
+      const diagJob = await pollSessionJobUntilDone(testSession.id, userJwtToken);
+      assert.equal(diagJob.status, 'COMPLETED');
+      assert.ok(diagJob.tracksDiagnostics.length >= 2);
     });
 
-    it('TC-REP-HP-02: UC-14 Eksekusi 1-Click Auto-Fix berhasil merender file fixed dan memotong token', async () => {
+    it('TC-REP-HP-02: UC-14 Eksekusi 1-Click Auto-Fix berhasil merender file fixed FLAC 24-bit dan memotong token', async () => {
       const walletBefore = await prisma.wallet.findUnique({
         where: { userId: userFixture.user.id }
       });
       const initialBalance = walletBefore.balance;
 
-      const repairRes = await request(app)
+      const repairDispatch = await request(app)
         .post(`/api/v1/sessions/${testSession.id}/repair-auto`)
         .set('Authorization', `Bearer ${userJwtToken}`);
 
-      assert.equal(repairRes.status, 200);
-      assert.match(repairRes.body.message, /Perbaikan otomatis DSP sesi berhasil diterapkan/i);
-      assert.equal(repairRes.body.session.status, 'REPAIRED');
-      assert.ok(repairRes.body.session.healthScore >= 95.0);
+      assert.equal(repairDispatch.status, 202);
+      assert.ok(repairDispatch.body.jobId);
 
-      // Verifikasi setiap track memiliki repairedStorageKey berprefix FIXED_
-      assert.ok(repairRes.body.tracksRepaired.length >= 2);
-      for (const t of repairRes.body.tracksRepaired) {
-        assert.match(t.repairedStorageKey, /sessions\/.*\/repaired\/FIXED_/);
+      // Guard 409 saat perbaikan masih berlangsung
+      const concurrentRepair = await request(app)
+        .post(`/api/v1/sessions/${testSession.id}/repair-auto`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(concurrentRepair.status, 409);
+
+      const repairJob = await pollSessionJobUntilDone(testSession.id, userJwtToken);
+      assert.equal(repairJob.status, 'COMPLETED', `Repair failed: ${repairJob.error}`);
+      assert.match(repairJob.message, /Perbaikan otomatis DSP sesi berhasil diterapkan/i);
+      assert.equal(repairJob.session.status, 'REPAIRED');
+      assert.ok(repairJob.session.healthScore >= 95.0);
+
+      // Verifikasi setiap track memiliki repairedStorageKey berprefix FIXED_ (*.flac) & repairedPreviewKey
+      assert.ok(repairJob.tracksRepaired.length >= 2);
+      for (const t of repairJob.tracksRepaired) {
+        assert.match(t.repairedStorageKey, /sessions\/.*\/repaired\/FIXED_.*\.flac$/);
+        assert.match(t.repairedPreviewKey, /sessions\/.*\/preview\/repaired_.*\.mp3$/);
         assert.equal(t.newHealthStatus, 'Clean');
       }
 
@@ -241,16 +271,18 @@ describe('Phase 5: Automated & Granular DSP Audio Repair (UC-14 & UC-15)', () =>
         gainStaging: true
       };
 
-      const customRes = await request(app)
+      const customDispatch = await request(app)
         .post(`/api/v1/sessions/${testSession.id}/repair-custom`)
         .set('Authorization', `Bearer ${userJwtToken}`)
         .send({ customSettings });
 
-      assert.equal(customRes.status, 200);
-      assert.match(customRes.body.message, /Perbaikan kustom DSP sesi berhasil diterapkan/i);
-      assert.equal(customRes.body.session.status, 'REPAIRED');
-      assert.equal(customRes.body.session.repairConfig.isApplied, true);
-      assert.equal(customRes.body.session.repairConfig.settings.mode, 'CUSTOM');
+      assert.equal(customDispatch.status, 202);
+      const customJob = await pollSessionJobUntilDone(testSession.id, userJwtToken);
+      assert.equal(customJob.status, 'COMPLETED', `Custom repair failed: ${customJob.error}`);
+      assert.match(customJob.message, /Perbaikan kustom DSP sesi berhasil diterapkan/i);
+      assert.equal(customJob.session.status, 'REPAIRED');
+      assert.equal(customJob.session.repairConfig.isApplied, true);
+      assert.equal(customJob.session.repairConfig.settings.mode, 'CUSTOM');
     });
   });
 });

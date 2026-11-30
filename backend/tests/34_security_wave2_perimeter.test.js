@@ -406,6 +406,40 @@ describe('Wave 2 API perimeter: CORS, Socket.IO auth, security headers, and prod
         });
         const pollErr = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sidMatch[1]}`)).text();
         assert.match(pollErr, /44\{.*"message":"Unauthorized/);
+
+        // Authenticated connections auto-join user:<id> rooms and enforce per-user isolation
+        const { emitToUser } = await import('../src/server.js');
+        prisma.user.findUnique = async ({ where }) => ({
+          id: where.id,
+          email: `${where.id}@example.test`,
+          role: 'AUDIO_ENGINEER',
+          status: 'ACTIVE'
+        });
+        const connectAuthedPolling = async (userId) => {
+          const jwtToken = jwt.sign({ userId, role: 'AUDIO_ENGINEER', authTime: Date.now() }, getJwtSecret());
+          const hs = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling`)).text();
+          const sid = hs.match(/"sid":"([^"]+)"/)?.[1];
+          assert.ok(sid);
+          await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sid}`, {
+            method: 'POST',
+            body: `40${JSON.stringify({ token: jwtToken })}`
+          });
+          const connAck = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sid}`)).text();
+          assert.match(connAck, /^40/);
+          return sid;
+        };
+
+        const sidUserA = await connectAuthedPolling('room-user-a');
+        const sidUserB = await connectAuthedPolling('room-user-b');
+        emitToUser('room-user-a', 'session:progress', { sessionId: 's-1', percent: 42 });
+        emitToUser('room-user-b', 'session:progress', { sessionId: 's-2', percent: 99 });
+
+        const pktA = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sidUserA}`)).text();
+        const pktB = await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sidUserB}`)).text();
+        assert.match(pktA, /"sessionId":"s-1"/);
+        assert.equal(pktA.includes('"sessionId":"s-2"'), false);
+        assert.match(pktB, /"sessionId":"s-2"/);
+        assert.equal(pktB.includes('"sessionId":"s-1"'), false);
       } finally {
         await new Promise((resolve) => io.close(() => liveServer.close(() => resolve())));
       }

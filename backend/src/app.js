@@ -28,6 +28,7 @@ app.use(
 app.use(cors(createCorsOptions()));
 app.use(express.json({ limit: '2mb' }));
 app.get('/api/v1/workbench/jobs/:jobId', statusPollingLimiter);
+app.get('/api/v1/sessions/:id/job-status', statusPollingLimiter);
 app.get('/api/v1/payments/orders/:id/status', statusPollingLimiter);
 app.use('/api/v1', globalApiLimiter);
 

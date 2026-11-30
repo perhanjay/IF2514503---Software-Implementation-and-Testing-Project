@@ -144,4 +144,82 @@ describe('useMultitrackPlayer lifecycle', () => {
 
     app.unmount()
   })
+
+  it('fetches and decodes multiple tracks concurrently while preserving track order and progress', async () => {
+    const { context } = makeAudioContext()
+    window.AudioContext = class MockAudioContext {
+      constructor() { return context }
+    }
+
+    let inFlight = 0
+    let maxInFlight = 0
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      inFlight += 1
+      maxInFlight = Math.max(maxInFlight, inFlight)
+      await new Promise((r) => setTimeout(r, url.includes('1') ? 15 : 5))
+      inFlight -= 1
+      return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) }
+    }))
+
+    let player
+    const app = createApp({
+      setup() {
+        player = useMultitrackPlayer()
+        return () => null
+      },
+    })
+    app.mount(document.createElement('div'))
+
+    await player.loadSessionAudio([
+      { id: 't1', name: 'Kick', rawAudioUrl: '/1-raw.wav', repairedAudioUrl: '/1-fixed.wav' },
+      { id: 't2', name: 'Snare', rawAudioUrl: '/2-raw.wav', repairedAudioUrl: '/2-fixed.wav' },
+      { id: 't3', name: 'Bass', rawAudioUrl: '/3-raw.wav', repairedAudioUrl: null },
+    ])
+
+    expect(maxInFlight).toBeGreaterThan(1)
+    expect(maxInFlight).toBeLessThanOrEqual(4)
+    expect(player.tracks.value.map((t) => t.id)).toEqual(['t1', 't2', 't3'])
+    expect(player.tracks.value[2].hasRepairedAudio).toBe(false)
+    expect(player.loadingProgress.value).toBe(100)
+
+    app.unmount()
+  })
+
+  it('prefers lightweight rawPreviewUrl and repairedPreviewUrl when provided', async () => {
+    const { context } = makeAudioContext()
+    window.AudioContext = class MockAudioContext {
+      constructor() { return context }
+    }
+    const fetchedUrls = []
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      fetchedUrls.push(url)
+      return { ok: true, arrayBuffer: async () => new ArrayBuffer(8) }
+    }))
+
+    let player
+    const app = createApp({
+      setup() {
+        player = useMultitrackPlayer()
+        return () => null
+      },
+    })
+    app.mount(document.createElement('div'))
+
+    await player.loadSessionAudio([
+      {
+        id: 't1',
+        name: 'Lead',
+        rawAudioUrl: '/lossless-raw.flac',
+        repairedAudioUrl: '/lossless-fixed.flac',
+        rawPreviewUrl: '/preview-raw.mp3',
+        repairedPreviewUrl: '/preview-fixed.mp3',
+      },
+    ])
+
+    expect(fetchedUrls).toEqual(['/preview-raw.mp3', '/preview-fixed.mp3'])
+    expect(player.tracks.value[0].rawPreviewUrl).toBe('/preview-raw.mp3')
+    expect(player.tracks.value[0].repairedPreviewUrl).toBe('/preview-fixed.mp3')
+
+    app.unmount()
+  })
 })

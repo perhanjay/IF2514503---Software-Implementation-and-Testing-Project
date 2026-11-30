@@ -23,6 +23,8 @@ export function useMultitrackPlayer() {
   let animFrameId = null
   let playbackStartTime = 0
   let pausedAtTime = 0
+  let loadToken = 0
+  const FETCH_DECODE_CONCURRENCY = 4
 
   const isInitialized = ref(false)
   const isLoading = ref(false)
@@ -125,46 +127,74 @@ export function useMultitrackPlayer() {
   async function loadSessionAudio(tracksData) {
     if (!tracksData || tracksData.length === 0) return
 
+    const currentToken = ++loadToken
     stop()
     isLoading.value = true
     loadError.value = null
     loadingProgress.value = 0
 
     const ctx = getAudioContext()
-    const newTracks = []
+    const decodedByTrack = tracksData.map(() => ({
+      rawBuffer: null,
+      repairedBuffer: null,
+      hasRepairedAudio: false,
+    }))
     let maxDur = 0
     let totalLoadedSteps = 0
     const totalSteps = tracksData.length * 2
 
+    const jobs = []
+    tracksData.forEach((t, idx) => {
+      jobs.push({ idx, kind: 'raw', track: t })
+      jobs.push({ idx, kind: 'repaired', track: t })
+    })
+
     try {
-      for (const t of tracksData) {
-        let rawBuffer = null
-        try {
-          rawBuffer = await fetchAndDecode(ctx, t.rawAudioUrl)
-        } catch (err) {
-          console.warn(`Gagal memuat raw buffer untuk stem ${t.name}:`, err)
-        }
-        totalLoadedSteps++
-        loadingProgress.value = Math.round((totalLoadedSteps / totalSteps) * 100)
+      let nextJobIdx = 0
+      const concurrency = Math.min(FETCH_DECODE_CONCURRENCY, jobs.length)
 
-        let hasRepairedAudio = false
-        let repairedBuffer = null
-        if (t.repairedAudioUrl) {
-          try {
-            repairedBuffer = await fetchAndDecode(ctx, t.repairedAudioUrl)
-            hasRepairedAudio = Boolean(repairedBuffer)
-          } catch (err) {
-            console.warn(`Gagal memuat repaired buffer untuk stem ${t.name}, fallback ke raw:`, err)
-            repairedBuffer = rawBuffer
-            hasRepairedAudio = false
+      async function runDecodeWorker() {
+        while (true) {
+          if (currentToken !== loadToken) return
+          const jobIdx = nextJobIdx
+          nextJobIdx += 1
+          if (jobIdx >= jobs.length) return
+
+          const { idx, kind, track } = jobs[jobIdx]
+          const rawSourceUrl = track.rawPreviewUrl || track.rawAudioUrl
+          const repairedSourceUrl = track.repairedPreviewUrl || track.repairedAudioUrl
+
+          if (kind === 'raw') {
+            try {
+              decodedByTrack[idx].rawBuffer = await fetchAndDecode(ctx, rawSourceUrl)
+            } catch (err) {
+              console.warn(`Gagal memuat raw buffer untuk stem ${track.name}:`, err)
+            }
+          } else if (repairedSourceUrl) {
+            try {
+              const buf = await fetchAndDecode(ctx, repairedSourceUrl)
+              decodedByTrack[idx].repairedBuffer = buf
+              decodedByTrack[idx].hasRepairedAudio = Boolean(buf)
+            } catch (err) {
+              console.warn(`Gagal memuat repaired buffer untuk stem ${track.name}, fallback ke raw:`, err)
+              decodedByTrack[idx].repairedBuffer = null
+              decodedByTrack[idx].hasRepairedAudio = false
+            }
           }
-        } else {
-          repairedBuffer = rawBuffer
-          hasRepairedAudio = false
-        }
-        totalLoadedSteps++
-        loadingProgress.value = Math.round((totalLoadedSteps / totalSteps) * 100)
 
+          if (currentToken !== loadToken) return
+          totalLoadedSteps++
+          loadingProgress.value = Math.round((totalLoadedSteps / totalSteps) * 100)
+        }
+      }
+
+      await Promise.all(Array.from({ length: concurrency }, () => runDecodeWorker()))
+      if (currentToken !== loadToken) return
+
+      const newTracks = tracksData.map((t, idx) => {
+        const entry = decodedByTrack[idx]
+        const rawBuffer = entry.rawBuffer
+        const repairedBuffer = entry.hasRepairedAudio ? entry.repairedBuffer : rawBuffer
         const trackDuration = Math.max(
           rawBuffer ? rawBuffer.duration : 0,
           repairedBuffer ? repairedBuffer.duration : 0
@@ -173,24 +203,26 @@ export function useMultitrackPlayer() {
           maxDur = trackDuration
         }
 
-        newTracks.push({
+        return {
           id: t.id,
           name: t.fileName || t.name || 'Trek Audio',
           label: t.instrumentLabel || t.detectedLabel || t.label || 'Other',
           isStereo: t.isStereo,
           rawAudioUrl: t.rawAudioUrl,
           repairedAudioUrl: t.repairedAudioUrl,
+          rawPreviewUrl: t.rawPreviewUrl || t.rawAudioUrl,
+          repairedPreviewUrl: t.repairedPreviewUrl || t.repairedAudioUrl,
           rawBuffer,
           repairedBuffer,
-          hasRepairedAudio,
+          hasRepairedAudio: entry.hasRepairedAudio,
           duration: trackDuration,
           volume: 1.0,
           pan: 0.0,
           isMuted: false,
           isSolo: false,
           nodes: null
-        })
-      }
+        }
+      })
 
       for (const nt of newTracks) {
         nt.rawPeaks = extractAlignedWaveformPeaks(nt.rawBuffer, maxDur, 360)
@@ -206,10 +238,13 @@ export function useMultitrackPlayer() {
       pausedAtTime = 0
       isInitialized.value = true
     } catch (err) {
+      if (currentToken !== loadToken) return
       console.error('Error saat decode audio multitrack:', err)
       loadError.value = err.message || 'Gagal memproses berkas audio'
     } finally {
-      isLoading.value = false
+      if (currentToken === loadToken) {
+        isLoading.value = false
+      }
     }
   }
 

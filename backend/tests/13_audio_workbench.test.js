@@ -503,13 +503,14 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       );
       assert.deepEqual(
         res.body.assets.map((a) => a.fileName),
-        ['sfx_hit.wav', 'sfx_jump.wav']
+        ['sfx_hit.flac', 'sfx_jump.flac']
       );
       assert.notEqual(res.body.assets[0].audioUrl, res.body.assets[1].audioUrl);
 
       for (const asset of res.body.assets) {
         assert.ok(asset.storageKey.startsWith(`workbench/${userA.user.id}/split-${standaloneSplitId}/`));
         assert.match(asset.audioUrl, /X-Amz-Signature=/);
+        assert.match(asset.previewAudioUrl, /X-Amz-Signature=/);
         const audioUrl = new URL(asset.audioUrl);
         assert.equal(audioUrl.searchParams.get('X-Amz-Expires'), '7200');
         assert.ok(decodeURIComponent(audioUrl.pathname).endsWith(asset.storageKey));
@@ -629,9 +630,9 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
           .buffer(true);
         assert.equal(resAutoFallback.status, 200);
         const fallbackEntries = new AdmZip(resAutoFallback.body).getEntries();
-        assert.deepEqual(fallbackEntries.map((entry) => entry.entryName).sort(), ['sfx_hit.wav', 'sfx_jump.wav']);
-        const fallbackMetadata = await parseBuffer(fallbackEntries[0].getData(), 'audio/wav');
-        assert.equal(fallbackMetadata.format.container, 'WAVE');
+        assert.deepEqual(fallbackEntries.map((entry) => entry.entryName).sort(), ['sfx_hit.flac', 'sfx_jump.flac']);
+        const fallbackMetadata = await parseBuffer(fallbackEntries[0].getData(), 'audio/flac');
+        assert.equal(fallbackMetadata.format.container, 'FLAC');
       } finally {
         await redis.set(splitRedisKey, JSON.stringify(originalSplitRecord), 'EX', 86400);
       }
@@ -777,11 +778,12 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       );
       assert.deepEqual(
         resSplit.body.assets.map((a) => a.fileName),
-        ['vox_hook.wav', 'vox_tail.wav']
+        ['vox_hook.flac', 'vox_tail.flac']
       );
       for (const asset of resSplit.body.assets) {
         assert.ok(asset.storageKey.startsWith('workbench/'));
         assert.match(asset.audioUrl, /X-Amz-Signature=/);
+        assert.match(asset.previewAudioUrl, /X-Amz-Signature=/);
         assert.ok(Math.abs(asset.durationSec - 0.4) < 0.02);
       }
 
@@ -948,7 +950,7 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       }
     });
 
-    it('downloads a valid ZIP archive containing all 4 WAV stems', async () => {
+    it('downloads a valid ZIP archive containing all 4 FLAC stems by default', async () => {
       const resZip = await request(app)
         .get(`/api/v1/workbench/jobs/${job1Id}/download-zip`)
         .set('Authorization', `Bearer ${tokenA}`)
@@ -966,7 +968,7 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       const entries = zip.getEntries();
       assert.equal(entries.length, 4);
       for (const entry of entries) {
-        assert.match(entry.entryName, /\.wav$/i);
+        assert.match(entry.entryName, /\.flac$/i);
         assert.ok(entry.getData().length > 44);
       }
 
@@ -1084,7 +1086,8 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
       assert.ok(singleStemSession);
       assert.equal(singleStemSession.title, 'Single Vocal Stem');
       assert.equal(singleStemSession.tracks.length, 1);
-      assert.equal(singleStemSession.tracks[0].fileName, 'vocals.wav');
+      assert.equal(singleStemSession.tracks[0].fileName, 'vocals.flac');
+      assert.ok(singleStemSession.tracks[0].rawPreviewKey);
 
       // Verify duration mismatch guard on job2 by skewing one stem duration in Redis
       const rawJob2 = await redis.get(`workbench:job:${job2Id}`);
@@ -1128,12 +1131,148 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
 
       for (const track of dbSession.tracks) {
         assert.ok(track.originalStorageKey.startsWith(`sessions/${dbSession.id}/raw/`));
+        assert.ok(track.rawPreviewKey?.startsWith(`sessions/${dbSession.id}/preview/`));
         const head = await s3Client.send(new HeadObjectCommand({
           Bucket: BUCKET_NAME,
           Key: track.originalStorageKey
         }));
         assert.ok(head.ContentLength > 44);
       }
+    });
+
+    it('supports direct-to-R2 workbench upload-init, sourceStorageKey guards, and staging cleanup', async () => {
+      // 1. Validation on upload-init
+      const badExt = await request(app)
+        .post('/api/v1/workbench/upload-init')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ fileName: 'bad.txt', fileSize: 1024 });
+      assert.equal(badExt.status, 400);
+
+      const badSize = await request(app)
+        .post('/api/v1/workbench/upload-init')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ fileName: 'huge.wav', fileSize: 101 * 1024 * 1024 });
+      assert.equal(badSize.status, 400);
+
+      // 2. Valid upload-init + direct PUT to presigned URL
+      const initSplitRes = await request(app)
+        .post('/api/v1/workbench/upload-init')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ fileName: 'direct_sfx.wav', mimeType: 'audio/wav', fileSize: 192044 });
+      assert.equal(initSplitRes.status, 200);
+      assert.ok(initSplitRes.body.storageKey.startsWith(`workbench/${userA.user.id}/staging/`));
+      assert.match(initSplitRes.body.uploadUrl, /X-Amz-Signature=/);
+
+      const directWav = makeMultiBurstWavBuffer({
+        sampleRate: 48000,
+        durationSec: 1.5,
+        bursts: [{ startSec: 0.2, endSec: 0.8, freq: 520 }]
+      });
+      const putRes = await fetch(initSplitRes.body.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: directWav
+      });
+      assert.equal(putRes.ok, true);
+
+      // 3. Cross-user & traversal guards on sourceStorageKey without charging tokens
+      const balanceBeforeGuards = (await prisma.wallet.findUnique({ where: { userId: userA.user.id } })).balance;
+      const crossUserSplit = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenB}`)
+        .send({
+          sourceStorageKey: initSplitRes.body.storageKey,
+          fileName: 'direct_sfx.wav',
+          regions: [{ name: 'clip', startSec: 0.2, endSec: 0.6 }]
+        });
+      assert.equal(crossUserSplit.status, 403);
+
+      const traversalSeparate = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({
+          sourceStorageKey: `workbench/${userA.user.id}/../other/file.wav`,
+          fileName: 'file.wav'
+        });
+      assert.equal(traversalSeparate.status, 403);
+
+      const missingKeySeparate = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({
+          sourceStorageKey: `workbench/${userA.user.id}/staging/nonexistent.wav`,
+          fileName: 'nonexistent.wav'
+        });
+      assert.equal(missingKeySeparate.status, 400);
+
+      const balanceAfterGuards = (await prisma.wallet.findUnique({ where: { userId: userA.user.id } })).balance;
+      assert.equal(balanceAfterGuards, balanceBeforeGuards);
+
+      // 4. Reject corrupt staged audio before token debit
+      const corruptInit = await request(app)
+        .post('/api/v1/workbench/upload-init')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ fileName: 'corrupt.wav', mimeType: 'audio/wav', fileSize: 64 });
+      assert.equal(corruptInit.status, 200);
+      await fetch(corruptInit.body.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: Buffer.from('not-a-valid-audio-header')
+      });
+      const corruptSep = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ sourceStorageKey: corruptInit.body.storageKey, fileName: 'corrupt.wav' });
+      assert.equal(corruptSep.status, 400);
+      assert.equal((await prisma.wallet.findUnique({ where: { userId: userA.user.id } })).balance, balanceBeforeGuards);
+
+      // 5. Execute split via sourceStorageKey -> 200 + previewAudioUrl + staging key deleted
+      const directSplitRes = await request(app)
+        .post('/api/v1/workbench/split')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({
+          sourceStorageKey: initSplitRes.body.storageKey,
+          fileName: 'direct_sfx.wav',
+          fadeMs: 10,
+          regions: [{ name: 'direct_clip', startSec: 0.2, endSec: 0.8 }]
+        });
+      assert.equal(directSplitRes.status, 200);
+      createdSplitIds.push(directSplitRes.body.splitId);
+      assert.equal(directSplitRes.body.assets[0].fileName, 'direct_clip.flac');
+      assert.match(directSplitRes.body.assets[0].previewAudioUrl, /X-Amz-Signature=/);
+
+      await assert.rejects(
+        s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: initSplitRes.body.storageKey }))
+      );
+
+      // 6. Execute separate via sourceStorageKey -> 202 + previewAudioUrl + staging key deleted
+      const initSepRes = await request(app)
+        .post('/api/v1/workbench/upload-init')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ fileName: 'direct_mix.wav', mimeType: 'audio/wav', fileSize: 192044 });
+      assert.equal(initSepRes.status, 200);
+      await fetch(initSepRes.body.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: makeWavBuffer({ durationSec: 1.5 })
+      });
+
+      const directSepRes = await request(app)
+        .post('/api/v1/workbench/separate')
+        .set('Authorization', `Bearer ${tokenA}`)
+        .send({ sourceStorageKey: initSepRes.body.storageKey, fileName: 'direct_mix.wav' });
+      assert.equal(directSepRes.status, 202);
+      createdJobIds.push(directSepRes.body.jobId);
+      const completedDirectJob = await pollJobUntilDone(tokenA, directSepRes.body.jobId);
+      assert.equal(completedDirectJob.status, 'COMPLETED');
+      assert.equal(completedDirectJob.stems.length, 4);
+      for (const stem of completedDirectJob.stems) {
+        assert.match(stem.previewAudioUrl, /X-Amz-Signature=/);
+      }
+
+      await assert.rejects(
+        s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: initSepRes.body.storageKey }))
+      );
     });
   });
 

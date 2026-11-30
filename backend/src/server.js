@@ -9,6 +9,7 @@ import { isGuestEmail } from './config/guest.js';
 import { createCorsOptions } from './config/cors.js';
 import TokenRevocationService from './services/tokenRevocationService.js';
 import { SessionService } from './services/sessionService.js';
+import { setSocketServer, emitToUser } from './utils/socketEmitter.js';
 
 function createSocketAuthError(message) {
   return new Error(message);
@@ -75,15 +76,22 @@ const server = http.createServer(app);
 export const io = new SocketIOServer(server, {
   cors: createCorsOptions()
 });
+setSocketServer(io);
 
 io.use(authenticateSocket);
 
 io.on('connection', (socket) => {
+  const userId = socket?.user?.id;
+  if (userId) {
+    socket.join(`user:${userId}`);
+  }
   console.log(`[Socket.io] Client connected: ${socket.id}`);
   socket.on('disconnect', () => {
     console.log(`[Socket.io] Client disconnected: ${socket.id}`);
   });
 });
+
+export { emitToUser };
 
 const PORT = process.env.PORT || 5000;
 

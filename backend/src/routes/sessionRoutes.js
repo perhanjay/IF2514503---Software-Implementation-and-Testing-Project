@@ -19,6 +19,7 @@ router.use(authenticate);
 
 router.get('/', SessionController.listSessions);
 router.get('/:id', SessionController.getDetails);
+router.get('/:id/job-status', SessionController.getJobStatus);
 router.patch('/:id/title', requireAudioEngineer, SessionController.updateTitle);
 router.delete('/:id', requireAudioEngineer, SessionController.deleteSession);
 router.post('/upload-init', requireAudioEngineer, SessionController.initUpload);

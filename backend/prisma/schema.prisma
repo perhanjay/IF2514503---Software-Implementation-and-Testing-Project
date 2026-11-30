@@ -133,11 +133,13 @@ model Session {
 }
 
 model Track {
-  id                String            @id @default(uuid())
-  sessionId         String            @map("session_id")
-  fileName          String            @map("file_name")
-  originalStorageKey String           @map("original_storage_key")
-  repairedStorageKey String?          @map("repaired_storage_key")
+  id                 String            @id @default(uuid())
+  sessionId          String            @map("session_id")
+  fileName           String            @map("file_name")
+  originalStorageKey String            @map("original_storage_key")
+  repairedStorageKey String?           @map("repaired_storage_key")
+  rawPreviewKey      String?           @map("raw_preview_key")
+  repairedPreviewKey String?           @map("repaired_preview_key")
   instrumentLabel   String?           @map("instrument_label")
   detectedLabel     String?           @map("detected_label")
   isStereo          Boolean           @default(false) @map("is_stereo")

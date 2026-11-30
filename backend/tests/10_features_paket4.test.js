@@ -400,9 +400,31 @@ describe('Paket 4: Fitur Belum Selesai (Missing Endpoints & UI Components - 8 Ka
       assert.ok(zipEntries.length >= 1, 'ZIP harus berisi setidaknya 1 berkas stem audio');
       const entryNames = zipEntries.map(e => e.entryName);
       assert.ok(
-        entryNames.some(name => name.includes('FIXED_') || name.endsWith('.wav')),
+        entryNames.some(name => name.includes('FIXED_') || name.endsWith('.wav') || name.endsWith('.flac')),
         `Nama berkas dalam ZIP harus sesuai konvensi perbaikan, ditemukan: ${entryNames.join(', ')}`
       );
+
+      // Verifikasi transcoding eksplisit ?format=flac24, ?format=mp3_320, dan penolakan format tidak valid
+      const flacRes = await request(app)
+        .get(`/api/v1/sessions/${sessionRepaired.id}/download?format=flac24`)
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .responseType('blob');
+      assert.equal(flacRes.status, 200);
+      const flacEntries = new AdmZip(Buffer.from(flacRes.body)).getEntries();
+      assert.ok(flacEntries.every((e) => e.entryName.endsWith('.flac')));
+
+      const mp3Res = await request(app)
+        .get(`/api/v1/sessions/${sessionRepaired.id}/download?format=mp3_320`)
+        .set('Authorization', `Bearer ${userJwtToken}`)
+        .responseType('blob');
+      assert.equal(mp3Res.status, 200);
+      const mp3Entries = new AdmZip(Buffer.from(mp3Res.body)).getEntries();
+      assert.ok(mp3Entries.every((e) => e.entryName.endsWith('.mp3')));
+
+      const badFmtRes = await request(app)
+        .get(`/api/v1/sessions/${sessionRepaired.id}/download?format=invalid_fmt`)
+        .set('Authorization', `Bearer ${userJwtToken}`);
+      assert.equal(badFmtRes.status, 400);
     });
   });
 

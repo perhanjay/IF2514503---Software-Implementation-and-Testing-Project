@@ -42,6 +42,21 @@ function makeWavBuffer(freq = 440, durationSec = 0.2, sampleRate = 48000) {
   return buffer;
 }
 
+async function pollSessionJobUntilDone(sessionId, token, timeoutMs = 15000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = await request(app)
+      .get(`/api/v1/sessions/${sessionId}/job-status`)
+      .set('Authorization', `Bearer ${token}`);
+    assert.equal(res.status, 200);
+    if (res.body.status === 'COMPLETED' || res.body.status === 'FAILED') {
+      return res.body;
+    }
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  throw new Error(`Timed out waiting for session job ${sessionId}`);
+}
+
 describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
   let user;
   let userToken;
@@ -123,12 +138,14 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
   });
 
   it('TC-PAKET5-01 (Row 202): AI Classification harus menyimpan skor confidence aktual di waveformPeaksJson', async () => {
-    const res = await request(app)
+    const dispatchRes = await request(app)
       .post(`/api/v1/sessions/${session.id}/classify`)
       .set('Authorization', `Bearer ${userToken}`);
 
-    assert.equal(res.status, 200);
-    assert.ok(res.body.session);
+    assert.equal(dispatchRes.status, 202);
+    const job = await pollSessionJobUntilDone(session.id, userToken);
+    assert.equal(job.status, 'COMPLETED');
+    assert.ok(job.session);
 
     // Ambil data track dari database
     const dbKick = await prisma.track.findUnique({ where: { id: trackKick.id } });
@@ -167,17 +184,19 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
   });
 
   it('TC-PAKET5-03: Jalankan diagnostik DSP untuk menyiapkan data pra-perbaikan', async () => {
-    const res = await request(app)
+    const dispatchRes = await request(app)
       .post(`/api/v1/sessions/${session.id}/diagnose`)
       .set('Authorization', `Bearer ${userToken}`);
 
-    assert.equal(res.status, 200);
-    assert.ok(res.body.sessionHealth);
-    assert.ok(typeof res.body.sessionHealth.health_score === 'number');
+    assert.equal(dispatchRes.status, 202);
+    const job = await pollSessionJobUntilDone(session.id, userToken);
+    assert.equal(job.status, 'COMPLETED');
+    assert.ok(job.sessionHealth);
+    assert.ok(typeof job.sessionHealth.health_score === 'number');
   });
 
   it('TC-PAKET5-04 (Row 254): Perbaikan kustom/otomatis harus mengembalikan status REPAIRED dengan health_score optimal (~98) dan status EXCELLENT', async () => {
-    const res = await request(app)
+    const dispatchRes = await request(app)
       .post(`/api/v1/sessions/${session.id}/repair-custom`)
       .set('Authorization', `Bearer ${userToken}`)
       .send({
@@ -187,17 +206,19 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
         }
       });
 
-    assert.equal(res.status, 200);
-    assert.ok(res.body.session);
-    assert.equal(res.body.session.status, 'REPAIRED');
-    assert.ok(res.body.session.healthScore >= 95, `healthScore harus >= 95 (aktual: ${res.body.session.healthScore})`);
+    assert.equal(dispatchRes.status, 202);
+    const job = await pollSessionJobUntilDone(session.id, userToken);
+    assert.equal(job.status, 'COMPLETED');
+    assert.ok(job.session);
+    assert.equal(job.session.status, 'REPAIRED');
+    assert.ok(job.session.healthScore >= 95, `healthScore harus >= 95 (aktual: ${job.session.healthScore})`);
 
     // Pastikan sessionHealth pasca-perbaikan dikembalikan di respons
-    assert.ok(res.body.sessionHealth);
-    assert.equal(res.body.sessionHealth.health_score, 98.0);
-    assert.equal(res.body.sessionHealth.status, 'EXCELLENT');
-    assert.equal(res.body.sessionHealth.warning_tracks, 0);
-    assert.equal(res.body.sessionHealth.critical_tracks, 0);
+    assert.ok(job.sessionHealth);
+    assert.equal(job.sessionHealth.health_score, 98.0);
+    assert.equal(job.sessionHealth.status, 'EXCELLENT');
+    assert.equal(job.sessionHealth.warning_tracks, 0);
+    assert.equal(job.sessionHealth.critical_tracks, 0);
 
     // Verifikasi database mencerminkan status REPAIRED
     const updatedDbSession = await prisma.session.findUnique({

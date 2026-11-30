@@ -1,5 +1,6 @@
 import { SessionService, isValidUuid } from '../services/sessionService.js';
 import { TOKEN_PRICING } from '../config/pricing.js';
+import { pipeZipStreamToResponse } from '../utils/zipStream.js';
 
 function sendSessionError(res, err, status, fallbackMsg) {
   const effectiveStatus = status || err?.statusCode || 500;
@@ -128,7 +129,28 @@ export class SessionController {
   }
 
   /**
-   * UC-12: Memicu proses inferensi AI klasifikasi instrumen & multi-mic pairing
+   * Mengambil status pemrosesan asinkron sesi aktif (Studio Polling Fallback)
+   */
+  static async getJobStatus(req, res) {
+    try {
+      const { id } = req.params;
+      if (!isValidUuid(id)) {
+        return res.status(404).json({ error: 'Sesi tidak ditemukan' });
+      }
+      const isAdmin = req.user?.role === 'ADMIN';
+      const status = await SessionService.getSessionJobStatus(id, req.user.id, isAdmin);
+      return res.json(status);
+    } catch (err) {
+      console.error('[Get Session Job Status Error]', err);
+      const isNotFound = err.message === 'Sesi tidak ditemukan' || err.message?.includes('tidak ditemukan');
+      const isForbidden = err.message?.includes('Akses ditolak');
+      const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : 500));
+      return sendSessionError(res, err, status, 'Gagal mengambil status pemrosesan sesi');
+    }
+  }
+
+  /**
+   * UC-12: Memicu proses inferensi AI klasifikasi instrumen & multi-mic pairing (Async 202)
    */
   static async classifySession(req, res) {
     try {
@@ -137,8 +159,8 @@ export class SessionController {
         return res.status(404).json({ error: 'Sesi tidak ditemukan' });
       }
       const result = await SessionService.classifySession(id, req.user.id);
-      return res.json({
-        message: 'Klasifikasi instrumen AI dan deteksi pasangan mikrofon selesai',
+      return res.status(202).json({
+        message: 'Klasifikasi instrumen AI sedang diproses di latar belakang',
         ...result
       });
     } catch (err) {
@@ -267,7 +289,7 @@ export class SessionController {
   }
 
   /**
-   * UC-13: Menjalankan Core DSP Diagnostic Engine & Mix Health Score
+   * UC-13: Menjalankan Core DSP Diagnostic Engine & Mix Health Score (Async 202)
    */
   static async diagnoseSession(req, res) {
     try {
@@ -276,8 +298,8 @@ export class SessionController {
         return res.status(404).json({ error: 'Sesi tidak ditemukan' });
       }
       const result = await SessionService.diagnoseSession(id, req.user.id);
-      return res.json({
-        message: 'Pemindaian diagnostik DSP dan audit kesehatan sesi selesai',
+      return res.status(202).json({
+        message: 'Pemindaian diagnostik DSP sedang diproses di latar belakang',
         ...result
       });
     } catch (err) {
@@ -346,14 +368,20 @@ export class SessionController {
   }
 
   /**
-   * UC-14: Menjalankan Perbaikan Sesi Otomatis (1-Click Auto-Fix)
+   * UC-14: Menjalankan Perbaikan Sesi Otomatis (1-Click Auto-Fix) (Async 202 / Idempotent 200)
    */
   static async repairAuto(req, res) {
     try {
       const { id } = req.params;
       const result = await SessionService.repairSession(id, req.user.id, 'AUTO');
-      return res.json({
-        message: 'Perbaikan otomatis DSP sesi berhasil diterapkan',
+      if (result?.isIdempotent) {
+        return res.status(200).json({
+          message: 'Sesi audio telah diperbaiki sebelumnya',
+          ...result
+        });
+      }
+      return res.status(202).json({
+        message: 'Perbaikan otomatis DSP sesi sedang diproses di latar belakang',
         ...result
       });
     } catch (err) {
@@ -393,8 +421,8 @@ export class SessionController {
       }
 
       const result = await SessionService.repairSession(id, req.user.id, 'CUSTOM', customSettings);
-      return res.json({
-        message: 'Perbaikan kustom DSP sesi berhasil diterapkan',
+      return res.status(202).json({
+        message: 'Perbaikan kustom DSP sesi sedang diproses di latar belakang',
         ...result
       });
     } catch (err) {
@@ -433,9 +461,13 @@ export class SessionController {
   static async downloadSession(req, res) {
     try {
       const { id } = req.params;
-      const { filename, buffer } = await SessionService.downloadSessionRepairedZip(id, req.user.id);
+      const format = req.query?.format || 'auto';
+      const { filename, stream, buffer } = await SessionService.downloadSessionRepairedZip(id, req.user.id, { stream: true, format });
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      if (stream) {
+        return await pipeZipStreamToResponse(stream, res);
+      }
       res.setHeader('Content-Length', buffer.length);
       return res.send(buffer);
     } catch (err) {

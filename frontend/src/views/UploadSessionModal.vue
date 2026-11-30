@@ -15,6 +15,8 @@ const uploading = ref(false)
 const finalizing = ref(false)
 const zipProgress = ref(0)
 const errorMsg = ref('')
+const UPLOAD_CONCURRENCY = 4
+let uploadGeneration = 0
 
 const hasFailedEntries = computed(() => fileEntries.value.some((entry) => entry.status === 'failed'))
 const allEntriesUploaded = computed(() => (
@@ -63,6 +65,7 @@ onUnmounted(() => {
 function applyFileSelection(files) {
   const list = Array.from(files || [])
   if (!list.length) return
+  uploadGeneration += 1
   cleanupAbandonedActiveSession()
   selectedFiles.value = list
   fileEntries.value = list.map((file, idx) => ({
@@ -92,6 +95,7 @@ function handleDrop(e) {
 }
 
 function resetAllEntriesForFreshSession(failedEntry, message) {
+  uploadGeneration += 1
   cleanupAbandonedActiveSession()
   for (const item of fileEntries.value) {
     item.loadedBytes = 0
@@ -102,7 +106,7 @@ function resetAllEntriesForFreshSession(failedEntry, message) {
   }
 }
 
-async function uploadSingleEntry(entry) {
+async function uploadSingleEntry(entry, generation = uploadGeneration) {
   entry.status = 'uploading'
   entry.error = ''
   entry.loadedBytes = 0
@@ -113,17 +117,27 @@ async function uploadSingleEntry(entry) {
       uploadUrl: entry.uploadUrl,
       contentType: entry.contentType,
       onProgress: ({ loaded }) => {
-        entry.loadedBytes = loaded
+        if (generation === uploadGeneration) {
+          entry.loadedBytes = loaded
+        }
       }
     })
+    if (generation !== uploadGeneration) {
+      return { ok: false, expired: true, message: '' }
+    }
     entry.loadedBytes = entry.size
     entry.status = 'uploaded'
     return { ok: true, expired: false }
   } catch (err) {
     const message = err?.message || `Gagal mengunggah ${entry.name}`
     if (err?.isExpired) {
-      resetAllEntriesForFreshSession(entry, message)
+      if (generation === uploadGeneration) {
+        resetAllEntriesForFreshSession(entry, message)
+      }
       return { ok: false, expired: true, message }
+    }
+    if (generation !== uploadGeneration) {
+      return { ok: false, expired: true, message: '' }
     }
     entry.loadedBytes = 0
     entry.status = 'failed'
@@ -173,15 +187,27 @@ async function initDirectSession() {
 async function uploadEntriesAndFinalize(targetEntries) {
   let expiredTriggered = false
   let expiredMessage = ''
+  const generation = uploadGeneration
+  const concurrency = Math.max(1, Math.min(UPLOAD_CONCURRENCY, targetEntries.length))
+  let nextIndex = 0
 
-  for (const entry of targetEntries) {
-    const outcome = await uploadSingleEntry(entry)
-    if (outcome.expired) {
-      expiredTriggered = true
-      expiredMessage = outcome.message
-      break
+  async function runWorker() {
+    while (true) {
+      if (expiredTriggered || generation !== uploadGeneration) return
+      const idx = nextIndex
+      nextIndex += 1
+      if (idx >= targetEntries.length) return
+      const entry = targetEntries[idx]
+      const outcome = await uploadSingleEntry(entry, generation)
+      if (outcome.expired && !expiredTriggered) {
+        expiredTriggered = true
+        expiredMessage = outcome.message
+        return
+      }
     }
   }
+
+  await Promise.all(Array.from({ length: concurrency }, () => runWorker()))
 
   if (expiredTriggered) {
     errorMsg.value = `${expiredMessage} Sesi baru akan dibuat untuk seluruh berkas saat Anda mengulang.`

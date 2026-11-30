@@ -18,6 +18,7 @@ const uploadSingleAudio = createDiskUploadMiddleware({
 
 router.use(authenticate, requireAudioEngineer);
 
+router.post('/upload-init', WorkbenchController.initUpload);
 router.post('/separate', uploadSingleAudio, WorkbenchController.separate);
 router.get('/jobs/:jobId', WorkbenchController.getJobStatus);
 router.get('/jobs/:jobId/download-zip', WorkbenchController.downloadZip);

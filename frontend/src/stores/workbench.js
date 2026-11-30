@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import axios from 'axios';
 import { useAuthStore } from './auth';
+import { inferAudioContentType, uploadFileToPresignedUrl } from '../utils/presignedUpload.js';
 
 export const WORKBENCH_TOKEN_COSTS = Object.freeze({
   separation: 5,
@@ -93,6 +94,7 @@ export const useWorkbenchStore = defineStore('workbench', {
     job: null,
     polling: false,
     isUploading: false,
+    uploadProgress: 0,
     isSplitting: false,
     isDownloadingZip: false,
     isSendingToStudio: false,
@@ -143,12 +145,32 @@ export const useWorkbenchStore = defineStore('workbench', {
       this.error = null;
       this.errorStatus = null;
       this.isUploading = true;
+      this.uploadProgress = 0;
 
       try {
-        const formData = new FormData();
-        formData.append('audio', file);
+        const initRes = await axios.post('/api/v1/workbench/upload-init', {
+          fileName: file.name,
+          size: file.size,
+          contentType: inferAudioContentType(file),
+        });
+        const { storageKey, uploadUrl, contentType } = initRes.data;
 
-        const res = await axios.post('/api/v1/workbench/separate', formData);
+        await uploadFileToPresignedUrl({
+          file,
+          uploadUrl,
+          contentType,
+          onProgress: ({ loaded, total }) => {
+            if (total > 0) {
+              this.uploadProgress = Math.min(99, Math.round((loaded / total) * 100));
+            }
+          },
+        });
+        this.uploadProgress = 100;
+
+        const res = await axios.post('/api/v1/workbench/separate', {
+          sourceStorageKey: storageKey,
+          fileName: file.name,
+        });
         const { jobId, status, fileName, walletBalance } = res.data;
 
         if (walletBalance !== undefined && walletBalance !== null) {
@@ -174,6 +196,7 @@ export const useWorkbenchStore = defineStore('workbench', {
         throw err;
       } finally {
         this.isUploading = false;
+        this.uploadProgress = 0;
       }
     },
 
@@ -255,7 +278,7 @@ export const useWorkbenchStore = defineStore('workbench', {
         fileName: stem.label ? `${stem.label} (${stem.name}.wav)` : `${stem.name}.wav`,
         jobId: this.job?.jobId || null,
         stemName: stem.name,
-        rawUrl: stem.audioUrl || null,
+        rawUrl: stem.previewAudioUrl || stem.audioUrl || null,
         rawDurationSec: Number(stem.durationSec ?? 0),
       };
       this.activeTab = 'splitter';
@@ -306,18 +329,39 @@ export const useWorkbenchStore = defineStore('workbench', {
       }));
 
       this.isSplitting = true;
+      this.uploadProgress = 0;
       this.error = null;
       this.errorStatus = null;
 
       try {
         let res;
         if (this.splitterSource.file) {
-          const formData = new FormData();
-          formData.append('audio', this.splitterSource.file);
-          formData.append('regions', JSON.stringify(normalizedRegions));
-          formData.append('fadeMs', String(fadeMs));
+          const localFile = this.splitterSource.file;
+          const initRes = await axios.post('/api/v1/workbench/upload-init', {
+            fileName: localFile.name,
+            size: localFile.size,
+            contentType: inferAudioContentType(localFile),
+          });
+          const { storageKey, uploadUrl, contentType } = initRes.data;
 
-          res = await axios.post('/api/v1/workbench/split', formData);
+          await uploadFileToPresignedUrl({
+            file: localFile,
+            uploadUrl,
+            contentType,
+            onProgress: ({ loaded, total }) => {
+              if (total > 0) {
+                this.uploadProgress = Math.min(99, Math.round((loaded / total) * 100));
+              }
+            },
+          });
+          this.uploadProgress = 100;
+
+          res = await axios.post('/api/v1/workbench/split', {
+            sourceStorageKey: storageKey,
+            fileName: localFile.name,
+            regions: normalizedRegions,
+            fadeMs,
+          });
         } else {
           res = await axios.post('/api/v1/workbench/split', {
             jobId: this.splitterSource.jobId,
@@ -348,6 +392,7 @@ export const useWorkbenchStore = defineStore('workbench', {
         throw err;
       } finally {
         this.isSplitting = false;
+        this.uploadProgress = 0;
       }
     },
 
@@ -495,6 +540,7 @@ export const useWorkbenchStore = defineStore('workbench', {
       this.activeTab = 'separator';
       this.job = null;
       this.isUploading = false;
+      this.uploadProgress = 0;
       this.isSplitting = false;
       this.isDownloadingZip = false;
       this.isSendingToStudio = false;
