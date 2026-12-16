@@ -1,0 +1,3288 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "worker/src/workbench/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 19,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/src/workbench/audio_exporter.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 141,
+      "nonEmptyLines": 125,
+      "functions": [
+        {
+          "name": "_encode_mp3_bytes",
+          "startLine": 36,
+          "endLine": 88,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "bitrate_kbps"
+          ]
+        },
+        {
+          "name": "encode_preview_mp3_bytes",
+          "startLine": 91,
+          "endLine": 105,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "bitrate_kbps",
+            "best_effort"
+          ]
+        },
+        {
+          "name": "transcode_audio_bytes",
+          "startLine": 108,
+          "endLine": 141,
+          "params": [
+            "raw_bytes",
+            "target_format",
+            "bitrate_kbps",
+            "file_name",
+            "preserve_channels"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_encode_mp3_bytes",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "encode_preview_mp3_bytes",
+          "line": 91,
+          "isDefault": false
+        },
+        {
+          "name": "transcode_audio_bytes",
+          "line": 108,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "max",
+          "lineNumber": 38
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "min",
+          "lineNumber": 38
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "int",
+          "lineNumber": 38
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "np.clip",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "tempfile.NamedTemporaryFile",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "tempfile.NamedTemporaryFile",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "sf.write",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "int",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "subprocess.run",
+          "lineNumber": 50
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "os.path.exists",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "proc.stderr.decode(\"utf-8\", errors=\"ignore\").strip",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "proc.stderr.decode",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "ValueError",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "open",
+          "lineNumber": 73
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "f.read",
+          "lineNumber": 74
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "ValueError",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "ValueError",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "ValueError",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "os.path.exists",
+          "lineNumber": 84
+        },
+        {
+          "caller": "_encode_mp3_bytes",
+          "callee": "os.remove",
+          "lineNumber": 86
+        },
+        {
+          "caller": "encode_preview_mp3_bytes",
+          "callee": "np.asarray",
+          "lineNumber": 98
+        },
+        {
+          "caller": "encode_preview_mp3_bytes",
+          "callee": "_encode_mp3_bytes",
+          "lineNumber": 101
+        },
+        {
+          "caller": "encode_preview_mp3_bytes",
+          "callee": "np.asarray",
+          "lineNumber": 101
+        },
+        {
+          "caller": "encode_preview_mp3_bytes",
+          "callee": "int",
+          "lineNumber": 101
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "(target_format or \"wav24\").lower().strip",
+          "lineNumber": 116
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "(target_format or \"wav24\").lower",
+          "lineNumber": 116
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "ValueError",
+          "lineNumber": 118
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "decode_audio_preserving_channels",
+          "lineNumber": 121
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "decode_audio_bytes",
+          "lineNumber": 123
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "encode_wav_bytes",
+          "lineNumber": 128
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "encode_flac_bytes",
+          "lineNumber": 131
+        },
+        {
+          "caller": "transcode_audio_bytes",
+          "callee": "_encode_mp3_bytes",
+          "lineNumber": 134
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/src/workbench/silence_trimmer.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 444,
+      "nonEmptyLines": 374,
+      "functions": [
+        {
+          "name": "_normalize_audio_channels",
+          "startLine": 21,
+          "endLine": 36,
+          "params": [
+            "audio_data",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "_ensure_stereo_2d",
+          "startLine": 39,
+          "endLine": 41,
+          "params": [
+            "audio_data"
+          ]
+        },
+        {
+          "name": "_decode_with_ffmpeg",
+          "startLine": 44,
+          "endLine": 104,
+          "params": [
+            "raw_bytes",
+            "file_name",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "_decode_audio_core",
+          "startLine": 107,
+          "endLine": 132,
+          "params": [
+            "raw_bytes",
+            "file_name",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "decode_audio_bytes",
+          "startLine": 135,
+          "endLine": 137,
+          "params": [
+            "raw_bytes",
+            "file_name"
+          ]
+        },
+        {
+          "name": "decode_audio_preserving_channels",
+          "startLine": 140,
+          "endLine": 142,
+          "params": [
+            "raw_bytes",
+            "file_name"
+          ]
+        },
+        {
+          "name": "encode_wav_bytes",
+          "startLine": 145,
+          "endLine": 157,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "subtype",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "encode_flac_bytes",
+          "startLine": 160,
+          "endLine": 171,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "subtype",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "extract_waveform_peaks",
+          "startLine": 174,
+          "endLine": 193,
+          "params": [
+            "audio_data",
+            "num_bins"
+          ]
+        },
+        {
+          "name": "_slice_and_fade",
+          "startLine": 196,
+          "endLine": 242,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "start_sample",
+            "end_sample",
+            "fade_ms",
+            "preserve_mono"
+          ]
+        },
+        {
+          "name": "detect_active_regions",
+          "startLine": 245,
+          "endLine": 328,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "threshold_db",
+            "min_silence_gap_ms",
+            "min_asset_ms",
+            "pad_ms"
+          ]
+        },
+        {
+          "name": "_sanitize_asset_name",
+          "startLine": 331,
+          "endLine": 347,
+          "params": [
+            "raw_name",
+            "idx"
+          ]
+        },
+        {
+          "name": "split_audio_by_regions",
+          "startLine": 350,
+          "endLine": 444,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "regions",
+            "fade_ms",
+            "output_format",
+            "preserve_channels"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_normalize_audio_channels",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "_ensure_stereo_2d",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "_decode_with_ffmpeg",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "_decode_audio_core",
+          "line": 107,
+          "isDefault": false
+        },
+        {
+          "name": "decode_audio_bytes",
+          "line": 135,
+          "isDefault": false
+        },
+        {
+          "name": "decode_audio_preserving_channels",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "encode_wav_bytes",
+          "line": 145,
+          "isDefault": false
+        },
+        {
+          "name": "encode_flac_bytes",
+          "line": 160,
+          "isDefault": false
+        },
+        {
+          "name": "extract_waveform_peaks",
+          "line": 174,
+          "isDefault": false
+        },
+        {
+          "name": "_slice_and_fade",
+          "line": 196,
+          "isDefault": false
+        },
+        {
+          "name": "detect_active_regions",
+          "line": 245,
+          "isDefault": false
+        },
+        {
+          "name": "_sanitize_asset_name",
+          "line": 331,
+          "isDefault": false
+        },
+        {
+          "name": "split_audio_by_regions",
+          "line": 350,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.asarray",
+          "lineNumber": 23
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 26
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.column_stack",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 31
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 32
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.repeat",
+          "lineNumber": 32
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 35
+        },
+        {
+          "caller": "_normalize_audio_channels",
+          "callee": "ValueError",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_ensure_stereo_2d",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "os.path.splitext(file_name or \"\")[1].lower",
+          "lineNumber": 46
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "os.path.splitext",
+          "lineNumber": 46
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "re.fullmatch",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "tempfile.NamedTemporaryFile",
+          "lineNumber": 53
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "in_tmp.write",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "tempfile.NamedTemporaryFile",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "str",
+          "lineNumber": 72
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "cmd.extend",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "cmd.append",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "subprocess.run",
+          "lineNumber": 78
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "ValueError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "sf.read",
+          "lineNumber": 88
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "int",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "ValueError",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "ValueError",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "ValueError",
+          "lineNumber": 97
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "os.path.exists",
+          "lineNumber": 100
+        },
+        {
+          "caller": "_decode_with_ffmpeg",
+          "callee": "os.unlink",
+          "lineNumber": 102
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "ValueError",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "sf.read",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "io.BytesIO",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "_decode_with_ffmpeg",
+          "lineNumber": 119
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "ValueError",
+          "lineNumber": 122
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 124
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "math.gcd",
+          "lineNumber": 126
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "int",
+          "lineNumber": 126
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "int",
+          "lineNumber": 128
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "resample_poly(normalized, up, down, axis=0).astype",
+          "lineNumber": 129
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "resample_poly",
+          "lineNumber": 129
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "np.nan_to_num",
+          "lineNumber": 131
+        },
+        {
+          "caller": "_decode_audio_core",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 132
+        },
+        {
+          "caller": "decode_audio_bytes",
+          "callee": "_decode_audio_core",
+          "lineNumber": 137
+        },
+        {
+          "caller": "decode_audio_preserving_channels",
+          "callee": "_decode_audio_core",
+          "lineNumber": 142
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 152
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "np.clip",
+          "lineNumber": 154
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "io.BytesIO",
+          "lineNumber": 155
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "sf.write",
+          "lineNumber": 156
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "int",
+          "lineNumber": 156
+        },
+        {
+          "caller": "encode_wav_bytes",
+          "callee": "buf.getvalue",
+          "lineNumber": 157
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 167
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "np.clip",
+          "lineNumber": 168
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "io.BytesIO",
+          "lineNumber": 169
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "sf.write",
+          "lineNumber": 170
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "int",
+          "lineNumber": 170
+        },
+        {
+          "caller": "encode_flac_bytes",
+          "callee": "buf.getvalue",
+          "lineNumber": 171
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "np.asarray",
+          "lineNumber": 178
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "np.max",
+          "lineNumber": 182
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "np.abs",
+          "lineNumber": 182
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "np.abs",
+          "lineNumber": 182
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "len",
+          "lineNumber": 183
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "range",
+          "lineNumber": 185
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "int",
+          "lineNumber": 186
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "int",
+          "lineNumber": 187
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "float",
+          "lineNumber": 189
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "min",
+          "lineNumber": 189
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "float",
+          "lineNumber": 191
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "np.max",
+          "lineNumber": 191
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "peaks.append",
+          "lineNumber": 192
+        },
+        {
+          "caller": "extract_waveform_peaks",
+          "callee": "round",
+          "lineNumber": 192
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 205
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "len",
+          "lineNumber": 206
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "ValueError",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.zeros",
+          "lineNumber": 213
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.concatenate",
+          "lineNumber": 214
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.zeros",
+          "lineNumber": 216
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.vstack",
+          "lineNumber": 217
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "len",
+          "lineNumber": 218
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "normalized[start_sample:end_sample].copy",
+          "lineNumber": 220
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "max",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "int",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "round",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "float",
+          "lineNumber": 221
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "min",
+          "lineNumber": 222
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "len",
+          "lineNumber": 222
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.arange",
+          "lineNumber": 225
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.cos",
+          "lineNumber": 226
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 233
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "int",
+          "lineNumber": 234
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "int",
+          "lineNumber": 235
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "int",
+          "lineNumber": 236
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "float",
+          "lineNumber": 237
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "float",
+          "lineNumber": 238
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "len",
+          "lineNumber": 238
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "float",
+          "lineNumber": 239
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "float",
+          "lineNumber": 240
+        },
+        {
+          "caller": "_slice_and_fade",
+          "callee": "extract_waveform_peaks",
+          "lineNumber": 241
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "math.isfinite",
+          "lineNumber": 255
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 255
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "ValueError",
+          "lineNumber": 256
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "_ensure_stereo_2d",
+          "lineNumber": 258
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.max",
+          "lineNumber": 259
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.abs",
+          "lineNumber": 259
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "len",
+          "lineNumber": 260
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "ValueError",
+          "lineNumber": 263
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 265
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "int",
+          "lineNumber": 265
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 265
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 266
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "mono_env[: n_full * win_size].reshape",
+          "lineNumber": 270
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.max",
+          "lineNumber": 271
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.empty",
+          "lineNumber": 273
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 276
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.max",
+          "lineNumber": 276
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.append",
+          "lineNumber": 277
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.any",
+          "lineNumber": 280
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "ValueError",
+          "lineNumber": 281
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.concatenate",
+          "lineNumber": 283
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.diff",
+          "lineNumber": 284
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "padded_mask.astype",
+          "lineNumber": 284
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.where",
+          "lineNumber": 285
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "np.where",
+          "lineNumber": 286
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "list",
+          "lineNumber": 287
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "zip",
+          "lineNumber": 287
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "starts.tolist",
+          "lineNumber": 287
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "ends.tolist",
+          "lineNumber": 287
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 289
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "int",
+          "lineNumber": 289
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 289
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 289
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 289
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "bridged_runs.append",
+          "lineNumber": 297
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 299
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "int",
+          "lineNumber": 299
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 299
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 299
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 299
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "min",
+          "lineNumber": 303
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "filtered_runs.append",
+          "lineNumber": 305
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "ValueError",
+          "lineNumber": 308
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 310
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "int",
+          "lineNumber": 310
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 310
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 310
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 310
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "max",
+          "lineNumber": 312
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "min",
+          "lineNumber": 312
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "range",
+          "lineNumber": 315
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "len",
+          "lineNumber": 315
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 323
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 323
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 324
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 324
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "round",
+          "lineNumber": 325
+        },
+        {
+          "caller": "detect_active_regions",
+          "callee": "float",
+          "lineNumber": 325
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "str(raw_name or \"\").strip().replace",
+          "lineNumber": 333
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "str(raw_name or \"\").strip",
+          "lineNumber": 333
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "str",
+          "lineNumber": 333
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "text.split(\"/\")[-1].strip",
+          "lineNumber": 334
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "text.split",
+          "lineNumber": 334
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "re.sub",
+          "lineNumber": 338
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "cleaned.replace",
+          "lineNumber": 340
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "cleaned.lower().endswith",
+          "lineNumber": 341
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "cleaned.lower",
+          "lineNumber": 341
+        },
+        {
+          "caller": "_sanitize_asset_name",
+          "callee": "cleaned.strip",
+          "lineNumber": 343
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "isinstance",
+          "lineNumber": 359
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "len",
+          "lineNumber": 359
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 360
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "math.isfinite",
+          "lineNumber": 362
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 362
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 362
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 363
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "_normalize_audio_channels",
+          "lineNumber": 365
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "len",
+          "lineNumber": 366
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 368
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "(output_format or \"flac24\").strip().lower",
+          "lineNumber": 370
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "(output_format or \"flac24\").strip",
+          "lineNumber": 370
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "set",
+          "lineNumber": 376
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "enumerate",
+          "lineNumber": 379
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "isinstance",
+          "lineNumber": 380
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 381
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "region.get",
+          "lineNumber": 383
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "region.get",
+          "lineNumber": 383
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "region.get",
+          "lineNumber": 384
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "region.get",
+          "lineNumber": 384
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 386
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 387
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 389
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "math.isfinite",
+          "lineNumber": 391
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "math.isfinite",
+          "lineNumber": 391
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 392
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 395
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "min",
+          "lineNumber": 397
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 399
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "max",
+          "lineNumber": 401
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "min",
+          "lineNumber": 401
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "int",
+          "lineNumber": 401
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "round",
+          "lineNumber": 401
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "max",
+          "lineNumber": 402
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "min",
+          "lineNumber": 402
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "int",
+          "lineNumber": 402
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "round",
+          "lineNumber": 402
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "ValueError",
+          "lineNumber": 404
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "_sanitize_asset_name",
+          "lineNumber": 406
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "region.get",
+          "lineNumber": 406
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "candidate.lower",
+          "lineNumber": 409
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "used_names.add",
+          "lineNumber": 412
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "candidate.lower",
+          "lineNumber": 412
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "_slice_and_fade",
+          "lineNumber": 414
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 419
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "encode_wav_bytes",
+          "lineNumber": 424
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "int",
+          "lineNumber": 425
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "encode_flac_bytes",
+          "lineNumber": 428
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "int",
+          "lineNumber": 429
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "assets.append",
+          "lineNumber": 432
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "int",
+          "lineNumber": 438
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "round",
+          "lineNumber": 439
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 439
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "round",
+          "lineNumber": 440
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 440
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "round",
+          "lineNumber": 441
+        },
+        {
+          "caller": "split_audio_by_regions",
+          "callee": "float",
+          "lineNumber": 441
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 13,
+        "functionCount": 13,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/src/workbench/stem_separator.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 160,
+      "nonEmptyLines": 132,
+      "functions": [
+        {
+          "name": "_notify_progress",
+          "startLine": 18,
+          "endLine": 20,
+          "params": [
+            "callback",
+            "progress",
+            "message"
+          ]
+        },
+        {
+          "name": "_fast_crossover_separate",
+          "startLine": 23,
+          "endLine": 49,
+          "params": [
+            "audio_data",
+            "sample_rate"
+          ]
+        },
+        {
+          "name": "_align_sample_length",
+          "startLine": 52,
+          "endLine": 60,
+          "params": [
+            "audio_2d",
+            "target_samples"
+          ]
+        },
+        {
+          "name": "_demucs_separate",
+          "startLine": 63,
+          "endLine": 117,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "progress_callback"
+          ]
+        },
+        {
+          "name": "separate_audio_stems",
+          "startLine": 120,
+          "endLine": 160,
+          "params": [
+            "audio_bytes",
+            "file_name",
+            "use_fast_fallback",
+            "progress_callback"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_notify_progress",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "_fast_crossover_separate",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "_align_sample_length",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "_demucs_separate",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "separate_audio_stems",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_notify_progress",
+          "callee": "callback",
+          "lineNumber": 20
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "audio_data.copy",
+          "lineNumber": 29
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "audio_data.copy",
+          "lineNumber": 30
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "np.zeros_like",
+          "lineNumber": 31
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "np.zeros_like",
+          "lineNumber": 32
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "butter",
+          "lineNumber": 35
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "butter",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "butter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt(sos_low, audio_data, axis=0).astype",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt(sos_mid, audio_data, axis=0).astype",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt(sos_high, audio_data, axis=0).astype",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "sosfiltfilt",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_fast_crossover_separate",
+          "callee": "(audio_data - (bass + vocals + drums)).astype",
+          "lineNumber": 42
+        },
+        {
+          "caller": "_align_sample_length",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_align_sample_length",
+          "callee": "np.zeros",
+          "lineNumber": 58
+        },
+        {
+          "caller": "_align_sample_length",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_align_sample_length",
+          "callee": "np.vstack",
+          "lineNumber": 59
+        },
+        {
+          "caller": "_align_sample_length",
+          "callee": "np.ascontiguousarray",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "_notify_progress",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torch.cuda.is_available",
+          "lineNumber": 77
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "get_model",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "model.eval",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "model.to",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "_notify_progress",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torch.from_numpy(audio_data.T.copy()).float",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torch.from_numpy",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "audio_data.T.copy",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "int",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torchaudio.functional.resample",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torch.no_grad",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "apply_model(\n            model,\n            wav_tensor.unsqueeze(0).to(device),\n            shifts=1,\n            split=True,\n            overlap=0.25,\n        )[0].cpu",
+          "lineNumber": 96
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "apply_model",
+          "lineNumber": 96
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "wav_tensor.unsqueeze(0).to",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "wav_tensor.unsqueeze",
+          "lineNumber": 98
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "list",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "np.zeros",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "source_names.index",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "torchaudio.functional.resample",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "stem_tensor.T.numpy().astype",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "stem_tensor.T.numpy",
+          "lineNumber": 114
+        },
+        {
+          "caller": "_demucs_separate",
+          "callee": "_align_sample_length",
+          "lineNumber": 115
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "os.getenv",
+          "lineNumber": 130
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "decode_audio_bytes",
+          "lineNumber": 133
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "float",
+          "lineNumber": 135
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "_notify_progress",
+          "lineNumber": 138
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "_fast_crossover_separate",
+          "lineNumber": 139
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "_demucs_separate",
+          "lineNumber": 141
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "_align_sample_length",
+          "lineNumber": 146
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "encode_flac_bytes",
+          "lineNumber": 147
+        },
+        {
+          "caller": "separate_audio_stems",
+          "callee": "encode_preview_mp3_bytes",
+          "lineNumber": 148
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/tests/test_audio_exporter_whitebox.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 119,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "startLine": 26,
+          "endLine": 37,
+          "params": [
+            "monkeypatch",
+            "requested_format",
+            "expected_format",
+            "expected_container",
+            "expected_subtype"
+          ]
+        },
+        {
+          "name": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "startLine": 41,
+          "endLine": 68,
+          "params": [
+            "monkeypatch",
+            "bitrate",
+            "expected"
+          ]
+        },
+        {
+          "name": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "startLine": 80,
+          "endLine": 105,
+          "params": [
+            "monkeypatch",
+            "failure",
+            "message"
+          ]
+        },
+        {
+          "name": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "startLine": 109,
+          "endLine": 119,
+          "params": [
+            "monkeypatch",
+            "fmt",
+            "expected_bitrate"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "line": 108,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "callee": "np.array",
+          "lineNumber": 29
+        },
+        {
+          "caller": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 30
+        },
+        {
+          "caller": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "callee": "exporter.transcode_audio_bytes",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "callee": "sf.info",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+          "callee": "io.BytesIO",
+          "lineNumber": 35
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "real_named_temp",
+          "lineNumber": 48
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "created.append",
+          "lineNumber": 49
+        },
+        {
+          "caller": "successful_ffmpeg",
+          "callee": "commands.append",
+          "lineNumber": 55
+        },
+        {
+          "caller": "successful_ffmpeg",
+          "callee": "open",
+          "lineNumber": 56
+        },
+        {
+          "caller": "successful_ffmpeg",
+          "callee": "output.write",
+          "lineNumber": 57
+        },
+        {
+          "caller": "successful_ffmpeg",
+          "callee": "SimpleNamespace",
+          "lineNumber": 58
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "np.array",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "exporter._encode_mp3_bytes",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "commands[0].index",
+          "lineNumber": 66
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "len",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "all",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+          "callee": "os.path.exists",
+          "lineNumber": 68
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "real_named_temp",
+          "lineNumber": 87
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "created.append",
+          "lineNumber": 88
+        },
+        {
+          "caller": "failing_ffmpeg",
+          "callee": "subprocess.TimeoutExpired",
+          "lineNumber": 93
+        },
+        {
+          "caller": "failing_ffmpeg",
+          "callee": "FileNotFoundError",
+          "lineNumber": 95
+        },
+        {
+          "caller": "failing_ffmpeg",
+          "callee": "SimpleNamespace",
+          "lineNumber": 97
+        },
+        {
+          "caller": "failing_ffmpeg",
+          "callee": "SimpleNamespace",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 101
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "pytest.raises",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "exporter._encode_mp3_bytes",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "np.zeros",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "len",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "all",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+          "callee": "os.path.exists",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "callee": "np.zeros",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "callee": "seen.append",
+          "lineNumber": 115
+        },
+        {
+          "caller": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+          "callee": "exporter.transcode_audio_bytes",
+          "lineNumber": 117
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/tests/test_silence_trimmer_whitebox.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 167,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "startLine": 14,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "startLine": 31,
+          "endLine": 41,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "startLine": 44,
+          "endLine": 50,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "startLine": 54,
+          "endLine": 57,
+          "params": [
+            "monkeypatch",
+            "failure"
+          ]
+        },
+        {
+          "name": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "startLine": 60,
+          "endLine": 83,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "startLine": 86,
+          "endLine": 94,
+          "params": []
+        },
+        {
+          "name": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "startLine": 97,
+          "endLine": 100,
+          "params": []
+        },
+        {
+          "name": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "startLine": 103,
+          "endLine": 113,
+          "params": []
+        },
+        {
+          "name": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "startLine": 116,
+          "endLine": 133,
+          "params": []
+        },
+        {
+          "name": "test_split_rejects_invalid_region_collections_and_bounds",
+          "startLine": 141,
+          "endLine": 144,
+          "params": [
+            "regions"
+          ]
+        },
+        {
+          "name": "test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+          "startLine": 147,
+          "endLine": 159,
+          "params": []
+        },
+        {
+          "name": "test_split_rejects_invalid_fade_values",
+          "startLine": 163,
+          "endLine": 167,
+          "params": [
+            "fade_ms"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "line": 103,
+          "isDefault": false
+        },
+        {
+          "name": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "line": 116,
+          "isDefault": false
+        },
+        {
+          "name": "test_split_rejects_invalid_region_collections_and_bounds",
+          "line": 136,
+          "isDefault": false
+        },
+        {
+          "name": "test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+          "line": 147,
+          "isDefault": false
+        },
+        {
+          "name": "test_split_rejects_invalid_fade_values",
+          "line": 162,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.array",
+          "lineNumber": 15
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "trimmer._ensure_stereo_2d",
+          "lineNumber": 16
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 17
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "trimmer._ensure_stereo_2d",
+          "lineNumber": 20
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.array",
+          "lineNumber": 20
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.array_equal",
+          "lineNumber": 22
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "trimmer._ensure_stereo_2d",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.arange(24).reshape",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.arange",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "pytest.raises",
+          "lineNumber": 27
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "trimmer._ensure_stereo_2d",
+          "lineNumber": 28
+        },
+        {
+          "caller": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+          "callee": "np.zeros",
+          "lineNumber": 28
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "pytest.raises",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "trimmer.decode_audio_bytes",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "np.empty",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "pytest.raises",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "trimmer.decode_audio_bytes",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "np.ones",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "pytest.raises",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_decode_rejects_empty_and_invalid_decoded_audio",
+          "callee": "trimmer.decode_audio_bytes",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "callee": "np.array",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 46
+        },
+        {
+          "caller": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "callee": "trimmer.decode_audio_bytes",
+          "lineNumber": 47
+        },
+        {
+          "caller": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "callee": "(_ for _ in ()).throw",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "callee": "pytest.raises",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+          "callee": "trimmer._decode_with_ffmpeg",
+          "lineNumber": 57
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "real_named_temp",
+          "lineNumber": 65
+        },
+        {
+          "caller": "tracking_temp",
+          "callee": "created.append",
+          "lineNumber": 66
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 71
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "commands.append",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "SimpleNamespace",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "np.ones",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "trimmer._decode_with_ffmpeg",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "commands[0][commands[0].index(\"-i\") + 1].endswith",
+          "lineNumber": 80
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "commands[0].index",
+          "lineNumber": 80
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "all",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+          "callee": "os.path.exists",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "trimmer.encode_wav_bytes",
+          "lineNumber": 87
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.array",
+          "lineNumber": 87
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "trimmer.sf.read",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "__import__(\"io\").BytesIO",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "__import__",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.max",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.abs",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "trimmer.encode_wav_bytes",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.array",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "trimmer.sf.read",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "__import__(\"io\").BytesIO",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "__import__",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.max",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "np.abs",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+          "callee": "pytest.approx",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "trimmer.extract_waveform_peaks",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "np.zeros",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "trimmer.extract_waveform_peaks",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "np.empty",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "trimmer.extract_waveform_peaks",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+          "callee": "np.array",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "np.ones",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "trimmer._slice_and_fade",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 107
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "np.ones",
+          "lineNumber": 107
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "np.zeros",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "pytest.approx",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "len",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "pytest.raises",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+          "callee": "trimmer._slice_and_fade",
+          "lineNumber": 113
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "np.array",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "trimmer.detect_active_regions",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "len",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "pytest.approx",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "pytest.approx",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "pytest.raises",
+          "lineNumber": 130
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "trimmer.detect_active_regions",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "np.ones",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "pytest.raises",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "trimmer.detect_active_regions",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "np.ones",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+          "callee": "float",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_split_rejects_invalid_region_collections_and_bounds",
+          "callee": "np.ones",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_split_rejects_invalid_region_collections_and_bounds",
+          "callee": "pytest.raises",
+          "lineNumber": 143
+        },
+        {
+          "caller": "test_split_rejects_invalid_region_collections_and_bounds",
+          "callee": "trimmer.split_audio_by_regions",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+          "callee": "np.ones",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+          "callee": "trimmer.split_audio_by_regions",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_split_rejects_invalid_fade_values",
+          "callee": "pytest.raises",
+          "lineNumber": 164
+        },
+        {
+          "caller": "test_split_rejects_invalid_fade_values",
+          "callee": "trimmer.split_audio_by_regions",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_split_rejects_invalid_fade_values",
+          "callee": "np.ones",
+          "lineNumber": 166
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 12,
+        "functionCount": 12,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/tests/test_stem_separator_whitebox.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 159,
+      "nonEmptyLines": 124,
+      "functions": [
+        {
+          "name": "_install_fake_demucs",
+          "startLine": 53,
+          "endLine": 85,
+          "params": [
+            "monkeypatch",
+            "model",
+            "cuda",
+            "resample_calls"
+          ]
+        },
+        {
+          "name": "test_demucs_cache_missing_sources_and_length_padding",
+          "startLine": 88,
+          "endLine": 111,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_demucs_gpu_resampling_and_length_trimming",
+          "startLine": 114,
+          "endLine": 124,
+          "params": [
+            "monkeypatch"
+          ]
+        },
+        {
+          "name": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "startLine": 127,
+          "endLine": 159,
+          "params": [
+            "monkeypatch"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "_Tensor",
+          "startLine": 12,
+          "endLine": 36,
+          "methods": [
+            "__init__",
+            "float",
+            "unsqueeze",
+            "to",
+            "cpu",
+            "numpy",
+            "T",
+            "__getitem__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "_Model",
+          "startLine": 39,
+          "endLine": 50,
+          "methods": [
+            "__init__",
+            "eval",
+            "to"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_Tensor",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "_Model",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "_install_fake_demucs",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "test_demucs_cache_missing_sources_and_length_padding",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "test_demucs_gpu_resampling_and_length_trimming",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "line": 127,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "np.asarray",
+          "lineNumber": 14
+        },
+        {
+          "caller": "unsqueeze",
+          "callee": "_Tensor",
+          "lineNumber": 20
+        },
+        {
+          "caller": "unsqueeze",
+          "callee": "np.expand_dims",
+          "lineNumber": 20
+        },
+        {
+          "caller": "T",
+          "callee": "_Tensor",
+          "lineNumber": 33
+        },
+        {
+          "caller": "__getitem__",
+          "callee": "_Tensor",
+          "lineNumber": 36
+        },
+        {
+          "caller": "to",
+          "callee": "self.devices.append",
+          "lineNumber": 50
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.ModuleType",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.SimpleNamespace",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "_Tensor",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.ModuleType",
+          "lineNumber": 59
+        },
+        {
+          "caller": "resample",
+          "callee": "calls.append",
+          "lineNumber": 63
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.SimpleNamespace",
+          "lineNumber": 66
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.ModuleType",
+          "lineNumber": 68
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "_Tensor",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "np.stack",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "np.full",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "getattr",
+          "lineNumber": 70
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "enumerate",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.ModuleType",
+          "lineNumber": 73
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "types.ModuleType",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "monkeypatch.setitem",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "monkeypatch.setitem",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "monkeypatch.setitem",
+          "lineNumber": 82
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "monkeypatch.setitem",
+          "lineNumber": 83
+        },
+        {
+          "caller": "_install_fake_demucs",
+          "callee": "monkeypatch.setitem",
+          "lineNumber": 84
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "_Model",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "_install_fake_demucs",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.zeros",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "separator._demucs_separate",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "progress.append",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "set",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "set",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.ones",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.testing.assert_array_equal",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.count_nonzero",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "np.count_nonzero",
+          "lineNumber": 106
+        },
+        {
+          "caller": "test_demucs_cache_missing_sources_and_length_padding",
+          "callee": "separator._demucs_separate",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "_Model",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "list",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "_install_fake_demucs",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "separator._demucs_separate",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "np.zeros",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "all",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "stems.values",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "all",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_demucs_gpu_resampling_and_length_trimming",
+          "callee": "stems.values",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "np.zeros",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "monkeypatch.delenv",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 132
+        },
+        {
+          "caller": "demucs",
+          "callee": "progress_callback",
+          "lineNumber": 137
+        },
+        {
+          "caller": "demucs",
+          "callee": "np.ones",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "encoded.setdefault(sample_rate, []).append",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "encoded.setdefault",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "value.copy",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "monkeypatch.setattr",
+          "lineNumber": 146
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "separator.separate_audio_stems",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "events.append",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "list",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "list",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "all",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "result[\"stems\"].values",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "len",
+          "lineNumber": 158
+        },
+        {
+          "caller": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+          "callee": "all",
+          "lineNumber": 159
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 6,
+        "functionCount": 4,
+        "classCount": 2
+      }
+    }
+  ]
+}

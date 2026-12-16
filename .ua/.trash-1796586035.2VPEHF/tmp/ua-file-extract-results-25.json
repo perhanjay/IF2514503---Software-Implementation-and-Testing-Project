@@ -1,0 +1,532 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 20,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 20,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 20
+    }
+  },
+  "results": [
+    {
+      "path": "docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 11,
+      "nonEmptyLines": 9,
+      "sections": [
+        {
+          "heading": "API-COV-008: completed backend coverage run summary",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 35,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Backend full-run coverage history",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/backend-session-worker-test-development-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "sections": [
+        {
+          "heading": "Session Worker Test Development Note — 2026-11-28",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Malformed worker JSON test expected service logging",
+          "level": 2,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/verification/evidence/backend-workbench-test-development-notes-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 24,
+      "nonEmptyLines": 17,
+      "sections": [
+        {
+          "heading": "Workbench Test Development Notes — 2026-11-28",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "S3 error injection initially targeted the wrong process",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Timeout assertion expected the wrong worker mode label",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Recognized worker validation error expected a server-error log",
+          "level": 2,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 14,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "Live API Black-Box Payment Webhook Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 28,
+      "nonEmptyLines": 22,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 42,
+      "nonEmptyLines": 31,
+      "sections": [
+        {
+          "heading": "E2E-02 Live Studio Preparation Journey",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Browser journey",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "PostgreSQL assertions",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Cleanup",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "Finding resolved during the journey",
+          "level": 2,
+          "line": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 40,
+      "nonEmptyLines": 29,
+      "sections": [
+        {
+          "heading": "E2E-03 Live Repair, Audition, and Download Journey",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Setup and diagnostic precondition",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Repair and audition",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Download responses",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Cleanup",
+          "level": 2,
+          "line": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 27,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "E2E-04 Live Workbench-to-Studio Journey",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Execution and results",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Follow-up: preview, export, and negative handoff",
+          "level": 2,
+          "line": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 12,
+      "nonEmptyLines": 9,
+      "sections": [
+        {
+          "heading": "E2E-04 Workbench Preflight",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 28,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "E2E-05 Live Asset Splitter Journey",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Test data and execution",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Export evidence",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Cleanup and limits",
+          "level": 2,
+          "line": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 13,
+      "nonEmptyLines": 9,
+      "sections": [
+        {
+          "heading": "E2E-06 Admin Access Boundary",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Executed scope",
+          "level": 2,
+          "line": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "E2E-06 Live Admin Account-Management Journey",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Execution and results",
+          "level": 2,
+          "line": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 15,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "Reusable Harness — E2E-01 Live Registration",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Results",
+          "level": 2,
+          "line": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "sections": [
+        {
+          "heading": "E2E-02 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "sections": [
+        {
+          "heading": "E2E-03 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "sections": [
+        {
+          "heading": "E2E-04 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 18,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "E2E-05 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 22,
+      "nonEmptyLines": 19,
+      "sections": [
+        {
+          "heading": "E2E-06 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 21,
+      "nonEmptyLines": 18,
+      "sections": [
+        {
+          "heading": "E2E-07 Reusable Harness Run",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/prettify.js",
+      "type": "document",
+      "name": "prettify.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/prettify.js",
+      "summary": "Menyorot sintaks kode di halaman laporan cakupan frontend.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/sorter.js",
+      "type": "document",
+      "name": "sorter.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/sorter.js",
+      "summary": "Menangani pengurutan kolom di halaman ringkasan laporan cakupan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html",
+      "type": "document",
+      "name": "ForgotPasswordModal.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk ForgotPasswordModal.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/auth.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html",
+      "type": "document",
+      "name": "RetroSelect.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk RetroSelect.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/ui.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/router/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/router.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.js.html",
+      "type": "document",
+      "name": "index.js.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/router/index.js.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk index.js.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/theme.js",
+      "type": "document",
+      "name": "theme.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/theme.js",
+      "summary": "Mengatur tema tampilan halaman laporan cakupan frontend.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/nginx.conf",
+      "type": "file",
+      "name": "nginx.conf",
+      "filePath": "frontend/nginx.conf",
+      "summary": "Menyajikan hasil build frontend, mendukung navigasi Vue Router, dan meneruskan permintaan API serta Socket.IO ke backend.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:frontend/scripts/e2e/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "frontend/scripts/e2e/README.md",
+      "summary": "Menjelaskan cara menjalankan skenario pengujian ujung ke ujung dengan Chromium dan layanan Polaris Audio lokal.",
+      "tags": [
+        "antarmuka",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/scripts/e2e/run.mjs",
+      "type": "file",
+      "name": "run.mjs",
+      "filePath": "frontend/scripts/e2e/run.mjs",
+      "summary": "Memilih dan menjalankan skenario browser untuk memeriksa alur aplikasi secara menyeluruh.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/LegalDocumentLayout.vue",
+      "type": "file",
+      "name": "LegalDocumentLayout.vue",
+      "filePath": "frontend/src/components/LegalDocumentLayout.vue",
+      "summary": "Menyediakan tata letak yang dipakai bersama oleh halaman kebijakan privasi dan ketentuan layanan.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/SectionBadge.vue",
+      "type": "file",
+      "name": "SectionBadge.vue",
+      "filePath": "frontend/src/components/SectionBadge.vue",
+      "summary": "Menampilkan label kecil yang menandai kategori atau bagian pada antarmuka.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "file",
+      "name": "AdminSecurityConfirmModals.vue",
+      "filePath": "frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "summary": "Meminta konfirmasi sebelum tindakan keamanan admin dan menjaga fokus keyboard di dalam dialog.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "type": "file",
+      "name": "GoniometerVisualizer.vue",
+      "filePath": "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "summary": "Menggambar bentuk Lissajous pada kanvas untuk memperlihatkan hubungan fase kanal kiri dan kanan selama pemutaran.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/audio/GoniometerVisualizer.vue:draw",
+      "type": "function",
+      "name": "draw",
+      "filePath": "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "summary": "Menjalankan logika draw di GoniometerVisualizer.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        30,
+        137
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/GoniometerVisualizer.vue:drawReticle",
+      "type": "function",
+      "name": "drawReticle",
+      "filePath": "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "summary": "Menjalankan logika drawReticle di GoniometerVisualizer.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        139,
+        200
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "file",
+      "name": "GoogleOAuthButton.vue",
+      "filePath": "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "summary": "Menampilkan opsi login Google sesuai konfigurasi penyedia autentikasi dan mengarahkan pengguna ke alur OAuth.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "akun"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "file",
+      "name": "TurnstileWidget.vue",
+      "filePath": "frontend/src/components/auth/TurnstileWidget.vue",
+      "summary": "Memasang widget Cloudflare Turnstile dan meneruskan token, kedaluwarsa, atau kegagalan verifikasi ke formulir induk.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/components/auth/TurnstileWidget.vue:loadTurnstileScript",
+      "type": "function",
+      "name": "loadTurnstileScript",
+      "filePath": "frontend/src/components/auth/TurnstileWidget.vue",
+      "summary": "Menjalankan logika loadTurnstileScript di TurnstileWidget.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        16,
+        67
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/auth/TurnstileWidget.vue:clearWidget",
+      "type": "function",
+      "name": "clearWidget",
+      "filePath": "frontend/src/components/auth/TurnstileWidget.vue",
+      "summary": "Menjalankan logika clearWidget di TurnstileWidget.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        92,
+        101
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/auth/TurnstileWidget.vue:renderWidget",
+      "type": "function",
+      "name": "renderWidget",
+      "filePath": "frontend/src/components/auth/TurnstileWidget.vue",
+      "summary": "Menjalankan logika renderWidget di TurnstileWidget.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        103,
+        149
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/auth/TurnstileWidget.vue:reset",
+      "type": "function",
+      "name": "reset",
+      "filePath": "frontend/src/components/auth/TurnstileWidget.vue",
+      "summary": "Menjalankan logika reset di TurnstileWidget.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        151,
+        160
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "file",
+      "name": "CustomRepairModal.vue",
+      "filePath": "frontend/src/components/workspace/CustomRepairModal.vue",
+      "summary": "Menampilkan pilihan perbaikan audio untuk track yang dipilih sebelum meneruskan konfigurasi ke Studio.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/composables/useAuthProviders.js",
+      "type": "file",
+      "name": "useAuthProviders.js",
+      "filePath": "frontend/src/composables/useAuthProviders.js",
+      "summary": "Memuat konfigurasi publik penyedia login dan Turnstile dari API serta membagikan hasilnya ke formulir autentikasi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/composables/useAuthProviders.js:loadAuthProviders",
+      "type": "function",
+      "name": "loadAuthProviders",
+      "filePath": "frontend/src/composables/useAuthProviders.js",
+      "summary": "Mengambil konfigurasi penyedia autentikasi dan memakai permintaan bersama ketika beberapa formulir membutuhkannya.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        25,
+        36
+      ]
+    },
+    {
+      "id": "function:frontend/src/composables/useAuthProviders.js:useAuthProviders",
+      "type": "function",
+      "name": "useAuthProviders",
+      "filePath": "frontend/src/composables/useAuthProviders.js",
+      "summary": "Memberi formulir akses reaktif ke opsi login Google dan Turnstile.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        41,
+        67
+      ]
+    },
+    {
+      "id": "file:frontend/src/composables/useDialogFocus.js",
+      "type": "file",
+      "name": "useDialogFocus.js",
+      "filePath": "frontend/src/composables/useDialogFocus.js",
+      "summary": "Memindahkan fokus ke dialog, membatasi navigasi Tab di dalamnya, lalu mengembalikan fokus setelah dialog ditutup.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/composables/useDialogFocus.js:getFocusableElements",
+      "type": "function",
+      "name": "getFocusableElements",
+      "filePath": "frontend/src/composables/useDialogFocus.js",
+      "summary": "Memilih elemen dialog yang dapat difokuskan dengan keyboard.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        24
+      ]
+    },
+    {
+      "id": "function:frontend/src/composables/useDialogFocus.js:trapFocusKeydown",
+      "type": "function",
+      "name": "trapFocusKeydown",
+      "filePath": "frontend/src/composables/useDialogFocus.js",
+      "summary": "Memutar fokus dari batas awal ke akhir dialog, atau sebaliknya, ketika pengguna menekan Tab.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        51
+      ]
+    },
+    {
+      "id": "function:frontend/src/composables/useDialogFocus.js:useDialogFocus",
+      "type": "function",
+      "name": "useDialogFocus",
+      "filePath": "frontend/src/composables/useDialogFocus.js",
+      "summary": "Memasang pengelolaan fokus selama dialog terbuka dan mengembalikan fokus setelah ditutup.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        56,
+        105
+      ]
+    },
+    {
+      "id": "file:frontend/src/composables/useUserSupportActions.js",
+      "type": "file",
+      "name": "useUserSupportActions.js",
+      "filePath": "frontend/src/composables/useUserSupportActions.js",
+      "summary": "Memuat rincian pengguna dan menjalankan tindakan admin untuk status akun, token, atau pencabutan sesi dengan status proses yang bisa ditampilkan UI.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/composables/useUserSupportActions.js:useUserSupportActions",
+      "type": "function",
+      "name": "useUserSupportActions",
+      "filePath": "frontend/src/composables/useUserSupportActions.js",
+      "summary": "Menyatukan aksi pengelolaan pengguna, indikator proses, dan pesan galat untuk panel admin.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        7,
+        142
+      ]
+    },
+    {
+      "id": "file:frontend/src/style.css",
+      "type": "file",
+      "name": "style.css",
+      "filePath": "frontend/src/style.css",
+      "summary": "Menetapkan gaya global, tipografi, dan kelas visual yang dipakai UI Polaris Audio.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/utils/adminFormatters.js",
+      "type": "file",
+      "name": "adminFormatters.js",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Menyeragamkan tampilan angka, tanggal, status, peran, dan transaksi untuk panel admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:formatNumberId",
+      "type": "function",
+      "name": "formatNumberId",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memformat angka dengan konvensi Indonesia.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        84,
+        90
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:formatDateId",
+      "type": "function",
+      "name": "formatDateId",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Mengubah tanggal ke format Indonesia untuk panel admin.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        95,
+        97
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:formatDateTimeId",
+      "type": "function",
+      "name": "formatDateTimeId",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Menampilkan tanggal dan waktu dalam format Indonesia.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        102,
+        104
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:getAdminTxMeta",
+      "type": "function",
+      "name": "getAdminTxMeta",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memetakan jenis transaksi ke label dan gaya yang dapat ditampilkan dalam daftar admin.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        109,
+        118
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:getRoleBadgeMeta",
+      "type": "function",
+      "name": "getRoleBadgeMeta",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memilih teks dan gaya lencana berdasarkan peran pengguna.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        123,
+        125
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:getStatusBadgeMeta",
+      "type": "function",
+      "name": "getStatusBadgeMeta",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memilih teks dan gaya lencana berdasarkan status akun.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        130,
+        132
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:isTxDebit",
+      "type": "function",
+      "name": "isTxDebit",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memeriksa apakah transaksi mengurangi saldo token.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        137,
+        139
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:getTxAmountClass",
+      "type": "function",
+      "name": "getTxAmountClass",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memilih gaya tampilan jumlah token berdasarkan arah transaksi.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        144,
+        148
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "type": "function",
+      "name": "formatTxSignedAmount",
+      "filePath": "frontend/src/utils/adminFormatters.js",
+      "summary": "Memformat jumlah token dengan tanda kredit atau debit.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        153,
+        158
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/GoogleCallbackView.vue",
+      "type": "file",
+      "name": "GoogleCallbackView.vue",
+      "filePath": "frontend/src/views/GoogleCallbackView.vue",
+      "summary": "Menerima kode dari alur login Google, menukarnya melalui API, lalu menyimpan sesi dan mengarahkan pengguna sesuai peran.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/views/GoogleCallbackView.vue:exchangeGoogleCode",
+      "type": "function",
+      "name": "exchangeGoogleCode",
+      "filePath": "frontend/src/views/GoogleCallbackView.vue",
+      "summary": "Menjalankan logika exchangeGoogleCode di GoogleCallbackView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        52
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/prettify.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/sorter.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.js.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/router/index.js.html",
+      "target": "file:frontend/src/router/index.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/theme.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/nginx.conf",
+      "target": "file:backend/src/app.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Meneruskan permintaan API ke backend Express."
+    },
+    {
+      "source": "file:frontend/nginx.conf",
+      "target": "file:backend/src/server.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Meneruskan koneksi Socket.IO ke server backend."
+    },
+    {
+      "source": "file:frontend/src/components/SectionBadge.vue",
+      "target": "file:frontend/tests/appBootstrap.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "target": "file:frontend/src/composables/useDialogFocus.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "target": "file:frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "target": "file:frontend/tests/goniometerVisualizer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "target": "function:frontend/src/components/audio/GoniometerVisualizer.vue:draw",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "target": "function:frontend/src/components/audio/GoniometerVisualizer.vue:drawReticle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/audio/GoniometerVisualizer.vue:draw",
+      "target": "function:frontend/src/components/audio/GoniometerVisualizer.vue:drawReticle",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+      "target": "file:frontend/src/composables/useAuthProviders.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "file:frontend/tests/turnstileWidget.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:loadTurnstileScript",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:clearWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:renderWidget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:reset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/auth/TurnstileWidget.vue:renderWidget",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:clearWidget",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/auth/TurnstileWidget.vue:renderWidget",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:loadTurnstileScript",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/auth/TurnstileWidget.vue:reset",
+      "target": "function:frontend/src/components/auth/TurnstileWidget.vue:renderWidget",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "target": "file:frontend/tests/customRepairModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useAuthProviders.js",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Formulir memperoleh konfigurasi publik penyedia login dan Turnstile dari API autentikasi."
+    },
+    {
+      "source": "file:frontend/src/composables/useAuthProviders.js",
+      "target": "function:frontend/src/composables/useAuthProviders.js:loadAuthProviders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useAuthProviders.js",
+      "target": "function:frontend/src/composables/useAuthProviders.js:loadAuthProviders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useAuthProviders.js",
+      "target": "function:frontend/src/composables/useAuthProviders.js:useAuthProviders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useAuthProviders.js",
+      "target": "function:frontend/src/composables/useAuthProviders.js:useAuthProviders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "file:frontend/tests/dialogFocus.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:getFocusableElements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:getFocusableElements",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:trapFocusKeydown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:trapFocusKeydown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:useDialogFocus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "function:frontend/src/composables/useDialogFocus.js:useDialogFocus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/composables/useDialogFocus.js:trapFocusKeydown",
+      "target": "function:frontend/src/composables/useDialogFocus.js:getFocusableElements",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useUserSupportActions.js",
+      "target": "file:backend/src/routes/adminUserRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Fungsi ini mengirim perubahan status, token, atau sesi pengguna ke API admin."
+    },
+    {
+      "source": "file:frontend/src/composables/useUserSupportActions.js",
+      "target": "file:frontend/tests/userSupportActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useUserSupportActions.js",
+      "target": "function:frontend/src/composables/useUserSupportActions.js:useUserSupportActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useUserSupportActions.js",
+      "target": "function:frontend/src/composables/useUserSupportActions.js:useUserSupportActions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "file:frontend/tests/adminFormatters.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatNumberId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatNumberId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatDateId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatDateId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatDateTimeId",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatDateTimeId",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getAdminTxMeta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getAdminTxMeta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getRoleBadgeMeta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getRoleBadgeMeta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getStatusBadgeMeta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getStatusBadgeMeta",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:isTxDebit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:isTxDebit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getTxAmountClass",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:getTxAmountClass",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/utils/adminFormatters.js:getTxAmountClass",
+      "target": "function:frontend/src/utils/adminFormatters.js:isTxDebit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "target": "function:frontend/src/utils/adminFormatters.js:isTxDebit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "target": "function:frontend/src/utils/adminFormatters.js:getAdminTxMeta",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/utils/adminFormatters.js:formatTxSignedAmount",
+      "target": "function:frontend/src/utils/adminFormatters.js:formatNumberId",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/GoogleCallbackView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/GoogleCallbackView.vue",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman menukarkan kode Google melalui API autentikasi."
+    },
+    {
+      "source": "file:frontend/src/views/GoogleCallbackView.vue",
+      "target": "function:frontend/src/views/GoogleCallbackView.vue:exchangeGoogleCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

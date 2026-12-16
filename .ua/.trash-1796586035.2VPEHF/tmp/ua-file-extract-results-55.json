@@ -1,0 +1,183 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "sections": [
+        {
+          "heading": "schema",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "created",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 43,
+      "nonEmptyLines": 30,
+      "sections": [
+        {
+          "heading": "Design",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Goals / Non-Goals",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Risks / Trade-offs",
+          "level": 2,
+          "line": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 31,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "Proposal",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Why",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "What Changes",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Capabilities",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "New Capabilities",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Modified Capabilities",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "Impact",
+          "level": 2,
+          "line": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 21,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "Tasks",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Container Build Secret Hygiene",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Midtrans Sandbox & Webhook Security Hardening",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "3. Atomic Daily Token Claim Locking",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "4. Midtrans Sandbox Billing UI Flow",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "5. End-to-End Regression Verification",
+          "level": 2,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    }
+  ]
+}

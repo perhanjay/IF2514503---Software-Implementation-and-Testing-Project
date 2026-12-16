@@ -1,0 +1,27 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/GoniometerVisualizer.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/LedPeakMeter.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/MultitrackAuditionPanel.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/SessionTransportBar.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/TrackTallyButtons.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformPlayerCanvas.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformSplitterCanvas.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

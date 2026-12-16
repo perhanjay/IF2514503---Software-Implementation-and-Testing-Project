@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T19:38:15.840Z",
+  "files": {
+    "README.md": {
+      "overview": "README memperkenalkan tujuan Polaris Audio dan gambaran alur persiapan mixing. Pada awal tur, gunakan dokumen ini untuk mengenali istilah seperti stem, diagnosis, dan perbandingan A/B. Rujuk kode dan Docker Compose untuk memeriksa detail implementasi yang telah berkembang.",
+      "sections": [
+        {
+          "title": "Tujuan sebelum mixing",
+          "lineRange": [
+            30,
+            42
+          ],
+          "explanation": "Stem adalah rekaman terpisah, misalnya vokal, bass, atau trek drum. Polaris Audio mengelompokkan trek tersebut, memeriksa masalah teknis, lalu menyiapkan perbaikan dan pemutaran A/B. A/B berarti mendengarkan versi asli dan versi perbaikan pada bagian rekaman yang sama.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pemeriksaan dan perbaikan",
+          "lineRange": [
+            46,
+            78
+          ],
+          "explanation": "Daftar fitur membedakan pengukuran masalah, perubahan sinyal, dan pemutaran hasil. Untuk frekuensi rendah, kode saat ini memakai batas 35 Hz pada pengukuran dan filter perbaikan. Mesin perbaikan mengurangi offset DC dengan menggeser rata-rata sampel setiap kanal ke nol.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pembagian peran layanan",
+          "lineRange": [
+            82,
+            115
+          ],
+          "explanation": "Diagram memperkenalkan browser, API, basis data, penyimpanan audio, dan worker. Pada implementasi saat ini, pekerjaan Studio dijadwalkan di proses Node.js, statusnya dicatat di Redis saat tersedia, dan pengolahan diteruskan ke daemon Python atau proses Python terpisah. Ikuti langkah keempat tur untuk melihat alur itu di kode.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Audio contoh dan tes",
+          "lineRange": [
+            241,
+            306
+          ],
+          "explanation": "Generator membuat rekaman uji dengan masalah yang sengaja ditanam, seperti polaritas terbalik dan offset DC. Kelompok pengujian backend dan worker membantu memeriksa perilaku API dan hasil pengolahan sinyal secara terpisah. Jalankan perintah yang sesuai dengan lapisan yang sedang dipelajari.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Rujukan proyek",
+          "lineRange": [
+            310,
+            318
+          ],
+          "explanation": "Spesifikasi kebutuhan menjelaskan perilaku yang diharapkan pengguna, sedangkan spesifikasi rancangan membahas pembagian sistem. Gunakan diagram dan matriks pengujian untuk mengikuti alur tertentu dari kebutuhan hingga pembuktian.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "docker-compose.yml": {
+      "overview": "Compose merangkai PostgreSQL, Redis, MinIO, backend, dan frontend untuk satu lingkungan pengembangan. Lihat berkas ini setelah README untuk memahami alamat, penyimpanan, dan urutan kesiapan layanan.",
+      "sections": [
+        {
+          "title": "Basis data PostgreSQL",
+          "lineRange": [
+            2,
+            18
+          ],
+          "explanation": "PostgreSQL menyimpan data aplikasi, misalnya sesi dan transaksi token. Data disimpan di volume agar tetap tersedia ketika kontainer dibuat ulang. Pengecekan kesehatan memakai pg_isready untuk menguji apakah basis data menerima sambungan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Redis dan penyimpanan audio",
+          "lineRange": [
+            20,
+            46
+          ],
+          "explanation": "Redis menyediakan penyimpanan cepat untuk keadaan sementara seperti status pekerjaan. MinIO menyimpan berkas audio melalui API yang kompatibel dengan S3 dan menyediakan konsol terpisah. Masing-masing menulis ke volume sendiri.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Menyiapkan backend",
+          "lineRange": [
+            48,
+            100
+          ],
+          "explanation": "Kontainer backend menyiapkan Prisma dan menjalankan migrasi sebelum server pengembangan dimulai. Backend mengakses layanan lain melalui nama layanan Compose, seperti postgres dan redis. Folder kode JavaScript dan Python dipasang ke kontainer agar perubahan lokal dapat dibaca di lingkungan pengembangan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Menyiapkan frontend",
+          "lineRange": [
+            102,
+            118
+          ],
+          "explanation": "Compose memakai tahap pengembangan Dockerfile frontend dan meneruskan port Vite dalam kontainer ke port 5174 di host. Vite diarahkan ke layanan backend melalui alamat internal. Frontend menunggu pemeriksaan kesehatan backend berhasil sebelum dinyalakan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Volume yang bertahan",
+          "lineRange": [
+            120,
+            126
+          ],
+          "explanation": "Volume bernama menyimpan data PostgreSQL, Redis, dan MinIO pada penyimpanan yang dikelola Docker. Volume tersebut dapat dipakai kembali saat kontainer dibuat ulang.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "worker/src/daemon.py": {
+      "overview": "Daemon adalah proses Python yang terus berjalan sehingga dapat menerima beberapa pekerjaan dari backend dan mempertahankan model yang sudah dimuat. Berkas ini menangani komunikasi HTTP dan menyerahkan pemrosesan audio ke fungsi yang diberikan oleh worker.",
+      "sections": [
+        {
+          "title": "Konfigurasi proses worker",
+          "lineRange": [
+            9,
+            22
+          ],
+          "explanation": "Fungsi menerima alamat, port, token, dan fungsi pemrosesan. Alamat bawaan adalah localhost, sedangkan port dan token dapat dibaca dari konfigurasi lingkungan. Pemisahan ini membuat server transport dapat dipakai dengan fungsi pemrosesan atau pengecekan yang berbeda.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pemeriksaan dan respons JSON",
+          "lineRange": [
+            24,
+            54
+          ],
+          "explanation": "Handler menyiapkan jawaban JSON dan memeriksa token ketika token dikonfigurasi. Rute kesehatan memberi tahu backend bahwa proses menerima permintaan serta dapat menambahkan status yang dilaporkan oleh worker.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menerima pekerjaan audio",
+          "lineRange": [
+            56,
+            91
+          ],
+          "explanation": "Rute kerja membaca JSON yang berisi nama mode dan data pekerjaan, kemudian memanggil dispatcher. Handler memberi balasan 400 untuk masukan yang ditolak dan 500 untuk kegagalan pemrosesan yang tidak ditangani. Pemisahan respons ini membantu backend membedakan kesalahan permintaan dari kegagalan layanan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kesiapan dan penutupan",
+          "lineRange": [
+            93,
+            111
+          ],
+          "explanation": "Server melayani permintaan dengan beberapa thread dalam proses yang sama. Pada mode yang diminta backend, proses mencetak tanda kesiapan dan port yang benar-benar terikat. Penanganan akhir menutup server sebelum proses berhenti.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "worker/src/worker.py": {
+      "overview": "Worker menghubungkan berkas audio di penyimpanan objek dengan analisis dan perbaikan Python. Tur diagnosis mengikuti bagaimana audio didekode, diberi label, dan dinilai. Berkas ini juga mengarahkan mode Workbench serta menyiapkan hasil perbaikan dan pratinjau.",
+      "sections": [
+        {
+          "title": "Klien dan unduhan audio",
+          "lineRange": [
+            75,
+            140
+          ],
+          "explanation": "Dalam mode daemon, klien S3 dan kumpulan sambungan Redis dapat digunakan kembali lintas permintaan. Unduhan membuang kunci yang berulang dan memakai beberapa thread saat diperlukan. Hasil setiap kunci menyimpan data atau kesalahannya agar pemanggil dapat menanganinya per berkas.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Klasifikasi dan pasangan",
+          "lineRange": [
+            188,
+            245
+          ],
+          "explanation": "Audio dibaca sebagai sampel float, lalu classifier memperkirakan instrumen dan tingkat keyakinannya. Penguncian pemanggilan classifier membuat inferensi dijalankan bergantian di antara thread daemon. Kegagalan pada satu trek menghasilkan label Other yang perlu ditinjau, lalu detektor pasangan menilai seluruh daftar hasil.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pengukuran per trek",
+          "lineRange": [
+            247,
+            350
+          ],
+          "explanation": "Worker menghitung metrik dasar pada setiap trek dan memeriksa korelasi stereo ketika audio memiliki dua kanal. Salinan audio yang berhasil dibaca disimpan menurut ID untuk pemeriksaan pasangan berikutnya. Hasil kegagalan mencantumkan pesan kesalahan beserta nilai pengganti.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Diagnosis pasangan mikrofon",
+          "lineRange": [
+            352,
+            405
+          ],
+          "explanation": "Pasangan diperiksa jika kedua rekamannya berhasil dibaca. Hasil mencatat korelasi, kemungkinan polaritas terbalik, dan selisih waktu yang dapat memunculkan penyaringan sisir. Tanda selisih waktu dibuat berlawanan saat sudut pandangnya berganti dari trek A ke trek B.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Skor dan rekomendasi",
+          "lineRange": [
+            407,
+            463
+          ],
+          "explanation": "Gabungan pengukuran sinyal dan hasil pasangan dipakai untuk menentukan kondisi dan rekomendasi tiap trek. Worker kemudian menyusun skor sesi dan mengembalikannya bersama diagnosis per trek serta per pasangan.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pilihan perbaikan sesi",
+          "lineRange": [
+            465,
+            557
+          ],
+          "explanation": "Worker membaca ulang audio asli dan menghitung selisih waktu pasangan mikrofon. Pada mode otomatis, hasil diagnosis menentukan tindakan yang dipilih. Mode kustom mengambil opsi menurut ID trek sebelum meneruskannya ke mesin DSP.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Audio master dan pratinjau",
+          "lineRange": [
+            559,
+            599
+          ],
+          "explanation": "Master hasil perbaikan disimpan sebagai FLAC 24-bit dengan awalan FIXED pada kunci terpisah. Worker juga mencoba membuat MP3 pratinjau dan mengembalikan kunci serta daftar tindakan yang diterapkan. Angka kesehatan setelah perbaikan di bagian ini diisi dengan nilai tetap.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Memilih operasi worker",
+          "lineRange": [
+            870,
+            943
+          ],
+          "explanation": "Dispatcher memilih fungsi berdasarkan nama mode, misalnya klasifikasi, diagnosis, perbaikan, atau pemecahan aset. Hasil dibersihkan agar bilangan dari NumPy dan nilai non-finit dapat ditulis sebagai JSON. Mode server memakai dispatcher yang sama melalui daemon, sedangkan mode sekali jalan menerimanya melalui input standar.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/src/ai/pairing_detector.py": {
+      "overview": "Detektor mencari pasangan trek yang mungkin merekam sumber yang sama, misalnya dua mikrofon pada satu drum. Setelah klasifikasi memberi perkiraan instrumen, fungsi ini memakai label dan nama berkas untuk membentuk pasangan yang bisa diperiksa lebih lanjut oleh analisis fase.",
+      "sections": [
+        {
+          "title": "Menyiapkan calon pasangan",
+          "lineRange": [
+            3,
+            32
+          ],
+          "explanation": "Fungsi membandingkan trek berpasangan menurut urutan masukan. Nama berkas diubah menjadi huruf kecil dan tanda baca diganti spasi agar kata seperti top dan left mudah dicari. ID yang sudah dipasangkan dilewati, sehingga hasil awal memengaruhi pilihan berikutnya.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali mikrofon drum",
+          "lineRange": [
+            34,
+            74
+          ],
+          "explanation": "Untuk snare, fungsi mencari petunjuk posisi atas dan bawah pada nama berkas. Kick dikenali dari label atau nama, dengan petunjuk posisi bagian dalam untuk mengatur urutan hasil. Pada cabang Kick, dua trek yang sudah cocok sebagai Kick dapat dipasangkan meski petunjuk posisi luar atau dalam tidak lengkap.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali pasangan bass",
+          "lineRange": [
+            76,
+            95
+          ],
+          "explanation": "Bagian ini mencari dua trek bass dan memeriksa petunjuk seperti DI, amp, dan mic. DI adalah rekaman sinyal langsung dari instrumen, sedangkan trek amp biasanya merekam suara dari penguat. Dua trek bass dapat dipasangkan berdasarkan label meski posisi perekamannya belum jelas.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Memasangkan kanal stereo",
+          "lineRange": [
+            97,
+            115
+          ],
+          "explanation": "Kata L atau left dipasangkan dengan R atau right saat masing-masing muncul sebagai kata tersendiri. Hasil menempatkan kanal kiri sebagai trek A dan menyimpan jenis pasangan, nilai keyakinan tetap, serta alasan pemilihan.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/src/dsp/signal_metrics.py": {
+      "overview": "Modul ini mengukur kondisi sinyal untuk tiap trek asli. Hasilnya dipakai worker untuk menampilkan diagnosis dan menentukan tindakan perbaikan yang relevan.",
+      "sections": [
+        {
+          "title": "Puncak di antara sampel",
+          "lineRange": [
+            4,
+            41
+          ],
+          "explanation": "True peak memperkirakan puncak yang bisa muncul di antara titik sampel rekaman. Secara bawaan, fungsi melakukan oversampling empat kali lalu mengambil puncak terbesar dari semua kanal. Audio panjang diolah per potongan sekitar sepuluh detik untuk membatasi penggunaan memori.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali sinyal clipping",
+          "lineRange": [
+            43,
+            85
+          ],
+          "explanation": "Fungsi memeriksa puncak sebenarnya dan rangkaian sampel berturut-turut yang hampir menyentuh batas digital. Satu kondisi yang terpenuhi sudah cukup untuk menandai clipping. Jumlah rangkaian dicatat bersama hasil agar diagnosis bisa menunjukkan lebih dari status ya atau tidak.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Level dan offset DC",
+          "lineRange": [
+            87,
+            129
+          ],
+          "explanation": "Crest factor membandingkan puncak dengan level RMS, yaitu ukuran kekuatan rata-rata sinyal. Offset DC diperiksa lewat rata-rata sampel untuk melihat apakah gelombang bergeser dari titik nol. Nilai yang kecil tidak langsung ditandai karena rekaman alami bisa sedikit tidak simetris.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Energi di bawah 35 Hz",
+          "lineRange": [
+            131,
+            170
+          ],
+          "explanation": "Filter low-pass memisahkan bagian frekuensi rendah agar energinya bisa dibandingkan dengan energi total. Trek ditandai jika perbandingan dan kekuatan sinyal rendah tersebut cukup besar. Label yang memuat BASS, KICK, atau DRUMS dikecualikan dari penandaan ini.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Menyatukan hasil pengukuran",
+          "lineRange": [
+            172,
+            195
+          ],
+          "explanation": "Fungsi ini mengumpulkan hasil clipping, dinamika, offset DC, dan frekuensi rendah dalam satu objek. Worker memakai kumpulan data itu ketika menyusun diagnosis yang dikirim kembali ke API.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/src/dsp/repair_engine.py": {
+      "overview": "Mesin ini menerapkan perubahan sinyal yang dipilih untuk satu trek. Sinyal hasil dan catatan tindakan dikembalikan kepada worker, yang menangani penyimpanan berkasnya. Ikuti urutan operasi di akhir berkas untuk memahami apa yang dilakukan sebelum volume disesuaikan.",
+      "sections": [
+        {
+          "title": "Polaritas, offset, dan mono",
+          "lineRange": [
+            4,
+            42
+          ],
+          "explanation": "Pembalikan polaritas mengubah tanda setiap sampel, sedangkan penghilangan offset DC mengurangi nilai rata-rata kanal. Pengubahan ke mono mengambil rata-rata kanal kiri dan kanan lalu menyalin hasil yang sama ke keduanya. Ketiganya mengatasi masalah sinyal yang berbeda.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menyaring frekuensi rendah",
+          "lineRange": [
+            44,
+            66
+          ],
+          "explanation": "Filter high-pass Butterworth orde dua meredam bagian sinyal di bawah sekitar 35 Hz. Batas filter dihitung dari laju sampel agar fungsi bekerja pada rekaman dengan laju yang berbeda. Pada audio dengan beberapa kanal, filter berjalan sepanjang waktu untuk masing-masing kanal.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menyelaraskan dua mikrofon",
+          "lineRange": [
+            68,
+            119
+          ],
+          "explanation": "Korelasi silang membandingkan dua rekaman pada berbagai pergeseran waktu untuk mencari kecocokan tertinggi. Pencarian memakai bagian awal audio dan dibatasi pada selisih beberapa milidetik. Trek B digeser dan ruang kosong diisi nol sehingga panjangnya tetap sama.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menata ruang puncak",
+          "lineRange": [
+            121,
+            147
+          ],
+          "explanation": "Fungsi menghitung pengali volume untuk mendekati puncak sampel -3 dBFS. Penguatan dibatasi agar trek yang sangat pelan tidak dinaikkan berlebihan, sementara rekaman hening langsung dikembalikan.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menjalankan opsi yang dipilih",
+          "lineRange": [
+            149,
+            223
+          ],
+          "explanation": "Fungsi menyalin sinyal lalu menjalankan opsi dalam urutan tetap, dari offset DC sampai penataan volume. Filter frekuensi rendah dilewati bagi label bass, kick, sub, dan 808 agar bagian rendah yang diinginkan tetap ada. Daftar tindakan yang berhasil diterapkan disertakan bersama hasil audio.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "worker/tests/test_repair_engine.py": {
+      "overview": "Pengujian Python ini memakai sinyal buatan untuk memeriksa dampak perbaikan langsung pada sampel audio. Pada akhir tur, bandingkan pengujian ini dengan tes API untuk melihat perbedaan antara perubahan sinyal dan perilaku aplikasi.",
+      "sections": [
+        {
+          "title": "Masukan kosong dan hening",
+          "lineRange": [
+            28,
+            46
+          ],
+          "explanation": "Tes mengirim array kosong ke beberapa transformasi dan memeriksa bahwa hasilnya tetap kosong. Tes lainnya memastikan penataan level tidak menambah suara pada sinyal yang seluruh sampelnya nol.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Polaritas dan offset DC",
+          "lineRange": [
+            51,
+            78
+          ],
+          "explanation": "Tes polaritas menjumlahkan gelombang asli dengan hasil pembalikan dan mengharapkan keduanya saling meniadakan. Tes offset DC menambahkan bias yang diketahui lalu memeriksa bahwa rata-rata sampel kembali mendekati nol setelah dibersihkan.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Stereo dan keselarasan waktu",
+          "lineRange": [
+            80,
+            116
+          ],
+          "explanation": "Sinyal stereo uji dibuat dengan menunda kanal kanan sehingga tes dapat memeriksa pengubahan kedua kanal menjadi mono identik. Pada pengujian pasangan, tes mengetahui selisih awalnya dan memeriksa apakah fungsi mengembalikan jumlah sampel yang benar sambil memperbaiki korelasi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Uji filter dan level",
+          "lineRange": [
+            118,
+            145
+          ],
+          "explanation": "Tes filter mencampurkan gelombang 15 Hz dengan sinyal 1.000 Hz dan memeriksa apakah variasi sinyal menurun setelah filter 35 Hz diterapkan. Tes level mengubah gelombang yang hampir mencapai batas digital lalu mengukur apakah puncaknya mendekati -3 dBFS.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Uji perbaikan lengkap",
+          "lineRange": [
+            147,
+            188
+          ],
+          "explanation": "Sinyal contoh vokal menggabungkan offset DC dan dengung rendah untuk memeriksa tindakan yang tercatat setelah rangkaian perbaikan. Tes kick memastikan tindakan filter frekuensi rendah dilewati meskipun opsi filter dipilih.",
+          "tourOrder": 9
+        }
+      ]
+    }
+  }
+}

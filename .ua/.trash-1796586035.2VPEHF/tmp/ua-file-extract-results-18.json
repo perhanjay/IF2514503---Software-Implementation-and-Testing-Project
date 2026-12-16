@@ -1,0 +1,745 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [
+    ".dockerignore"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 68,
+      "nonEmptyLines": 61,
+      "definitions": [
+        {
+          "name": "POSTGRES_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "POSTGRES_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 3,
+          "endLine": 3
+        },
+        {
+          "name": "POSTGRES_DB",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "POSTGRES_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "DATABASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "REDIS_HOST",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "REDIS_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "REDIS_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "MINIO_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "MINIO_CONSOLE_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "MINIO_ROOT_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "MINIO_ROOT_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "S3_ENDPOINT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "name": "S3_PUBLIC_ENDPOINT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "name": "S3_REGION",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "S3_ACCESS_KEY_ID",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "S3_SECRET_ACCESS_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 28,
+          "endLine": 28
+        },
+        {
+          "name": "S3_BUCKET_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "name": "PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "NODE_ENV",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 33,
+          "endLine": 33
+        },
+        {
+          "name": "JWT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "JWT_EXPIRES_IN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 36,
+          "endLine": 36
+        },
+        {
+          "name": "CLIENT_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "name": "APP_BASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "ALLOWED_ORIGINS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 40,
+          "endLine": 40
+        },
+        {
+          "name": "TRUST_CLOUDFLARE_PROXY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 42,
+          "endLine": 42
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 45,
+          "endLine": 45
+        },
+        {
+          "name": "RESEND_FROM_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 46,
+          "endLine": 46
+        },
+        {
+          "name": "EMAIL_TRANSPORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 48,
+          "endLine": 48
+        },
+        {
+          "name": "GOOGLE_CLIENT_ID",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 51,
+          "endLine": 51
+        },
+        {
+          "name": "GOOGLE_CLIENT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "GOOGLE_REDIRECT_URI",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 53,
+          "endLine": 53
+        },
+        {
+          "name": "TURNSTILE_SITE_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 60,
+          "endLine": 60
+        },
+        {
+          "name": "TURNSTILE_SECRET_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 61,
+          "endLine": 61
+        },
+        {
+          "name": "PYTHON_WORKER_MODE",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 64,
+          "endLine": 64
+        },
+        {
+          "name": "PYTHON_WORKER_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 65,
+          "endLine": 65
+        },
+        {
+          "name": "PYTHON_WORKER_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 66,
+          "endLine": 66
+        },
+        {
+          "name": "PYTHON_WORKER_TOKEN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 67,
+          "endLine": 67
+        },
+        {
+          "name": "POLARIS_S3_WORKERS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 68,
+          "endLine": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 39
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 198,
+      "nonEmptyLines": 156,
+      "sections": [
+        {
+          "heading": "Polaris Audio - Workspace Guidelines & AI Agent Rules",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Tech Stack",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "⚡ Essential Commands",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "1. Full Stack via Docker (All-in-One: Infra, Backend, & Frontend)",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "2. Manual Local Development (Optional)",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "A. Backend (Node.js & Prisma)",
+          "level": 4,
+          "line": 51
+        },
+        {
+          "heading": "3. Worker (Python DSP & AI)",
+          "level": 3,
+          "line": 75
+        },
+        {
+          "heading": "4. Frontend (Vue 3 & Vite)",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "5. Synthetic Stem Generation (Testing Data)",
+          "level": 3,
+          "line": 112
+        },
+        {
+          "heading": "Architecture & Directory Layout",
+          "level": 2,
+          "line": 120
+        },
+        {
+          "heading": "Coding Conventions & Guidelines",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Backend & API",
+          "level": 3,
+          "line": 159
+        },
+        {
+          "heading": "Worker & Audio Signal Processing (DSP)",
+          "level": 3,
+          "line": 165
+        },
+        {
+          "heading": "Frontend & Web Audio",
+          "level": 3,
+          "line": 174
+        },
+        {
+          "heading": "Rules & Constraints",
+          "level": 2,
+          "line": 188
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "DESIGN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 141,
+      "nonEmptyLines": 111,
+      "sections": [
+        {
+          "heading": "Polaris Audio: Design System & Visual Direction",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Product Identity & Purpose",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "2. Dial Declarations",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "3. Color System & Design Tokens",
+          "level": 2,
+          "line": 32
+        },
+        {
+          "heading": "A. Paper, Glass & Neutral Ink Tokens",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "B. Chromatic Studio Accents",
+          "level": 3,
+          "line": 54
+        },
+        {
+          "heading": "C. DSP Diagnostics Status Colors",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "4. Typography Hierarchy & Contrast Rules",
+          "level": 2,
+          "line": 75
+        },
+        {
+          "heading": "A. Font Families & Strict Role Boundaries",
+          "level": 3,
+          "line": 77
+        },
+        {
+          "heading": "B. Telemetry Legibility Contract over Frosted Glass",
+          "level": 3,
+          "line": 87
+        },
+        {
+          "heading": "5. Geometry, Radius & Tactile Component Classes",
+          "level": 2,
+          "line": 94
+        },
+        {
+          "heading": "A. Modernized Radius Scale",
+          "level": 3,
+          "line": 96
+        },
+        {
+          "heading": "B. Core Component Classes (`frontend/src/style.css`)",
+          "level": 3,
+          "line": 106
+        },
+        {
+          "heading": "C. Legacy Migration & Deprecation",
+          "level": 3,
+          "line": 124
+        },
+        {
+          "heading": "6. UI Craftsmanship & Accessibility Rules",
+          "level": 2,
+          "line": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 336,
+      "nonEmptyLines": 244,
+      "sections": [
+        {
+          "heading": "Polaris Audio",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "What is Polaris Audio?",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Key Features & Capabilities",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "Deterministic Audio Diagnostics Engine",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Automated & Granular DSP Audio Repair",
+          "level": 3,
+          "line": 57
+        },
+        {
+          "heading": "Multitrack A/B Auditioning Studio Player",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "Virtual Token Economy & Studio Billing",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "System Architecture",
+          "level": 2,
+          "line": 82
+        },
+        {
+          "heading": "Getting Started",
+          "level": 2,
+          "line": 119
+        },
+        {
+          "heading": "Prerequisites",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "Step 1: Clone Repository & Configure Environment",
+          "level": 3,
+          "line": 134
+        },
+        {
+          "heading": "Step 2: Start Infrastructure Services (Docker)",
+          "level": 3,
+          "line": 169
+        },
+        {
+          "heading": "Step 3: Set Up Backend & Database",
+          "level": 3,
+          "line": 187
+        },
+        {
+          "heading": "Step 4: Set Up Python DSP / AI Worker",
+          "level": 3,
+          "line": 205
+        },
+        {
+          "heading": "Step 5: Set Up Frontend Studio UI",
+          "level": 3,
+          "line": 225
+        },
+        {
+          "heading": "Step 6: Generate Sample Stems for Testing (Optional)",
+          "level": 3,
+          "line": 241
+        },
+        {
+          "heading": "Testing & Quality Assurance",
+          "level": 2,
+          "line": 260
+        },
+        {
+          "heading": "Running Backend API Integration Tests",
+          "level": 3,
+          "line": 264
+        },
+        {
+          "heading": "Running Python DSP & AI Worker Tests",
+          "level": 3,
+          "line": 282
+        },
+        {
+          "heading": "Verifying Frontend Production Build",
+          "level": 3,
+          "line": 299
+        },
+        {
+          "heading": "📖 Documentation",
+          "level": 2,
+          "line": 310
+        },
+        {
+          "heading": "🤝 Contributing & License",
+          "level": 2,
+          "line": 322
+        },
+        {
+          "heading": "Contributing",
+          "level": 3,
+          "line": 324
+        },
+        {
+          "heading": "Maintainer",
+          "level": 3,
+          "line": 328
+        },
+        {
+          "heading": "License",
+          "level": 3,
+          "line": 334
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 25
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 126,
+      "nonEmptyLines": 121,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 26,
+      "nonEmptyLines": 26,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "main",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "directories",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "repository",
+          "level": 1,
+          "line": 10
+        },
+        {
+          "heading": "keywords",
+          "level": 1,
+          "line": 14
+        },
+        {
+          "heading": "author",
+          "level": 1,
+          "line": 15
+        },
+        {
+          "heading": "license",
+          "level": 1,
+          "line": 16
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 17
+        },
+        {
+          "heading": "bugs",
+          "level": 1,
+          "line": 18
+        },
+        {
+          "heading": "homepage",
+          "level": 1,
+          "line": 21
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 14
+      }
+    }
+  ]
+}

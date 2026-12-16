@@ -1,0 +1,2793 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 22,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 22,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 22,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 360,
+      "nonEmptyLines": 330,
+      "functions": [
+        {
+          "name": "replace",
+          "startLine": 13,
+          "endLine": 17,
+          "params": [
+            "target",
+            "key",
+            "implementation"
+          ]
+        },
+        {
+          "name": "withMocks",
+          "startLine": 19,
+          "endLine": 26,
+          "params": [
+            "entries",
+            "callback"
+          ]
+        },
+        {
+          "name": "readySession",
+          "startLine": 28,
+          "endLine": 40,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withMocks",
+          "callee": "entries.map",
+          "lineNumber": 20
+        },
+        {
+          "caller": "withMocks",
+          "callee": "replace",
+          "lineNumber": 20
+        },
+        {
+          "caller": "withMocks",
+          "callee": "callback",
+          "lineNumber": 22
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restores.reverse().forEach",
+          "lineNumber": 24
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restores.reverse",
+          "lineNumber": 24
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restore",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 133,
+      "nonEmptyLines": 119,
+      "functions": [
+        {
+          "name": "pageCount",
+          "startLine": 6,
+          "endLine": 8,
+          "params": [
+            "pdfBuffer"
+          ]
+        },
+        {
+          "name": "reportText",
+          "startLine": 10,
+          "endLine": 23,
+          "params": [
+            "pdfBuffer"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "pageCount",
+          "callee": "pdfBuffer.toString('latin1').match",
+          "lineNumber": 7
+        },
+        {
+          "caller": "pageCount",
+          "callee": "pdfBuffer.toString",
+          "lineNumber": 7
+        },
+        {
+          "caller": "reportText",
+          "callee": "pdfBuffer.toString('latin1').matchAll",
+          "lineNumber": 12
+        },
+        {
+          "caller": "reportText",
+          "callee": "pdfBuffer.toString",
+          "lineNumber": 12
+        },
+        {
+          "caller": "reportText",
+          "callee": "inflateSync(Buffer.from(stream, 'latin1')).toString",
+          "lineNumber": 14
+        },
+        {
+          "caller": "reportText",
+          "callee": "inflateSync",
+          "lineNumber": 14
+        },
+        {
+          "caller": "reportText",
+          "callee": "Buffer.from",
+          "lineNumber": 14
+        },
+        {
+          "caller": "reportText",
+          "callee": "contents.matchAll",
+          "lineNumber": 16
+        },
+        {
+          "caller": "reportText",
+          "callee": "[...textRun.matchAll(/<([\\da-f]+)>/gi)]\n        .map",
+          "lineNumber": 17
+        },
+        {
+          "caller": "reportText",
+          "callee": "textRun.matchAll",
+          "lineNumber": 17
+        },
+        {
+          "caller": "reportText",
+          "callee": "Buffer.from(hex, 'hex').toString",
+          "lineNumber": 18
+        },
+        {
+          "caller": "reportText",
+          "callee": "Buffer.from",
+          "lineNumber": 18
+        },
+        {
+          "caller": "reportText",
+          "callee": "text.push",
+          "lineNumber": 19
+        },
+        {
+          "caller": "reportText",
+          "callee": "words.join",
+          "lineNumber": 19
+        },
+        {
+          "caller": "reportText",
+          "callee": "text.join",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/30_whitebox_workbench_validation.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 139,
+      "nonEmptyLines": 126,
+      "functions": [
+        {
+          "name": "makeMiniWavBuffer",
+          "startLine": 11,
+          "endLine": 27,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 12
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.write",
+          "lineNumber": 13
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt32LE",
+          "lineNumber": 14
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.write",
+          "lineNumber": 15
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.write",
+          "lineNumber": 16
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt32LE",
+          "lineNumber": 17
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt16LE",
+          "lineNumber": 18
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt16LE",
+          "lineNumber": 19
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt32LE",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt32LE",
+          "lineNumber": 21
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt16LE",
+          "lineNumber": 22
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt16LE",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.write",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeMiniWavBuffer",
+          "callee": "buf.writeUInt32LE",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 114,
+      "callGraph": [
+        {
+          "caller": "write",
+          "callee": "chunks.push",
+          "lineNumber": 61
+        },
+        {
+          "caller": "end",
+          "callee": "this.emit",
+          "lineNumber": 62
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/36_whitebox_python_worker_client.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 439,
+      "nonEmptyLines": 397,
+      "functions": [
+        {
+          "name": "configureWorker",
+          "startLine": 8,
+          "endLine": 14,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "setEnvironment",
+          "startLine": 16,
+          "endLine": 26,
+          "params": [
+            "t",
+            "variables"
+          ]
+        },
+        {
+          "name": "mockWorkerProcesses",
+          "startLine": 28,
+          "endLine": 54,
+          "params": [
+            "t",
+            "...handlers"
+          ]
+        },
+        {
+          "name": "returnFromCli",
+          "startLine": 56,
+          "endLine": 59,
+          "params": [
+            "child",
+            "value"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "configureWorker",
+          "callee": "setEnvironment",
+          "lineNumber": 9
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 17
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 19
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "t.mock.method",
+          "lineNumber": 29
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "assert.equal",
+          "lineNumber": 30
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "assert.deepEqual",
+          "lineNumber": 31
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "args.slice",
+          "lineNumber": 31
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "handlers.shift",
+          "lineNumber": 32
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "assert.ok",
+          "lineNumber": 33
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "t.mock.fn",
+          "lineNumber": 39
+        },
+        {
+          "caller": "end",
+          "callee": "queueMicrotask",
+          "lineNumber": 43
+        },
+        {
+          "caller": "end",
+          "callee": "handler",
+          "lineNumber": 43
+        },
+        {
+          "caller": "end",
+          "callee": "JSON.parse",
+          "lineNumber": 43
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "queueMicrotask",
+          "lineNumber": 45
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "handler",
+          "lineNumber": 45
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "syncBuiltinESMExports",
+          "lineNumber": 48
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "t.after",
+          "lineNumber": 49
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "spawn.mock.restore",
+          "lineNumber": 50
+        },
+        {
+          "caller": "mockWorkerProcesses",
+          "callee": "syncBuiltinESMExports",
+          "lineNumber": 51
+        },
+        {
+          "caller": "returnFromCli",
+          "callee": "child.stdout.emit",
+          "lineNumber": 57
+        },
+        {
+          "caller": "returnFromCli",
+          "callee": "Buffer.from",
+          "lineNumber": 57
+        },
+        {
+          "caller": "returnFromCli",
+          "callee": "JSON.stringify",
+          "lineNumber": 57
+        },
+        {
+          "caller": "returnFromCli",
+          "callee": "child.emit",
+          "lineNumber": 58
+        },
+        {
+          "caller": "newHooks",
+          "callee": "process.rawListeners(event).filter",
+          "lineNumber": 67
+        },
+        {
+          "caller": "newHooks",
+          "callee": "process.rawListeners",
+          "lineNumber": 67
+        },
+        {
+          "caller": "newHooks",
+          "callee": "existingHooks.get(event).includes",
+          "lineNumber": 67
+        },
+        {
+          "caller": "newHooks",
+          "callee": "existingHooks.get",
+          "lineNumber": 67
+        },
+        {
+          "caller": "cli",
+          "callee": "assert.equal",
+          "lineNumber": 123
+        },
+        {
+          "caller": "cli",
+          "callee": "returnFromCli",
+          "lineNumber": 124
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/37_whitebox_session_staging.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 309,
+      "nonEmptyLines": 287,
+      "functions": [
+        {
+          "name": "stagingTrack",
+          "startLine": 27,
+          "endLine": 35,
+          "params": []
+        },
+        {
+          "name": "stagingSession",
+          "startLine": 37,
+          "endLine": 45,
+          "params": []
+        },
+        {
+          "name": "mockPrismaMethod",
+          "startLine": 47,
+          "endLine": 53,
+          "params": [
+            "t",
+            "target",
+            "name",
+            "implementation"
+          ]
+        },
+        {
+          "name": "stereoWav",
+          "startLine": 55,
+          "endLine": 72,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stagingSession",
+          "callee": "stagingTrack",
+          "lineNumber": 42
+        },
+        {
+          "caller": "mockPrismaMethod",
+          "callee": "t.mock.fn",
+          "lineNumber": 49
+        },
+        {
+          "caller": "mockPrismaMethod",
+          "callee": "t.after",
+          "lineNumber": 51
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 58
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.write",
+          "lineNumber": 59
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 60
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.write",
+          "lineNumber": 61
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 62
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 63
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 64
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 65
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 66
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 67
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 68
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.write",
+          "lineNumber": 69
+        },
+        {
+          "caller": "stereoWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 70
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 325,
+      "nonEmptyLines": 294,
+      "functions": [
+        {
+          "name": "useRedisRecord",
+          "startLine": 21,
+          "endLine": 29,
+          "params": [
+            "t",
+            "key",
+            "record"
+          ]
+        },
+        {
+          "name": "mockExportWorker",
+          "startLine": 31,
+          "endLine": 48,
+          "params": [
+            "t",
+            "exportItems"
+          ]
+        },
+        {
+          "name": "assertStatus",
+          "startLine": 50,
+          "endLine": 52,
+          "params": [
+            "statusCode",
+            "message"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useRedisRecord",
+          "callee": "t.after",
+          "lineNumber": 24
+        },
+        {
+          "caller": "useRedisRecord",
+          "callee": "t.mock.method",
+          "lineNumber": 25
+        },
+        {
+          "caller": "useRedisRecord",
+          "callee": "assert.equal",
+          "lineNumber": 26
+        },
+        {
+          "caller": "useRedisRecord",
+          "callee": "JSON.stringify",
+          "lineNumber": 27
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "Object.entries",
+          "lineNumber": 33
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "t.after",
+          "lineNumber": 36
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 43
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 44
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "exportItems",
+          "lineNumber": 45
+        },
+        {
+          "caller": "assertStatus",
+          "callee": "message.test",
+          "lineNumber": 51
+        },
+        {
+          "caller": "startStaged",
+          "callee": "WorkbenchService.startSeparation",
+          "lineNumber": 119
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 440,
+      "nonEmptyLines": 403,
+      "functions": [
+        {
+          "name": "useDbMethod",
+          "startLine": 31,
+          "endLine": 37,
+          "params": [
+            "t",
+            "target",
+            "name",
+            "implementation"
+          ]
+        },
+        {
+          "name": "studioSession",
+          "startLine": 39,
+          "endLine": 51,
+          "params": []
+        },
+        {
+          "name": "mockSession",
+          "startLine": 53,
+          "endLine": 61,
+          "params": [
+            "t",
+            "initial"
+          ]
+        },
+        {
+          "name": "mockStudioJobStore",
+          "startLine": 63,
+          "endLine": 81,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "workerResponse",
+          "startLine": 83,
+          "endLine": 100,
+          "params": [
+            "t",
+            "response"
+          ]
+        },
+        {
+          "name": "persistedStatuses",
+          "startLine": 102,
+          "endLine": 104,
+          "params": [
+            "update"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useDbMethod",
+          "callee": "t.mock.fn",
+          "lineNumber": 33
+        },
+        {
+          "caller": "useDbMethod",
+          "callee": "t.after",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mockSession",
+          "callee": "useDbMethod",
+          "lineNumber": 55
+        },
+        {
+          "caller": "mockSession",
+          "callee": "useDbMethod",
+          "lineNumber": 56
+        },
+        {
+          "caller": "mockSession",
+          "callee": "assert.deepEqual",
+          "lineNumber": 57
+        },
+        {
+          "caller": "mockSession",
+          "callee": "persist",
+          "lineNumber": 58
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "t.after",
+          "lineNumber": 66
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "t.mock.method",
+          "lineNumber": 69
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "assert.equal",
+          "lineNumber": 70
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "t.mock.method",
+          "lineNumber": 73
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "assert.equal",
+          "lineNumber": 74
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "assert.equal",
+          "lineNumber": 75
+        },
+        {
+          "caller": "mockStudioJobStore",
+          "callee": "assert.equal",
+          "lineNumber": 76
+        },
+        {
+          "caller": "workerResponse",
+          "callee": "Object.entries",
+          "lineNumber": 84
+        },
+        {
+          "caller": "workerResponse",
+          "callee": "t.after",
+          "lineNumber": 90
+        },
+        {
+          "caller": "workerResponse",
+          "callee": "t.mock.method",
+          "lineNumber": 95
+        },
+        {
+          "caller": "workerResponse",
+          "callee": "assert.equal",
+          "lineNumber": 96
+        },
+        {
+          "caller": "workerResponse",
+          "callee": "assert.equal",
+          "lineNumber": 97
+        },
+        {
+          "caller": "persistedStatuses",
+          "callee": "update.mock.calls.map",
+          "lineNumber": 103
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 390,
+      "nonEmptyLines": 360,
+      "functions": [
+        {
+          "name": "mockPrisma",
+          "startLine": 21,
+          "endLine": 27,
+          "params": [
+            "t",
+            "target",
+            "name",
+            "implementation"
+          ]
+        },
+        {
+          "name": "stagedSession",
+          "startLine": 29,
+          "endLine": 36,
+          "params": []
+        },
+        {
+          "name": "wavWithOptionalPadding",
+          "startLine": 38,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "readZip",
+          "startLine": 63,
+          "endLine": 67,
+          "params": [
+            "stream"
+          ]
+        },
+        {
+          "name": "mockExportWorker",
+          "startLine": 319,
+          "endLine": 345,
+          "params": [
+            "t",
+            "handler"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockPrisma",
+          "callee": "t.mock.fn",
+          "lineNumber": 23
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "t.after",
+          "lineNumber": 25
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "Buffer.alloc",
+          "lineNumber": 41
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.write",
+          "lineNumber": 42
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 43
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.write",
+          "lineNumber": 44
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.write",
+          "lineNumber": 46
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 47
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.write",
+          "lineNumber": 50
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 51
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 52
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 53
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 54
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 55
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 56
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 57
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.write",
+          "lineNumber": 58
+        },
+        {
+          "caller": "wavWithOptionalPadding",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 59
+        },
+        {
+          "caller": "readZip",
+          "callee": "chunks.push",
+          "lineNumber": 65
+        },
+        {
+          "caller": "readZip",
+          "callee": "Buffer.concat",
+          "lineNumber": 66
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "Object.entries",
+          "lineNumber": 320
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "t.after",
+          "lineNumber": 326
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "mockPrisma",
+          "lineNumber": 331
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 338
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "assert.equal",
+          "lineNumber": 339
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 340
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "assert.equal",
+          "lineNumber": 341
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "assert.equal",
+          "lineNumber": 342
+        },
+        {
+          "caller": "mockExportWorker",
+          "callee": "handler",
+          "lineNumber": 343
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 387,
+      "nonEmptyLines": 358,
+      "functions": [
+        {
+          "name": "makePcmWav",
+          "startLine": 26,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "writeDiskUpload",
+          "startLine": 50,
+          "endLine": 56,
+          "params": [
+            "t",
+            "bytes"
+          ]
+        },
+        {
+          "name": "mockRedis",
+          "startLine": 58,
+          "endLine": 73,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "mockWorker",
+          "startLine": 75,
+          "endLine": 96,
+          "params": [
+            "t",
+            "handler"
+          ]
+        },
+        {
+          "name": "mockDiskStorage",
+          "startLine": 98,
+          "endLine": 109,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "mockBilling",
+          "startLine": 111,
+          "endLine": 117,
+          "params": [
+            "t",
+            "cost"
+          ]
+        },
+        {
+          "name": "hasStatus",
+          "startLine": 119,
+          "endLine": 121,
+          "params": [
+            "statusCode",
+            "message"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makePcmWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.write",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.write",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.write",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "Math.round",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "Math.sin",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makePcmWav",
+          "callee": "wav.writeIntLE",
+          "lineNumber": 45
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "fs.mkdtemp",
+          "lineNumber": 51
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "path.join",
+          "lineNumber": 51
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "os.tmpdir",
+          "lineNumber": 51
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "t.after",
+          "lineNumber": 52
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "fs.rm",
+          "lineNumber": 52
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "path.join",
+          "lineNumber": 53
+        },
+        {
+          "caller": "writeDiskUpload",
+          "callee": "fs.writeFile",
+          "lineNumber": 54
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.after",
+          "lineNumber": 61
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 62
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.get",
+          "lineNumber": 63
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.stringify",
+          "lineNumber": 64
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 66
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "assert.equal",
+          "lineNumber": 67
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "assert.equal",
+          "lineNumber": 68
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.set",
+          "lineNumber": 69
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.parse",
+          "lineNumber": 69
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "Object.entries",
+          "lineNumber": 80
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.after",
+          "lineNumber": 83
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 90
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 91
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "requests.push",
+          "lineNumber": 92
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "handler",
+          "lineNumber": 93
+        },
+        {
+          "caller": "mockDiskStorage",
+          "callee": "t.mock.method",
+          "lineNumber": 100
+        },
+        {
+          "caller": "mockDiskStorage",
+          "callee": "assert.equal",
+          "lineNumber": 101
+        },
+        {
+          "caller": "mockDiskStorage",
+          "callee": "assert.ok",
+          "lineNumber": 103
+        },
+        {
+          "caller": "mockDiskStorage",
+          "callee": "uploads.push",
+          "lineNumber": 105
+        },
+        {
+          "caller": "mockDiskStorage",
+          "callee": "readStream",
+          "lineNumber": 105
+        },
+        {
+          "caller": "mockBilling",
+          "callee": "t.mock.method",
+          "lineNumber": 112
+        },
+        {
+          "caller": "mockBilling",
+          "callee": "t.mock.method",
+          "lineNumber": 113
+        },
+        {
+          "caller": "hasStatus",
+          "callee": "message.test",
+          "lineNumber": 120
+        },
+        {
+          "caller": "start",
+          "callee": "WorkbenchService.startSeparation",
+          "lineNumber": 183
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 272,
+      "nonEmptyLines": 251,
+      "functions": [
+        {
+          "name": "mockRedis",
+          "startLine": 25,
+          "endLine": 40,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "mockWorker",
+          "startLine": 42,
+          "endLine": 63,
+          "params": [
+            "t",
+            "handler"
+          ]
+        },
+        {
+          "name": "httpError",
+          "startLine": 65,
+          "endLine": 67,
+          "params": [
+            "statusCode",
+            "pattern"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockRedis",
+          "callee": "t.after",
+          "lineNumber": 28
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 29
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.stringify",
+          "lineNumber": 31
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 33
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "assert.equal",
+          "lineNumber": 34
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "assert.equal",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.set",
+          "lineNumber": 36
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.parse",
+          "lineNumber": 36
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "Object.entries",
+          "lineNumber": 47
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.after",
+          "lineNumber": 50
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 56
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "assert.equal",
+          "lineNumber": 57
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 58
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "requests.push",
+          "lineNumber": 59
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "handler",
+          "lineNumber": 60
+        },
+        {
+          "caller": "httpError",
+          "callee": "pattern.test",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/45_whitebox_session_remaining.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 404,
+      "nonEmptyLines": 367,
+      "functions": [
+        {
+          "name": "mockDatabase",
+          "startLine": 26,
+          "endLine": 32,
+          "params": [
+            "t",
+            "target",
+            "method",
+            "implementation"
+          ]
+        },
+        {
+          "name": "disallowDatabaseWrite",
+          "startLine": 34,
+          "endLine": 36,
+          "params": [
+            "t",
+            "target",
+            "method"
+          ]
+        },
+        {
+          "name": "mockWorker",
+          "startLine": 38,
+          "endLine": 56,
+          "params": [
+            "t",
+            "expectedMode",
+            "handler"
+          ]
+        },
+        {
+          "name": "sessionWith",
+          "startLine": 58,
+          "endLine": 70,
+          "params": []
+        },
+        {
+          "name": "mockStudioPersistence",
+          "startLine": 72,
+          "endLine": 95,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "writeData",
+          "startLine": 97,
+          "endLine": 99,
+          "params": [
+            "mock"
+          ]
+        },
+        {
+          "name": "makeWav",
+          "startLine": 101,
+          "endLine": 117,
+          "params": []
+        },
+        {
+          "name": "makeUploadDirectory",
+          "startLine": 119,
+          "endLine": 123,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockDatabase",
+          "callee": "t.mock.fn",
+          "lineNumber": 28
+        },
+        {
+          "caller": "mockDatabase",
+          "callee": "t.after",
+          "lineNumber": 30
+        },
+        {
+          "caller": "disallowDatabaseWrite",
+          "callee": "mockDatabase",
+          "lineNumber": 35
+        },
+        {
+          "caller": "disallowDatabaseWrite",
+          "callee": "assert.fail",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "Object.entries",
+          "lineNumber": 39
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.after",
+          "lineNumber": 45
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 50
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "assert.equal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 52
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "assert.equal",
+          "lineNumber": 53
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "handler",
+          "lineNumber": 54
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "sessionWith",
+          "lineNumber": 72
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "mockDatabase",
+          "lineNumber": 75
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "mockDatabase",
+          "lineNumber": 76
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "assert.deepEqual",
+          "lineNumber": 77
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "t.after",
+          "lineNumber": 84
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "t.mock.method",
+          "lineNumber": 85
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "assert.equal",
+          "lineNumber": 86
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "t.mock.method",
+          "lineNumber": 90
+        },
+        {
+          "caller": "mockStudioPersistence",
+          "callee": "assert.equal",
+          "lineNumber": 91
+        },
+        {
+          "caller": "writeData",
+          "callee": "mock.mock.calls.map",
+          "lineNumber": 98
+        },
+        {
+          "caller": "makeWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 103
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.write",
+          "lineNumber": 104
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 105
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.write",
+          "lineNumber": 106
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 107
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 108
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 109
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 110
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 111
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 112
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 113
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.write",
+          "lineNumber": 114
+        },
+        {
+          "caller": "makeWav",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 115
+        },
+        {
+          "caller": "makeUploadDirectory",
+          "callee": "fs.mkdtemp",
+          "lineNumber": 120
+        },
+        {
+          "caller": "makeUploadDirectory",
+          "callee": "path.join",
+          "lineNumber": 120
+        },
+        {
+          "caller": "makeUploadDirectory",
+          "callee": "os.tmpdir",
+          "lineNumber": 120
+        },
+        {
+          "caller": "makeUploadDirectory",
+          "callee": "t.after",
+          "lineNumber": 121
+        },
+        {
+          "caller": "makeUploadDirectory",
+          "callee": "fs.rm",
+          "lineNumber": 121
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/51_whitebox_workbench_controller.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 112,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "responseRecorder",
+          "startLine": 10,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setHeader",
+          "callee": "this.headers.set",
+          "lineNumber": 15
+        },
+        {
+          "caller": "removeHeader",
+          "callee": "this.headers.delete",
+          "lineNumber": 16
+        },
+        {
+          "caller": "read",
+          "callee": "this.destroy",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 249,
+      "nonEmptyLines": 224,
+      "functions": [
+        {
+          "name": "mockRedis",
+          "startLine": 18,
+          "endLine": 30,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "mockStagedAudio",
+          "startLine": 32,
+          "endLine": 41,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "mockWorker",
+          "startLine": 43,
+          "endLine": 59,
+          "params": [
+            "t",
+            "mode",
+            "handler"
+          ]
+        },
+        {
+          "name": "mockBilling",
+          "startLine": 61,
+          "endLine": 66,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "hasStatus",
+          "startLine": 68,
+          "endLine": 70,
+          "params": [
+            "statusCode",
+            "message"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockRedis",
+          "callee": "t.after",
+          "lineNumber": 21
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 22
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.has",
+          "lineNumber": 23
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.stringify",
+          "lineNumber": 23
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 25
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "records.set",
+          "lineNumber": 26
+        },
+        {
+          "caller": "mockRedis",
+          "callee": "JSON.parse",
+          "lineNumber": 26
+        },
+        {
+          "caller": "mockStagedAudio",
+          "callee": "fs.readFile",
+          "lineNumber": 33
+        },
+        {
+          "caller": "mockStagedAudio",
+          "callee": "t.mock.method",
+          "lineNumber": 34
+        },
+        {
+          "caller": "mockStagedAudio",
+          "callee": "assert.deepEqual",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mockStagedAudio",
+          "callee": "assert.ok",
+          "lineNumber": 38
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "Object.entries",
+          "lineNumber": 45
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.after",
+          "lineNumber": 48
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "t.mock.method",
+          "lineNumber": 53
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "assert.equal",
+          "lineNumber": 54
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "JSON.parse",
+          "lineNumber": 55
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "assert.equal",
+          "lineNumber": 56
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "Response.json",
+          "lineNumber": 57
+        },
+        {
+          "caller": "mockWorker",
+          "callee": "handler",
+          "lineNumber": 57
+        },
+        {
+          "caller": "mockBilling",
+          "callee": "t.mock.method",
+          "lineNumber": 62
+        },
+        {
+          "caller": "mockBilling",
+          "callee": "t.mock.method",
+          "lineNumber": 63
+        },
+        {
+          "caller": "hasStatus",
+          "callee": "message.test",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 106,
+      "functions": [
+        {
+          "name": "mockPrisma",
+          "startLine": 14,
+          "endLine": 20,
+          "params": [
+            "t",
+            "model",
+            "method",
+            "implementation"
+          ]
+        },
+        {
+          "name": "makeAiff",
+          "startLine": 22,
+          "endLine": 36,
+          "params": [
+            "frameCount"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockPrisma",
+          "callee": "t.mock.fn",
+          "lineNumber": 16
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "t.after",
+          "lineNumber": 18
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "Buffer.alloc",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.write",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt32BE",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.write",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt32BE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt16BE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt32BE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt16BE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "Buffer.from('400ebb80000000000000', 'hex').copy",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "Buffer.from",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.write",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeAiff",
+          "callee": "bytes.writeUInt32BE",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/54_whitebox_upload_edges.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 177,
+      "functions": [
+        {
+          "name": "multipartRequest",
+          "startLine": 11,
+          "endLine": 25,
+          "params": [
+            "contents"
+          ]
+        },
+        {
+          "name": "runUpload",
+          "startLine": 27,
+          "endLine": 40,
+          "params": [
+            "req",
+            "options"
+          ]
+        },
+        {
+          "name": "assertRejected",
+          "startLine": 42,
+          "endLine": 46,
+          "params": [
+            "res",
+            "message"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "multipartRequest",
+          "callee": "contents.map",
+          "lineNumber": 13
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.concat",
+          "lineNumber": 13
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 14
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 15
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 16
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.concat",
+          "lineNumber": 18
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Buffer.from",
+          "lineNumber": 18
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Object.assign",
+          "lineNumber": 19
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "Readable.from",
+          "lineNumber": 19
+        },
+        {
+          "caller": "multipartRequest",
+          "callee": "String",
+          "lineNumber": 22
+        },
+        {
+          "caller": "runUpload",
+          "callee": "Object.assign",
+          "lineNumber": 28
+        },
+        {
+          "caller": "runUpload",
+          "callee": "res.responses.push",
+          "lineNumber": 35
+        },
+        {
+          "caller": "runUpload",
+          "callee": "resolve",
+          "lineNumber": 35
+        },
+        {
+          "caller": "runUpload",
+          "callee": "createDiskUploadMiddleware",
+          "lineNumber": 36
+        },
+        {
+          "caller": "runUpload",
+          "callee": "upload",
+          "lineNumber": 37
+        },
+        {
+          "caller": "runUpload",
+          "callee": "resolve",
+          "lineNumber": 37
+        },
+        {
+          "caller": "assertRejected",
+          "callee": "assert.equal",
+          "lineNumber": 43
+        },
+        {
+          "caller": "assertRejected",
+          "callee": "assert.deepEqual",
+          "lineNumber": 44
+        },
+        {
+          "caller": "assertRejected",
+          "callee": "assert.equal",
+          "lineNumber": 45
+        },
+        {
+          "caller": "write",
+          "callee": "done",
+          "lineNumber": 107
+        },
+        {
+          "caller": "firstRemoval",
+          "callee": "Object.assign",
+          "lineNumber": 139
+        },
+        {
+          "caller": "firstRemoval",
+          "callee": "unlink",
+          "lineNumber": 147
+        },
+        {
+          "caller": "firstRemoval",
+          "callee": "unlink",
+          "lineNumber": 148
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 91,
+      "nonEmptyLines": 85,
+      "functions": [
+        {
+          "name": "mockPrisma",
+          "startLine": 8,
+          "endLine": 14,
+          "params": [
+            "t",
+            "model",
+            "name",
+            "implementation"
+          ]
+        },
+        {
+          "name": "pcmWav",
+          "startLine": 16,
+          "endLine": 32,
+          "params": [
+            "sampleRate"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockPrisma",
+          "callee": "t.mock.fn",
+          "lineNumber": 10
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "t.after",
+          "lineNumber": 12
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 18
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.write",
+          "lineNumber": 19
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt32LE",
+          "lineNumber": 20
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.write",
+          "lineNumber": 21
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt32LE",
+          "lineNumber": 22
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt16LE",
+          "lineNumber": 23
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt16LE",
+          "lineNumber": 24
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt32LE",
+          "lineNumber": 25
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt32LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt16LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt16LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.write",
+          "lineNumber": 29
+        },
+        {
+          "caller": "pcmWav",
+          "callee": "bytes.writeUInt32LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "storageCalls",
+          "callee": "send.mock.calls.filter",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/59_whitebox_server_startup.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 115,
+      "nonEmptyLines": 107,
+      "functions": [
+        {
+          "name": "configureRuntime",
+          "startLine": 12,
+          "endLine": 30,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "observeListen",
+          "startLine": 32,
+          "endLine": 34,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "configureRuntime",
+          "callee": "Object.fromEntries",
+          "lineNumber": 13
+        },
+        {
+          "caller": "configureRuntime",
+          "callee": "['NODE_ENV', 'PORT', 'JWT_SECRET'].map",
+          "lineNumber": 13
+        },
+        {
+          "caller": "configureRuntime",
+          "callee": "t.mock.method",
+          "lineNumber": 21
+        },
+        {
+          "caller": "configureRuntime",
+          "callee": "t.after",
+          "lineNumber": 22
+        },
+        {
+          "caller": "configureRuntime",
+          "callee": "Object.entries",
+          "lineNumber": 25
+        },
+        {
+          "caller": "observeListen",
+          "callee": "t.mock.method",
+          "lineNumber": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/65_whitebox_zip_stream.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 168,
+      "functions": [
+        {
+          "name": "createResponse",
+          "startLine": 15,
+          "endLine": 22,
+          "params": []
+        },
+        {
+          "name": "deferred",
+          "startLine": 24,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "trackEntryIteration",
+          "startLine": 32,
+          "endLine": 44,
+          "params": [
+            "entries"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createResponse",
+          "callee": "response.assignSocket",
+          "lineNumber": 18
+        },
+        {
+          "caller": "createResponse",
+          "callee": "response.setHeader",
+          "lineNumber": 19
+        },
+        {
+          "caller": "createResponse",
+          "callee": "response.setHeader",
+          "lineNumber": 20
+        },
+        {
+          "caller": "trackEntryIteration",
+          "callee": "deferred",
+          "lineNumber": 33
+        },
+        {
+          "caller": "trackEntryIteration",
+          "callee": "finished.resolve",
+          "lineNumber": 39
+        },
+        {
+          "caller": "trackEntryIteration",
+          "callee": "iterate",
+          "lineNumber": 43
+        },
+        {
+          "caller": "loadSource",
+          "callee": "sourceRequested.resolve",
+          "lineNumber": 162
+        },
+        {
+          "caller": "loadSource",
+          "callee": "s3BodyToArchiveSource",
+          "lineNumber": 163
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 30,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/74_whitebox_server_storage_ready.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 55,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 94,
+      "nonEmptyLines": 86,
+      "functions": [
+        {
+          "name": "checkStagedFlac",
+          "startLine": 10,
+          "endLine": 85,
+          "params": [
+            "t",
+            "bitsPerSample",
+            "encodedFlac"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Buffer.from",
+          "lineNumber": 14
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "flac.subarray",
+          "lineNumber": 15
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Buffer.alloc",
+          "lineNumber": 17
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "padding.writeUIntBE",
+          "lineNumber": 19
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Buffer.concat",
+          "lineNumber": 20
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "flac.subarray",
+          "lineNumber": 20
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Uint8Array.from",
+          "lineNumber": 21
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "audio.subarray",
+          "lineNumber": 21
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "parseBuffer",
+          "lineNumber": 22
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 23
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 24
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.ok",
+          "lineNumber": 25
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "parseBuffer",
+          "lineNumber": 26
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 27
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 28
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 29
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.mock.method",
+          "lineNumber": 32
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 33
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 34
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "reads.push",
+          "lineNumber": 37
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.ok",
+          "lineNumber": 41
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.after",
+          "lineNumber": 47
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.mock.method",
+          "lineNumber": 48
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.mock.method",
+          "lineNumber": 49
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.mock.method",
+          "lineNumber": 50
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Object.entries",
+          "lineNumber": 54
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.after",
+          "lineNumber": 57
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "t.mock.method",
+          "lineNumber": 62
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 63
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "JSON.parse",
+          "lineNumber": 64
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 65
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 66
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "Response.json",
+          "lineNumber": 67
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "WorkbenchService.splitAudio",
+          "lineNumber": 74
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.deepEqual",
+          "lineNumber": 80
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.equal",
+          "lineNumber": 81
+        },
+        {
+          "caller": "checkStagedFlac",
+          "callee": "assert.deepEqual",
+          "lineNumber": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

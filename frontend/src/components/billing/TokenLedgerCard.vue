@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import { ADMIN_DEDUCTION_LABEL, isAdminDeduction } from '../../utils/tokenTransactions'
 import {
   History,
   RefreshCw,
@@ -30,14 +31,15 @@ const props = defineProps({
 
 const emit = defineEmits(['refresh'])
 
-const activeFilter = ref('all') // 'all' | 'credit' | 'debit'
+const activeFilter = ref('all')
 const showAll = ref(false)
 const INITIAL_VISIBLE = 6
 
 const filterTabs = [
   { id: 'all', label: 'Semua' },
   { id: 'credit', label: 'Token Masuk' },
-  { id: 'debit', label: 'Pemakaian' }
+  { id: 'debit', label: 'Pemakaian' },
+  { id: 'admin-deduction', label: ADMIN_DEDUCTION_LABEL }
 ]
 
 const filteredTransactions = computed(() => {
@@ -46,7 +48,10 @@ const filteredTransactions = computed(() => {
     return list.filter(tx => Number(tx.amount) > 0)
   }
   if (activeFilter.value === 'debit') {
-    return list.filter(tx => Number(tx.amount) < 0)
+    return list.filter(tx => Number(tx.amount) < 0 && !isAdminDeduction(tx))
+  }
+  if (activeFilter.value === 'admin-deduction') {
+    return list.filter(isAdminDeduction)
   }
   return list
 })
@@ -94,7 +99,7 @@ function getTxMeta(tx) {
     }
   }
   return {
-    label: 'Pemrosesan Sesi',
+    label: isAdminDeduction(tx) ? ADMIN_DEDUCTION_LABEL : 'Pemrosesan Sesi',
     badgeClass: 'bg-[#ffcae6]',
     icon: ArrowUpRight
   }

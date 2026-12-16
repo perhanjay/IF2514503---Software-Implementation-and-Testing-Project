@@ -1,0 +1,83 @@
+.dockerignore|Mengecualikan berkas pengembangan dan hasil build tertentu dari konteks build Docker frontend.
+Dockerfile|Menyiapkan tahap pengembangan Vite, membangun frontend, lalu menyajikan hasil build dengan Nginx.
+README.md|Memperkenalkan cara mengembangkan frontend Vue dengan Vite dan pengaturan editor yang terkait.
+index.html|Menyediakan elemen tempat aplikasi Vue dipasang dan memuat titik masuk JavaScript.
+nginx.conf|Menyajikan hasil build frontend, mendukung navigasi Vue Router, dan meneruskan permintaan API serta Socket.IO ke backend.
+package.json|Mendaftar dependensi Vue, Pinia, dan Vite serta perintah pengembangan, build, pengujian, dan skenario browser.
+vite.config.js|Mengatur plugin Vue dan Tailwind, alias impor, proxy pengembangan ke backend, serta cakupan tes Vitest.
+src/main.js|Memulai aplikasi Vue, memasang Pinia dan router, serta memulihkan header autentikasi dari token yang tersimpan di browser.
+src/App.vue|Menjadi komponen akar Vue yang menampilkan halaman sesuai rute aktif.
+src/router/index.js|Mendefinisikan rute halaman dan mengatur pengalihan untuk pengguna yang belum masuk maupun pengguna dengan peran admin.
+src/style.css|Menetapkan gaya global, tipografi, dan kelas visual yang dipakai UI Polaris Audio.
+src/components/AppNavbar.vue|Menyediakan navigasi aplikasi, menu akun, serta formulir untuk memperbarui profil atau mengganti kata sandi.
+src/components/DiagnosticTrackCard.vue|Menyajikan anomali dan metrik per track, termasuk true peak, korelasi fase, serta peringatan teknis.
+src/components/HealthScoreGauge.vue|Menampilkan skor kesehatan audio, ringkasan masalah, dan kontrol untuk meminta diagnosis ulang.
+src/components/LegalDocumentLayout.vue|Menyediakan tata letak yang dipakai bersama oleh halaman kebijakan privasi dan ketentuan layanan.
+src/components/SectionBadge.vue|Menampilkan label kecil yang menandai kategori atau bagian pada antarmuka.
+src/components/TrackClassificationCard.vue|Memperlihatkan label instrumen dan pasangan mikrofon per track, serta menyediakan pratinjau audio dan kontrol koreksi.
+src/components/admin/AdminAccountSecurityCard.vue|Menampilkan status keamanan akun dan menawarkan tindakan penangguhan, pengaktifan kembali, serta pencabutan sesi.
+src/components/admin/AdminSecurityConfirmModals.vue|Meminta konfirmasi sebelum tindakan keamanan admin dan menjaga fokus keyboard di dalam dialog.
+src/components/admin/AdminTokenAdjustmentForm.vue|Mengumpulkan penyesuaian jumlah token dan memeriksa masukan sebelum diteruskan ke panel admin.
+src/components/admin/AdminTransactionsDirectory.vue|Menyajikan daftar transaksi dengan paginasi dan akses ke detail pengguna terkait.
+src/components/admin/AdminUserLedgerSection.vue|Menampilkan catatan perubahan token dari akun yang sedang dikelola admin.
+src/components/admin/AdminUserOverviewCard.vue|Meringkas profil, peran, status akun, dan saldo pengguna dalam panel admin.
+src/components/admin/AdminUsersDirectory.vue|Menyajikan daftar pengguna dengan paginasi dan tombol untuk membuka informasi pengelolaan akun.
+src/components/admin/UserSupportDrawer.vue|Menggabungkan informasi pengguna, riwayat token, dan tindakan admin dalam panel samping.
+src/components/audio/GoniometerVisualizer.vue|Menggambar bentuk Lissajous pada kanvas untuk memperlihatkan hubungan fase kanal kiri dan kanan selama pemutaran.
+src/components/audio/LedPeakMeter.vue|Mengubah tingkat puncak dalam dBFS menjadi segmen warna agar level sinyal dan clipping mudah dilihat.
+src/components/audio/MultitrackAuditionPanel.vue|Mengambil tautan audio sesi lalu menyatukan pemutar A/B, waveform, kontrol mixer, meter level, dan visualisasi fase.
+src/components/audio/SessionTransportBar.vue|Menampilkan kontrol pemutaran, posisi waktu, dan pengaturan playback untuk sesi audio.
+src/components/audio/TrackTallyButtons.vue|Mengirim tindakan mute dan solo dari kontrol di setiap track.
+src/components/audio/WaveformPlayerCanvas.vue|Menggambar waveform, posisi playback, serta panduan waktu, dan mengirim posisi baru saat pengguna menggeser playback.
+src/components/audio/WaveformSplitterCanvas.vue|Menggambar waveform yang bisa diedit dan menangani pemilihan, penggeseran batas, serta pemotongan region.
+src/components/auth/ForgotPasswordModal.vue|Meminta tautan pemulihan dan menerima kata sandi baru ketika pengguna memiliki token reset.
+src/components/auth/GoogleOAuthButton.vue|Menampilkan opsi login Google sesuai konfigurasi penyedia autentikasi dan mengarahkan pengguna ke alur OAuth.
+src/components/auth/TurnstileWidget.vue|Memasang widget Cloudflare Turnstile dan meneruskan token, kedaluwarsa, atau kegagalan verifikasi ke formulir induk.
+src/components/billing/TokenLedgerCard.vue|Menampilkan transaksi token dengan filter kredit atau debit dan kontrol untuk memuat riwayat ulang.
+src/components/billing/TokenPackageSelector.vue|Menampilkan pilihan paket token serta kontrol untuk membuka checkout dan memeriksa pesanan tertunda.
+src/components/billing/WalletBalanceCard.vue|Menampilkan saldo token, status klaim harian, dan tindakan yang tersedia menurut kondisi akun.
+src/components/ui/RetroSelect.vue|Menyediakan pilihan berbentuk daftar tarik-turun dengan dukungan keyboard dan indikator opsi aktif.
+src/components/workbench/AssetSplitterTab.vue|Memuat audio, mendeteksi area aktif, dan menyediakan penyunting region dengan waveform sebelum mengekspor potongan.
+src/components/workbench/StemSeparatorTab.vue|Mengirim audio untuk pemisahan stem, menyajikan hasil dalam pemutar sinkron, serta menyediakan ekspor dan pengiriman ke Studio.
+src/components/workspace/CustomRepairModal.vue|Menampilkan pilihan perbaikan audio untuk track yang dipilih sebelum meneruskan konfigurasi ke Studio.
+src/components/workspace/DeleteSessionModal.vue|Meminta konfirmasi pengguna sebelum Studio menghapus sesi.
+src/components/workspace/InsufficientTokenModal.vue|Menjelaskan saat saldo tidak cukup dan mengarahkan pengguna ke halaman pembelian token atau pendaftaran.
+src/composables/useAuthProviders.js|Memuat konfigurasi publik penyedia login dan Turnstile dari API serta membagikan hasilnya ke formulir autentikasi.
+src/composables/useDialogFocus.js|Memindahkan fokus ke dialog, membatasi navigasi Tab di dalamnya, lalu mengembalikan fokus setelah dialog ditutup.
+src/composables/useMultitrackPlayer.js|Membangun jaringan Web Audio untuk memutar banyak track sekaligus, membandingkan audio asli dan hasil perbaikan, serta menghitung meter level dan fase.
+src/composables/useStemAudioPlayer.js|Mengelola pratinjau satu stem melalui elemen Audio bersama, termasuk posisi, volume, dan cache tautan audio per sesi.
+src/composables/useUserSupportActions.js|Memuat rincian pengguna dan menjalankan tindakan admin untuk status akun, token, atau pencabutan sesi dengan status proses yang bisa ditampilkan UI.
+src/stores/auth.js|Menyimpan identitas dan token sesi di Pinia, menyelaraskan header Axios, dan menyegarkan informasi akun dari API.
+src/stores/workbench.js|Mengoordinasikan unggah audio, pemisahan stem, pemotongan region, pemantauan pekerjaan, unduhan hasil, dan pengiriman stem ke Studio.
+src/utils/adminFormatters.js|Menyeragamkan tampilan angka, tanggal, status, peran, dan transaksi untuk panel admin.
+src/utils/guest.js|Menentukan apakah data akun yang diterima mewakili pengguna tamu.
+src/utils/presignedUpload.js|Memeriksa jenis serta batas unggahan dan mengirim berkas langsung ke URL penyimpanan bertanda tangan sambil melaporkan progres.
+src/utils/waveformPeaks.js|Mengambil puncak amplitudo per interval, menyelaraskannya ke durasi sesi, dan membentuk tampilan waveform gabungan yang mengikuti mixer.
+src/views/AdminTransactionsView.vue|Memuat transaksi admin dari API berdasarkan filter dan halaman, lalu membuka rincian akun dari transaksi yang dipilih.
+src/views/AdminUsersView.vue|Memuat daftar pengguna dari API admin serta membuka panel pengelolaan akun untuk baris yang dipilih.
+src/views/AudioWorkbenchView.vue|Menampilkan dua alat Workbench, yaitu pemisah stem dan pemotong audio, serta membuka akses awal bagi pengguna tamu.
+src/views/BillingView.vue|Mengambil saldo, riwayat, dan paket token, menjalankan klaim harian, dan mengelola proses checkout Midtrans.
+src/views/DashboardView.vue|Mengelola alur Studio dari unggah dan pemeriksaan berkas hingga klasifikasi, diagnosis, perbaikan, perbandingan A/B, serta unduhan.
+src/views/GoogleCallbackView.vue|Menerima kode dari alur login Google, menukarnya melalui API, lalu menyimpan sesi dan mengarahkan pengguna sesuai peran.
+src/views/LandingView.vue|Memperkenalkan Studio dan Workbench serta menyediakan akses cepat untuk pengguna tamu.
+src/views/LoginView.vue|Memproses login dengan email dan kata sandi, menyiapkan verifikasi Turnstile bila aktif, dan menampilkan pilihan pemulihan akun.
+src/views/PrivacyView.vue|Menampilkan kebijakan privasi Polaris Audio dalam tata letak dokumen publik.
+src/views/RegisterView.vue|Mengirim formulir pendaftaran serta menyediakan langkah untuk meminta ulang email verifikasi.
+src/views/TermsView.vue|Menampilkan ketentuan layanan Polaris Audio dalam tata letak dokumen publik.
+src/views/UploadSessionModal.vue|Memvalidasi pilihan audio atau ZIP, mengunggah ke sesi baru, melacak progres setiap berkas, dan mendukung percobaan ulang.
+src/views/VerifyEmailView.vue|Menukarkan token verifikasi email melalui API, menyimpan sesi jika berhasil, dan menampilkan hasilnya kepada pengguna.
+scripts/e2e/README.md|Menjelaskan cara menjalankan skenario pengujian ujung ke ujung dengan Chromium dan layanan Polaris Audio lokal.
+scripts/e2e/backend.mjs|Menjalankan pemeriksaan atau persiapan data backend yang dibutuhkan skenario E2E.
+scripts/e2e/chromium.mjs|Menjalankan Chromium dengan profil sementara dan menghubungkannya ke skrip E2E melalui Chrome DevTools Protocol.
+scripts/e2e/run.mjs|Memilih dan menjalankan skenario browser untuk memeriksa alur aplikasi secara menyeluruh.
+scripts/e2e/verifySignup.mjs|Mendaftarkan akun uji dan mengambil token dari kotak tangkapan email lingkungan pengujian untuk menyelesaikan verifikasi.
+scripts/e2e/scenarios/e2e-01-registration.mjs|Menguji pendaftaran dan verifikasi akun melalui browser.
+scripts/e2e/scenarios/e2e-02-studio-preparation.mjs|Menguji penyiapan sesi Studio dan alur pengolahan awal berkas audio.
+scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs|Menguji perbaikan audio, perbandingan playback, dan unduhan hasil melalui browser.
+scripts/e2e/scenarios/e2e-04-workbench-separation.mjs|Menguji pemisahan stem dan penanganan hasil di Audio Workbench melalui browser.
+scripts/e2e/scenarios/e2e-05-asset-splitter.mjs|Menguji pemotongan audio menjadi region dan ekspor hasil di Workbench melalui browser.
+scripts/e2e/scenarios/e2e-06-admin-management.mjs|Menguji pengelolaan akun pengguna dari antarmuka admin.
+scripts/e2e/scenarios/e2e-07-admin-transactions.mjs|Menguji direktori transaksi admin dan akses ke informasi pengguna terkait.
+scripts/e2e/scenarios/e2e-08-account-settings.mjs|Menguji perubahan profil atau kata sandi dari menu pengaturan akun.
+scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs|Menguji alur klaim token harian dan pembaruan saldo di halaman dompet.
+scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs|Menguji proses checkout token dengan pesanan yang masih menunggu pembayaran.

@@ -1,0 +1,1932 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "worker/src/ai/huggingface_client.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 294,
+      "nonEmptyLines": 252,
+      "functions": [
+        {
+          "name": "map_hf_predictions_to_polaris",
+          "startLine": 83,
+          "endLine": 129,
+          "params": [
+            "predictions"
+          ]
+        },
+        {
+          "name": "prepare_audio_signal_for_hf",
+          "startLine": 131,
+          "endLine": 178,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "target_sr",
+            "max_duration_sec"
+          ]
+        },
+        {
+          "name": "prepare_audio_for_hf",
+          "startLine": 180,
+          "endLine": 188,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "target_sr",
+            "max_duration_sec"
+          ]
+        },
+        {
+          "name": "get_local_ast_pipeline",
+          "startLine": 195,
+          "endLine": 222,
+          "params": [
+            "model_id"
+          ]
+        },
+        {
+          "name": "query_local_huggingface_model",
+          "startLine": 224,
+          "endLine": 246,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "model_id"
+          ]
+        },
+        {
+          "name": "query_huggingface_model",
+          "startLine": 248,
+          "endLine": 294,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "file_name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "map_hf_predictions_to_polaris",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "prepare_audio_signal_for_hf",
+          "line": 131,
+          "isDefault": false
+        },
+        {
+          "name": "prepare_audio_for_hf",
+          "line": 180,
+          "isDefault": false
+        },
+        {
+          "name": "get_local_ast_pipeline",
+          "line": 195,
+          "isDefault": false
+        },
+        {
+          "name": "query_local_huggingface_model",
+          "line": 224,
+          "isDefault": false
+        },
+        {
+          "name": "query_huggingface_model",
+          "line": 248,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "isinstance",
+          "lineNumber": 88
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "predictions[0].get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "predictions[0].get",
+          "lineNumber": 94
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "item.get(\"label\", \"\").lower().strip",
+          "lineNumber": 97
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "item.get(\"label\", \"\").lower",
+          "lineNumber": 97
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "item.get",
+          "lineNumber": 97
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "float",
+          "lineNumber": 98
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "item.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "any",
+          "lineNumber": 101
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "AUDIOSET_TO_POLARIS.items",
+          "lineNumber": 106
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "polaris_scores.get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "max",
+          "lineNumber": 115
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "polaris_scores.values",
+          "lineNumber": 115
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "sum",
+          "lineNumber": 116
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "polaris_scores.values",
+          "lineNumber": 116
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "max",
+          "lineNumber": 117
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "max",
+          "lineNumber": 118
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "min",
+          "lineNumber": 119
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "max",
+          "lineNumber": 119
+        },
+        {
+          "caller": "map_hf_predictions_to_polaris",
+          "callee": "round",
+          "lineNumber": 119
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "np.mean",
+          "lineNumber": 139
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "audio_data.astype",
+          "lineNumber": 141
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "len",
+          "lineNumber": 144
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "int",
+          "lineNumber": 145
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "int",
+          "lineNumber": 150
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "int",
+          "lineNumber": 151
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "int",
+          "lineNumber": 152
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "np.mean",
+          "lineNumber": 158
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "int",
+          "lineNumber": 168
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "len",
+          "lineNumber": 168
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "scipy.signal.resample",
+          "lineNumber": 169
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "np.max",
+          "lineNumber": 174
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "np.abs",
+          "lineNumber": 174
+        },
+        {
+          "caller": "prepare_audio_signal_for_hf",
+          "callee": "resampled_signal.astype",
+          "lineNumber": 178
+        },
+        {
+          "caller": "prepare_audio_for_hf",
+          "callee": "prepare_audio_signal_for_hf",
+          "lineNumber": 185
+        },
+        {
+          "caller": "prepare_audio_for_hf",
+          "callee": "io.BytesIO",
+          "lineNumber": 186
+        },
+        {
+          "caller": "prepare_audio_for_hf",
+          "callee": "sf.write",
+          "lineNumber": 187
+        },
+        {
+          "caller": "prepare_audio_for_hf",
+          "callee": "wav_buf.getvalue",
+          "lineNumber": 188
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "os.getenv(\"HUGGINGFACE_MODEL_ID\", \"MIT/ast-finetuned-audioset-10-10-0.4593\").strip",
+          "lineNumber": 207
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "os.getenv",
+          "lineNumber": 207
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "print",
+          "lineNumber": 212
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "pipeline",
+          "lineNumber": 213
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "print",
+          "lineNumber": 218
+        },
+        {
+          "caller": "get_local_ast_pipeline",
+          "callee": "print",
+          "lineNumber": 221
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "os.getenv(\"HUGGINGFACE_MODEL_ID\", \"MIT/ast-finetuned-audioset-10-10-0.4593\").strip",
+          "lineNumber": 230
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "os.getenv",
+          "lineNumber": 230
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "get_local_ast_pipeline",
+          "lineNumber": 232
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "prepare_audio_signal_for_hf",
+          "lineNumber": 237
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "pipe",
+          "lineNumber": 239
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "map_hf_predictions_to_polaris",
+          "lineNumber": 240
+        },
+        {
+          "caller": "query_local_huggingface_model",
+          "callee": "print",
+          "lineNumber": 245
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "os.getenv(\"HUGGINGFACE_MODEL_ID\", \"MIT/ast-finetuned-audioset-10-10-0.4593\").strip",
+          "lineNumber": 255
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "os.getenv",
+          "lineNumber": 255
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "query_local_huggingface_model",
+          "lineNumber": 258
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "os.getenv(\"HUGGINGFACE_API_KEY\", \"\").strip",
+          "lineNumber": 263
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "os.getenv",
+          "lineNumber": 263
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "prepare_audio_for_hf",
+          "lineNumber": 267
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "requests.post",
+          "lineNumber": 281
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "response.json",
+          "lineNumber": 283
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "map_hf_predictions_to_polaris",
+          "lineNumber": 284
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "print",
+          "lineNumber": 290
+        },
+        {
+          "caller": "query_huggingface_model",
+          "callee": "print",
+          "lineNumber": 292
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/src/ai/instrument_classifier.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 251,
+      "nonEmptyLines": 217,
+      "functions": [
+        {
+          "name": "compute_filename_prior",
+          "startLine": 40,
+          "endLine": 55,
+          "params": [
+            "file_name"
+          ]
+        },
+        {
+          "name": "compute_acoustic_scores",
+          "startLine": 57,
+          "endLine": 121,
+          "params": [
+            "features"
+          ]
+        },
+        {
+          "name": "classify_track",
+          "startLine": 123,
+          "endLine": 221,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "file_name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "compute_filename_prior",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "compute_acoustic_scores",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "classify_track",
+          "line": 123,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "compute_filename_prior",
+          "callee": "re.sub(r'[^a-zA-Z0-9]+', ' ', file_name).lower",
+          "lineNumber": 41
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "re.sub",
+          "lineNumber": 41
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "file_name.lower().replace(\"-\", \"_\").replace",
+          "lineNumber": 42
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "file_name.lower().replace",
+          "lineNumber": 42
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "file_name.lower",
+          "lineNumber": 42
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "FILENAME_PATTERNS.items",
+          "lineNumber": 46
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "re.search",
+          "lineNumber": 48
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "re.search",
+          "lineNumber": 48
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "sum",
+          "lineNumber": 54
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "priors.values",
+          "lineNumber": 54
+        },
+        {
+          "caller": "compute_filename_prior",
+          "callee": "priors.items",
+          "lineNumber": 55
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 60
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 62
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 63
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 64
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 67
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "features.get",
+          "lineNumber": 68
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "max",
+          "lineNumber": 76
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "max",
+          "lineNumber": 84
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "max",
+          "lineNumber": 93
+        },
+        {
+          "caller": "compute_acoustic_scores",
+          "callee": "max",
+          "lineNumber": 101
+        },
+        {
+          "caller": "classify_track",
+          "callee": "query_huggingface_model",
+          "lineNumber": 133
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 137
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 137
+        },
+        {
+          "caller": "classify_track",
+          "callee": "extract_spectral_features",
+          "lineNumber": 138
+        },
+        {
+          "caller": "classify_track",
+          "callee": "float",
+          "lineNumber": 140
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 141
+        },
+        {
+          "caller": "classify_track",
+          "callee": "bool",
+          "lineNumber": 146
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 151
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 151
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 152
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 152
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 153
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 153
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 154
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 154
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 155
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 156
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 156
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 157
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "classify_track",
+          "callee": "extract_spectral_features",
+          "lineNumber": 163
+        },
+        {
+          "caller": "classify_track",
+          "callee": "compute_acoustic_scores",
+          "lineNumber": 164
+        },
+        {
+          "caller": "classify_track",
+          "callee": "compute_filename_prior",
+          "lineNumber": 165
+        },
+        {
+          "caller": "classify_track",
+          "callee": "acoustic_scores.get",
+          "lineNumber": 170
+        },
+        {
+          "caller": "classify_track",
+          "callee": "filename_priors.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.log",
+          "lineNumber": 175
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.log",
+          "lineNumber": 175
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.log",
+          "lineNumber": 178
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 181
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.log",
+          "lineNumber": 182
+        },
+        {
+          "caller": "classify_track",
+          "callee": "float",
+          "lineNumber": 182
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.array",
+          "lineNumber": 187
+        },
+        {
+          "caller": "classify_track",
+          "callee": "list",
+          "lineNumber": 187
+        },
+        {
+          "caller": "classify_track",
+          "callee": "log_probs.values",
+          "lineNumber": 187
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.exp",
+          "lineNumber": 189
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.max",
+          "lineNumber": 189
+        },
+        {
+          "caller": "classify_track",
+          "callee": "np.sum",
+          "lineNumber": 190
+        },
+        {
+          "caller": "classify_track",
+          "callee": "float",
+          "lineNumber": 191
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 191
+        },
+        {
+          "caller": "classify_track",
+          "callee": "enumerate",
+          "lineNumber": 191
+        },
+        {
+          "caller": "classify_track",
+          "callee": "max",
+          "lineNumber": 193
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 198
+        },
+        {
+          "caller": "classify_track",
+          "callee": "hf_result.get",
+          "lineNumber": 199
+        },
+        {
+          "caller": "classify_track",
+          "callee": "bool",
+          "lineNumber": 202
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 212
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 212
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 213
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 213
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 214
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 214
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 215
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 215
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 216
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 217
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 217
+        },
+        {
+          "caller": "classify_track",
+          "callee": "round",
+          "lineNumber": 218
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 218
+        },
+        {
+          "caller": "classify_track",
+          "callee": "features.get",
+          "lineNumber": 218
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/src/ai/mel_spectrogram.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 164,
+      "functions": [
+        {
+          "name": "hz_to_mel",
+          "startLine": 7,
+          "endLine": 9,
+          "params": [
+            "hz"
+          ]
+        },
+        {
+          "name": "mel_to_hz",
+          "startLine": 11,
+          "endLine": 13,
+          "params": [
+            "mel"
+          ]
+        },
+        {
+          "name": "create_mel_filterbank",
+          "startLine": 15,
+          "endLine": 46,
+          "params": [
+            "n_mels",
+            "n_fft",
+            "sample_rate",
+            "f_min",
+            "f_max"
+          ]
+        },
+        {
+          "name": "extract_mel_spectrogram",
+          "startLine": 48,
+          "endLine": 80,
+          "params": [
+            "audio_data",
+            "sample_rate",
+            "n_mels",
+            "n_fft",
+            "hop_length"
+          ]
+        },
+        {
+          "name": "extract_spectral_features",
+          "startLine": 82,
+          "endLine": 180,
+          "params": [
+            "audio_data",
+            "sample_rate"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "hz_to_mel",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "mel_to_hz",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "create_mel_filterbank",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "extract_mel_spectrogram",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "extract_spectral_features",
+          "line": 82,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hz_to_mel",
+          "callee": "np.log10",
+          "lineNumber": 9
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "hz_to_mel",
+          "lineNumber": 23
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "hz_to_mel",
+          "lineNumber": 24
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.linspace",
+          "lineNumber": 25
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "mel_to_hz",
+          "lineNumber": 26
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.floor((n_fft + 1) * hz_points / sample_rate).astype",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.floor",
+          "lineNumber": 28
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.zeros",
+          "lineNumber": 30
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "range",
+          "lineNumber": 32
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.arange",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create_mel_filterbank",
+          "callee": "np.arange",
+          "lineNumber": 43
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.mean",
+          "lineNumber": 55
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "len",
+          "lineNumber": 60
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.pad",
+          "lineNumber": 61
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "len",
+          "lineNumber": 61
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "scipy.signal.stft",
+          "lineNumber": 64
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.abs",
+          "lineNumber": 74
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "create_mel_filterbank",
+          "lineNumber": 75
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.dot",
+          "lineNumber": 76
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.log10",
+          "lineNumber": 79
+        },
+        {
+          "caller": "extract_mel_spectrogram",
+          "callee": "np.maximum",
+          "lineNumber": 79
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.mean",
+          "lineNumber": 93
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 97
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "min",
+          "lineNumber": 102
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.max",
+          "lineNumber": 106
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.abs",
+          "lineNumber": 106
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.abs",
+          "lineNumber": 111
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.fft.rfft",
+          "lineNumber": 111
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.hanning",
+          "lineNumber": 111
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 111
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.fft.rfftfreq",
+          "lineNumber": 112
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 112
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 114
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 123
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 124
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 125
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 126
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 127
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 130
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.cumsum",
+          "lineNumber": 133
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.searchsorted",
+          "lineNumber": 134
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "min",
+          "lineNumber": 135
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 135
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 138
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.abs",
+          "lineNumber": 138
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.diff",
+          "lineNumber": 138
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sign",
+          "lineNumber": 138
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 139
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sqrt",
+          "lineNumber": 142
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.mean",
+          "lineNumber": 142
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 143
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.max",
+          "lineNumber": 143
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.abs",
+          "lineNumber": 143
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 143
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.log10",
+          "lineNumber": 144
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "max",
+          "lineNumber": 144
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "int",
+          "lineNumber": 147
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "max",
+          "lineNumber": 149
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 149
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.sum",
+          "lineNumber": 151
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "range",
+          "lineNumber": 152
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.diff",
+          "lineNumber": 154
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 154
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 155
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.max",
+          "lineNumber": 155
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 155
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "scipy.signal.correlate",
+          "lineNumber": 158
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 159
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "int",
+          "lineNumber": 160
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "int",
+          "lineNumber": 161
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 162
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 164
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "np.max",
+          "lineNumber": 164
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "len",
+          "lineNumber": 164
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 169
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 170
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 171
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 172
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 173
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 174
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 175
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 176
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 177
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 178
+        },
+        {
+          "caller": "extract_spectral_features",
+          "callee": "float",
+          "lineNumber": 179
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/tests/test_huggingface_client.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 143,
+      "nonEmptyLines": 125,
+      "functions": [
+        {
+          "name": "test_prepare_audio_signal_for_hf",
+          "startLine": 16,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "test_prepare_audio_for_hf",
+          "startLine": 26,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "test_map_hf_predictions_to_polaris",
+          "startLine": 44,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "test_query_local_huggingface_model_success",
+          "startLine": 64,
+          "endLine": 80,
+          "params": []
+        },
+        {
+          "name": "test_query_huggingface_model_prefers_local",
+          "startLine": 82,
+          "endLine": 99,
+          "params": []
+        },
+        {
+          "name": "test_query_huggingface_model_remote_fallback",
+          "startLine": 101,
+          "endLine": 118,
+          "params": []
+        },
+        {
+          "name": "test_classify_track_with_hf_and_fallback",
+          "startLine": 120,
+          "endLine": 143,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_prepare_audio_signal_for_hf",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "test_prepare_audio_for_hf",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "test_map_hf_predictions_to_polaris",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "test_query_local_huggingface_model_success",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "test_query_huggingface_model_prefers_local",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "test_query_huggingface_model_remote_fallback",
+          "line": 101,
+          "isDefault": false
+        },
+        {
+          "name": "test_classify_track_with_hf_and_fallback",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "np.linspace",
+          "lineNumber": 18
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "np.sin",
+          "lineNumber": 19
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "prepare_audio_signal_for_hf",
+          "lineNumber": 20
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "isinstance",
+          "lineNumber": 22
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "len",
+          "lineNumber": 23
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "np.max",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_prepare_audio_signal_for_hf",
+          "callee": "np.abs",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "np.linspace",
+          "lineNumber": 29
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "np.sin",
+          "lineNumber": 30
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "np.sin",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "np.stack",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "prepare_audio_for_hf",
+          "lineNumber": 34
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "isinstance",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "len",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "sf.SoundFile",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_prepare_audio_for_hf",
+          "callee": "io.BytesIO",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_map_hf_predictions_to_polaris",
+          "callee": "map_hf_predictions_to_polaris",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_map_hf_predictions_to_polaris",
+          "callee": "map_hf_predictions_to_polaris",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "MagicMock",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "np.linspace",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "int",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "np.sin",
+          "lineNumber": 73
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "patch",
+          "lineNumber": 75
+        },
+        {
+          "caller": "test_query_local_huggingface_model_success",
+          "callee": "query_local_huggingface_model",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "MagicMock",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "np.linspace",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "int",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "np.sin",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "patch",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "patch",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "query_huggingface_model",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_query_huggingface_model_prefers_local",
+          "callee": "mock_req.assert_not_called",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "MagicMock",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "np.linspace",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "int",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "np.sin",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "patch",
+          "lineNumber": 113
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "patch",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_query_huggingface_model_remote_fallback",
+          "callee": "query_huggingface_model",
+          "lineNumber": 115
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "np.linspace",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "int",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "np.sin",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "patch",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "classify_track",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "np.sin",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "np.exp",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "patch",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_classify_track_with_hf_and_fallback",
+          "callee": "classify_track",
+          "lineNumber": 140
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "startLine": 10,
+          "endLine": 14,
+          "params": []
+        },
+        {
+          "name": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "startLine": 21,
+          "endLine": 26,
+          "params": [
+            "audio"
+          ]
+        },
+        {
+          "name": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "startLine": 29,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "test_mel_spectrogram_module_demo_executes",
+          "startLine": 36,
+          "endLine": 41,
+          "params": [
+            "capsys"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "test_mel_spectrogram_module_demo_executes",
+          "line": 36,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "callee": "create_mel_filterbank",
+          "lineNumber": 11
+        },
+        {
+          "caller": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "callee": "np.all",
+          "lineNumber": 13
+        },
+        {
+          "caller": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "callee": "np.isfinite",
+          "lineNumber": 13
+        },
+        {
+          "caller": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+          "callee": "np.all",
+          "lineNumber": 14
+        },
+        {
+          "caller": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "callee": "extract_spectral_features",
+          "lineNumber": 22
+        },
+        {
+          "caller": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "callee": "all",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "callee": "np.isfinite",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+          "callee": "features.values",
+          "lineNumber": 24
+        },
+        {
+          "caller": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "callee": "np.array",
+          "lineNumber": 30
+        },
+        {
+          "caller": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "callee": "extract_spectral_features",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "callee": "all",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "callee": "np.isfinite",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+          "callee": "features.values",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_mel_spectrogram_module_demo_executes",
+          "callee": "os.path.join",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_mel_spectrogram_module_demo_executes",
+          "callee": "os.path.dirname",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_mel_spectrogram_module_demo_executes",
+          "callee": "runpy.run_path",
+          "lineNumber": 38
+        },
+        {
+          "caller": "test_mel_spectrogram_module_demo_executes",
+          "callee": "capsys.readouterr",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/CustomRepairModal.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/DeleteSessionModal.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

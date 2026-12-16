@@ -1,0 +1,2748 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [
+    "frontend/src/components/DiagnosticTrackCard.vue",
+    "frontend/src/components/HealthScoreGauge.vue",
+    "frontend/src/components/TrackClassificationCard.vue",
+    "frontend/src/components/audio/LedPeakMeter.vue",
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+    "frontend/src/components/audio/SessionTransportBar.vue",
+    "frontend/src/components/audio/TrackTallyButtons.vue",
+    "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+    "frontend/src/components/ui/RetroSelect.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/src/composables/useMultitrackPlayer.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 619,
+      "nonEmptyLines": 525,
+      "functions": [
+        {
+          "name": "useMultitrackPlayer",
+          "startLine": 10,
+          "endLine": 619,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useMultitrackPlayer",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 29
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 30
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 32
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 34
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 35
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 36
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 37
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 38
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 39
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 42
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 43
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "ref",
+          "lineNumber": 46
+        },
+        {
+          "caller": "getAudioContext",
+          "callee": "setupMasterBus",
+          "lineNumber": 52
+        },
+        {
+          "caller": "getAudioContext",
+          "callee": "audioCtx.resume",
+          "lineNumber": 55
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createGain",
+          "lineNumber": 63
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createChannelSplitter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createGain",
+          "lineNumber": 67
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createChannelMerger",
+          "lineNumber": 69
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createGain",
+          "lineNumber": 71
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createGain",
+          "lineNumber": 74
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createGain",
+          "lineNumber": 77
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createChannelSplitter",
+          "lineNumber": 81
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createAnalyser",
+          "lineNumber": 82
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "audioCtx.createAnalyser",
+          "lineNumber": 83
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "masterBus.connect",
+          "lineNumber": 91
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "stereoDirectGain.connect",
+          "lineNumber": 92
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "masterBus.connect",
+          "lineNumber": 95
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoSplitter.connect",
+          "lineNumber": 96
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoSplitter.connect",
+          "lineNumber": 97
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoSumGain.connect",
+          "lineNumber": 98
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoSumGain.connect",
+          "lineNumber": 99
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoMerger.connect",
+          "lineNumber": 100
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "monoDirectGain.connect",
+          "lineNumber": 101
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "masterGain.connect",
+          "lineNumber": 104
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "analyserSplitter.connect",
+          "lineNumber": 105
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "analyserSplitter.connect",
+          "lineNumber": 106
+        },
+        {
+          "caller": "setupMasterBus",
+          "callee": "masterGain.connect",
+          "lineNumber": 108
+        },
+        {
+          "caller": "fetchAndDecode",
+          "callee": "fetch",
+          "lineNumber": 116
+        },
+        {
+          "caller": "fetchAndDecode",
+          "callee": "response.arrayBuffer",
+          "lineNumber": 120
+        },
+        {
+          "caller": "fetchAndDecode",
+          "callee": "ctx.decodeAudioData",
+          "lineNumber": 121
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "stop",
+          "lineNumber": 131
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "getAudioContext",
+          "lineNumber": 136
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "tracksData.map",
+          "lineNumber": 137
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "tracksData.forEach",
+          "lineNumber": 147
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "jobs.push",
+          "lineNumber": 148
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "jobs.push",
+          "lineNumber": 149
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "Math.min",
+          "lineNumber": 154
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "fetchAndDecode",
+          "lineNumber": 169
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "console.warn",
+          "lineNumber": 171
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "fetchAndDecode",
+          "lineNumber": 175
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "Boolean",
+          "lineNumber": 177
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "console.warn",
+          "lineNumber": 179
+        },
+        {
+          "caller": "runDecodeWorker",
+          "callee": "Math.round",
+          "lineNumber": 187
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "Promise.all",
+          "lineNumber": 191
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "Array.from",
+          "lineNumber": 191
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "runDecodeWorker",
+          "lineNumber": 191
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "tracksData.map",
+          "lineNumber": 194
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "Math.max",
+          "lineNumber": 198
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "extractAlignedWaveformPeaks",
+          "lineNumber": 228
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "extractAlignedWaveformPeaks",
+          "lineNumber": 232
+        },
+        {
+          "caller": "loadSessionAudio",
+          "callee": "console.error",
+          "lineNumber": 242
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "getAudioContext",
+          "lineNumber": 255
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "tracks.value.some",
+          "lineNumber": 258
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "tracks.value.forEach",
+          "lineNumber": 260
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "t.nodes.sourceA.stop",
+          "lineNumber": 263
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "t.nodes.sourceB.stop",
+          "lineNumber": 264
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createBufferSource",
+          "lineNumber": 268
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createBufferSource",
+          "lineNumber": 269
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createGain",
+          "lineNumber": 274
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createGain",
+          "lineNumber": 275
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "gainA.gain.setValueAtTime",
+          "lineNumber": 278
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "gainB.gain.setValueAtTime",
+          "lineNumber": 279
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createGain",
+          "lineNumber": 281
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "chGain.gain.setValueAtTime",
+          "lineNumber": 282
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createStereoPanner",
+          "lineNumber": 286
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "panner.pan.setValueAtTime",
+          "lineNumber": 287
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "ctx.createGain",
+          "lineNumber": 290
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "soloMuteGain.gain.setValueAtTime",
+          "lineNumber": 297
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "sourceA.connect",
+          "lineNumber": 299
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "sourceB.connect",
+          "lineNumber": 300
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "gainA.connect",
+          "lineNumber": 301
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "gainB.connect",
+          "lineNumber": 302
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "chGain.connect",
+          "lineNumber": 305
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "panner.connect",
+          "lineNumber": 306
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "chGain.connect",
+          "lineNumber": 308
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "soloMuteGain.connect",
+          "lineNumber": 311
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "sourceA.start",
+          "lineNumber": 324
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "sourceB.start",
+          "lineNumber": 327
+        },
+        {
+          "caller": "startPlaybackNodes",
+          "callee": "startTelemetryLoop",
+          "lineNumber": 332
+        },
+        {
+          "caller": "play",
+          "callee": "getAudioContext",
+          "lineNumber": 337
+        },
+        {
+          "caller": "play",
+          "callee": "ctx.resume",
+          "lineNumber": 339
+        },
+        {
+          "caller": "play",
+          "callee": "startPlaybackNodes",
+          "lineNumber": 347
+        },
+        {
+          "caller": "pause",
+          "callee": "stopAllSourceNodes",
+          "lineNumber": 353
+        },
+        {
+          "caller": "pause",
+          "callee": "stopTelemetryLoop",
+          "lineNumber": 356
+        },
+        {
+          "caller": "stop",
+          "callee": "stopAllSourceNodes",
+          "lineNumber": 360
+        },
+        {
+          "caller": "stop",
+          "callee": "stopTelemetryLoop",
+          "lineNumber": 364
+        },
+        {
+          "caller": "seek",
+          "callee": "Math.max",
+          "lineNumber": 370
+        },
+        {
+          "caller": "seek",
+          "callee": "Math.min",
+          "lineNumber": 370
+        },
+        {
+          "caller": "seek",
+          "callee": "stopAllSourceNodes",
+          "lineNumber": 375
+        },
+        {
+          "caller": "seek",
+          "callee": "startPlaybackNodes",
+          "lineNumber": 376
+        },
+        {
+          "caller": "stopAllSourceNodes",
+          "callee": "tracks.value.forEach",
+          "lineNumber": 381
+        },
+        {
+          "caller": "stopAllSourceNodes",
+          "callee": "t.nodes.sourceA.stop",
+          "lineNumber": 384
+        },
+        {
+          "caller": "stopAllSourceNodes",
+          "callee": "t.nodes.sourceB.stop",
+          "lineNumber": 387
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "tracks.value.forEach",
+          "lineNumber": 408
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainA.gain.cancelScheduledValues",
+          "lineNumber": 411
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainB.gain.cancelScheduledValues",
+          "lineNumber": 412
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainA.gain.setValueAtTime",
+          "lineNumber": 414
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainA.gain.linearRampToValueAtTime",
+          "lineNumber": 415
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainB.gain.setValueAtTime",
+          "lineNumber": 417
+        },
+        {
+          "caller": "setPlaybackMode",
+          "callee": "gainB.gain.linearRampToValueAtTime",
+          "lineNumber": 418
+        },
+        {
+          "caller": "togglePlaybackMode",
+          "callee": "setPlaybackMode",
+          "lineNumber": 424
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "stereoDirectGain.gain.setValueAtTime",
+          "lineNumber": 439
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "stereoDirectGain.gain.linearRampToValueAtTime",
+          "lineNumber": 440
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "monoDirectGain.gain.setValueAtTime",
+          "lineNumber": 442
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "monoDirectGain.gain.linearRampToValueAtTime",
+          "lineNumber": 443
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "stereoDirectGain.gain.setValueAtTime",
+          "lineNumber": 445
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "stereoDirectGain.gain.linearRampToValueAtTime",
+          "lineNumber": 446
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "monoDirectGain.gain.setValueAtTime",
+          "lineNumber": 448
+        },
+        {
+          "caller": "toggleMonoCheck",
+          "callee": "monoDirectGain.gain.linearRampToValueAtTime",
+          "lineNumber": 449
+        },
+        {
+          "caller": "setTrackVolume",
+          "callee": "tracks.value.find",
+          "lineNumber": 454
+        },
+        {
+          "caller": "setTrackVolume",
+          "callee": "Math.max",
+          "lineNumber": 456
+        },
+        {
+          "caller": "setTrackVolume",
+          "callee": "Math.min",
+          "lineNumber": 456
+        },
+        {
+          "caller": "setTrackVolume",
+          "callee": "t.nodes.chGain.gain.setTargetAtTime",
+          "lineNumber": 458
+        },
+        {
+          "caller": "setTrackPan",
+          "callee": "tracks.value.find",
+          "lineNumber": 463
+        },
+        {
+          "caller": "setTrackPan",
+          "callee": "Math.max",
+          "lineNumber": 465
+        },
+        {
+          "caller": "setTrackPan",
+          "callee": "Math.min",
+          "lineNumber": 465
+        },
+        {
+          "caller": "setTrackPan",
+          "callee": "t.nodes.panner.pan.setTargetAtTime",
+          "lineNumber": 467
+        },
+        {
+          "caller": "toggleTrackMute",
+          "callee": "tracks.value.find",
+          "lineNumber": 472
+        },
+        {
+          "caller": "toggleTrackMute",
+          "callee": "recalculateAllSoloMuteStates",
+          "lineNumber": 475
+        },
+        {
+          "caller": "toggleTrackSolo",
+          "callee": "tracks.value.find",
+          "lineNumber": 479
+        },
+        {
+          "caller": "toggleTrackSolo",
+          "callee": "recalculateAllSoloMuteStates",
+          "lineNumber": 482
+        },
+        {
+          "caller": "recalculateAllSoloMuteStates",
+          "callee": "tracks.value.some",
+          "lineNumber": 488
+        },
+        {
+          "caller": "recalculateAllSoloMuteStates",
+          "callee": "tracks.value.forEach",
+          "lineNumber": 490
+        },
+        {
+          "caller": "recalculateAllSoloMuteStates",
+          "callee": "t.nodes.soloMuteGain.gain.setTargetAtTime",
+          "lineNumber": 499
+        },
+        {
+          "caller": "setMasterVolume",
+          "callee": "Math.max",
+          "lineNumber": 505
+        },
+        {
+          "caller": "setMasterVolume",
+          "callee": "Math.min",
+          "lineNumber": 505
+        },
+        {
+          "caller": "setMasterVolume",
+          "callee": "masterGain.gain.setTargetAtTime",
+          "lineNumber": 507
+        },
+        {
+          "caller": "startTelemetryLoop",
+          "callee": "stopTelemetryLoop",
+          "lineNumber": 512
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.min",
+          "lineNumber": 521
+        },
+        {
+          "caller": "loop",
+          "callee": "stop",
+          "lineNumber": 524
+        },
+        {
+          "caller": "loop",
+          "callee": "analyserL.getFloatTimeDomainData",
+          "lineNumber": 528
+        },
+        {
+          "caller": "loop",
+          "callee": "analyserR.getFloatTimeDomainData",
+          "lineNumber": 529
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.abs",
+          "lineNumber": 534
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.abs",
+          "lineNumber": 535
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.log10",
+          "lineNumber": 540
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.log10",
+          "lineNumber": 541
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.max",
+          "lineNumber": 543
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.min",
+          "lineNumber": 543
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.max",
+          "lineNumber": 544
+        },
+        {
+          "caller": "loop",
+          "callee": "Math.min",
+          "lineNumber": 544
+        },
+        {
+          "caller": "loop",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 546
+        },
+        {
+          "caller": "startTelemetryLoop",
+          "callee": "requestAnimationFrame",
+          "lineNumber": 549
+        },
+        {
+          "caller": "stopTelemetryLoop",
+          "callee": "cancelAnimationFrame",
+          "lineNumber": 554
+        },
+        {
+          "caller": "getGoniometerData",
+          "callee": "analyserL.getFloatTimeDomainData",
+          "lineNumber": 561
+        },
+        {
+          "caller": "getGoniometerData",
+          "callee": "analyserR.getFloatTimeDomainData",
+          "lineNumber": 562
+        },
+        {
+          "caller": "dispose",
+          "callee": "stop",
+          "lineNumber": 567
+        },
+        {
+          "caller": "dispose",
+          "callee": "audioCtx.close()?.catch",
+          "lineNumber": 571
+        },
+        {
+          "caller": "dispose",
+          "callee": "audioCtx.close",
+          "lineNumber": 571
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "onUnmounted",
+          "lineNumber": 584
+        },
+        {
+          "caller": "useMultitrackPlayer",
+          "callee": "dispose",
+          "lineNumber": 585
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/composables/useStemAudioPlayer.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 218,
+      "nonEmptyLines": 188,
+      "functions": [
+        {
+          "name": "getAudioElement",
+          "startLine": 18,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "formatTime",
+          "startLine": 67,
+          "endLine": 73,
+          "params": [
+            "sec"
+          ]
+        },
+        {
+          "name": "useStemAudioPlayer",
+          "startLine": 75,
+          "endLine": 218,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatTime",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "useStemAudioPlayer",
+          "line": 75,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getAudioElement",
+          "callee": "isNaN",
+          "lineNumber": 28
+        },
+        {
+          "caller": "formatTime",
+          "callee": "isNaN",
+          "lineNumber": 68
+        },
+        {
+          "caller": "formatTime",
+          "callee": "Math.floor",
+          "lineNumber": 69
+        },
+        {
+          "caller": "formatTime",
+          "callee": "Math.floor",
+          "lineNumber": 70
+        },
+        {
+          "caller": "formatTime",
+          "callee": "Math.floor",
+          "lineNumber": 71
+        },
+        {
+          "caller": "formatTime",
+          "callee": "String(mins).padStart",
+          "lineNumber": 72
+        },
+        {
+          "caller": "formatTime",
+          "callee": "String",
+          "lineNumber": 72
+        },
+        {
+          "caller": "formatTime",
+          "callee": "String(secs).padStart",
+          "lineNumber": 72
+        },
+        {
+          "caller": "formatTime",
+          "callee": "String",
+          "lineNumber": 72
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "getAudioElement",
+          "lineNumber": 77
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "audio.pause",
+          "lineNumber": 85
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "audio.play",
+          "lineNumber": 89
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "console.error",
+          "lineNumber": 91
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "audio.pause",
+          "lineNumber": 99
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "sourcesCache.get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "axios.get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "Date.now",
+          "lineNumber": 115
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "sourcesCache.set",
+          "lineNumber": 118
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "sources.find",
+          "lineNumber": 121
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "audio.play",
+          "lineNumber": 133
+        },
+        {
+          "caller": "togglePlay",
+          "callee": "console.error",
+          "lineNumber": 135
+        },
+        {
+          "caller": "seek",
+          "callee": "getAudioElement",
+          "lineNumber": 144
+        },
+        {
+          "caller": "seek",
+          "callee": "Math.max",
+          "lineNumber": 146
+        },
+        {
+          "caller": "seek",
+          "callee": "Math.min",
+          "lineNumber": 146
+        },
+        {
+          "caller": "nudge",
+          "callee": "getAudioElement",
+          "lineNumber": 152
+        },
+        {
+          "caller": "nudge",
+          "callee": "Math.max",
+          "lineNumber": 154
+        },
+        {
+          "caller": "nudge",
+          "callee": "Math.min",
+          "lineNumber": 154
+        },
+        {
+          "caller": "setVolume",
+          "callee": "Math.max",
+          "lineNumber": 160
+        },
+        {
+          "caller": "setVolume",
+          "callee": "Math.min",
+          "lineNumber": 160
+        },
+        {
+          "caller": "setVolume",
+          "callee": "getAudioElement",
+          "lineNumber": 162
+        },
+        {
+          "caller": "pause",
+          "callee": "getAudioElement",
+          "lineNumber": 169
+        },
+        {
+          "caller": "pause",
+          "callee": "audio.pause",
+          "lineNumber": 171
+        },
+        {
+          "caller": "stop",
+          "callee": "getAudioElement",
+          "lineNumber": 177
+        },
+        {
+          "caller": "stop",
+          "callee": "audio.pause",
+          "lineNumber": 179
+        },
+        {
+          "caller": "invalidateCache",
+          "callee": "sourcesCache.delete",
+          "lineNumber": 190
+        },
+        {
+          "caller": "invalidateCache",
+          "callee": "sourcesCache.clear",
+          "lineNumber": 192
+        },
+        {
+          "caller": "cleanup",
+          "callee": "stop",
+          "lineNumber": 197
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/utils/waveformPeaks.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 84,
+      "functions": [
+        {
+          "name": "clampUnit",
+          "startLine": 5,
+          "endLine": 8,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "extractAlignedWaveformPeaks",
+          "startLine": 15,
+          "endLine": 54,
+          "params": [
+            "audioBuffer"
+          ]
+        },
+        {
+          "name": "mixWaveformPeaks",
+          "startLine": 60,
+          "endLine": 99,
+          "params": [
+            "tracks"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "extractAlignedWaveformPeaks",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "mixWaveformPeaks",
+          "line": 60,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "clampUnit",
+          "callee": "Number.isFinite",
+          "lineNumber": 6
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 16
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 16
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Number",
+          "lineNumber": 16
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "new Array(safeBins).fill",
+          "lineNumber": 18
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "channelData.push",
+          "lineNumber": 26
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "audioBuffer.getChannelData",
+          "lineNumber": 26
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 30
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Number",
+          "lineNumber": 30
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 31
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.round",
+          "lineNumber": 31
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "new Array(safeBins).fill",
+          "lineNumber": 34
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 36
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.min",
+          "lineNumber": 39
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 39
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 39
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 40
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 40
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "Math.abs",
+          "lineNumber": 45
+        },
+        {
+          "caller": "extractAlignedWaveformPeaks",
+          "callee": "clampUnit",
+          "lineNumber": 50
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 61
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 61
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Number",
+          "lineNumber": 61
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Array.isArray",
+          "lineNumber": 62
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "new Array(safeBins).fill",
+          "lineNumber": 63
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "tracks.some",
+          "lineNumber": 66
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Boolean",
+          "lineNumber": 66
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "tracks.filter",
+          "lineNumber": 67
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Boolean",
+          "lineNumber": 69
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "new Array(safeBins).fill",
+          "lineNumber": 74
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "new Array(safeBins).fill",
+          "lineNumber": 77
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Array.isArray",
+          "lineNumber": 85
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.min",
+          "lineNumber": 90
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.floor",
+          "lineNumber": 90
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Number.isFinite",
+          "lineNumber": 91
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.max",
+          "lineNumber": 91
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "clampUnit",
+          "lineNumber": 92
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "clampUnit",
+          "lineNumber": 95
+        },
+        {
+          "caller": "mixWaveformPeaks",
+          "callee": "Math.sqrt",
+          "lineNumber": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/audioComponents.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 125,
+      "nonEmptyLines": 110,
+      "functions": [
+        {
+          "name": "mount",
+          "startLine": 7,
+          "endLine": 15,
+          "params": [
+            "component"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mount",
+          "callee": "document.createElement",
+          "lineNumber": 8
+        },
+        {
+          "caller": "mount",
+          "callee": "createApp",
+          "lineNumber": 9
+        },
+        {
+          "caller": "mount",
+          "callee": "app.mount",
+          "lineNumber": 10
+        },
+        {
+          "caller": "mount",
+          "callee": "app.unmount",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/dashboardView.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1117,
+      "nonEmptyLines": 1015,
+      "functions": [
+        {
+          "name": "makeSession",
+          "startLine": 34,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "makeClassifiedSession",
+          "startLine": 50,
+          "endLine": 56,
+          "params": []
+        },
+        {
+          "name": "makeAuditedSession",
+          "startLine": 58,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "control",
+          "startLine": 71,
+          "endLine": 75,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "choose",
+          "startLine": 77,
+          "endLine": 81,
+          "params": [
+            "wrapper",
+            "label",
+            "option"
+          ]
+        },
+        {
+          "name": "mockAuditionBrowser",
+          "startLine": 83,
+          "endLine": 145,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeClassifiedSession",
+          "callee": "makeSession",
+          "lineNumber": 51
+        },
+        {
+          "caller": "makeAuditedSession",
+          "callee": "makeClassifiedSession",
+          "lineNumber": 59
+        },
+        {
+          "caller": "control",
+          "callee": "wrapper.findAll(selector).find",
+          "lineNumber": 72
+        },
+        {
+          "caller": "control",
+          "callee": "wrapper.findAll",
+          "lineNumber": 72
+        },
+        {
+          "caller": "control",
+          "callee": "element.text",
+          "lineNumber": 72
+        },
+        {
+          "caller": "control",
+          "callee": "expect(match, `Missing control: ${label}`).toBeDefined",
+          "lineNumber": 73
+        },
+        {
+          "caller": "control",
+          "callee": "expect",
+          "lineNumber": 73
+        },
+        {
+          "caller": "choose",
+          "callee": "wrapper.get(`button[aria-label=\"${label}\"]`).trigger",
+          "lineNumber": 78
+        },
+        {
+          "caller": "choose",
+          "callee": "wrapper.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "choose",
+          "callee": "wrapper.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "choose",
+          "callee": "control(list, option, '[role=\"option\"]').trigger",
+          "lineNumber": 80
+        },
+        {
+          "caller": "choose",
+          "callee": "control",
+          "lineNumber": 80
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "new Float32Array(sampleRate * duration).fill",
+          "lineNumber": 86
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 89
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 90
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 91
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 92
+        },
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 94
+        },
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 94
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioNode",
+          "lineNumber": 99
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn().mockResolvedValue",
+          "lineNumber": 100
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn",
+          "lineNumber": 100
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioNode",
+          "lineNumber": 101
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioParam",
+          "lineNumber": 101
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioNode",
+          "lineNumber": 102
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioParam",
+          "lineNumber": 102
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "audioNode",
+          "lineNumber": 105
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "out.fill",
+          "lineNumber": 105
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "audioNode",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 107
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "audioSources.push",
+          "lineNumber": 108
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn().mockResolvedValue",
+          "lineNumber": 111
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn",
+          "lineNumber": 111
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 119
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 120
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn().mockResolvedValue",
+          "lineNumber": 120
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn",
+          "lineNumber": 120
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "Object.fromEntries",
+          "lineNumber": 126
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "drawingMethods.map",
+          "lineNumber": 126
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.fn",
+          "lineNumber": 126
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue",
+          "lineNumber": 127
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn",
+          "lineNumber": 127
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue",
+          "lineNumber": 128
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn",
+          "lineNumber": 128
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue",
+          "lineNumber": 129
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.spyOn",
+          "lineNumber": 129
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 132
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "pendingFrames.set",
+          "lineNumber": 133
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 136
+        },
+        {
+          "caller": "mockAuditionBrowser",
+          "callee": "pendingFrames.delete",
+          "lineNumber": 136
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "pendingFrames.values",
+          "lineNumber": 139
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "pendingFrames.clear",
+          "lineNumber": 140
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "draw",
+          "lineNumber": 141
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "makeSession",
+          "lineNumber": 204
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "apiGet.set",
+          "lineNumber": 205
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "useAuthStore(pinia).setAuth",
+          "lineNumber": 207
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "useAuthStore",
+          "lineNumber": 207
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "apiGet.set",
+          "lineNumber": 208
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "mount",
+          "lineNumber": 210
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "flushPromises",
+          "lineNumber": 217
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "wrapper.findAll",
+          "lineNumber": 218
+        },
+        {
+          "caller": "openDashboard",
+          "callee": "vi.fn",
+          "lineNumber": 219
+        },
+        {
+          "caller": "sessionCard",
+          "callee": "wrapper.get",
+          "lineNumber": 225
+        },
+        {
+          "caller": "selectStep",
+          "callee": "wrapper.get(`#session-tab-studio-1-${step}`).trigger",
+          "lineNumber": 229
+        },
+        {
+          "caller": "selectStep",
+          "callee": "wrapper.get",
+          "lineNumber": 229
+        },
+        {
+          "caller": "useJobTimers",
+          "callee": "vi.useFakeTimers",
+          "lineNumber": 232
+        },
+        {
+          "caller": "selectTracks",
+          "callee": "choose",
+          "lineNumber": 861
+        },
+        {
+          "caller": "selectTracks",
+          "callee": "sessionCard",
+          "lineNumber": 861
+        },
+        {
+          "caller": "selectTracks",
+          "callee": "choose",
+          "lineNumber": 862
+        },
+        {
+          "caller": "selectTracks",
+          "callee": "sessionCard",
+          "lineNumber": 862
+        },
+        {
+          "caller": "statusCalls",
+          "callee": "axios.get.mock.calls.filter",
+          "lineNumber": 991
+        }
+      ],
+      "metrics": {
+        "importCount": 10,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/diagnosticTrackCard.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 125,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "mountCard",
+          "startLine": 16,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "recommendations",
+          "startLine": 20,
+          "endLine": 22,
+          "params": [
+            "card"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mountCard",
+          "callee": "mount",
+          "lineNumber": 17
+        },
+        {
+          "caller": "recommendations",
+          "callee": "card.get",
+          "lineNumber": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 366,
+      "nonEmptyLines": 329,
+      "functions": [
+        {
+          "name": "makeTrack",
+          "startLine": 16,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "makePlayer",
+          "startLine": 32,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "keydown",
+          "startLine": 80,
+          "endLine": 84,
+          "params": [
+            "options"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "ref",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 47
+        },
+        {
+          "caller": "trackById",
+          "callee": "player.tracks.value.find",
+          "lineNumber": 49
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 52
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 57
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 58
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 59
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 60
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 61
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 62
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 66
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 67
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "trackById",
+          "lineNumber": 68
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 71
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "trackById",
+          "lineNumber": 72
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 75
+        },
+        {
+          "caller": "makePlayer",
+          "callee": "vi.fn",
+          "lineNumber": 76
+        },
+        {
+          "caller": "keydown",
+          "callee": "target.dispatchEvent",
+          "lineNumber": 82
+        },
+        {
+          "caller": "openPanel",
+          "callee": "shallowMount",
+          "lineNumber": 104
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 112
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 112
+        },
+        {
+          "caller": "button",
+          "callee": "element.text().includes",
+          "lineNumber": 112
+        },
+        {
+          "caller": "button",
+          "callee": "element.text",
+          "lineNumber": 112
+        },
+        {
+          "caller": "button",
+          "callee": "expect(match, `button containing \"${text}\"`).toBeDefined",
+          "lineNumber": 113
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 113
+        },
+        {
+          "caller": "mountLoaded",
+          "callee": "makeTrack",
+          "lineNumber": 117
+        },
+        {
+          "caller": "mountLoaded",
+          "callee": "axios.get.mockResolvedValue",
+          "lineNumber": 118
+        },
+        {
+          "caller": "mountLoaded",
+          "callee": "openPanel",
+          "lineNumber": 119
+        },
+        {
+          "caller": "mountLoaded",
+          "callee": "flushPromises",
+          "lineNumber": 120
+        },
+        {
+          "caller": "playButton",
+          "callee": "wrapper.get",
+          "lineNumber": 253
+        },
+        {
+          "caller": "pauseButton",
+          "callee": "wrapper.get",
+          "lineNumber": 254
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/multitrackMixerControls.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 389,
+      "nonEmptyLines": 357,
+      "functions": [
+        {
+          "name": "audioNode",
+          "startLine": 5,
+          "endLine": 7,
+          "params": []
+        },
+        {
+          "name": "audioParam",
+          "startLine": 9,
+          "endLine": 18,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "audioBuffer",
+          "startLine": 20,
+          "endLine": 30,
+          "params": [
+            "duration",
+            "amplitude"
+          ]
+        },
+        {
+          "name": "setupBrowserAudio",
+          "startLine": 32,
+          "endLine": 87,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 6
+        },
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 6
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 13
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 14
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 15
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 16
+        },
+        {
+          "caller": "audioBuffer",
+          "callee": "new Float32Array(length).fill",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioNode",
+          "lineNumber": 40
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 41
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 42
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 43
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioBuffer",
+          "lineNumber": 43
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 44
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioNode",
+          "lineNumber": 44
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 44
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 45
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 47
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioNode",
+          "lineNumber": 48
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioParam",
+          "lineNumber": 48
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "gains.push",
+          "lineNumber": 49
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 52
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioNode",
+          "lineNumber": 54
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 56
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "output.fill",
+          "lineNumber": 57
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "analysers.push",
+          "lineNumber": 61
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 65
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioNode",
+          "lineNumber": 65
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "audioParam",
+          "lineNumber": 65
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 67
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 68
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 69
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 73
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 74
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 74
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "frames.set",
+          "lineNumber": 75
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 78
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "vi.fn",
+          "lineNumber": 78
+        },
+        {
+          "caller": "setupBrowserAudio",
+          "callee": "frames.delete",
+          "lineNumber": 78
+        },
+        {
+          "caller": "advanceAudioClock",
+          "callee": "frames.values",
+          "lineNumber": 82
+        },
+        {
+          "caller": "advanceAudioClock",
+          "callee": "frames.clear",
+          "lineNumber": 83
+        },
+        {
+          "caller": "advanceAudioClock",
+          "callee": "callback",
+          "lineNumber": 84
+        },
+        {
+          "caller": "mountPlayer",
+          "callee": "mount",
+          "lineNumber": 98
+        },
+        {
+          "caller": "setup",
+          "callee": "useMultitrackPlayer",
+          "lineNumber": 100
+        },
+        {
+          "caller": "channelGains",
+          "callee": "[kickChannel, snareChannel, bassChannel].map",
+          "lineNumber": 142
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/retroSelect.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 28,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/trackClassificationCard.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 118,
+      "functions": [
+        {
+          "name": "open",
+          "startLine": 13,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "button",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "card",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "open",
+          "callee": "mount",
+          "lineNumber": 14
+        },
+        {
+          "caller": "open",
+          "callee": "cards.push",
+          "lineNumber": 15
+        },
+        {
+          "caller": "button",
+          "callee": "card.findAll('button').find",
+          "lineNumber": 20
+        },
+        {
+          "caller": "button",
+          "callee": "card.findAll",
+          "lineNumber": 20
+        },
+        {
+          "caller": "button",
+          "callee": "control.text",
+          "lineNumber": 20
+        },
+        {
+          "caller": "category",
+          "callee": "card.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "range",
+          "callee": "card.get",
+          "lineNumber": 105
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/useMultitrackPlayer.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 225,
+      "nonEmptyLines": 198,
+      "functions": [
+        {
+          "name": "audioParam",
+          "startLine": 5,
+          "endLine": 13,
+          "params": []
+        },
+        {
+          "name": "audioNode",
+          "startLine": 15,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "makeAudioContext",
+          "startLine": 19,
+          "endLine": 56,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 8
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 9
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 10
+        },
+        {
+          "caller": "audioParam",
+          "callee": "vi.fn",
+          "lineNumber": 11
+        },
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 16
+        },
+        {
+          "caller": "audioNode",
+          "callee": "vi.fn",
+          "lineNumber": 16
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "new Float32Array(16).fill",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioParam",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "buffer.fill",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "analysers.push",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 48
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 48
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioParam",
+          "lineNumber": 48
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 49
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "audioNode",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "vi.fn",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeAudioContext",
+          "callee": "sources.push",
+          "lineNumber": 51
+        },
+        {
+          "caller": "setup",
+          "callee": "useMultitrackPlayer",
+          "lineNumber": 79
+        },
+        {
+          "caller": "setup",
+          "callee": "useMultitrackPlayer",
+          "lineNumber": 115
+        },
+        {
+          "caller": "setup",
+          "callee": "useMultitrackPlayer",
+          "lineNumber": 167
+        },
+        {
+          "caller": "setup",
+          "callee": "useMultitrackPlayer",
+          "lineNumber": 202
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/waveformPeaks.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 85,
+      "nonEmptyLines": 75,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/waveformPlayerCanvas.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 220,
+      "nonEmptyLines": 197,
+      "callGraph": [
+        {
+          "caller": "open",
+          "callee": "mount",
+          "lineNumber": 51
+        },
+        {
+          "caller": "slider",
+          "callee": "wrapper.get",
+          "lineNumber": 55
+        },
+        {
+          "caller": "canvas",
+          "callee": "wrapper.get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "frames.values",
+          "lineNumber": 59
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "frames.clear",
+          "lineNumber": 60
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "callback",
+          "lineNumber": 61
+        },
+        {
+          "caller": "pointer",
+          "callee": "canvas",
+          "lineNumber": 64
+        },
+        {
+          "caller": "pointer",
+          "callee": "target.dispatchEvent",
+          "lineNumber": 66
+        },
+        {
+          "caller": "keydown",
+          "callee": "slider().element.dispatchEvent",
+          "lineNumber": 72
+        },
+        {
+          "caller": "keydown",
+          "callee": "slider",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

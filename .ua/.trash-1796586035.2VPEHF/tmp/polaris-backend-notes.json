@@ -1,0 +1,1679 @@
+{
+  "summaries": {
+    "backend/Dockerfile": "Membangun kontainer backend yang memuat aplikasi Node.js, Prisma, dan lingkungan Python untuk memproses audio.",
+    "backend/package.json": "Menentukan perintah menjalankan Express, pengujian Node.js, dan dependensi backend.",
+    "backend/prisma/schema.prisma": "Mendefinisikan struktur PostgreSQL untuk pengguna, akun OAuth, dompet dan riwayat token, sesi audio, track, pasangan mikrofon, diagnostik, serta perbaikan.",
+    "backend/prisma/seed.js": "Mengisi basis data dengan data awal untuk pengembangan melalui Prisma.",
+    "backend/prisma/migrations/migration_lock.toml": "Menyimpan PostgreSQL sebagai penyedia basis data yang digunakan oleh riwayat migrasi Prisma.",
+    "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql": "Membuat tabel awal untuk akun, dompet, transaksi token, sesi, track, diagnostik, dan konfigurasi perbaikan.",
+    "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql": "Menambahkan tabel pesanan isi ulang token beserta status pembayaran dan hubungannya dengan pengguna.",
+    "backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql": "Menambahkan status aktif atau ditangguhkan dan tempat menyimpan alasan penangguhan akun.",
+    "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql": "Menambahkan tanggal verifikasi email, memungkinkan akun tanpa kata sandi lokal, dan membuat tabel penghubung akun OAuth.",
+    "backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql": "Menambahkan kunci penyimpanan pratinjau audio mentah dan hasil perbaikan ke tabel track.",
+    "backend/scripts/verify_redis_auth_live.mjs": "Memverifikasi alur autentikasi yang memakai Redis pada lingkungan yang sedang berjalan.",
+    "backend/src/app.js": "Menyiapkan aplikasi Express, memasang rute API, dan menyediakan pemeriksaan kesehatan serta penanganan kesalahan terpusat.",
+    "backend/src/server.js": "Menjalankan server HTTP dan Socket.IO, memeriksa identitas koneksi, serta menjadwalkan pembersihan unggahan yang ditinggalkan.",
+    "backend/src/config/cors.js": "Menyusun daftar origin yang diizinkan agar situs studio dapat mengakses API dan Socket.IO dari browser.",
+    "backend/src/config/guest.js": "Membuat dan mengenali alamat email internal untuk akun tamu.",
+    "backend/src/config/jwt.js": "Membaca kunci penandatanganan JWT yang dipakai saat membuat atau memeriksa token masuk.",
+    "backend/src/config/midtrans.js": "Mengonfigurasi klien Snap dan Core API Midtrans, serta daftar paket token yang dijual.",
+    "backend/src/config/pricing.js": "Mendefinisikan biaya token untuk tindakan berbayar seperti perbaikan audio dan pemisahan stem.",
+    "backend/src/config/prisma.js": "Menyediakan satu klien Prisma yang dipakai layanan untuk membaca dan menulis data PostgreSQL.",
+    "backend/src/config/redis.js": "Membuat koneksi Redis dan menyediakan pemeriksaan kesiapan koneksi untuk layanan backend.",
+    "backend/src/config/s3.js": "Menyiapkan akses ke bucket S3 yang kompatibel dengan MinIO untuk menyimpan berkas dan menandatangani tautan yang dapat diakses browser.",
+    "backend/src/controllers/adminTransactionController.js": "Menyajikan riwayat transaksi token lintas pengguna kepada admin, termasuk pencarian, filter, dan paginasi.",
+    "backend/src/controllers/adminUserController.js": "Menangani daftar akun, perubahan peran dan status, penyesuaian token, serta pencabutan sesi pengguna oleh admin.",
+    "backend/src/controllers/authController.js": "Menerima permintaan pendaftaran, masuk, sesi tamu, verifikasi email, pemulihan kata sandi, dan autentikasi Google.",
+    "backend/src/controllers/paymentController.js": "Membuat pesanan isi ulang melalui Midtrans dan menyelaraskan status pembayaran dengan saldo token.",
+    "backend/src/controllers/sessionController.js": "Menerjemahkan permintaan Studio menjadi panggilan SessionService untuk unggahan, analisis, perbaikan, pemutaran A/B, unduhan, dan laporan.",
+    "backend/src/controllers/walletController.js": "Mengembalikan saldo dan riwayat token, serta menangani permintaan klaim token harian.",
+    "backend/src/controllers/workbenchController.js": "Mengubah permintaan pemisahan atau pemotongan audio menjadi pekerjaan WorkbenchService dan menyajikan hasilnya untuk diunduh.",
+    "backend/src/middlewares/auth.js": "Memvalidasi JWT dan status akun, lalu menerapkan batas akses berdasarkan peran.",
+    "backend/src/middlewares/rateLimit.js": "Membatasi frekuensi permintaan API dengan penyimpanan Redis dan cadangan dalam memori untuk kondisi tertentu.",
+    "backend/src/middlewares/turnstile.js": "Memeriksa bukti Turnstile untuk tindakan autentikasi yang dipasangi verifikasi antispam.",
+    "backend/src/middlewares/upload.js": "Menerima unggahan multipart ke disk sementara, menerapkan batas ukuran dan jumlah, serta membersihkan berkas sementara.",
+    "backend/src/routes/adminTransactionRoutes.js": "Mengarahkan permintaan riwayat transaksi ke controller admin dan mewajibkan peran admin.",
+    "backend/src/routes/adminUserRoutes.js": "Memasang rute admin untuk mencari, meninjau, dan mengelola akun pengguna.",
+    "backend/src/routes/authRoutes.js": "Memasang rute autentikasi dan memadukan validasi bot serta batas permintaan sesuai jenis tindakan.",
+    "backend/src/routes/paymentRoutes.js": "Memasang rute paket token, checkout, status pesanan, dan notifikasi pembayaran dari Midtrans.",
+    "backend/src/routes/sessionRoutes.js": "Memetakan URL Studio ke tindakan sesi dan mengatur autentikasi, peran, serta penerimaan unggahan multipart.",
+    "backend/src/routes/walletRoutes.js": "Memasang rute dompet untuk membaca saldo dan riwayat serta mengklaim token harian.",
+    "backend/src/routes/workbenchRoutes.js": "Memasang rute pemisah stem, pemotong audio, ekspor, dan pemindahan hasil ke sesi Studio.",
+    "backend/src/services/emailDeliveryService.js": "Menyusun dan mengirim email verifikasi serta pemulihan kata sandi melalui Resend. Mode penangkapan email tersedia untuk pengujian.",
+    "backend/src/services/emailVerificationService.js": "Menyimpan pendaftaran yang menunggu verifikasi dan mengatur penerbitan, penggantian, serta pemakaian token verifikasi.",
+    "backend/src/services/googleOAuthService.js": "Menyiapkan alur masuk dengan Google, memvalidasi hasilnya, dan menghubungkan profil Google dengan akun lokal.",
+    "backend/src/services/loginRateLimiter.js": "Menghitung kegagalan masuk dan membatasi percobaan ulang berdasarkan identitas yang digunakan dalam pemeriksaan.",
+    "backend/src/services/passwordResetService.js": "Membuat token pemulihan sekali pakai dan mengatur jeda pengiriman email pemulihan.",
+    "backend/src/services/pdfReportBuilder.js": "Menggambar laporan audit sesi dalam format PDF, mencakup skor kesehatan, diagnostik per track, dan rekomendasi.",
+    "backend/src/services/pythonWorkerClient.js": "Menghubungkan Node.js dengan worker pengolahan audio Python melalui daemon HTTP atau proses yang dijalankan per pekerjaan.",
+    "backend/src/services/sessionService.js": "Mengelola sesi Studio dari unggahan hingga unduhan. Layanan ini memanggil worker Python untuk klasifikasi, diagnostik, dan perbaikan, lalu menyimpan hasil untuk Studio.",
+    "backend/src/services/tokenRevocationService.js": "Mencatat kapan token pengguna dicabut agar token yang diterbitkan sebelumnya tidak bisa dipakai lagi.",
+    "backend/src/services/turnstileService.js": "Menyediakan konfigurasi publik Turnstile dan memvalidasi token melalui layanan Cloudflare.",
+    "backend/src/services/verifiedUserService.js": "Membuat akun terverifikasi, dompet, dan kredit awal dalam satu transaksi basis data.",
+    "backend/src/services/walletService.js": "Menjaga saldo dan buku transaksi token tetap sinkron saat saldo ditambah, dikurangi, atau diklaim.",
+    "backend/src/services/workbenchService.js": "Mengurus pemisahan stem dan pemotongan audio, mulai dari unggahan dan penjadwalan hingga ekspor atau pembuatan sesi Studio.",
+    "backend/src/utils/clientIp.js": "Menormalkan alamat jaringan dan menentukan alamat klien yang dipakai untuk pembatasan permintaan dan Turnstile.",
+    "backend/src/utils/concurrency.js": "Menjalankan beberapa operasi asinkron sekaligus dengan batas jumlah pekerjaan yang aktif.",
+    "backend/src/utils/s3AudioMeta.js": "Membaca bagian awal berkas dari penyimpanan S3 untuk memeriksa format dan metadata audio.",
+    "backend/src/utils/socketEmitter.js": "Meneruskan peristiwa backend ke ruang Socket.IO milik pengguna yang bersangkutan.",
+    "backend/src/utils/zipStream.js": "Merakit arsip ZIP dari sumber audio yang dapat dialirkan dan meneruskannya ke respons unduhan.",
+    "backend/tests/01_auth.test.js": "Menguji pendaftaran, masuk, profil akun, dan sesi tamu.",
+    "backend/tests/02_wallet.test.js": "Menguji saldo virtual, klaim harian, dan pembayaran Midtrans.",
+    "backend/tests/03_ingestion.test.js": "Menguji unggahan multitrack dan pemeriksaan keselarasan audio.",
+    "backend/tests/04_integration_uc12_uc13.test.js": "Menguji alur klasifikasi instrumen dan diagnostik DSP melalui API.",
+    "backend/tests/05_repair_uc14_uc15.test.js": "Menguji perbaikan DSP otomatis dan pengaturan perbaikan per track.",
+    "backend/tests/06_audition_player_uc16.test.js": "Menguji pengambilan sumber audio asli dan hasil perbaikan untuk pemutar A/B.",
+    "backend/tests/07_security_idor_paket1.test.js": "Menguji pembatasan akses ke sumber daya milik akun lain.",
+    "backend/tests/08_input_validation_anti500_paket2.test.js": "Menguji penolakan masukan yang tidak valid dengan status HTTP yang sesuai.",
+    "backend/tests/09_business_logic_lifecycle_paket3.test.js": "Menguji prasyarat tindakan, transisi status, dan penanganan pengulangan permintaan.",
+    "backend/tests/10_admin_role_segregation.test.js": "Menguji pemisahan peran admin dan hak baca sesi.",
+    "backend/tests/10_features_paket4.test.js": "Menguji perilaku fitur tambahan dan respons API terkait.",
+    "backend/tests/11_admin_transactions_api.test.js": "Menguji daftar transaksi token global untuk admin.",
+    "backend/tests/11_ui_reactivity_paket5.test.js": "Menguji data dan respons API yang mendukung pembaruan status antarmuka.",
+    "backend/tests/12_admin_user_management.test.js": "Menguji manajemen akun oleh admin dan pembatasan aksesnya.",
+    "backend/tests/13_audio_workbench.test.js": "Menguji pemisahan stem, pemotongan audio, ekspor, dan pemindahan hasil ke sesi.",
+    "backend/tests/14_email_delivery_and_verification.test.js": "Menguji pengiriman email dan verifikasi pendaftaran.",
+    "backend/tests/14_whitebox_security_services.test.js": "Menguji cabang layanan pembatasan masuk, pemulihan, dan pencabutan token.",
+    "backend/tests/15_whitebox_auth_middleware.test.js": "Menguji pemeriksaan JWT, peran, dan status akun.",
+    "backend/tests/16_whitebox_wallet_controller.test.js": "Menguji validasi serta respons controller dompet.",
+    "backend/tests/17_whitebox_payment_controller.test.js": "Menguji checkout, notifikasi pembayaran, dan pemeriksaan status pesanan.",
+    "backend/tests/18_whitebox_wallet_service.test.js": "Menguji operasi saldo token dan penanganan kegagalannya.",
+    "backend/tests/19_whitebox_admin_transaction_controller.test.js": "Menguji filter, paginasi, dan respons daftar transaksi admin.",
+    "backend/tests/20_whitebox_admin_user_controller.test.js": "Menguji perubahan akun serta penyesuaian token oleh admin.",
+    "backend/tests/21_whitebox_session_controller.test.js": "Menguji validasi input dan respons controller sesi.",
+    "backend/tests/22_whitebox_redis_auth_services.test.js": "Menguji operasi Redis untuk pembatasan percobaan masuk, pemulihan, dan pencabutan token.",
+    "backend/tests/23_whitebox_auth_controller.test.js": "Menguji cabang alur controller autentikasi dan akun.",
+    "backend/tests/24_whitebox_session_service_exports.test.js": "Menguji sumber audio, laporan, dan unduhan hasil dari layanan sesi.",
+    "backend/tests/25_whitebox_session_service_mutations.test.js": "Menguji perubahan judul, label track, pasangan track, dan status sesi.",
+    "backend/tests/26_whitebox_session_upload_direct.test.js": "Menguji jalur unggahan sesi melalui server.",
+    "backend/tests/27_whitebox_session_service_lifecycle.test.js": "Menguji siklus sesi, pekerjaan pengolahan, dan perbaikan.",
+    "backend/tests/28_wallet_transaction_integrity.test.js": "Menguji rollback transaksi dan perubahan saldo saat permintaan berjalan bersamaan.",
+    "backend/tests/29_whitebox_pdf_report_builder.test.js": "Menguji penyusunan dan tata letak laporan diagnostik PDF.",
+    "backend/tests/30_whitebox_workbench_validation.test.js": "Menguji validasi unggahan audio dan parameter Workbench.",
+    "backend/tests/31_auth_transaction_integrity.test.js": "Menguji keutuhan transaksi pendaftaran dan token awal di PostgreSQL.",
+    "backend/tests/32_google_oauth.test.js": "Menguji verifikasi alur Google OAuth dan pertukaran kode masuk sekali pakai.",
+    "backend/tests/33_cloudflare_turnstile.test.js": "Menguji konfigurasi Turnstile, pemeriksaan tindakan, dan respons saat layanan terganggu.",
+    "backend/tests/34_security_wave2_perimeter.test.js": "Menguji CORS, autentikasi Socket.IO, header HTTP, dan penanganan kesalahan produksi.",
+    "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js": "Menguji pembatasan konkurensi, aliran ZIP, dan klien daemon Python.",
+    "backend/tests/36_whitebox_python_worker_client.test.js": "Menguji peluncuran, komunikasi, dan kegagalan worker Python.",
+    "backend/tests/37_whitebox_session_staging.test.js": "Menguji unggahan langsung ke penyimpanan sementara dan percobaan ulang.",
+    "backend/tests/38_whitebox_workbench_recovery.test.js": "Menguji pemulihan catatan Workbench ketika status pekerjaan berubah atau hilang.",
+    "backend/tests/39_whitebox_session_job_recovery.test.js": "Menguji pengambilan berkala dan pemulihan status pekerjaan Studio.",
+    "backend/tests/40_whitebox_session_io_edges.test.js": "Menguji kasus batas unggahan sesi dan akses berkas masukan maupun keluaran.",
+    "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js": "Menguji kasus batas siklus pekerjaan Workbench, ekspor, dan akses hasil.",
+    "backend/tests/42_whitebox_storage_and_email_delivery.test.js": "Menguji konfigurasi bucket penyimpanan serta pengiriman email.",
+    "backend/tests/43_whitebox_email_verification_redis.test.js": "Menguji penyimpanan verifikasi email pada Redis.",
+    "backend/tests/44_whitebox_workbench_remaining.test.js": "Menguji cabang lain layanan Workbench pada operasi audio dan penyimpanan.",
+    "backend/tests/45_whitebox_session_remaining.test.js": "Menguji cabang lain layanan sesi, termasuk masukan arsip dan penanganan status.",
+    "backend/tests/46_whitebox_google_oauth_remaining.test.js": "Menguji validasi dan penyimpanan akun di kasus batas Google OAuth.",
+    "backend/tests/47_whitebox_auth_controller_remaining.test.js": "Menguji validasi, pemulihan, dan aturan bawaan pada controller autentikasi.",
+    "backend/tests/48_whitebox_rate_limit_remaining.test.js": "Menguji penyimpanan dan pemulihan pembatas permintaan berbasis Redis dan memori.",
+    "backend/tests/50_whitebox_app_health.test.js": "Menguji endpoint kesehatan Express dan status layanan pendukung.",
+    "backend/tests/51_whitebox_workbench_controller.test.js": "Menguji nilai bawaan, validasi, dan ekspor dari controller Workbench.",
+    "backend/tests/52_whitebox_workbench_edge_branches.test.js": "Menguji cabang kasus batas pada pemrosesan audio Workbench.",
+    "backend/tests/53_whitebox_session_edge_branches.test.js": "Menguji cabang kasus batas saat membaca dan mengolah audio sesi.",
+    "backend/tests/54_whitebox_upload_edges.test.js": "Menguji batas jumlah dan ukuran berkas pada middleware unggahan ke disk.",
+    "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js": "Menguji perilaku Midtrans dan Turnstile ketika konfigurasinya belum lengkap.",
+    "backend/tests/57_whitebox_session_metadata_bounds.test.js": "Menguji validasi metadata track dan finalisasi ulang setelah berkas diganti.",
+    "backend/tests/59_whitebox_server_startup.test.js": "Menguji server saat dinyalakan dan pemeriksaan koneksi Socket.IO.",
+    "backend/tests/60_whitebox_password_reset_edges.test.js": "Menguji kesiapan Redis dan jeda permintaan pada pemulihan kata sandi.",
+    "backend/tests/61_whitebox_server_test_mode.test.js": "Menguji pencegahan startup HTTP saat kode berjalan di dalam pengujian.",
+    "backend/tests/62_whitebox_client_ip.test.js": "Menguji normalisasi dan validasi alamat IPv4 serta IPv6.",
+    "backend/tests/63_whitebox_cors_configuration.test.js": "Menguji normalisasi dan deduplikasi origin yang diizinkan.",
+    "backend/tests/64_whitebox_redis_configuration.test.js": "Menguji konfigurasi koneksi Redis dan pembukaan koneksi sesuai kebutuhan.",
+    "backend/tests/65_whitebox_zip_stream.test.js": "Menguji pengarsipan sumber biner, penanganan sumber kosong, dan aliran ZIP.",
+    "backend/tests/66_whitebox_auth_routes_boundaries.test.js": "Menguji pembatasan akses ke kotak keluar email untuk pengujian.",
+    "backend/tests/67_whitebox_email_runtime_modes.test.js": "Menguji pemilihan mode pengiriman email dan verifikasi saat pengujian.",
+    "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js": "Menguji isolasi pencatat percobaan masuk pada lingkungan pengujian.",
+    "backend/tests/70_whitebox_token_revocation_runtime.test.js": "Menguji isolasi pencabutan token pada lingkungan pengujian.",
+    "backend/tests/71_whitebox_concurrency_defaults.test.js": "Menguji nilai bawaan dan perilaku kasus kosong untuk eksekusi paralel.",
+    "backend/tests/72_whitebox_guest_email_boundaries.test.js": "Menguji normalisasi dan pengenalan email yang dikhususkan bagi tamu.",
+    "backend/tests/73_whitebox_socket_emitter.test.js": "Menguji pengiriman peristiwa ke ruang pengguna dan penanganan gangguan Socket.IO.",
+    "backend/tests/74_whitebox_server_storage_ready.test.js": "Menguji penjadwalan pembersihan unggahan setelah penyimpanan siap.",
+    "backend/tests/75_whitebox_workbench_audio_metadata.test.js": "Menguji pemeriksaan metadata audio tahap unggahan dari respons parsial S3.",
+    "backend/tests/76_blackbox_auth_boundaries.test.js": "Menguji status HTTP untuk input, sesi, dan kasus batas autentikasi dari sudut pandang klien.",
+    "backend/tests/77_blackbox_session_boundaries.test.js": "Menguji kasus batas unggahan serta akses dan tindakan sesi melalui API.",
+    "backend/tests/78_blackbox_workbench_boundaries.test.js": "Menguji kasus batas unggahan, pekerjaan, dan pemrosesan Workbench melalui API.",
+    "backend/tests/79_blackbox_billing_admin_boundaries.test.js": "Menguji otorisasi dan validasi pada API penagihan serta administrasi.",
+    "backend/tests/helpers/testDb.js": "Menyediakan bantuan basis data untuk menyiapkan atau membersihkan keadaan pengujian backend."
+  },
+  "symbols": {
+    "backend/src/services/sessionService.js:SessionService": "Mengelola status dan isi sesi Studio, serta menjembatani API, penyimpanan audio, basis data, dan pengolahan audio.",
+    "backend/src/services/sessionService.js:initSession": "Membuat sesi dan daftar track di basis data, lalu menyiapkan URL unggahan sementara untuk browser.",
+    "backend/src/services/sessionService.js:completeUpload": "Memeriksa seluruh audio yang diunggah dan memindahkan berkas yang valid ke lokasi penyimpanan sesi.",
+    "backend/src/services/sessionService.js:uploadDirect": "Menerima berkas audio dan arsip melalui server, membaca metadata, serta menyimpannya sebagai track sesi.",
+    "backend/src/services/sessionService.js:verifySession": "Memeriksa kesesuaian metadata antartrek sebelum sesi diteruskan ke pengolahan berikutnya.",
+    "backend/src/services/sessionService.js:getUserSessions": "Mengambil daftar sesi beserta informasi ringkas untuk pengguna yang meminta.",
+    "backend/src/services/sessionService.js:getSessionDetails": "Mengambil detail sesi dan track setelah memeriksa izin akses.",
+    "backend/src/services/sessionService.js:updateSessionTitle": "Mengubah judul sesi milik pengguna.",
+    "backend/src/services/sessionService.js:deleteSession": "Menghapus sesi dan membersihkan berkas yang terkait di penyimpanan.",
+    "backend/src/services/sessionService.js:cleanupAbandonedUploads": "Menemukan sesi unggahan lama yang ditinggalkan dan membersihkan berkas sementaranya.",
+    "backend/src/services/sessionService.js:getSessionJobStatus": "Mengembalikan perkembangan klasifikasi, analisis, atau perbaikan beserta status sesi terkini.",
+    "backend/src/services/sessionService.js:classifySession": "Menjadwalkan klasifikasi instrumen dan deteksi pasangan mikrofon, lalu menyimpan hasil usulan ke basis data.",
+    "backend/src/services/sessionService.js:updateTrackLabel": "Menyimpan label instrumen yang dikoreksi pengguna pada track tertentu.",
+    "backend/src/services/sessionService.js:createTrackPair": "Membuat hubungan antardua track yang dipilih sebagai satu pasangan.",
+    "backend/src/services/sessionService.js:deleteTrackPair": "Menghapus pasangan track yang sudah dibuat.",
+    "backend/src/services/sessionService.js:finalizeClassification": "Menyelesaikan tahap peninjauan klasifikasi dan menyiapkan sesi untuk diagnostik.",
+    "backend/src/services/sessionService.js:diagnoseSession": "Meminta worker mengukur kondisi sinyal dan menyimpan diagnostik serta skor kesehatan sesi.",
+    "backend/src/services/sessionService.js:getSessionDiagnostics": "Mengembalikan hasil diagnostik dan skor kesehatan yang tersimpan.",
+    "backend/src/services/sessionService.js:repairSession": "Memeriksa biaya dan pilihan perbaikan, menjalankan worker DSP, serta menyimpan hasil audio secara terpisah dari sumber.",
+    "backend/src/services/sessionService.js:generateRawPreviews": "Membuat pratinjau audio asli agar playback tidak selalu mengambil berkas sumber penuh.",
+    "backend/src/services/sessionService.js:scheduleRawPreviewGeneration": "Memulai pembuatan pratinjau audio di latar belakang.",
+    "backend/src/services/sessionService.js:getSessionAudioSources": "Menandatangani tautan sumber audio untuk membandingkan versi asli dan versi perbaikan di browser.",
+    "backend/src/services/sessionService.js:downloadSessionRepairedZip": "Mengemas stem hasil perbaikan dalam ZIP yang dapat dialirkan ke browser.",
+    "backend/src/services/sessionService.js:generateSessionReportPdf": "Menggabungkan data sesi dan hasil diagnostik menjadi laporan PDF.",
+    "backend/src/services/sessionService.js:saveStudioJobState": "Menyimpan status pekerjaan agar bisa diambil kembali melalui API.",
+    "backend/src/services/sessionService.js:emitAndSaveStudioProgress": "Mencatat kemajuan pekerjaan dan mengirim pembaruan melalui Socket.IO.",
+    "backend/src/services/sessionService.js:enqueueStudioBackgroundJob": "Mencatat pekerjaan aktif dalam proses backend dan menjalankannya di latar belakang.",
+    "backend/src/services/sessionService.js:validateSessionForAsyncJob": "Memeriksa akses dan status sesi sebelum memulai pekerjaan yang berjalan di latar belakang.",
+    "backend/src/services/workbenchService.js:WorkbenchService": "Menjalankan pekerjaan pemisahan stem, pemotongan, dan ekspor audio melalui worker Python.",
+    "backend/src/services/workbenchService.js:enqueueSeparationTask": "Menjadwalkan tugas pemisahan berat satu per satu dalam antrean proses backend.",
+    "backend/src/services/workbenchService.js:initUpload": "Memeriksa permintaan unggah dan menghasilkan tautan sementara untuk menyimpan berkas Workbench ke S3.",
+    "backend/src/services/workbenchService.js:startSeparation": "Memvalidasi audio, membuat catatan pekerjaan dan biaya token, lalu menjadwalkan pemisahan stem.",
+    "backend/src/services/workbenchService.js:getJobStatus": "Mengambil status pemisahan milik pengguna dan menambahkan tautan hasil saat pekerjaan selesai.",
+    "backend/src/services/workbenchService.js:splitAudio": "Memeriksa pilihan potongan dan meminta worker menghasilkan segmen audio tersebut.",
+    "backend/src/services/workbenchService.js:downloadSplitZip": "Mengemas semua hasil potongan ke satu arsip ZIP.",
+    "backend/src/services/workbenchService.js:downloadJobZip": "Mengemas stem hasil pemisahan ke satu arsip ZIP.",
+    "backend/src/services/workbenchService.js:downloadJobStem": "Menyiapkan satu stem hasil pemisahan untuk diunduh.",
+    "backend/src/services/workbenchService.js:exportStorageObject": "Menyiapkan berkas audio dari penyimpanan dan mengubah format jika diminta.",
+    "backend/src/services/workbenchService.js:sendJobToSession": "Menyalin stem terpilih ke penyimpanan sesi dan membuat data sesi Studio dari hasil pemisahan.",
+    "backend/src/services/workbenchService.js:readJobRecord": "Menggabungkan status pekerjaan dari proses aktif dan catatan Redis saat tersedia.",
+    "backend/src/services/workbenchService.js:saveJobRecord": "Menyimpan data pekerjaan ke Redis dengan waktu kedaluwarsa.",
+    "backend/src/services/workbenchService.js:mergeJobUpdate": "Menyatukan kemajuan atau perubahan pekerjaan dengan catatan yang sudah ada.",
+    "backend/src/services/workbenchService.js:autoRefundWorkbenchTokens": "Menerbitkan pengembalian token untuk pekerjaan yang gagal setelah memeriksa apakah pengembalian sudah tercatat.",
+    "backend/src/services/workbenchService.js:validateStagedS3Audio": "Memeriksa berkas Workbench yang sudah diunggah ke S3 sebelum diproses.",
+    "backend/src/services/workbenchService.js:buildStreamingOrBufferedAudioZip": "Menyusun arsip ZIP audio dalam bentuk aliran atau buffer sesuai pemanggilnya.",
+    "backend/src/services/workbenchService.js:parseSplitRegions": "Membaca dan memvalidasi batas awal serta akhir tiap potongan audio.",
+    "backend/src/services/pythonWorkerClient.js:WorkerExecutionError": "Menyimpan keterangan dan status kesalahan dari pekerjaan Python agar backend dapat meneruskannya dengan tepat.",
+    "backend/src/services/pythonWorkerClient.js:spawnPythonWorker": "Menjalankan satu proses Python dengan pesan JSON lewat masukan standar dan mengumpulkan hasilnya.",
+    "backend/src/services/pythonWorkerClient.js:ensureManagedDaemon": "Menyiapkan dan memakai kembali daemon Python yang dikelola oleh proses backend.",
+    "backend/src/services/pythonWorkerClient.js:callDaemonEndpoint": "Mengirim mode kerja dan data JSON ke daemon Python, lalu membaca hasilnya.",
+    "backend/src/services/pythonWorkerClient.js:runPythonWorker": "Menjalankan tugas melalui daemon atau subprocess berdasarkan konfigurasi dan kondisi koneksi.",
+    "backend/src/services/walletService.js:WalletService": "Menjaga saldo dan catatan transaksi token konsisten melalui transaksi Prisma.",
+    "backend/src/services/walletService.js:getWalletDetails": "Membaca saldo dan riwayat transaksi dompet pengguna.",
+    "backend/src/services/walletService.js:_creditInTransaction": "Menambah saldo dan menulis catatan terkait dalam transaksi basis data yang sama.",
+    "backend/src/services/walletService.js:creditToken": "Menambah saldo token dan menyimpan alasan serta referensi transaksi.",
+    "backend/src/services/walletService.js:debitToken": "Memeriksa saldo lalu mengurangi token dan mencatat transaksi secara atomik.",
+    "backend/src/services/walletService.js:ensureSufficientBalance": "Memastikan saldo mencukupi biaya tindakan sebelum pengolahan dimulai.",
+    "backend/src/services/walletService.js:debitWithBalanceCheck": "Menerapkan pemeriksaan saldo bersama pemotongan biaya tindakan.",
+    "backend/src/services/walletService.js:claimDailyTokens": "Memeriksa kelayakan klaim dan mencatat token harian pengguna.",
+    "backend/src/controllers/authController.js:AuthController": "Menangani permintaan masuk, pendaftaran, sesi tamu, verifikasi, dan pemulihan akun.",
+    "backend/src/controllers/authController.js:register": "Memeriksa data calon pengguna dan memulai pendaftaran yang menunggu verifikasi.",
+    "backend/src/controllers/authController.js:verifyEmail": "Memakai token verifikasi untuk menyelesaikan pendaftaran dan mengaktifkan akun.",
+    "backend/src/controllers/authController.js:resendVerification": "Mengganti token verifikasi dan mengirim kembali email sesuai batas pengiriman.",
+    "backend/src/controllers/authController.js:login": "Memeriksa kredensial dan kondisi akun sebelum menerbitkan token masuk.",
+    "backend/src/controllers/authController.js:guestSession": "Membuat sesi untuk pengguna yang mencoba studio sebagai tamu.",
+    "backend/src/controllers/authController.js:forgotPassword": "Memulai permintaan email pemulihan kata sandi.",
+    "backend/src/controllers/authController.js:resetPassword": "Menukar token pemulihan yang valid dengan pembaruan kata sandi.",
+    "backend/src/controllers/authController.js:googleInit": "Memulai proses masuk melalui Google.",
+    "backend/src/controllers/authController.js:googleCallback": "Menerima jawaban Google dan menyiapkan hasil autentikasi untuk frontend.",
+    "backend/src/controllers/authController.js:googleExchange": "Menukar kode sementara dengan sesi aplikasi.",
+    "backend/src/controllers/authController.js:signAuthToken": "Menerbitkan JWT yang membawa identitas dan peran akun.",
+    "backend/src/controllers/paymentController.js:PaymentController": "Menjembatani pembelian token melalui Midtrans dan pencatatan saldo aplikasi.",
+    "backend/src/controllers/paymentController.js:checkout": "Membuat pesanan token dan memulai checkout Midtrans.",
+    "backend/src/controllers/paymentController.js:handleWebhook": "Memeriksa notifikasi Midtrans dan menerapkan perubahan status pembayaran yang sah.",
+    "backend/src/controllers/paymentController.js:getOrderStatus": "Menampilkan status pesanan milik pengguna dan menyelaraskannya jika masih tertunda.",
+    "backend/src/controllers/paymentController.js:applyMidtransTransactionStatus": "Menyelaraskan status pesanan dan memberi kredit token saat pembayaran berhasil.",
+    "backend/src/services/verifiedUserService.js:createVerifiedUserWithWelcomeGrant": "Membuat akun, dompet, dan catatan token awal sebagai satu transaksi Prisma.",
+    "backend/src/utils/s3AudioMeta.js:readMetadataFromS3Command": "Mengambil bagian awal objek S3 yang cukup untuk membaca metadata audio.",
+    "backend/src/utils/s3AudioMeta.js:parseS3AudioMetadata": "Menafsirkan metadata dan memeriksa apakah wadah audio termasuk format yang diterima.",
+    "backend/src/utils/zipStream.js:createStreamingZip": "Menyusun aliran ZIP dan membaca sumber setiap entri saat diperlukan.",
+    "backend/src/utils/zipStream.js:pipeZipStreamToResponse": "Meneruskan arsip yang sedang dibuat ke respons HTTP unduhan.",
+    "backend/src/services/emailVerificationService.js:EmailVerificationService": "Mengelola pendaftaran yang belum dikonfirmasi dan token verifikasi sekali pakai.",
+    "backend/src/services/emailVerificationService.js:createPendingSignup": "Menyimpan data pendaftaran yang menunggu konfirmasi alamat email.",
+    "backend/src/services/emailVerificationService.js:rotateVerificationToken": "Menerbitkan token pengganti setelah aturan jeda dipenuhi.",
+    "backend/src/services/emailVerificationService.js:consumeVerificationToken": "Memeriksa token yang diterima dan mengambil data pendaftaran untuk penyelesaian akun.",
+    "backend/src/services/googleOAuthService.js:GoogleOAuthService": "Mengelola hubungan antara proses autentikasi Google dan akun lokal Polaris Audio.",
+    "backend/src/services/googleOAuthService.js:createAuthorizationUrl": "Membuat alamat untuk mengarahkan pengguna ke halaman persetujuan Google.",
+    "backend/src/services/googleOAuthService.js:verifyCallbackAndExtractProfile": "Memvalidasi respons Google dan mengambil profil yang telah dikonfirmasi.",
+    "backend/src/services/googleOAuthService.js:resolveOrProvisionGoogleUser": "Mencari atau membuat akun lokal lalu mengaitkannya dengan identitas Google.",
+    "backend/src/services/googleOAuthService.js:consumeExchangeCode": "Mengambil dan menghabiskan kode sementara satu kali setelah autentikasi berhasil.",
+    "backend/src/middlewares/auth.js:authenticate": "Memeriksa token masuk dan status pengguna sebelum mengizinkan permintaan diteruskan.",
+    "backend/src/middlewares/auth.js:requireAdmin": "Memastikan permintaan memiliki peran admin.",
+    "backend/src/middlewares/auth.js:requireAudioEngineer": "Memastikan permintaan memiliki peran yang dapat mengoperasikan Studio.",
+    "backend/src/server.js:authenticateSocket": "Memeriksa identitas koneksi Socket.IO sebelum mengizinkan langganan pembaruan.",
+    "backend/src/services/pdfReportBuilder.js:buildAuditReportPdf": "Merakit halaman ringkasan, diagnostik track, dan rekomendasi menjadi laporan PDF.",
+    "backend/prisma/schema.prisma:User": "Menyimpan profil, peran, status, dan waktu verifikasi akun.",
+    "backend/prisma/schema.prisma:AuthAccount": "Menghubungkan akun pengguna dengan identitas dari penyedia OAuth.",
+    "backend/prisma/schema.prisma:Wallet": "Menyimpan saldo token saat ini milik satu pengguna.",
+    "backend/prisma/schema.prisma:TokenTransaction": "Mencatat setiap perpindahan saldo beserta jenis, keterangan, dan referensinya.",
+    "backend/prisma/schema.prisma:Session": "Menyimpan proyek kerja Studio, status pemrosesan, dan skor kesehatan campuran.",
+    "backend/prisma/schema.prisma:Track": "Menyimpan metadata stem dan kunci berkas asli, perbaikan, serta pratinjau di penyimpanan objek.",
+    "backend/prisma/schema.prisma:TrackPair": "Mewakili hubungan dua track dalam sesi, misalnya dua rekaman mikrofon dari sumber yang sama.",
+    "backend/prisma/schema.prisma:DiagnosticResult": "Menyimpan hasil pengukuran DSP dan temuan untuk satu track.",
+    "backend/prisma/schema.prisma:RepairConfig": "Mencatat mode serta pengaturan perbaikan yang telah dipilih pada satu sesi.",
+    "backend/prisma/schema.prisma:TokenOrder": "Menyimpan pesanan paket token dan status pembayarannya."
+  },
+  "edges": [
+    {
+      "source": "backend/Dockerfile",
+      "target": "backend/src/server.js",
+      "type": "deploys",
+      "description": "Kontainer menjalankan server Node.js yang menerima permintaan API dan koneksi Socket.IO."
+    },
+    {
+      "source": "backend/Dockerfile",
+      "target": "worker/src/worker.py",
+      "type": "deploys",
+      "description": "Kontainer menyertakan kode Python untuk tugas pengolahan audio."
+    },
+    {
+      "source": "backend/package.json",
+      "target": "backend/src/server.js",
+      "type": "configures",
+      "description": "Skrip backend menentukan titik masuk server."
+    },
+    {
+      "source": "backend/prisma/schema.prisma",
+      "target": "backend/src/services/sessionService.js",
+      "type": "defines_schema",
+      "description": "Model sesi, track, pasangan, diagnostik, dan konfigurasi menjadi penyimpanan hasil Studio."
+    },
+    {
+      "source": "backend/prisma/schema.prisma",
+      "target": "backend/src/services/walletService.js",
+      "type": "defines_schema",
+      "description": "Model dompet dan transaksi menjaga riwayat perubahan saldo pengguna."
+    },
+    {
+      "source": "backend/prisma/schema.prisma",
+      "target": "backend/src/controllers/paymentController.js",
+      "type": "defines_schema",
+      "description": "Pesanan Midtrans disimpan sebagai TokenOrder."
+    },
+    {
+      "source": "backend/prisma/schema.prisma",
+      "target": "backend/src/services/googleOAuthService.js",
+      "type": "defines_schema",
+      "description": "Model AuthAccount menghubungkan identitas Google dan akun pengguna lokal."
+    },
+    {
+      "source": "backend/src/server.js",
+      "target": "backend/src/app.js",
+      "type": "serves",
+      "description": "Server HTTP memakai aplikasi Express untuk menangani permintaan."
+    },
+    {
+      "source": "backend/src/server.js",
+      "target": "backend/src/services/sessionService.js",
+      "type": "calls",
+      "description": "Server menjadwalkan pembersihan unggahan sesi yang ditinggalkan."
+    },
+    {
+      "source": "backend/src/routes/sessionRoutes.js",
+      "target": "backend/src/controllers/sessionController.js",
+      "type": "routes",
+      "description": "Rute Studio meneruskan langkah sesi ke controller."
+    },
+    {
+      "source": "backend/src/routes/workbenchRoutes.js",
+      "target": "backend/src/controllers/workbenchController.js",
+      "type": "routes",
+      "description": "Rute Workbench memilih operasi pemisahan, pemotongan, ekspor, atau pemindahan hasil."
+    },
+    {
+      "source": "backend/src/routes/authRoutes.js",
+      "target": "backend/src/controllers/authController.js",
+      "type": "routes",
+      "description": "Rute autentikasi memilih tindakan masuk, pendaftaran, pemulihan, atau verifikasi."
+    },
+    {
+      "source": "backend/src/routes/paymentRoutes.js",
+      "target": "backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "description": "Rute pembayaran menangani pembelian token dan notifikasi dari penyedia pembayaran."
+    },
+    {
+      "source": "backend/src/routes/walletRoutes.js",
+      "target": "backend/src/controllers/walletController.js",
+      "type": "routes",
+      "description": "Rute dompet memberikan akses ke saldo dan klaim token harian."
+    },
+    {
+      "source": "backend/src/routes/adminUserRoutes.js",
+      "target": "backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "description": "Rute khusus admin menyediakan pengelolaan pengguna."
+    },
+    {
+      "source": "backend/src/routes/adminTransactionRoutes.js",
+      "target": "backend/src/controllers/adminTransactionController.js",
+      "type": "routes",
+      "description": "Rute admin menyajikan riwayat transaksi antarpengguna."
+    },
+    {
+      "source": "backend/src/controllers/sessionController.js",
+      "target": "backend/src/services/sessionService.js",
+      "type": "calls",
+      "description": "Controller meneruskan operasi sesi setelah mengambil dan memvalidasi parameter permintaan."
+    },
+    {
+      "source": "backend/src/controllers/workbenchController.js",
+      "target": "backend/src/services/workbenchService.js",
+      "type": "calls",
+      "description": "Controller menyerahkan pengolahan Workbench ke layanan pekerjaan."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/services/pythonWorkerClient.js",
+      "type": "calls",
+      "description": "Permintaan klasifikasi, diagnostik, dan perbaikan diproses oleh Python."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/services/pythonWorkerClient.js",
+      "type": "calls",
+      "description": "Pemisahan stem, pemotongan, dan perubahan format dikerjakan oleh Python."
+    },
+    {
+      "source": "backend/src/services/pythonWorkerClient.js",
+      "target": "worker/src/worker.py",
+      "type": "calls",
+      "description": "Node.js menjalankan worker Python sebagai daemon atau subprocess dan bertukar pesan JSON."
+    },
+    {
+      "source": "backend/src/services/pythonWorkerClient.js",
+      "target": "worker/src/daemon.py",
+      "type": "depends_on",
+      "description": "Daemon Python menyediakan HTTP lokal untuk menerima tugas."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/config/redis.js",
+      "type": "writes_to",
+      "description": "Status pekerjaan Studio disimpan di Redis agar dapat dibaca kembali."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/config/redis.js",
+      "type": "writes_to",
+      "description": "Manifest dan kemajuan Workbench disimpan di Redis."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/config/prisma.js",
+      "type": "writes_to",
+      "description": "Prisma menyimpan metadata sesi, track, status, dan hasil diagnostik ke PostgreSQL."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/config/prisma.js",
+      "type": "writes_to",
+      "description": "Prisma menyimpan sesi dan track yang dibuat dari hasil pemisahan."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/config/s3.js",
+      "type": "writes_to",
+      "description": "S3 menyimpan berkas asli, pratinjau, dan audio yang sudah diperbaiki."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/config/s3.js",
+      "type": "reads_from",
+      "description": "Workbench membaca audio yang diunggah dan hasil pemrosesan dari penyimpanan objek."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/config/s3.js",
+      "type": "writes_to",
+      "description": "Workbench menyiapkan lokasi penyimpanan dan menyalin stem yang akan dimasukkan ke sesi."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/utils/socketEmitter.js",
+      "type": "publishes",
+      "description": "Perkembangan pekerjaan dikirim ke ruang Socket.IO pengguna."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/services/walletService.js",
+      "type": "calls",
+      "description": "Perbaikan memakai saldo token dan memanfaatkan operasi debit atau pengembalian."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/services/walletService.js",
+      "type": "calls",
+      "description": "Pemisahan stem memotong biaya token dan dapat mengembalikannya saat pekerjaan gagal."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/services/pdfReportBuilder.js",
+      "type": "calls",
+      "description": "Laporan sesi dibuat dari ringkasan diagnostik yang tersimpan."
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/src/utils/s3AudioMeta.js",
+      "type": "calls",
+      "description": "Metadata diperiksa dari berkas S3 sebelum unggahan langsung diselesaikan."
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/src/utils/s3AudioMeta.js",
+      "type": "calls",
+      "description": "Workbench memeriksa metadata unggahan sebelum jadwal pengolahan dimulai."
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/src/services/emailVerificationService.js",
+      "type": "calls",
+      "description": "Pendaftaran membuat catatan tertunda hingga alamat email dikonfirmasi."
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/src/services/googleOAuthService.js",
+      "type": "calls",
+      "description": "Masuk melalui Google memakai proses otorisasi dan pengaitan akun."
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/src/services/verifiedUserService.js",
+      "type": "calls",
+      "description": "Pendaftaran yang dikonfirmasi membuat pengguna beserta dompet dan token awal."
+    },
+    {
+      "source": "backend/src/services/verifiedUserService.js",
+      "target": "backend/src/config/prisma.js",
+      "type": "writes_to",
+      "description": "Prisma membuat pengguna, dompet, dan kredit awal dalam satu transaksi."
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/src/config/prisma.js",
+      "type": "writes_to",
+      "description": "Prisma memperbarui saldo dan riwayat token dalam transaksi basis data."
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/01_auth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/01_auth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/01_auth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/01_auth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/02_wallet.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/02_wallet.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/03_ingestion.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/03_ingestion.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/03_ingestion.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/04_integration_uc12_uc13.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/04_integration_uc12_uc13.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/06_audition_player_uc16.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/06_audition_player_uc16.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/08_input_validation_anti500_paket2.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/08_input_validation_anti500_paket2.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/10_admin_role_segregation.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/server.js",
+      "target": "backend/tests/10_admin_role_segregation.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/10_features_paket4.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/10_features_paket4.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/10_features_paket4.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/10_features_paket4.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/10_features_paket4.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/11_admin_transactions_api.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/server.js",
+      "target": "backend/tests/11_admin_transactions_api.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/pythonWorkerClient.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/verifiedUserService.js",
+      "target": "backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/middlewares/auth.js",
+      "target": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/walletController.js",
+      "target": "backend/tests/16_whitebox_wallet_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/16_whitebox_wallet_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/midtrans.js",
+      "target": "backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/paymentController.js",
+      "target": "backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/18_whitebox_wallet_service.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/18_whitebox_wallet_service.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/adminTransactionController.js",
+      "target": "backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/adminUserController.js",
+      "target": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/sessionController.js",
+      "target": "backend/tests/21_whitebox_session_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/21_whitebox_session_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/middlewares/rateLimit.js",
+      "target": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/25_whitebox_session_service_mutations.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/25_whitebox_session_service_mutations.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/pdfReportBuilder.js",
+      "target": "backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/32_google_oauth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/32_google_oauth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/32_google_oauth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/googleOAuthService.js",
+      "target": "backend/tests/32_google_oauth.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/googleOAuthService.js",
+      "target": "backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/turnstileService.js",
+      "target": "backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/pythonWorkerClient.js",
+      "target": "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/concurrency.js",
+      "target": "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/zipStream.js",
+      "target": "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/pythonWorkerClient.js",
+      "target": "backend/tests/36_whitebox_python_worker_client.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/middlewares/upload.js",
+      "target": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/s3AudioMeta.js",
+      "target": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/43_whitebox_email_verification_redis.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/43_whitebox_email_verification_redis.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/googleOAuthService.js",
+      "target": "backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/authController.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/googleOAuthService.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/middlewares/rateLimit.js",
+      "target": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/controllers/workbenchController.js",
+      "target": "backend/tests/51_whitebox_workbench_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/51_whitebox_workbench_controller.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/middlewares/upload.js",
+      "target": "backend/tests/54_whitebox_upload_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/turnstileService.js",
+      "target": "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/60_whitebox_password_reset_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/passwordResetService.js",
+      "target": "backend/tests/60_whitebox_password_reset_edges.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/clientIp.js",
+      "target": "backend/tests/62_whitebox_client_ip.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/cors.js",
+      "target": "backend/tests/63_whitebox_cors_configuration.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/zipStream.js",
+      "target": "backend/tests/65_whitebox_zip_stream.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/routes/authRoutes.js",
+      "target": "backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailDeliveryService.js",
+      "target": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/loginRateLimiter.js",
+      "target": "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/tokenRevocationService.js",
+      "target": "backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/concurrency.js",
+      "target": "backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/guest.js",
+      "target": "backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/utils/socketEmitter.js",
+      "target": "backend/tests/73_whitebox_socket_emitter.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/74_whitebox_server_storage_ready.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/sessionService.js",
+      "target": "backend/tests/74_whitebox_server_storage_ready.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/walletService.js",
+      "target": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/workbenchService.js",
+      "target": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/services/emailVerificationService.js",
+      "target": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/s3.js",
+      "target": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/app.js",
+      "target": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/jwt.js",
+      "target": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/prisma.js",
+      "target": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by"
+    },
+    {
+      "source": "backend/src/config/redis.js",
+      "target": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by"
+    }
+  ]
+}

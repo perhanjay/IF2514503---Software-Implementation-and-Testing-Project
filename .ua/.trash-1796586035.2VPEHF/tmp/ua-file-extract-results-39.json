@@ -1,0 +1,30 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

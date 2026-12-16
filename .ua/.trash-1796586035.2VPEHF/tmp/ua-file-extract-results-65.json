@@ -1,0 +1,1142 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 16,
+  "filesSkipped": [
+    "openspec/specs/.gitkeep",
+    "sample-stems/01_Kick_In.wav",
+    "sample-stems/02_Kick_Sub.wav",
+    "sample-stems/03_Snare_Top.wav",
+    "sample-stems/04_Snare_Btm.wav",
+    "sample-stems/05_Bass_DI.wav",
+    "sample-stems/06_Bass_Amp.wav",
+    "sample-stems/07_Vocal_Lead.wav",
+    "sample-stems/08_Guitar_Elec.wav"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 16,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 1,
+      "failed": 0,
+      "skipped": 15
+    }
+  },
+  "results": [
+    {
+      "path": "openspec/config.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 32,
+      "nonEmptyLines": 29,
+      "sections": [
+        {
+          "heading": "schema",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "openspec/specs/account-verification-and-recovery/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 81,
+      "nonEmptyLines": 58,
+      "sections": [
+        {
+          "heading": "Account Verification and Recovery Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Verify-before-login pending registration (Option 1)",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Valid registration creates pending state without immediate tokens or JWT",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Duplicate email rejected before pending creation",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Invalid registration payload rejected without side effects",
+          "level": 4,
+          "line": 20
+        },
+        {
+          "heading": "Requirement: Atomic email verification and welcome token issuance",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "Scenario: Valid verification link activates account and grants 5 welcome tokens",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Verification token cannot be replayed or used after expiry",
+          "level": 4,
+          "line": 31
+        },
+        {
+          "heading": "Scenario: Concurrent verification requests yield at most one winner",
+          "level": 4,
+          "line": 35
+        },
+        {
+          "heading": "Scenario: Database transaction failure rolls back cleanly",
+          "level": 4,
+          "line": 39
+        },
+        {
+          "heading": "Requirement: Verification email resend with anti-abuse cooldown",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "Scenario: Resend succeeds after cooldown for pending registration",
+          "level": 4,
+          "line": 46
+        },
+        {
+          "heading": "Scenario: Rapid repeated resend is rate-limited",
+          "level": 4,
+          "line": 50
+        },
+        {
+          "heading": "Requirement: Guest demo isolation",
+          "level": 3,
+          "line": 54
+        },
+        {
+          "heading": "Scenario: Guest session remains available without registration",
+          "level": 4,
+          "line": 57
+        },
+        {
+          "heading": "Requirement: Email-delivered password recovery without token leakage",
+          "level": 3,
+          "line": 61
+        },
+        {
+          "heading": "Scenario: Forgot password dispatches email without returning resetToken",
+          "level": 4,
+          "line": 64
+        },
+        {
+          "heading": "Scenario: Unknown email or guest account avoids enumeration and sends no email",
+          "level": 4,
+          "line": 68
+        },
+        {
+          "heading": "Requirement: Frontend verification and recovery UX",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "Scenario: Successful registration displays check-inbox screen with resend button",
+          "level": 4,
+          "line": 75
+        },
+        {
+          "heading": "Scenario: Opening verification link activates session and enters Studio Workspace",
+          "level": 4,
+          "line": 79
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 23
+      }
+    },
+    {
+      "path": "openspec/specs/api-perimeter-and-rate-limiting/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 28,
+      "nonEmptyLines": 19,
+      "sections": [
+        {
+          "heading": "api-perimeter-and-rate-limiting Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Strict CORS origin allowlist and authenticated Socket.IO",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Disallowed browser Origin and unauthenticated Socket.IO connections are blocked",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Requirement: Global API, Auth IP Rate Limiting, and Anti-Lockout DoS Login Guard",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Attacker brute-force from IP A does not lock out victim login from IP B",
+          "level": 4,
+          "line": 19
+        },
+        {
+          "heading": "Requirement: Security Headers and Production Error/Health Sanitization",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Production 5xx error and degraded health endpoint do not leak internal error details",
+          "level": 4,
+          "line": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "openspec/specs/async-studio-processing/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 33,
+      "nonEmptyLines": 23,
+      "sections": [
+        {
+          "heading": "async-studio-processing Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Asynchronous HTTP 202 dispatch for heavy Studio processing stages",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Studio classify, diagnose, and repair endpoints return 202 Accepted immediately",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Concurrent processing trigger on a PROCESSING session is rejected with 409 Conflict",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Repair failure in background triggers atomic auto-refund and restores READY status",
+          "level": 4,
+          "line": 20
+        },
+        {
+          "heading": "Requirement: Studio job status polling endpoint and authenticated Socket.IO progress stream",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "Scenario: Real-time progress and completion reach only the owning user's Socket.IO room",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Dashboard tracks Studio stage progress via Socket.IO with polling fallback",
+          "level": 4,
+          "line": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "openspec/specs/cloudflare-turnstile-auth/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 65,
+      "nonEmptyLines": 46,
+      "sections": [
+        {
+          "heading": "cloudflare-turnstile-auth Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Turnstile provider discovery and partial-configuration fail-closed",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Providers endpoint reports active Turnstile configuration",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Providers endpoint disables Turnstile cleanly when unconfigured",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Partial Turnstile configuration fails closed",
+          "level": 4,
+          "line": 20
+        },
+        {
+          "heading": "Requirement: Conditional enforcement across interactive auth endpoints",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "Scenario: Missing Turnstile token rejected when enabled",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Requirement: Server-side Cloudflare siteverify validation and fail-closed outage handling",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Scenario: Valid token passes Cloudflare verification",
+          "level": 4,
+          "line": 34
+        },
+        {
+          "heading": "Scenario: Invalid or expired token rejected",
+          "level": 4,
+          "line": 38
+        },
+        {
+          "heading": "Scenario: Upstream siteverify timeout or outage fails closed",
+          "level": 4,
+          "line": 42
+        },
+        {
+          "heading": "Requirement: Action binding against cross-endpoint token replay",
+          "level": 3,
+          "line": 46
+        },
+        {
+          "heading": "Scenario: Token issued for another auth action is rejected",
+          "level": 4,
+          "line": 49
+        },
+        {
+          "heading": "Requirement: Non-interference with Google OAuth and guest demo bootstrap",
+          "level": 3,
+          "line": 53
+        },
+        {
+          "heading": "Scenario: Guest session and Google OAuth work without Turnstile tokens",
+          "level": 4,
+          "line": 56
+        },
+        {
+          "heading": "Requirement: Explicit light-theme Turnstile widget UX and single-use reset lifecycle",
+          "level": 3,
+          "line": 60
+        },
+        {
+          "heading": "Scenario: Auth forms disable submit until solved and reset widget after submission",
+          "level": 4,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "openspec/specs/container-build-hygiene/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 14,
+      "nonEmptyLines": 9,
+      "sections": [
+        {
+          "heading": "container-build-hygiene Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Docker build context exclusion of environment secret files",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Local backend or root env files excluded from Docker build context",
+          "level": 4,
+          "line": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "openspec/specs/direct-r2-session-upload/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 43,
+      "nonEmptyLines": 30,
+      "sections": [
+        {
+          "heading": "direct-r2-session-upload Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Validated presigned staging initialization for standalone audio stems",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Mixed archives or oversized metadata are rejected before issuing presigned URLs",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Valid standalone stems receive isolated staging presigned URLs",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: Authenticated ownership-checked upload completion with R2 verification and metadata extraction",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Completion succeeds idempotently when all staged stems are valid audio",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Missing, oversized, or corrupted staged objects prevent finalization",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Requirement: Incomplete upload lifecycle guards, integrity verification, and abandoned staging cleanup",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Scenario: Downstream actions reject unfinalized sessions while deletion cleans staging objects",
+          "level": 4,
+          "line": 34
+        },
+        {
+          "heading": "Requirement: Browser direct-to-R2 upload with byte progress and per-file retry",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Scenario: Single failed stem can be retried without re-uploading completed stems",
+          "level": 4,
+          "line": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "openspec/specs/direct-r2-workbench-upload/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 40,
+      "nonEmptyLines": 28,
+      "sections": [
+        {
+          "heading": "direct-r2-workbench-upload Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Validated presigned upload initialization for Audio Workbench",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Valid audio metadata receives a presigned Workbench upload URL without charging tokens",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Oversized or unsupported Workbench upload metadata is rejected upfront",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: Storage-key-backed execution for Workbench separation and splitting with ownership and metadata verification",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Direct-to-R2 separation succeeds using verified sourceStorageKey without multipart upload",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Cross-user or tampered sourceStorageKey is rejected with 403 before token deduction",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Missing or corrupt staged object fails cleanly without deducting tokens",
+          "level": 4,
+          "line": 31
+        },
+        {
+          "heading": "Requirement: Workbench UI direct-to-R2 upload flow with byte progress",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "Scenario: Browser uploads Workbench file directly to R2/S3 and tracks byte progress",
+          "level": 4,
+          "line": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "openspec/specs/email-delivery/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 29,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "Email Delivery Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Transactional email provider abstraction",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Dispatch email through Resend when configured",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Reject unconfigured delivery outside test capture mode",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: Test-only email capture adapter",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Capture verification and reset tokens in test mode",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Clear captured outbox state between tests",
+          "level": 4,
+          "line": 27
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "openspec/specs/google-oauth-auth/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 65,
+      "nonEmptyLines": 46,
+      "sections": [
+        {
+          "heading": "Google OAuth Authentication Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Provider availability discovery and fail-closed configuration",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Providers endpoint reflects configured Google credentials",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: OAuth initiation fails closed when unconfigured",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: PKCE authorization initiation with single-use CSRF state",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Configured Google OAuth redirects with state and S256 PKCE challenge",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Requirement: OAuth callback validation, OIDC ID token verification, and opaque handoff",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Invalid, expired, or replayed state is rejected safely",
+          "level": 4,
+          "line": 30
+        },
+        {
+          "heading": "Scenario: Unverified Google email or reserved guest address is rejected",
+          "level": 4,
+          "line": 34
+        },
+        {
+          "heading": "Requirement: Account creation, verified email auto-linking, and suspension guard",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Scenario: First-time Google sign-up provisions verified user with 5 tokens",
+          "level": 4,
+          "line": 41
+        },
+        {
+          "heading": "Scenario: Existing local account auto-links on verified Google email",
+          "level": 4,
+          "line": 45
+        },
+        {
+          "heading": "Scenario: Suspended user blocked at OAuth callback and exchange",
+          "level": 4,
+          "line": 49
+        },
+        {
+          "heading": "Requirement: Atomic one-time opaque code exchange",
+          "level": 3,
+          "line": 53
+        },
+        {
+          "heading": "Scenario: Valid handoff code issues Polaris JWT once",
+          "level": 4,
+          "line": 56
+        },
+        {
+          "heading": "Requirement: Frontend Google Sign-In and Callback UX",
+          "level": 3,
+          "line": 60
+        },
+        {
+          "heading": "Scenario: Frontend completes Google callback and handles provider errors",
+          "level": 4,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "openspec/specs/guest-session-isolation/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 28,
+      "nonEmptyLines": 19,
+      "sections": [
+        {
+          "heading": "guest-session-isolation Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Per-visitor isolated guest account provisioning",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Concurrent or consecutive visitors receive isolated guest accounts",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Requirement: Reserved guest identity protection across auth flows",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Registration with a reserved guest address is rejected",
+          "level": 4,
+          "line": 19
+        },
+        {
+          "heading": "Requirement: Guest session creation rate limit",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Excessive guest session requests from one IP are throttled",
+          "level": 4,
+          "line": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "openspec/specs/lossless-audio-storage-and-preview/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 36,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "lossless-audio-storage-and-preview Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Lossless FLAC 24-bit default storage and selectable export formats",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Studio repair stores FLAC 24-bit and defaults ZIP download to FLAC while allowing WAV export",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Workbench stem separation and asset split store lossless FLAC 24-bit masters",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: Mono channel preservation during repair, split, and export",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Mono input track remains mono after Studio repair",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Requirement: Lightweight compressed audio preview proxies for browser playback",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Audition player and Workbench preview stream lightweight proxies while downloads stay lossless",
+          "level": 4,
+          "line": 30
+        },
+        {
+          "heading": "Scenario: Session deletion and cleanup purge preview proxies alongside raw and repaired keys",
+          "level": 4,
+          "line": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "openspec/specs/oauth-identity-foundation/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 32,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "OAuth Identity Foundation Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Multi-provider user and external account schema",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Schema supports both local-password and passwordless OAuth identities",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Requirement: Passwordless account safety guards in local auth paths",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: Passwordless account attempting password login fails gracefully",
+          "level": 4,
+          "line": 19
+        },
+        {
+          "heading": "Scenario: Account without local password cannot run current-password verification",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Requirement: Centralized idempotent welcome-grant initialization",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Scenario: Verified permanent user receives welcome grant exactly once",
+          "level": 4,
+          "line": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "openspec/specs/payment-and-ledger-security/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 50,
+      "nonEmptyLines": 35,
+      "sections": [
+        {
+          "heading": "payment-and-ledger-security Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Mandatory constant-time Midtrans webhook authentication",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Missing or invalid signature is rejected",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Scenario: Missing or placeholder server key fails closed in production",
+          "level": 4,
+          "line": 16
+        },
+        {
+          "heading": "Requirement: Strict settlement predicate and gross_amount verification",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Scenario: Pending transaction with fraud_status accept does not settle",
+          "level": 4,
+          "line": 23
+        },
+        {
+          "heading": "Scenario: Missing or tampered gross_amount rejected",
+          "level": 4,
+          "line": 27
+        },
+        {
+          "heading": "Requirement: Atomic single-settlement webhook idempotency",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Scenario: Concurrent webhooks settle an order exactly once",
+          "level": 4,
+          "line": 34
+        },
+        {
+          "heading": "Requirement: Midtrans Sandbox checkout link and status polling UI",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Scenario: Active checkout renders Midtrans Sandbox link and status refresh",
+          "level": 4,
+          "line": 41
+        },
+        {
+          "heading": "Requirement: Serialized atomic 24-hour daily token claim",
+          "level": 3,
+          "line": 45
+        },
+        {
+          "heading": "Scenario: Concurrent daily claim requests succeed at most once per 24 hours",
+          "level": 4,
+          "line": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 15
+      }
+    },
+    {
+      "path": "openspec/specs/upload-dos-and-zip-protection/spec.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 21,
+      "nonEmptyLines": 14,
+      "sections": [
+        {
+          "heading": "upload-dos-and-zip-protection Specification",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Requirements",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Requirement: Disk-backed bounded Multer uploads with guaranteed cleanup",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Scenario: Oversized or excessive multi-file upload is rejected and temp files removed",
+          "level": 4,
+          "line": 12
+        },
+        {
+          "heading": "Requirement: ZIP bomb and zip-slip guards on archive ingestion",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Scenario: ZIP bomb or traversal entry is rejected before heap exhaustion",
+          "level": 4,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "playwright.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 70,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

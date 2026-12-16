@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "file",
+      "name": "AdminAccountSecurityCard.vue",
+      "filePath": "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "summary": "Menampilkan status keamanan akun dan menawarkan tindakan penangguhan, pengaktifan kembali, serta pencabutan sesi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "file",
+      "name": "AdminTokenAdjustmentForm.vue",
+      "filePath": "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "summary": "Mengumpulkan penyesuaian jumlah token dan memeriksa masukan sebelum diteruskan ke panel admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "file",
+      "name": "AdminUserLedgerSection.vue",
+      "filePath": "frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "summary": "Menampilkan catatan perubahan token dari akun yang sedang dikelola admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "file",
+      "name": "AdminUserOverviewCard.vue",
+      "filePath": "frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "summary": "Meringkas profil, peran, status akun, dan saldo pengguna dalam panel admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/adminSupportCards.test.mjs",
+      "type": "file",
+      "name": "adminSupportCards.test.mjs",
+      "filePath": "frontend/tests/adminSupportCards.test.mjs",
+      "summary": "Menguji kartu pengaturan keamanan, rincian akun, dan riwayat token pengguna.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "target": "file:frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "target": "file:frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "target": "file:frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "target": "file:frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/adminSupportCards.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/adminSupportCards.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/adminSupportCards.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/adminSupportCards.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

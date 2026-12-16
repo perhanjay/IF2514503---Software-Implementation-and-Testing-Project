@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/superpowers/specs/2026-11-11-admin-user-management-design.md",
+      "type": "document",
+      "name": "2026-11-11-admin-user-management-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-11-admin-user-management-design.md",
+      "summary": "Menjelaskan tujuan, rancangan, dan batasan untuk pengelolaan akun pengguna dan layanan bantuan dari panel admin.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md",
+      "type": "document",
+      "name": "2026-11-13-admin-role-separation-and-token-audit-trail-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md",
+      "summary": "Menjelaskan tujuan, rancangan, dan batasan untuk pemisahan peran admin dan jejak audit transaksi token.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "type": "document",
+      "name": "2026-11-22-admin-ui-v2-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "summary": "Menjelaskan tujuan, rancangan, dan batasan untuk penerapan sistem desain baru pada tampilan admin.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-23-asset-splitter-design.md",
+      "type": "document",
+      "name": "2026-11-23-asset-splitter-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-23-asset-splitter-design.md",
+      "summary": "Menjelaskan tujuan, rancangan, dan batasan untuk pemecahan satu rekaman menjadi beberapa aset yang dapat dipratinjau dan diekspor.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-23-audio-workbench-design.md",
+      "type": "document",
+      "name": "2026-11-23-audio-workbench-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-23-audio-workbench-design.md",
+      "summary": "Menjelaskan tujuan, rancangan, dan batasan untuk ruang kerja pemisahan stem, pemotongan audio, dan ekspor hasil.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "document:DESIGN.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/router/index.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/views/AdminUsersView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/views/AdminTransactionsView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

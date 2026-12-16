@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml",
+      "type": "config",
+      "name": ".openspec.yaml",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml",
+      "summary": "Menyimpan metadata skema OpenSpec untuk perubahan terkait penguatan build kontainer dan transaksi token.",
+      "tags": [
+        "spesifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md",
+      "type": "document",
+      "name": "design.md",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md",
+      "summary": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk penguatan build kontainer dan transaksi token.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "type": "document",
+      "name": "proposal.md",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "summary": "Mengarsipkan alasan dan cakupan usulan untuk penguatan build kontainer dan transaksi token.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md",
+      "type": "document",
+      "name": "tasks.md",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md",
+      "summary": "Mengarsipkan daftar pekerjaan dan verifikasi untuk penguatan build kontainer dan transaksi token.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml",
+      "target": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md",
+      "target": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md",
+      "target": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

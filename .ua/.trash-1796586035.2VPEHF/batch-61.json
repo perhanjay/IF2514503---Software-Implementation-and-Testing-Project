@@ -1,0 +1,726 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/diagrams/activity/activity_uc12.puml",
+      "type": "document",
+      "name": "activity_uc12.puml",
+      "filePath": "docs/diagrams/activity/activity_uc12.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk peninjauan klasifikasi trek serta koreksi label dan pasangan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc13.puml",
+      "type": "document",
+      "name": "activity_uc13.puml",
+      "filePath": "docs/diagrams/activity/activity_uc13.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk peninjauan skor kesehatan sesi dan ringkasan masalah audio.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc14.puml",
+      "type": "document",
+      "name": "activity_uc14.puml",
+      "filePath": "docs/diagrams/activity/activity_uc14.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk perbaikan sesi otomatis.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc15.puml",
+      "type": "document",
+      "name": "activity_uc15.puml",
+      "filePath": "docs/diagrams/activity/activity_uc15.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk penyesuaian parameter perbaikan audio.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc16.puml",
+      "type": "document",
+      "name": "activity_uc16.puml",
+      "filePath": "docs/diagrams/activity/activity_uc16.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk perbandingan dengar audio asli dan hasil perbaikan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc17.puml",
+      "type": "document",
+      "name": "activity_uc17.puml",
+      "filePath": "docs/diagrams/activity/activity_uc17.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengunduhan stem hasil perbaikan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc18.puml",
+      "type": "document",
+      "name": "activity_uc18.puml",
+      "filePath": "docs/diagrams/activity/activity_uc18.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengunduhan laporan diagnosis sesi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc24.puml",
+      "type": "document",
+      "name": "activity_uc24.puml",
+      "filePath": "docs/diagrams/activity/activity_uc24.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemisahan satu rekaman menjadi empat stem berbantuan AI.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc25.puml",
+      "type": "document",
+      "name": "activity_uc25.puml",
+      "filePath": "docs/diagrams/activity/activity_uc25.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengiriman stem ke Studio atau Asset Splitter.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc26.puml",
+      "type": "document",
+      "name": "activity_uc26.puml",
+      "filePath": "docs/diagrams/activity/activity_uc26.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemecahan audio menjadi beberapa aset melalui editor visual.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc27.puml",
+      "type": "document",
+      "name": "activity_uc27.puml",
+      "filePath": "docs/diagrams/activity/activity_uc27.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk ekspor dan unduhan hasil Workbench dalam beberapa format.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc28.puml",
+      "type": "document",
+      "name": "activity_uc28.puml",
+      "filePath": "docs/diagrams/activity/activity_uc28.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk akses aplikasi melalui sesi tamu yang terisolasi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "type": "document",
+      "name": "dfd_workbench_level1.dot",
+      "filePath": "docs/diagrams/dfd_workbench_level1.dot",
+      "summary": "Menggambarkan aliran data Workbench antara pengguna, pengolahan audio, dan penyimpanan aset.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc01.puml",
+      "type": "document",
+      "name": "sequence_uc01.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc01.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pendaftaran akun dan verifikasi email.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc02.puml",
+      "type": "document",
+      "name": "sequence_uc02.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc02.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi masuk ke aplikasi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc03.puml",
+      "type": "document",
+      "name": "sequence_uc03.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc03.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengaturan ulang kata sandi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc04.puml",
+      "type": "document",
+      "name": "sequence_uc04.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc04.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perubahan profil pengguna.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc05.puml",
+      "type": "document",
+      "name": "sequence_uc05.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc05.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perubahan kata sandi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc06.puml",
+      "type": "document",
+      "name": "sequence_uc06.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc06.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemeriksaan saldo token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc07.puml",
+      "type": "document",
+      "name": "sequence_uc07.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc07.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pembelian paket token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc08.puml",
+      "type": "document",
+      "name": "sequence_uc08.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc08.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemeriksaan riwayat transaksi token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc09.puml",
+      "type": "document",
+      "name": "sequence_uc09.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc09.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengambilan jatah token gratis.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc10.puml",
+      "type": "document",
+      "name": "sequence_uc10.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc10.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi unggahan audio untuk sesi mixing.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc11.puml",
+      "type": "document",
+      "name": "sequence_uc11.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc11.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi verifikasi integritas dan sinkronisasi sesi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc12.puml",
+      "type": "document",
+      "name": "sequence_uc12.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc12.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi peninjauan klasifikasi trek serta koreksi label dan pasangan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/diagrams/activity/activity_uc12.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc12.puml",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc13.puml",
+      "target": "file:worker/src/dsp/health_score.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc13.puml",
+      "target": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc14.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc14.puml",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc15.puml",
+      "target": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc15.puml",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc16.puml",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc16.puml",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc17.puml",
+      "target": "file:backend/src/controllers/sessionController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc17.puml",
+      "target": "file:backend/src/utils/zipStream.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc18.puml",
+      "target": "file:backend/src/services/pdfReportBuilder.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc24.puml",
+      "target": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc24.puml",
+      "target": "file:worker/src/workbench/stem_separator.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc25.puml",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc25.puml",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc26.puml",
+      "target": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc26.puml",
+      "target": "file:worker/src/workbench/silence_trimmer.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc27.puml",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc27.puml",
+      "target": "file:worker/src/workbench/audio_exporter.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc28.puml",
+      "target": "file:backend/src/config/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc28.puml",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "target": "file:worker/src/workbench/stem_separator.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "target": "file:worker/src/workbench/audio_exporter.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc01.puml",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc01.puml",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc01.puml",
+      "target": "document:docs/diagrams/activity/activity_uc01.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc02.puml",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc02.puml",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc02.puml",
+      "target": "document:docs/diagrams/activity/activity_uc02.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc03.puml",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc03.puml",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc03.puml",
+      "target": "document:docs/diagrams/activity/activity_uc03.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc04.puml",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc04.puml",
+      "target": "document:docs/diagrams/activity/activity_uc04.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc05.puml",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc05.puml",
+      "target": "document:docs/diagrams/activity/activity_uc05.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc06.puml",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc06.puml",
+      "target": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc06.puml",
+      "target": "document:docs/diagrams/activity/activity_uc06.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc07.puml",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc07.puml",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc07.puml",
+      "target": "document:docs/diagrams/activity/activity_uc07.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc08.puml",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc08.puml",
+      "target": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc08.puml",
+      "target": "document:docs/diagrams/activity/activity_uc08.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc09.puml",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc09.puml",
+      "target": "document:docs/diagrams/activity/activity_uc09.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc10.puml",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc10.puml",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc10.puml",
+      "target": "document:docs/diagrams/activity/activity_uc10.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc11.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc11.puml",
+      "target": "file:worker/src/worker.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc11.puml",
+      "target": "document:docs/diagrams/activity/activity_uc11.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc12.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc12.puml",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc12.puml",
+      "target": "document:docs/diagrams/activity/activity_uc12.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/adminFormatters.js.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/index.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/waveformPeaks.js.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

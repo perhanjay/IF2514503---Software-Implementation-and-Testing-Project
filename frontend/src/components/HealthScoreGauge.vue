@@ -44,6 +44,14 @@ const props = defineProps({
 const emit = defineEmits(['rescan'])
 
 const colorConfig = computed(() => {
+  if (props.score === null) {
+    return {
+      scoreText: 'text-[#a1a1aa]',
+      badgeBg: 'bg-[#F1F0EB]',
+      badgeBorder: 'border-[#111111]/20',
+      badgeText: 'text-[#111111]'
+    }
+  }
   if (props.score >= 90) {
     return {
       scoreText: 'text-[#5ad363]',
@@ -79,7 +87,7 @@ const colorConfig = computed(() => {
             :class="[colorConfig.scoreText]"
             class="font-editorial tabular-nums text-4xl sm:text-5xl font-black leading-none tracking-tighter"
           >
-            {{ Math.round(score) }}
+            {{ score === null ? '—' : Math.round(score) }}
           </span>
           <span class="font-sans text-xs font-semibold text-[#a1a1aa]">
             / 100

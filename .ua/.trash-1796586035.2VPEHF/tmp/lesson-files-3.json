@@ -1,0 +1,34 @@
+[
+  {
+    "filePath": "README.md",
+    "tourOrder": 1
+  },
+  {
+    "filePath": "docker-compose.yml",
+    "tourOrder": 1
+  },
+  {
+    "filePath": "worker/src/daemon.py",
+    "tourOrder": 4
+  },
+  {
+    "filePath": "worker/src/worker.py",
+    "tourOrder": 5
+  },
+  {
+    "filePath": "worker/src/ai/pairing_detector.py",
+    "tourOrder": 5
+  },
+  {
+    "filePath": "worker/src/dsp/signal_metrics.py",
+    "tourOrder": 5
+  },
+  {
+    "filePath": "worker/src/dsp/repair_engine.py",
+    "tourOrder": 6
+  },
+  {
+    "filePath": "worker/tests/test_repair_engine.py",
+    "tourOrder": 9
+  }
+]

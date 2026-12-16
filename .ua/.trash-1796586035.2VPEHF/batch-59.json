@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "config:worker/pytest.ini",
+      "type": "config",
+      "name": "pytest.ini",
+      "filePath": "worker/pytest.ini",
+      "summary": "Mengatur cara Pytest menemukan dan menjalankan pengujian worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:worker/requirements-dev.txt",
+      "type": "document",
+      "name": "requirements-dev.txt",
+      "filePath": "worker/requirements-dev.txt",
+      "summary": "Mendaftar paket Python tambahan untuk pengembangan dan pengujian worker.",
+      "tags": [
+        "pemrosesan-audio",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:worker/requirements.txt",
+      "type": "document",
+      "name": "requirements.txt",
+      "filePath": "worker/requirements.txt",
+      "summary": "Mendaftar kebutuhan runtime worker untuk pemrosesan sinyal, pembacaan audio, penyimpanan, dan model AI.",
+      "tags": [
+        "pemrosesan-audio",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:worker/pytest.ini",
+      "target": "file:worker/tests/test_dsp_engine.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:worker/requirements-dev.txt",
+      "target": "file:worker/tests/test_dsp_engine.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:worker/requirements.txt",
+      "target": "file:worker/src/worker.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

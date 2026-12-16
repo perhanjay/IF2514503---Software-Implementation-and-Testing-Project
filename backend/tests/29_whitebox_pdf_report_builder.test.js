@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildAuditReportPdf, cleanPdfText } from '../src/services/pdfReportBuilder.js';
+import { reportText } from './helpers/pdfText.js';
 
 function pageCount(pdfBuffer) {
   return (pdfBuffer.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
@@ -90,5 +91,28 @@ describe('PDF report builder white-box behavior', () => {
     assert.equal(report.filename, 'Polaris_Audit_Session.pdf');
     assert.ok(report.buffer.subarray(0, 5).equals(Buffer.from('%PDF-')));
     assert.equal(pageCount(report.buffer), 1);
+  });
+
+  it('renders a zero-stem audit when the track list is missing', async () => {
+    const report = await buildAuditReportPdf({ title: 'Missing inventory' });
+    const rendered = reportText(report.buffer);
+
+    assert.equal(report.filename, 'Polaris_Audit_Missing_inventory.pdf');
+    assert.equal(pageCount(report.buffer), 1);
+    assert.match(rendered, /TOTAL TREK\n0 Stem\n/);
+    assert.match(rendered, /Tidak ada trek audio tercatat\./);
+    assert.match(rendered, /\[Seluruh Stem Audio\]\s*Kondisi stem optimal/);
+  });
+
+  it('renders a track with no file name or diagnostic result using the report defaults', async () => {
+    const report = await buildAuditReportPdf({
+      title: 'Partially analyzed',
+      tracks: [{ id: 'vocal-01', diagnosticResult: null }]
+    });
+    const rendered = reportText(report.buffer);
+
+    assert.match(rendered, /TOTAL TREK\n1 Stem\n/);
+    assert.match(rendered, /Track_vocal-01\nAudio\n0\.0 dBFS\n\+1\.00\n0\.00%\nBersih/);
+    assert.match(rendered, /\[Seluruh Stem Audio\]\s*Kondisi stem optimal/);
   });
 });

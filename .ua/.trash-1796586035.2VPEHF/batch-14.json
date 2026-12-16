@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "file",
+      "name": "AdminTransactionsDirectory.vue",
+      "filePath": "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "summary": "Menyajikan daftar transaksi dengan paginasi dan akses ke detail pengguna terkait.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "file",
+      "name": "AdminUsersDirectory.vue",
+      "filePath": "frontend/src/components/admin/AdminUsersDirectory.vue",
+      "summary": "Menyajikan daftar pengguna dengan paginasi dan tombol untuk membuka informasi pengelolaan akun.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/adminDirectories.test.mjs",
+      "type": "file",
+      "name": "adminDirectories.test.mjs",
+      "filePath": "frontend/tests/adminDirectories.test.mjs",
+      "summary": "Menguji paginasi, indikator proses, dan keadaan galat pada direktori admin.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "target": "file:frontend/tests/adminDirectories.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "target": "file:frontend/tests/adminDirectories.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/adminDirectories.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/adminDirectories.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

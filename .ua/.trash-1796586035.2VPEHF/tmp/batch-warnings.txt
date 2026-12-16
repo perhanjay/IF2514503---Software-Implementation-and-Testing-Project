@@ -1,0 +1,6 @@
+Loaded 638 files (349 code).
+Warning: compute-batches: community size 44 > max 35 — splitting via alphabetical chunking — modularity may decrease
+Warning: compute-batches: community size 45 > max 35 — splitting via alphabetical chunking — modularity may decrease
+Info: compute-batches: merged 156 small batches (175 files) into 7 misc batches — singletons and orphans consolidated
+Warning: compute-batches: neighborMap for backend/src/config/prisma.js has high 1-hop degree 60 — exceeds soft cap of 50 — keeping top 33 cross-batch entries (0 dropped by degree sort)
+Wrote 66 batches (sizes: max=30, min=1) to /home/perhanjay/Documents/Koolyeah/Semester 5/IPPL | Implementasi Perancangan Perangkat Lunak/IF2514503 - Software Implementation and Testing Project/.ua/intermediate/batches.json

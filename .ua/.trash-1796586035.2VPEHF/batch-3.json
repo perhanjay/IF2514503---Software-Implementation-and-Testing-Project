@@ -1,0 +1,2607 @@
+{
+  "nodes": [
+    {
+      "id": "file:backend/src/config/cors.js",
+      "type": "file",
+      "name": "cors.js",
+      "filePath": "backend/src/config/cors.js",
+      "summary": "Menyusun daftar origin yang diizinkan agar situs studio dapat mengakses API dan Socket.IO dari browser.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/src/config/cors.js:tryNormalizeOrigin",
+      "type": "function",
+      "name": "tryNormalizeOrigin",
+      "filePath": "backend/src/config/cors.js",
+      "summary": "Menjalankan logika tryNormalizeOrigin di cors.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        21
+      ]
+    },
+    {
+      "id": "function:backend/src/config/cors.js:resolveAllowedOrigins",
+      "type": "function",
+      "name": "resolveAllowedOrigins",
+      "filePath": "backend/src/config/cors.js",
+      "summary": "Menjalankan logika resolveAllowedOrigins di cors.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        48
+      ]
+    },
+    {
+      "id": "function:backend/src/config/cors.js:createCorsOriginValidator",
+      "type": "function",
+      "name": "createCorsOriginValidator",
+      "filePath": "backend/src/config/cors.js",
+      "summary": "Menjalankan logika createCorsOriginValidator di cors.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        62
+      ]
+    },
+    {
+      "id": "function:backend/src/config/cors.js:createCorsOptions",
+      "type": "function",
+      "name": "createCorsOptions",
+      "filePath": "backend/src/config/cors.js",
+      "summary": "Menjalankan logika createCorsOptions di cors.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        64,
+        70
+      ]
+    },
+    {
+      "id": "file:backend/src/config/guest.js",
+      "type": "file",
+      "name": "guest.js",
+      "filePath": "backend/src/config/guest.js",
+      "summary": "Membuat dan mengenali alamat email internal untuk akun tamu.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/config/guest.js:isGuestEmail",
+      "type": "function",
+      "name": "isGuestEmail",
+      "filePath": "backend/src/config/guest.js",
+      "summary": "Menjalankan logika isGuestEmail di guest.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "function:backend/src/config/guest.js:createGuestEmail",
+      "type": "function",
+      "name": "createGuestEmail",
+      "filePath": "backend/src/config/guest.js",
+      "summary": "Menjalankan logika createGuestEmail di guest.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "file:backend/src/config/jwt.js",
+      "type": "file",
+      "name": "jwt.js",
+      "filePath": "backend/src/config/jwt.js",
+      "summary": "Membaca kunci penandatanganan JWT yang dipakai saat membuat atau memeriksa token masuk.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/config/jwt.js:getJwtSecret",
+      "type": "function",
+      "name": "getJwtSecret",
+      "filePath": "backend/src/config/jwt.js",
+      "summary": "Menjalankan logika getJwtSecret di jwt.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        18
+      ]
+    },
+    {
+      "id": "file:backend/src/config/midtrans.js",
+      "type": "file",
+      "name": "midtrans.js",
+      "filePath": "backend/src/config/midtrans.js",
+      "summary": "Mengonfigurasi klien Snap dan Core API Midtrans, serta daftar paket token yang dijual.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/config/midtrans.js:getMidtransServerKey",
+      "type": "function",
+      "name": "getMidtransServerKey",
+      "filePath": "backend/src/config/midtrans.js",
+      "summary": "Menjalankan logika getMidtransServerKey di midtrans.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        29
+      ]
+    },
+    {
+      "id": "file:backend/src/controllers/adminUserController.js",
+      "type": "file",
+      "name": "adminUserController.js",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menangani daftar akun, perubahan peran dan status, penyesuaian token, serta pencabutan sesi pengguna oleh admin.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "type": "class",
+      "name": "AdminUserController",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Mengelompokkan logika AdminUserController dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        5,
+        336
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.listUsers",
+      "type": "function",
+      "name": "listUsers",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi listUsers pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        10,
+        108
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.getUserDetail",
+      "type": "function",
+      "name": "getUserDetail",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi getUserDetail pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        114,
+        186
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateRole",
+      "type": "function",
+      "name": "updateRole",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi updateRole pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        192,
+        196
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateStatus",
+      "type": "function",
+      "name": "updateStatus",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi updateStatus pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        203,
+        254
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.adjustTokens",
+      "type": "function",
+      "name": "adjustTokens",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi adjustTokens pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        260,
+        308
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminUserController.js:AdminUserController.revokeSessions",
+      "type": "function",
+      "name": "revokeSessions",
+      "filePath": "backend/src/controllers/adminUserController.js",
+      "summary": "Menjalankan operasi revokeSessions pada AdminUserController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        314,
+        335
+      ]
+    },
+    {
+      "id": "file:backend/src/controllers/paymentController.js",
+      "type": "file",
+      "name": "paymentController.js",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Membuat pesanan isi ulang melalui Midtrans dan menyelaraskan status pembayaran dengan saldo token.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "type": "class",
+      "name": "PaymentController",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menjembatani pembelian token melalui Midtrans dan pencatatan saldo aplikasi.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        134,
+        360
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:PaymentController.getPackages",
+      "type": "function",
+      "name": "getPackages",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menjalankan operasi getPackages pada PaymentController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        138,
+        142
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:PaymentController.checkout",
+      "type": "function",
+      "name": "checkout",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Membuat pesanan token dan memulai checkout Midtrans.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        147,
+        241
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:PaymentController.handleWebhook",
+      "type": "function",
+      "name": "handleWebhook",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Memeriksa notifikasi Midtrans dan menerapkan perubahan status pembayaran yang sah.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        246,
+        333
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:PaymentController.getOrderStatus",
+      "type": "function",
+      "name": "getOrderStatus",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menampilkan status pesanan milik pengguna dan menyelaraskannya jika masih tertunda.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        338,
+        359
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:verifyConstantTimeSha512",
+      "type": "function",
+      "name": "verifyConstantTimeSha512",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menjalankan logika verifyConstantTimeSha512 di paymentController.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        22
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:canSyncMidtransOrder",
+      "type": "function",
+      "name": "canSyncMidtransOrder",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menjalankan logika canSyncMidtransOrder di paymentController.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        35
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:applyMidtransTransactionStatus",
+      "type": "function",
+      "name": "applyMidtransTransactionStatus",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menyelaraskan status pesanan dan memberi kredit token saat pembayaran berhasil.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        37,
+        98
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/paymentController.js:syncPendingOrderFromMidtrans",
+      "type": "function",
+      "name": "syncPendingOrderFromMidtrans",
+      "filePath": "backend/src/controllers/paymentController.js",
+      "summary": "Menjalankan logika syncPendingOrderFromMidtrans di paymentController.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        100,
+        132
+      ]
+    },
+    {
+      "id": "file:backend/src/middlewares/auth.js",
+      "type": "file",
+      "name": "auth.js",
+      "filePath": "backend/src/middlewares/auth.js",
+      "summary": "Memvalidasi JWT dan status akun, lalu menerapkan batas akses berdasarkan peran.",
+      "tags": [
+        "api",
+        "kode",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/src/middlewares/auth.js:authenticate",
+      "type": "function",
+      "name": "authenticate",
+      "filePath": "backend/src/middlewares/auth.js",
+      "summary": "Memeriksa token masuk dan status pengguna sebelum mengizinkan permintaan diteruskan.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        7,
+        57
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/auth.js:requireAdmin",
+      "type": "function",
+      "name": "requireAdmin",
+      "filePath": "backend/src/middlewares/auth.js",
+      "summary": "Memastikan permintaan memiliki peran admin.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        59,
+        64
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/auth.js:requireAudioEngineer",
+      "type": "function",
+      "name": "requireAudioEngineer",
+      "filePath": "backend/src/middlewares/auth.js",
+      "summary": "Memastikan permintaan memiliki peran yang dapat mengoperasikan Studio.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        66,
+        73
+      ]
+    },
+    {
+      "id": "file:backend/src/routes/adminUserRoutes.js",
+      "type": "file",
+      "name": "adminUserRoutes.js",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Memasang rute admin untuk mencari, meninjau, dan mengelola akun pengguna.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users",
+      "type": "endpoint",
+      "name": "GET /api/v1/admin/users",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan listUsers.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users/:id",
+      "type": "endpoint",
+      "name": "GET /api/v1/admin/users/:id",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getUserDetail.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/role",
+      "type": "endpoint",
+      "name": "PATCH /api/v1/admin/users/:id/role",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan PATCH ke penangan updateRole.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/status",
+      "type": "endpoint",
+      "name": "PATCH /api/v1/admin/users/:id/status",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan PATCH ke penangan updateStatus.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/tokens",
+      "type": "endpoint",
+      "name": "POST /api/v1/admin/users/:id/tokens",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan adjustTokens.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        14
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/revoke-sessions",
+      "type": "endpoint",
+      "name": "POST /api/v1/admin/users/:id/revoke-sessions",
+      "filePath": "backend/src/routes/adminUserRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan revokeSessions.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        15
+      ]
+    },
+    {
+      "id": "file:backend/src/routes/paymentRoutes.js",
+      "type": "file",
+      "name": "paymentRoutes.js",
+      "filePath": "backend/src/routes/paymentRoutes.js",
+      "summary": "Memasang rute paket token, checkout, status pesanan, dan notifikasi pembayaran dari Midtrans.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/webhook",
+      "type": "endpoint",
+      "name": "POST /api/v1/payments/webhook",
+      "filePath": "backend/src/routes/paymentRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan handleWebhook.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/orders/:id/status",
+      "type": "endpoint",
+      "name": "GET /api/v1/payments/orders/:id/status",
+      "filePath": "backend/src/routes/paymentRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getOrderStatus.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        9
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/packages",
+      "type": "endpoint",
+      "name": "GET /api/v1/payments/packages",
+      "filePath": "backend/src/routes/paymentRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getPackages.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/checkout",
+      "type": "endpoint",
+      "name": "POST /api/v1/payments/checkout",
+      "filePath": "backend/src/routes/paymentRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan checkout.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        13
+      ]
+    },
+    {
+      "id": "file:backend/src/routes/walletRoutes.js",
+      "type": "file",
+      "name": "walletRoutes.js",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Memasang rute dompet untuk membaca saldo dan riwayat serta mengklaim token harian.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/details",
+      "type": "endpoint",
+      "name": "GET /api/v1/wallet/details",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getDetails.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/topup",
+      "type": "endpoint",
+      "name": "POST /api/v1/wallet/topup",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan topup.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        9
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/top-up",
+      "type": "endpoint",
+      "name": "POST /api/v1/wallet/top-up",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan topup.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/claim-daily",
+      "type": "endpoint",
+      "name": "POST /api/v1/wallet/claim-daily",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan claimDaily.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/orders/:id/status",
+      "type": "endpoint",
+      "name": "GET /api/v1/wallet/orders/:id/status",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getOrderStatus.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        14
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/webhook",
+      "type": "endpoint",
+      "name": "POST /api/v1/wallet/webhook",
+      "filePath": "backend/src/routes/walletRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan handleWebhook.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        15
+      ]
+    },
+    {
+      "id": "file:backend/src/server.js",
+      "type": "file",
+      "name": "server.js",
+      "filePath": "backend/src/server.js",
+      "summary": "Menjalankan server HTTP dan Socket.IO, memeriksa identitas koneksi, serta menjadwalkan pembersihan unggahan yang ditinggalkan.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/src/server.js:authenticateSocket",
+      "type": "function",
+      "name": "authenticateSocket",
+      "filePath": "backend/src/server.js",
+      "summary": "Memeriksa identitas koneksi Socket.IO sebelum mengizinkan langganan pembaruan.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        21,
+        73
+      ]
+    },
+    {
+      "id": "file:backend/src/services/tokenRevocationService.js",
+      "type": "file",
+      "name": "tokenRevocationService.js",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Mencatat kapan token pengguna dicabut agar token yang diterbitkan sebelumnya tidak bisa dipakai lagi.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "type": "class",
+      "name": "TokenRevocationService",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Mengelompokkan logika TokenRevocationService dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        15,
+        89
+      ]
+    },
+    {
+      "id": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeUserTokens",
+      "type": "function",
+      "name": "revokeUserTokens",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Menjalankan operasi revokeUserTokens pada TokenRevocationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        19,
+        33
+      ]
+    },
+    {
+      "id": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeAllUserTokens",
+      "type": "function",
+      "name": "revokeAllUserTokens",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Menjalankan operasi revokeAllUserTokens pada TokenRevocationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        40
+      ]
+    },
+    {
+      "id": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.isTokenRevoked",
+      "type": "function",
+      "name": "isTokenRevoked",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Menjalankan operasi isTokenRevoked pada TokenRevocationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        45,
+        71
+      ]
+    },
+    {
+      "id": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.clearAll",
+      "type": "function",
+      "name": "clearAll",
+      "filePath": "backend/src/services/tokenRevocationService.js",
+      "summary": "Menjalankan operasi clearAll pada TokenRevocationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        76,
+        88
+      ]
+    },
+    {
+      "id": "file:backend/src/utils/socketEmitter.js",
+      "type": "file",
+      "name": "socketEmitter.js",
+      "filePath": "backend/src/utils/socketEmitter.js",
+      "summary": "Meneruskan peristiwa backend ke ruang Socket.IO milik pengguna yang bersangkutan.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/utils/socketEmitter.js:setSocketServer",
+      "type": "function",
+      "name": "setSocketServer",
+      "filePath": "backend/src/utils/socketEmitter.js",
+      "summary": "Menjalankan logika setSocketServer di socketEmitter.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "function:backend/src/utils/socketEmitter.js:emitToUser",
+      "type": "function",
+      "name": "emitToUser",
+      "filePath": "backend/src/utils/socketEmitter.js",
+      "summary": "Menjalankan logika emitToUser di socketEmitter.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        20
+      ]
+    },
+    {
+      "id": "file:backend/tests/10_admin_role_segregation.test.js",
+      "type": "file",
+      "name": "10_admin_role_segregation.test.js",
+      "filePath": "backend/tests/10_admin_role_segregation.test.js",
+      "summary": "Menguji pemisahan peran admin dan hak baca sesi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/11_admin_transactions_api.test.js",
+      "type": "file",
+      "name": "11_admin_transactions_api.test.js",
+      "filePath": "backend/tests/11_admin_transactions_api.test.js",
+      "summary": "Menguji daftar transaksi token global untuk admin.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "file",
+      "name": "15_whitebox_auth_middleware.test.js",
+      "filePath": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "summary": "Menguji pemeriksaan JWT, peran, dan status akun.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/15_whitebox_auth_middleware.test.js:responseRecorder",
+      "type": "function",
+      "name": "responseRecorder",
+      "filePath": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "summary": "Menjalankan logika responseRecorder di 15_whitebox_auth_middleware.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        25
+      ]
+    },
+    {
+      "id": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "file",
+      "name": "17_whitebox_payment_controller.test.js",
+      "filePath": "backend/tests/17_whitebox_payment_controller.test.js",
+      "summary": "Menguji checkout, notifikasi pembayaran, dan pemeriksaan status pesanan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/17_whitebox_payment_controller.test.js:responseRecorder",
+      "type": "function",
+      "name": "responseRecorder",
+      "filePath": "backend/tests/17_whitebox_payment_controller.test.js",
+      "summary": "Menjalankan logika responseRecorder di 17_whitebox_payment_controller.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        21
+      ]
+    },
+    {
+      "id": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "file",
+      "name": "20_whitebox_admin_user_controller.test.js",
+      "filePath": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "summary": "Menguji perubahan akun serta penyesuaian token oleh admin.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/20_whitebox_admin_user_controller.test.js:setup",
+      "type": "function",
+      "name": "setup",
+      "filePath": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "summary": "Menjalankan logika setup di 20_whitebox_admin_user_controller.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        26
+      ]
+    },
+    {
+      "id": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "file",
+      "name": "34_security_wave2_perimeter.test.js",
+      "filePath": "backend/tests/34_security_wave2_perimeter.test.js",
+      "summary": "Menguji CORS, autentikasi Socket.IO, header HTTP, dan penanganan kesalahan produksi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/63_whitebox_cors_configuration.test.js",
+      "type": "file",
+      "name": "63_whitebox_cors_configuration.test.js",
+      "filePath": "backend/tests/63_whitebox_cors_configuration.test.js",
+      "summary": "Menguji normalisasi dan deduplikasi origin yang diizinkan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/63_whitebox_cors_configuration.test.js:setEnvironment",
+      "type": "function",
+      "name": "setEnvironment",
+      "filePath": "backend/tests/63_whitebox_cors_configuration.test.js",
+      "summary": "Menjalankan logika setEnvironment di 63_whitebox_cors_configuration.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        17
+      ]
+    },
+    {
+      "id": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "file",
+      "name": "70_whitebox_token_revocation_runtime.test.js",
+      "filePath": "backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "summary": "Menguji isolasi pencabutan token pada lingkungan pengujian.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "type": "file",
+      "name": "72_whitebox_guest_email_boundaries.test.js",
+      "filePath": "backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "summary": "Menguji normalisasi dan pengenalan email yang dikhususkan bagi tamu.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/tests/73_whitebox_socket_emitter.test.js",
+      "type": "file",
+      "name": "73_whitebox_socket_emitter.test.js",
+      "filePath": "backend/tests/73_whitebox_socket_emitter.test.js",
+      "summary": "Menguji pengiriman peristiwa ke ruang pengguna dan penanganan gangguan Socket.IO.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "file:backend/tests/63_whitebox_cors_configuration.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:tryNormalizeOrigin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:resolveAllowedOrigins",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:resolveAllowedOrigins",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:createCorsOriginValidator",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:createCorsOriginValidator",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:createCorsOptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/cors.js",
+      "target": "function:backend/src/config/cors.js:createCorsOptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/config/cors.js:resolveAllowedOrigins",
+      "target": "function:backend/src/config/cors.js:tryNormalizeOrigin",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/config/cors.js:createCorsOriginValidator",
+      "target": "function:backend/src/config/cors.js:resolveAllowedOrigins",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/config/cors.js:createCorsOptions",
+      "target": "function:backend/src/config/cors.js:createCorsOriginValidator",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/guest.js",
+      "target": "file:backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/guest.js",
+      "target": "function:backend/src/config/guest.js:isGuestEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/guest.js",
+      "target": "function:backend/src/config/guest.js:isGuestEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/guest.js",
+      "target": "function:backend/src/config/guest.js:createGuestEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/guest.js",
+      "target": "function:backend/src/config/guest.js:createGuestEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "function:backend/src/config/jwt.js:getJwtSecret",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "function:backend/src/config/jwt.js:getJwtSecret",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/midtrans.js",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/midtrans.js",
+      "target": "function:backend/src/config/midtrans.js:getMidtransServerKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/midtrans.js",
+      "target": "function:backend/src/config/midtrans.js:getMidtransServerKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.listUsers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.listUsers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.getUserDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.getUserDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateRole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateRole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.updateStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.adjustTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.adjustTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminUserController.js",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.revokeSessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminUserController.js:AdminUserController",
+      "target": "function:backend/src/controllers/adminUserController.js:AdminUserController.revokeSessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "file:backend/src/config/midtrans.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.getPackages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.getPackages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.checkout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.checkout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.handleWebhook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.handleWebhook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.getOrderStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/paymentController.js:PaymentController",
+      "target": "function:backend/src/controllers/paymentController.js:PaymentController.getOrderStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:verifyConstantTimeSha512",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:canSyncMidtransOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:applyMidtransTransactionStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/paymentController.js",
+      "target": "function:backend/src/controllers/paymentController.js:syncPendingOrderFromMidtrans",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/controllers/paymentController.js:syncPendingOrderFromMidtrans",
+      "target": "function:backend/src/controllers/paymentController.js:canSyncMidtransOrder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/paymentController.js:syncPendingOrderFromMidtrans",
+      "target": "function:backend/src/controllers/paymentController.js:applyMidtransTransactionStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/paymentController.js:PaymentController.handleWebhook",
+      "target": "function:backend/src/controllers/paymentController.js:verifyConstantTimeSha512",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/paymentController.js:PaymentController.handleWebhook",
+      "target": "function:backend/src/controllers/paymentController.js:applyMidtransTransactionStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/paymentController.js:PaymentController.getOrderStatus",
+      "target": "function:backend/src/controllers/paymentController.js:syncPendingOrderFromMidtrans",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:authenticate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:authenticate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:requireAdmin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:requireAdmin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:requireAudioEngineer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/auth.js",
+      "target": "function:backend/src/middlewares/auth.js:requireAudioEngineer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Rute khusus admin menyediakan pengelolaan pengguna."
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users/:id",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:GET /api/v1/admin/users/:id",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/role",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/role",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/status",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:PATCH /api/v1/admin/users/:id/status",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/tokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/tokens",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/adminUserRoutes.js",
+      "target": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/revoke-sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminUserRoutes.js:POST /api/v1/admin/users/:id/revoke-sessions",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Rute pembayaran menangani pembelian token dan notifikasi dari penyedia pembayaran."
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/webhook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/webhook",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/orders/:id/status",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/orders/:id/status",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/packages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/paymentRoutes.js:GET /api/v1/payments/packages",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/paymentRoutes.js",
+      "target": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/checkout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/paymentRoutes.js:POST /api/v1/payments/checkout",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Rute dompet memberikan akses ke saldo dan klaim token harian."
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/details",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/details",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/topup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/topup",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/top-up",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/top-up",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/claim-daily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/claim-daily",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/orders/:id/status",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:GET /api/v1/wallet/orders/:id/status",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/walletRoutes.js",
+      "target": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/webhook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/walletRoutes.js:POST /api/v1/wallet/webhook",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/config/cors.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/utils/socketEmitter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/tests/61_whitebox_server_test_mode.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Menguji inisialisasi server pada mode pengujian."
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/app.js",
+      "type": "serves",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Server HTTP memakai aplikasi Express untuk menangani permintaan."
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Server menjadwalkan pembersihan unggahan sesi yang ditinggalkan."
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/tests/10_admin_role_segregation.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "file:backend/tests/11_admin_transactions_api.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "function:backend/src/server.js:authenticateSocket",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/server.js",
+      "target": "function:backend/src/server.js:authenticateSocket",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeUserTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeUserTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeAllUserTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeAllUserTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.isTokenRevoked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.isTokenRevoked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/tokenRevocationService.js:TokenRevocationService",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeAllUserTokens",
+      "target": "function:backend/src/services/tokenRevocationService.js:TokenRevocationService.revokeUserTokens",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/utils/socketEmitter.js",
+      "target": "file:backend/tests/73_whitebox_socket_emitter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/utils/socketEmitter.js",
+      "target": "function:backend/src/utils/socketEmitter.js:setSocketServer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/utils/socketEmitter.js",
+      "target": "function:backend/src/utils/socketEmitter.js:setSocketServer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/utils/socketEmitter.js",
+      "target": "function:backend/src/utils/socketEmitter.js:emitToUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/utils/socketEmitter.js",
+      "target": "function:backend/src/utils/socketEmitter.js:emitToUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/tests/10_admin_role_segregation.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/10_admin_role_segregation.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/10_admin_role_segregation.test.js",
+      "target": "file:backend/src/server.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/11_admin_transactions_api.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/11_admin_transactions_api.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/11_admin_transactions_api.test.js",
+      "target": "file:backend/src/server.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "target": "function:backend/tests/15_whitebox_auth_middleware.test.js:responseRecorder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "target": "file:backend/src/config/midtrans.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "target": "function:backend/tests/17_whitebox_payment_controller.test.js:responseRecorder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "target": "file:backend/src/controllers/adminUserController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "target": "function:backend/tests/20_whitebox_admin_user_controller.test.js:setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/63_whitebox_cors_configuration.test.js",
+      "target": "file:backend/src/config/cors.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/63_whitebox_cors_configuration.test.js",
+      "target": "function:backend/tests/63_whitebox_cors_configuration.test.js:setEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/73_whitebox_socket_emitter.test.js",
+      "target": "file:backend/src/utils/socketEmitter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

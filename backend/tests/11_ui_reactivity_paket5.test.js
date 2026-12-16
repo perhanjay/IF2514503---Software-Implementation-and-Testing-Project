@@ -195,7 +195,7 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
     assert.ok(typeof job.sessionHealth.health_score === 'number');
   });
 
-  it('TC-PAKET5-04 (Row 254): Perbaikan kustom/otomatis harus mengembalikan status REPAIRED dengan health_score optimal (~98) dan status EXCELLENT', async () => {
+  it('TC-PAKET5-04 (Row 254): Perbaikan kustom mengembalikan skor dan peringatan hasil FLAC', async () => {
     const dispatchRes = await request(app)
       .post(`/api/v1/sessions/${session.id}/repair-custom`)
       .set('Authorization', `Bearer ${userToken}`)
@@ -211,14 +211,15 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
     assert.equal(job.status, 'COMPLETED');
     assert.ok(job.session);
     assert.equal(job.session.status, 'REPAIRED');
-    assert.ok(job.session.healthScore >= 95, `healthScore harus >= 95 (aktual: ${job.session.healthScore})`);
 
-    // Pastikan sessionHealth pasca-perbaikan dikembalikan di respons
-    assert.ok(job.sessionHealth);
-    assert.equal(job.sessionHealth.health_score, 98.0);
+    // Both synthetic sine tones retain a low crest factor after repair.
+    assert.equal(job.sessionHealth.health_score, 94);
     assert.equal(job.sessionHealth.status, 'EXCELLENT');
-    assert.equal(job.sessionHealth.warning_tracks, 0);
+    assert.equal(job.sessionHealth.warning_tracks, 2);
     assert.equal(job.sessionHealth.critical_tracks, 0);
+    for (const track of job.tracksDiagnostics) {
+      assert.ok(track.crestFactor >= 2.9 && track.crestFactor < 6, `${track.fileName}: ${track.crestFactor} dB`);
+    }
 
     // Verifikasi database mencerminkan status REPAIRED
     const updatedDbSession = await prisma.session.findUnique({
@@ -226,6 +227,6 @@ describe('Paket 5: Reaktivitas UI & Feedback Visual (5 Kasus)', () => {
       include: { tracks: true }
     });
     assert.equal(updatedDbSession.status, 'REPAIRED');
-    assert.equal(updatedDbSession.healthScore, 98.0);
+    assert.equal(updatedDbSession.healthScore, job.sessionHealth.health_score);
   });
 });

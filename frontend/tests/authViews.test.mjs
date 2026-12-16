@@ -240,6 +240,30 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     expect(resetTokenInput.element.value).toBe('email-reset-token-xyz')
   })
 
+  it('clears the reset link token on dismissal and opens a fresh password recovery form', async () => {
+    vi.spyOn(axios, 'get').mockResolvedValue({ data: {} })
+    const router = makeTestRouter('/login?resetToken=one-time-token&source=email')
+    await router.isReady()
+    const wrapper = mount(LoginView, {
+      global: { plugins: [pinia, router], stubs: { Teleport: true } },
+    })
+    try {
+      await flushPromises()
+      expect(wrapper.get('#reset-token').element.value).toBe('one-time-token')
+      await wrapper.get('[aria-label="Tutup pemulihan kata sandi"]').trigger('click')
+      await flushPromises()
+      expect(router.currentRoute.value.query).toEqual({ source: 'email' })
+      expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+
+      const forgotPassword = wrapper.findAll('button').find((button) => button.text() === 'Lupa kata sandi?')
+      await forgotPassword.trigger('click')
+      expect(wrapper.get('[role="dialog"] [role="tab"][aria-selected="true"]').text()).toContain('Minta Token')
+      expect(wrapper.find('#reset-token').exists()).toBe(false)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('Task 3.4: AppNavbar guards change-password tab when authStore.user.hasPassword === false', async () => {
     const authStore = useAuthStore()
     authStore.setAuth(
@@ -319,6 +343,11 @@ describe('Frontend Verification, Recovery & OAuth-Ready Guards', () => {
     await w1.find('form').trigger('submit')
     await flushPromises()
     expect(w1.find('[role="alert"]').text()).toContain('Invalid credentials')
+
+    vi.spyOn(axios, 'post').mockRejectedValueOnce(new Error('network unavailable'))
+    await w1.get('form').trigger('submit')
+    await flushPromises()
+    expect(w1.get('[role="alert"]').text()).toContain('Gagal login ke sistem')
 
     const adminRouter = makeTestRouter('/login')
     await adminRouter.isReady()
@@ -722,6 +751,9 @@ describe('Cloudflare Turnstile Composable & Widget', () => {
     expect(loginBtn.attributes('disabled')).toBeDefined()
     const loginEntry = callbacks.find((c) => c.opts.action === 'login')
     expect(loginEntry).toBeTruthy()
+    await loginWrapper.get('form').trigger('submit')
+    expect(postSpy).not.toHaveBeenCalled()
+    expect(loginWrapper.get('[role="alert"]').text()).toContain('Selesaikan verifikasi keamanan terlebih dahulu')
     loginEntry.opts.callback('tok-login-1')
     await flushPromises()
     expect(loginBtn.attributes('disabled')).toBeUndefined()

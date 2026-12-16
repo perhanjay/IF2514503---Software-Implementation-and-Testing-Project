@@ -1,0 +1,1791 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 18,
+  "filesSkipped": [
+    "frontend/src/views/RegisterView.vue",
+    "frontend/src/views/TermsView.vue",
+    "frontend/src/views/UploadSessionModal.vue",
+    "frontend/src/views/VerifyEmailView.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 18,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 18,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/tests/appNavbar.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 486,
+      "nonEmptyLines": 441,
+      "functions": [
+        {
+          "name": "button",
+          "startLine": 26,
+          "endLine": 30,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "deferredResponse",
+          "startLine": 32,
+          "endLine": 36,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 27
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 27
+        },
+        {
+          "caller": "button",
+          "callee": "candidate.text",
+          "lineNumber": 27
+        },
+        {
+          "caller": "button",
+          "callee": "expect(match, `Missing button: ${label}`).toBeDefined",
+          "lineNumber": 28
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 28
+        },
+        {
+          "caller": "openNavbar",
+          "callee": "auth.setAuth",
+          "lineNumber": 66
+        },
+        {
+          "caller": "openNavbar",
+          "callee": "router.push",
+          "lineNumber": 67
+        },
+        {
+          "caller": "openNavbar",
+          "callee": "mount",
+          "lineNumber": 68
+        },
+        {
+          "caller": "toggle",
+          "callee": "wrapper.get",
+          "lineNumber": 76
+        },
+        {
+          "caller": "trigger",
+          "callee": "wrapper.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "menu",
+          "callee": "wrapper.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "findDialog",
+          "callee": "document.body.querySelector",
+          "lineNumber": 79
+        },
+        {
+          "caller": "dialog",
+          "callee": "findDialog",
+          "lineNumber": 81
+        },
+        {
+          "caller": "dialog",
+          "callee": "expect(element).not.toBeNull",
+          "lineNumber": 82
+        },
+        {
+          "caller": "dialog",
+          "callee": "expect",
+          "lineNumber": 82
+        },
+        {
+          "caller": "nav",
+          "callee": "wrapper.get",
+          "lineNumber": 85
+        },
+        {
+          "caller": "drawer",
+          "callee": "expect(toggle().attributes('aria-expanded')).toBe",
+          "lineNumber": 88
+        },
+        {
+          "caller": "drawer",
+          "callee": "expect",
+          "lineNumber": 88
+        },
+        {
+          "caller": "drawer",
+          "callee": "toggle().attributes",
+          "lineNumber": 88
+        },
+        {
+          "caller": "drawer",
+          "callee": "toggle",
+          "lineNumber": 88
+        },
+        {
+          "caller": "drawer",
+          "callee": "wrapper.findAll",
+          "lineNumber": 89
+        },
+        {
+          "caller": "drawer",
+          "callee": "expect(panels).toHaveLength",
+          "lineNumber": 90
+        },
+        {
+          "caller": "drawer",
+          "callee": "expect",
+          "lineNumber": 90
+        },
+        {
+          "caller": "openSettings",
+          "callee": "trigger().trigger",
+          "lineNumber": 95
+        },
+        {
+          "caller": "openSettings",
+          "callee": "trigger",
+          "lineNumber": 95
+        },
+        {
+          "caller": "openSettings",
+          "callee": "button(menu(), label).trigger",
+          "lineNumber": 96
+        },
+        {
+          "caller": "openSettings",
+          "callee": "button",
+          "lineNumber": 96
+        },
+        {
+          "caller": "openSettings",
+          "callee": "menu",
+          "lineNumber": 96
+        },
+        {
+          "caller": "fillPassword",
+          "callee": "dialog().findAll",
+          "lineNumber": 100
+        },
+        {
+          "caller": "fillPassword",
+          "callee": "dialog",
+          "lineNumber": 100
+        },
+        {
+          "caller": "fillPassword",
+          "callee": "currentInput.setValue",
+          "lineNumber": 101
+        },
+        {
+          "caller": "fillPassword",
+          "callee": "newInput.setValue",
+          "lineNumber": 102
+        },
+        {
+          "caller": "fillPassword",
+          "callee": "confirmInput.setValue",
+          "lineNumber": 103
+        },
+        {
+          "caller": "escape",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 107
+        },
+        {
+          "caller": "escape",
+          "callee": "nextTick",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/authStore.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 135,
+      "nonEmptyLines": 109,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/authVerificationFlows.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 241,
+      "nonEmptyLines": 206,
+      "functions": [
+        {
+          "name": "mountAt",
+          "startLine": 13,
+          "endLine": 30,
+          "params": [
+            "view",
+            "location"
+          ]
+        },
+        {
+          "name": "mountRegistration",
+          "startLine": 32,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "getButton",
+          "startLine": 41,
+          "endLine": 45,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "stubTurnstile",
+          "startLine": 47,
+          "endLine": 54,
+          "params": []
+        },
+        {
+          "name": "deferredResponse",
+          "startLine": 56,
+          "endLine": 60,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mountAt",
+          "callee": "createRouter",
+          "lineNumber": 14
+        },
+        {
+          "caller": "mountAt",
+          "callee": "createMemoryHistory",
+          "lineNumber": 15
+        },
+        {
+          "caller": "mountAt",
+          "callee": "router.push",
+          "lineNumber": 25
+        },
+        {
+          "caller": "mountAt",
+          "callee": "createPinia",
+          "lineNumber": 27
+        },
+        {
+          "caller": "mountAt",
+          "callee": "mount",
+          "lineNumber": 28
+        },
+        {
+          "caller": "mountAt",
+          "callee": "useAuthStore",
+          "lineNumber": 29
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "mountAt",
+          "lineNumber": 33
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get('#register-name').setValue",
+          "lineNumber": 34
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get('#register-email').setValue",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get('#register-password').setValue",
+          "lineNumber": 36
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "wrapper.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "mountRegistration",
+          "callee": "flushPromises",
+          "lineNumber": 37
+        },
+        {
+          "caller": "getButton",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getButton",
+          "callee": "wrapper.findAll",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getButton",
+          "callee": "candidate.text",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getButton",
+          "callee": "expect(button, `Expected button with label \"${label}\"`).toBeDefined",
+          "lineNumber": 43
+        },
+        {
+          "caller": "getButton",
+          "callee": "expect",
+          "lineNumber": 43
+        },
+        {
+          "caller": "stubTurnstile",
+          "callee": "vi.fn",
+          "lineNumber": 49
+        },
+        {
+          "caller": "stubTurnstile",
+          "callee": "vi.fn",
+          "lineNumber": 50
+        },
+        {
+          "caller": "stubTurnstile",
+          "callee": "vi.fn",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/authViews.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1064,
+      "nonEmptyLines": 932,
+      "functions": [
+        {
+          "name": "makeTestRouter",
+          "startLine": 15,
+          "endLine": 30,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeTestRouter",
+          "callee": "createRouter",
+          "lineNumber": 16
+        },
+        {
+          "caller": "makeTestRouter",
+          "callee": "createMemoryHistory",
+          "lineNumber": 17
+        },
+        {
+          "caller": "makeTestRouter",
+          "callee": "router.push",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/criticalViews.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 997,
+      "nonEmptyLines": 896,
+      "functions": [
+        {
+          "name": "componentStub",
+          "startLine": 20,
+          "endLine": 22,
+          "params": []
+        },
+        {
+          "name": "mount",
+          "startLine": 146,
+          "endLine": 159,
+          "params": [
+            "component",
+            "initializeAuth"
+          ]
+        },
+        {
+          "name": "settle",
+          "startLine": 161,
+          "endLine": 164,
+          "params": []
+        },
+        {
+          "name": "deferred",
+          "startLine": 166,
+          "endLine": 171,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "componentStub",
+          "callee": "defineComponent",
+          "lineNumber": 21
+        },
+        {
+          "caller": "mount",
+          "callee": "document.createElement",
+          "lineNumber": 147
+        },
+        {
+          "caller": "mount",
+          "callee": "createPinia",
+          "lineNumber": 148
+        },
+        {
+          "caller": "mount",
+          "callee": "setActivePinia",
+          "lineNumber": 149
+        },
+        {
+          "caller": "mount",
+          "callee": "useAuthStore",
+          "lineNumber": 150
+        },
+        {
+          "caller": "mount",
+          "callee": "initializeAuth",
+          "lineNumber": 151
+        },
+        {
+          "caller": "mount",
+          "callee": "createApp",
+          "lineNumber": 152
+        },
+        {
+          "caller": "mount",
+          "callee": "app.use",
+          "lineNumber": 153
+        },
+        {
+          "caller": "mount",
+          "callee": "app.component",
+          "lineNumber": 154
+        },
+        {
+          "caller": "mount",
+          "callee": "defineComponent",
+          "lineNumber": 154
+        },
+        {
+          "caller": "setup",
+          "callee": "h",
+          "lineNumber": 155
+        },
+        {
+          "caller": "setup",
+          "callee": "slots.default",
+          "lineNumber": 155
+        },
+        {
+          "caller": "mount",
+          "callee": "app.mount",
+          "lineNumber": 157
+        },
+        {
+          "caller": "mount",
+          "callee": "app.unmount",
+          "lineNumber": 158
+        },
+        {
+          "caller": "settle",
+          "callee": "Promise.resolve",
+          "lineNumber": 162
+        },
+        {
+          "caller": "settle",
+          "callee": "nextTick",
+          "lineNumber": 163
+        },
+        {
+          "caller": "mountView",
+          "callee": "mount",
+          "lineNumber": 212
+        },
+        {
+          "caller": "mountView",
+          "callee": "mounted.push",
+          "lineNumber": 213
+        },
+        {
+          "caller": "button",
+          "callee": "[...host.querySelectorAll('button')].find",
+          "lineNumber": 392
+        },
+        {
+          "caller": "button",
+          "callee": "host.querySelectorAll",
+          "lineNumber": 392
+        },
+        {
+          "caller": "mountModal",
+          "callee": "document.createElement",
+          "lineNumber": 774
+        },
+        {
+          "caller": "mountModal",
+          "callee": "document.body.appendChild",
+          "lineNumber": 775
+        },
+        {
+          "caller": "mountModal",
+          "callee": "createApp",
+          "lineNumber": 777
+        },
+        {
+          "caller": "mountModal",
+          "callee": "h",
+          "lineNumber": 778
+        },
+        {
+          "caller": "mountModal",
+          "callee": "emitted.uploaded.push",
+          "lineNumber": 780
+        },
+        {
+          "caller": "mountModal",
+          "callee": "app.mount",
+          "lineNumber": 783
+        },
+        {
+          "caller": "mountModal",
+          "callee": "mounted.push",
+          "lineNumber": 784
+        },
+        {
+          "caller": "selectFiles",
+          "callee": "host.querySelector",
+          "lineNumber": 789
+        },
+        {
+          "caller": "selectFiles",
+          "callee": "Object.defineProperty",
+          "lineNumber": 790
+        },
+        {
+          "caller": "selectFiles",
+          "callee": "input.dispatchEvent",
+          "lineNumber": 791
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/forgotPasswordModal.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 228,
+      "nonEmptyLines": 185,
+      "functions": [
+        {
+          "name": "dialog",
+          "startLine": 9,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "openRecovery",
+          "startLine": 13,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "submitRecovery",
+          "startLine": 21,
+          "endLine": 24,
+          "params": []
+        },
+        {
+          "name": "fillPasswords",
+          "startLine": 26,
+          "endLine": 29,
+          "params": [
+            "password"
+          ]
+        },
+        {
+          "name": "dispatchKey",
+          "startLine": 31,
+          "endLine": 33,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "clickBackdrop",
+          "startLine": 35,
+          "endLine": 38,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "dialog",
+          "callee": "new DOMWrapper(document.body).get",
+          "lineNumber": 10
+        },
+        {
+          "caller": "openRecovery",
+          "callee": "mount",
+          "lineNumber": 14
+        },
+        {
+          "caller": "openRecovery",
+          "callee": "flushPromises",
+          "lineNumber": 18
+        },
+        {
+          "caller": "submitRecovery",
+          "callee": "dialog().get('form').trigger",
+          "lineNumber": 22
+        },
+        {
+          "caller": "submitRecovery",
+          "callee": "dialog().get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "submitRecovery",
+          "callee": "dialog",
+          "lineNumber": 22
+        },
+        {
+          "caller": "submitRecovery",
+          "callee": "flushPromises",
+          "lineNumber": 23
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog().get('#reset-new-password').setValue",
+          "lineNumber": 27
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog().get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog",
+          "lineNumber": 27
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog().get('#reset-confirm-password').setValue",
+          "lineNumber": 28
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog().get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "fillPasswords",
+          "callee": "dialog",
+          "lineNumber": 28
+        },
+        {
+          "caller": "dispatchKey",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 32
+        },
+        {
+          "caller": "clickBackdrop",
+          "callee": "dialog",
+          "lineNumber": 36
+        },
+        {
+          "caller": "clickBackdrop",
+          "callee": "backdrop.trigger",
+          "lineNumber": 37
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/insufficientTokenModal.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 217,
+      "nonEmptyLines": 191,
+      "functions": [
+        {
+          "name": "stubComponent",
+          "startLine": 20,
+          "endLine": 29,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "settle",
+          "startLine": 55,
+          "endLine": 58,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "stubComponent",
+          "callee": "defineComponent",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setup",
+          "callee": "h",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setup",
+          "callee": "emits.map",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setup",
+          "callee": "h",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setup",
+          "callee": "emit",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setup",
+          "callee": "h",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setup",
+          "callee": "h",
+          "lineNumber": 47
+        },
+        {
+          "caller": "setup",
+          "callee": "emit",
+          "lineNumber": 47
+        },
+        {
+          "caller": "settle",
+          "callee": "Promise.resolve",
+          "lineNumber": 56
+        },
+        {
+          "caller": "settle",
+          "callee": "nextTick",
+          "lineNumber": 57
+        },
+        {
+          "caller": "render",
+          "callee": "h",
+          "lineNumber": 84
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/landingView.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 320,
+      "nonEmptyLines": 278,
+      "functions": [
+        {
+          "name": "button",
+          "startLine": 19,
+          "endLine": 23,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 20
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 20
+        },
+        {
+          "caller": "button",
+          "callee": "candidate.text",
+          "lineNumber": 20
+        },
+        {
+          "caller": "button",
+          "callee": "expect(match, `Missing button: ${label}`).toBeDefined",
+          "lineNumber": 21
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 21
+        },
+        {
+          "caller": "openLanding",
+          "callee": "auth.setAuth",
+          "lineNumber": 57
+        },
+        {
+          "caller": "openLanding",
+          "callee": "axios.get.mockResolvedValue",
+          "lineNumber": 58
+        },
+        {
+          "caller": "openLanding",
+          "callee": "mount",
+          "lineNumber": 60
+        },
+        {
+          "caller": "openLanding",
+          "callee": "flushPromises",
+          "lineNumber": 64
+        },
+        {
+          "caller": "hero",
+          "callee": "wrapper.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "moduleTab",
+          "callee": "wrapper.get",
+          "lineNumber": 73
+        },
+        {
+          "caller": "modulePanel",
+          "callee": "wrapper.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "poster",
+          "callee": "wrapper.get",
+          "lineNumber": 81
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "expect(poster(number).element.style.zIndex).toBe",
+          "lineNumber": 85
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "expect",
+          "lineNumber": 85
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "poster",
+          "lineNumber": 85
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "wrapper.get",
+          "lineNumber": 86
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "expect(controls.textContent).toContain",
+          "lineNumber": 87
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "expect",
+          "lineNumber": 87
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "String(number).padStart",
+          "lineNumber": 87
+        },
+        {
+          "caller": "expectActivePoster",
+          "callee": "String",
+          "lineNumber": 87
+        },
+        {
+          "caller": "pointer",
+          "callee": "stage.dispatchEvent",
+          "lineNumber": 244
+        },
+        {
+          "caller": "pointer",
+          "callee": "nextTick",
+          "lineNumber": 245
+        },
+        {
+          "caller": "offset",
+          "callee": "Number",
+          "lineNumber": 279
+        },
+        {
+          "caller": "offset",
+          "callee": "poster(2).element.style.transform.match",
+          "lineNumber": 279
+        },
+        {
+          "caller": "offset",
+          "callee": "poster",
+          "lineNumber": 279
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/legalViews.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/presignedUpload.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 176,
+      "functions": [
+        {
+          "name": "makeFakeXhr",
+          "startLine": 4,
+          "endLine": 39,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getResponseHeader",
+          "callee": "name.toLowerCase",
+          "lineNumber": 18
+        },
+        {
+          "caller": "send",
+          "callee": "queueMicrotask",
+          "lineNumber": 22
+        },
+        {
+          "caller": "send",
+          "callee": "xhr.onabort",
+          "lineNumber": 24
+        },
+        {
+          "caller": "send",
+          "callee": "xhr.onerror",
+          "lineNumber": 28
+        },
+        {
+          "caller": "send",
+          "callee": "xhr.upload.onprogress",
+          "lineNumber": 31
+        },
+        {
+          "caller": "send",
+          "callee": "xhr.upload.onprogress",
+          "lineNumber": 32
+        },
+        {
+          "caller": "send",
+          "callee": "xhr.onload",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/routerGuards.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 112,
+      "nonEmptyLines": 85,
+      "functions": [
+        {
+          "name": "setSession",
+          "startLine": 8,
+          "endLine": 11,
+          "params": [
+            "user"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setSession",
+          "callee": "localStorage.setItem",
+          "lineNumber": 9
+        },
+        {
+          "caller": "setSession",
+          "callee": "localStorage.setItem",
+          "lineNumber": 10
+        },
+        {
+          "caller": "setSession",
+          "callee": "JSON.stringify",
+          "lineNumber": 10
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/uploadSessionControls.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 268,
+      "nonEmptyLines": 244,
+      "functions": [
+        {
+          "name": "submit",
+          "startLine": 15,
+          "endLine": 15,
+          "params": []
+        },
+        {
+          "name": "close",
+          "startLine": 16,
+          "endLine": 16,
+          "params": []
+        },
+        {
+          "name": "audio",
+          "startLine": 17,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "press",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "key"
+          ]
+        },
+        {
+          "name": "select",
+          "startLine": 23,
+          "endLine": 27,
+          "params": [
+            "files"
+          ]
+        },
+        {
+          "name": "initialize",
+          "startLine": 29,
+          "endLine": 34,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "submit",
+          "callee": "wrapper.get",
+          "lineNumber": 15
+        },
+        {
+          "caller": "close",
+          "callee": "wrapper.get",
+          "lineNumber": 16
+        },
+        {
+          "caller": "press",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 20
+        },
+        {
+          "caller": "select",
+          "callee": "wrapper.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "select",
+          "callee": "Object.defineProperty",
+          "lineNumber": 25
+        },
+        {
+          "caller": "select",
+          "callee": "input.trigger",
+          "lineNumber": 26
+        },
+        {
+          "caller": "retry",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 123
+        },
+        {
+          "caller": "retry",
+          "callee": "wrapper.findAll",
+          "lineNumber": 123
+        },
+        {
+          "caller": "retry",
+          "callee": "button.text",
+          "lineNumber": 123
+        },
+        {
+          "caller": "retries",
+          "callee": "wrapper.findAll('button').filter",
+          "lineNumber": 174
+        },
+        {
+          "caller": "retries",
+          "callee": "wrapper.findAll",
+          "lineNumber": 174
+        },
+        {
+          "caller": "retries",
+          "callee": "button.text",
+          "lineNumber": 174
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/userSupportDrawer.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 391,
+      "nonEmptyLines": 343,
+      "functions": [
+        {
+          "name": "deferred",
+          "startLine": 32,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "userResponse",
+          "startLine": 42,
+          "endLine": 44,
+          "params": []
+        },
+        {
+          "name": "apiError",
+          "startLine": 46,
+          "endLine": 48,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "dialog",
+          "startLine": 50,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "button",
+          "startLine": 54,
+          "endLine": 56,
+          "params": [
+            "label"
+          ]
+        },
+        {
+          "name": "pressKey",
+          "startLine": 58,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "userResponse",
+          "callee": "structuredClone",
+          "lineNumber": 43
+        },
+        {
+          "caller": "dialog",
+          "callee": "document.querySelector",
+          "lineNumber": 51
+        },
+        {
+          "caller": "button",
+          "callee": "dialog",
+          "lineNumber": 54
+        },
+        {
+          "caller": "button",
+          "callee": "container.findAll('button').find",
+          "lineNumber": 55
+        },
+        {
+          "caller": "button",
+          "callee": "container.findAll",
+          "lineNumber": 55
+        },
+        {
+          "caller": "button",
+          "callee": "item.text().trim",
+          "lineNumber": 55
+        },
+        {
+          "caller": "button",
+          "callee": "item.text",
+          "lineNumber": 55
+        },
+        {
+          "caller": "pressKey",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 59
+        },
+        {
+          "caller": "pressKey",
+          "callee": "nextTick",
+          "lineNumber": 60
+        },
+        {
+          "caller": "openDrawer",
+          "callee": "axios.get.mockResolvedValueOnce",
+          "lineNumber": 88
+        },
+        {
+          "caller": "openDrawer",
+          "callee": "userResponse",
+          "lineNumber": 88
+        },
+        {
+          "caller": "openDrawer",
+          "callee": "wrapper.setProps",
+          "lineNumber": 89
+        },
+        {
+          "caller": "openDrawer",
+          "callee": "flushPromises",
+          "lineNumber": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/waveformSplitterCanvas.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 432,
+      "nonEmptyLines": 391,
+      "callGraph": [
+        {
+          "caller": "open",
+          "callee": "mount",
+          "lineNumber": 59
+        },
+        {
+          "caller": "canvas",
+          "callee": "wrapper.get",
+          "lineNumber": 67
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "frames.values",
+          "lineNumber": 71
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "frames.clear",
+          "lineNumber": 72
+        },
+        {
+          "caller": "drawFrame",
+          "callee": "callback",
+          "lineNumber": 73
+        },
+        {
+          "caller": "pointer",
+          "callee": "canvas",
+          "lineNumber": 76
+        },
+        {
+          "caller": "pointer",
+          "callee": "target.dispatchEvent",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/workbenchActions.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 444,
+      "nonEmptyLines": 378,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/workbenchComponents.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1423,
+      "nonEmptyLines": 1262,
+      "functions": [
+        {
+          "name": "audioBuffer",
+          "startLine": 14,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "audioFile",
+          "startLine": 29,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "button",
+          "startLine": 35,
+          "endLine": 39,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "selectFile",
+          "startLine": 41,
+          "endLine": 45,
+          "params": [
+            "wrapper",
+            "file"
+          ]
+        },
+        {
+          "name": "mountWorkbench",
+          "startLine": 123,
+          "endLine": 129,
+          "params": [
+            "component"
+          ]
+        },
+        {
+          "name": "setCompletedJob",
+          "startLine": 131,
+          "endLine": 133,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "audioBuffer",
+          "callee": "samples.fill",
+          "lineNumber": 18
+        },
+        {
+          "caller": "audioFile",
+          "callee": "Object.assign",
+          "lineNumber": 30
+        },
+        {
+          "caller": "audioFile",
+          "callee": "vi.fn().mockResolvedValue",
+          "lineNumber": 31
+        },
+        {
+          "caller": "audioFile",
+          "callee": "vi.fn",
+          "lineNumber": 31
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 36
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 36
+        },
+        {
+          "caller": "button",
+          "callee": "candidate.text",
+          "lineNumber": 36
+        },
+        {
+          "caller": "button",
+          "callee": "expect(control, `Button '${label}'`).toBeDefined",
+          "lineNumber": 37
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 37
+        },
+        {
+          "caller": "selectFile",
+          "callee": "wrapper.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "selectFile",
+          "callee": "Object.defineProperty",
+          "lineNumber": 43
+        },
+        {
+          "caller": "selectFile",
+          "callee": "input.trigger",
+          "lineNumber": 44
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 82
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 83
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 86
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 87
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createGain",
+          "callee": "vi.fn",
+          "lineNumber": 89
+        },
+        {
+          "caller": "createGain",
+          "callee": "gains.push",
+          "lineNumber": 92
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "vi.fn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "createBufferSource",
+          "callee": "sources.push",
+          "lineNumber": 97
+        },
+        {
+          "caller": "mountWorkbench",
+          "callee": "mount",
+          "lineNumber": 124
+        },
+        {
+          "caller": "openResults",
+          "callee": "setCompletedJob",
+          "lineNumber": 556
+        },
+        {
+          "caller": "openResults",
+          "callee": "store.openStemInSplitter",
+          "lineNumber": 557
+        },
+        {
+          "caller": "openResults",
+          "callee": "mountWorkbench",
+          "lineNumber": 559
+        },
+        {
+          "caller": "openResults",
+          "callee": "flushPromises",
+          "lineNumber": 560
+        },
+        {
+          "caller": "openResults",
+          "callee": "view.findAll('section').find",
+          "lineNumber": 561
+        },
+        {
+          "caller": "openResults",
+          "callee": "view.findAll",
+          "lineNumber": 561
+        },
+        {
+          "caller": "openResults",
+          "callee": "section.find('h3').exists",
+          "lineNumber": 562
+        },
+        {
+          "caller": "openResults",
+          "callee": "section.find",
+          "lineNumber": 562
+        },
+        {
+          "caller": "openResults",
+          "callee": "section.get('h3').text().startsWith",
+          "lineNumber": 562
+        },
+        {
+          "caller": "openResults",
+          "callee": "section.get('h3').text",
+          "lineNumber": 562
+        },
+        {
+          "caller": "openResults",
+          "callee": "section.get",
+          "lineNumber": 562
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.fn().mockResolvedValue",
+          "lineNumber": 569
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.fn",
+          "lineNumber": 569
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.stubGlobal",
+          "lineNumber": 570
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.fn",
+          "lineNumber": 571
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.fn",
+          "lineNumber": 571
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "vi.fn",
+          "lineNumber": 571
+        },
+        {
+          "caller": "mockResultAudio",
+          "callee": "players.push",
+          "lineNumber": 572
+        },
+        {
+          "caller": "clipButtons",
+          "callee": "view.findAll('button').filter",
+          "lineNumber": 925
+        },
+        {
+          "caller": "clipButtons",
+          "callee": "view.findAll",
+          "lineNumber": 925
+        },
+        {
+          "caller": "clipButtons",
+          "callee": "item.text",
+          "lineNumber": 925
+        },
+        {
+          "caller": "manualButtons",
+          "callee": "view.findAll('button').filter",
+          "lineNumber": 992
+        },
+        {
+          "caller": "manualButtons",
+          "callee": "view.findAll",
+          "lineNumber": 992
+        },
+        {
+          "caller": "manualButtons",
+          "callee": "control.text",
+          "lineNumber": 992
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/workbenchPolling.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 151,
+      "nonEmptyLines": 123,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/workspaceDialogControls.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "dialog",
+          "startLine": 8,
+          "endLine": 10,
+          "params": []
+        },
+        {
+          "name": "keydown",
+          "startLine": 12,
+          "endLine": 14,
+          "params": [
+            "key"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "dialog",
+          "callee": "document.body.querySelector",
+          "lineNumber": 9
+        },
+        {
+          "caller": "keydown",
+          "callee": "window.dispatchEvent",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

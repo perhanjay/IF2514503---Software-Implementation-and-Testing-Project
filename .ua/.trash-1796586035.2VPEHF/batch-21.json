@@ -1,0 +1,171 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/knowledge/architecture.md",
+      "type": "document",
+      "name": "architecture.md",
+      "filePath": "docs/knowledge/architecture.md",
+      "summary": "Merangkum batas antara antarmuka Vue, API Express, worker Python, basis data, antrean, dan penyimpanan objek berdasarkan kode yang telah ditinjau.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/knowledge/audio-processing.md",
+      "type": "document",
+      "name": "audio-processing.md",
+      "filePath": "docs/knowledge/audio-processing.md",
+      "summary": "Merangkum kemampuan diagnosis dan perbaikan audio yang diamati di kode serta pertanyaan yang masih perlu dikonfirmasi.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/knowledge/documentation-inventory.md",
+      "type": "document",
+      "name": "documentation-inventory.md",
+      "filePath": "docs/knowledge/documentation-inventory.md",
+      "summary": "Mendaftar sumber dokumentasi dan membahas bagaimana mencocokkan isinya ketika ada perbedaan.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/knowledge/index.md",
+      "type": "document",
+      "name": "index.md",
+      "filePath": "docs/knowledge/index.md",
+      "summary": "Menjadi daftar isi pengetahuan proyek dengan rujukan ke catatan arsitektur, alur pengguna, pemrosesan audio, dan inventaris dokumentasi.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/knowledge/workflows.md",
+      "type": "document",
+      "name": "workflows.md",
+      "filePath": "docs/knowledge/workflows.md",
+      "summary": "Merangkum alur pengguna yang telah diamati di kode dan bagian yang masih perlu diperiksa.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/knowledge/architecture.md",
+      "target": "file:backend/src/app.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/architecture.md",
+      "target": "file:frontend/src/main.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/architecture.md",
+      "target": "file:worker/src/worker.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/architecture.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/audio-processing.md",
+      "target": "file:worker/src/dsp/signal_metrics.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/audio-processing.md",
+      "target": "file:worker/src/dsp/phase_analyzer.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/audio-processing.md",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/audio-processing.md",
+      "target": "file:worker/src/dsp/health_score.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/index.md",
+      "target": "document:docs/knowledge/architecture.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/index.md",
+      "target": "document:docs/knowledge/workflows.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/index.md",
+      "target": "document:docs/knowledge/audio-processing.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/index.md",
+      "target": "document:docs/knowledge/documentation-inventory.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/workflows.md",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/workflows.md",
+      "target": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/knowledge/workflows.md",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

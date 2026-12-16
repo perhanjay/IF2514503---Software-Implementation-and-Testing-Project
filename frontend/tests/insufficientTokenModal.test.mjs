@@ -83,7 +83,7 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
       render() {
         return h(InsufficientTokenModal, {
           open: true,
-          message: 'Saldo token tidak mencukupi. Saldo Anda: 1 Token, dibutuhkan: 5 Token.',
+          message: 'Saldo token tidak mencukupi.',
           balance: 1,
           isGuest: this.isGuest,
           onClose,
@@ -101,7 +101,8 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
     const dialog = document.body.querySelector('[role="dialog"]')
     expect(dialog).not.toBeNull()
     expect(dialog.textContent).toContain('Token Polaris Tidak Mencukupi')
-    expect(dialog.textContent).toContain('dibutuhkan: 5 Token')
+    expect(dialog.textContent).toContain('Saldo token tidak mencukupi.')
+    expect(dialog.textContent).toContain('1 Token')
 
     const billingBtn = [...dialog.querySelectorAll('button')].find((b) => b.textContent.includes('Top Up / Klaim Token'))
     billingBtn.click()
@@ -158,7 +159,7 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
     axios.post.mockRejectedValueOnce({
       response: {
         status: 402,
-        data: { error: 'Saldo token tidak mencukupi untuk melakukan perbaikan audio. Saldo Anda: 0 Token, dibutuhkan: 5 Token.' },
+        data: { error: 'Saldo token tidak mencukupi untuk melakukan perbaikan audio. Saldo Anda: 1 Token, dibutuhkan: 5 Token.' },
       },
     })
     const repairBtn = [...host.querySelectorAll('button')].find((b) => b.textContent.includes('Terapkan Perbaikan ('))
@@ -168,7 +169,10 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
     let dialog = document.body.querySelector('[role="dialog"]')
     expect(dialog).not.toBeNull()
     expect(dialog.textContent).toContain('Token Polaris Tidak Mencukupi')
-    expect(dialog.textContent).toContain('dibutuhkan: 5 Token')
+    expect(dialog.textContent).toContain('Saldo token tidak mencukupi untuk melakukan perbaikan audio.')
+    expect(dialog.textContent).toMatch(/Saldo token saat ini\s*0 Token/)
+    expect(dialog.textContent).not.toMatch(/Saldo Anda:|dibutuhkan:/i)
+    expect(host.querySelector('[role="status"]').textContent).not.toMatch(/Saldo Anda:|dibutuhkan:/i)
 
     // Navigate to billing from modal
     const topUpBtn = [...dialog.querySelectorAll('button')].find((b) => b.textContent.includes('Top Up / Klaim Token'))
@@ -195,6 +199,7 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
     dialog = document.body.querySelector('[role="dialog"]')
     expect(dialog).not.toBeNull()
     expect(dialog.textContent).toContain('Token Polaris Tidak Mencukupi')
+    expect(dialog.textContent).not.toMatch(/Saldo Anda:|dibutuhkan:/i)
 
     // Close modal
     const closeBtn = [...dialog.querySelectorAll('button')].find((b) => b.textContent.includes('Tutup'))
@@ -213,5 +218,6 @@ describe('InsufficientTokenModal & DashboardView 402 handling', () => {
     dialog = document.body.querySelector('[role="dialog"]')
     expect(dialog).not.toBeNull()
     expect(dialog.textContent).toContain('unduh laporan PDF')
+    expect(dialog.textContent).not.toMatch(/Saldo Anda:|dibutuhkan:/i)
   })
 })

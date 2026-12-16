@@ -1,0 +1,83 @@
+Found 66 batch files (66 logical batches, 0 multi-part):
+  batch-1.json: 71 nodes, 313 edges
+  batch-2.json: 127 nodes, 352 edges
+  batch-3.json: 78 nodes, 202 edges
+  batch-4.json: 126 nodes, 296 edges
+  batch-5.json: 195 nodes, 546 edges
+  batch-6.json: 55 nodes, 172 edges
+  batch-7.json: 44 nodes, 93 edges
+  batch-8.json: 41 nodes, 135 edges
+  batch-9.json: 49 nodes, 83 edges
+  batch-10.json: 58 nodes, 141 edges
+  batch-11.json: 5 nodes, 8 edges
+  batch-12.json: 7 nodes, 10 edges
+  batch-13.json: 30 nodes, 70 edges
+  batch-14.json: 3 nodes, 4 edges
+  batch-15.json: 2 nodes, 3 edges
+  batch-16.json: 5 nodes, 6 edges
+  batch-17.json: 1 nodes, 1 edges
+  batch-18.json: 12 nodes, 30 edges
+  batch-19.json: 4 nodes, 0 edges
+  batch-20.json: 6 nodes, 34 edges
+  batch-21.json: 5 nodes, 15 edges
+  batch-22.json: 5 nodes, 6 edges
+  batch-23.json: 5 nodes, 8 edges
+  batch-24.json: 15 nodes, 180 edges
+  batch-25.json: 20 nodes, 39 edges
+  batch-26.json: 5 nodes, 3 edges
+  batch-27.json: 4 nodes, 3 edges
+  batch-28.json: 4 nodes, 3 edges
+  batch-29.json: 3 nodes, 5 edges
+  batch-30.json: 6 nodes, 11 edges
+  batch-31.json: 9 nodes, 17 edges
+  batch-32.json: 8 nodes, 15 edges
+  batch-33.json: 4 nodes, 7 edges
+  batch-34.json: 3 nodes, 5 edges
+  batch-35.json: 3 nodes, 5 edges
+  batch-36.json: 5 nodes, 9 edges
+  batch-37.json: 3 nodes, 5 edges
+  batch-38.json: 3 nodes, 5 edges
+  batch-39.json: 11 nodes, 21 edges
+  batch-40.json: 3 nodes, 5 edges
+  batch-41.json: 6 nodes, 11 edges
+  batch-42.json: 9 nodes, 17 edges
+  batch-43.json: 8 nodes, 15 edges
+  batch-44.json: 4 nodes, 7 edges
+  batch-45.json: 3 nodes, 5 edges
+  batch-46.json: 3 nodes, 5 edges
+  batch-47.json: 5 nodes, 9 edges
+  batch-48.json: 3 nodes, 5 edges
+  batch-49.json: 3 nodes, 5 edges
+  batch-50.json: 11 nodes, 21 edges
+  batch-51.json: 3 nodes, 1 edges
+  batch-52.json: 4 nodes, 3 edges
+  batch-53.json: 4 nodes, 3 edges
+  batch-54.json: 4 nodes, 3 edges
+  batch-55.json: 4 nodes, 3 edges
+  batch-56.json: 4 nodes, 3 edges
+  batch-57.json: 4 nodes, 3 edges
+  batch-58.json: 4 nodes, 3 edges
+  batch-59.json: 3 nodes, 0 edges
+  batch-60.json: 48 nodes, 49 edges
+  batch-61.json: 25 nodes, 60 edges
+  batch-62.json: 25 nodes, 49 edges
+  batch-63.json: 47 nodes, 74 edges
+  batch-64.json: 26 nodes, 66 edges
+  batch-65.json: 25 nodes, 35 edges
+  batch-66.json: 208 nodes, 440 edges
+
+Input: 1536 nodes, 3761 edges
+
+Fixed (189 corrections):
+   189 × tested_by edges dropped (orphan endpoint or test↔test / prod↔prod pair)
+
+Tested-by linker:
+     0 × tested_by edges produced (path-convention supplement, production → test)
+   102 × production nodes tagged "tested"
+
+Output: 1536 nodes, 3572 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (638 entries scanned)
+
+Written to /home/perhanjay/Documents/Koolyeah/Semester 5/IPPL | Implementasi Perancangan Perangkat Lunak/IF2514503 - Software Implementation and Testing Project/.ua/intermediate/assembled-graph.json (1579 KB)

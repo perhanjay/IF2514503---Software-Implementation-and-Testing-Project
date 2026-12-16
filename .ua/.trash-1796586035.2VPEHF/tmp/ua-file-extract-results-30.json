@@ -1,0 +1,25 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/AppNavbar.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/DiagnosticTrackCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/HealthScoreGauge.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/SectionBadge.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/TrackClassificationCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

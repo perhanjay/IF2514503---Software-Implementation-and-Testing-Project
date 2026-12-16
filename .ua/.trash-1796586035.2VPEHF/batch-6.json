@@ -1,0 +1,2057 @@
+{
+  "nodes": [
+    {
+      "id": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "file",
+      "name": "27_whitebox_session_service_lifecycle.test.js",
+      "filePath": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "summary": "Menguji siklus sesi, pekerjaan pengolahan, dan perbaikan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/27_whitebox_session_service_lifecycle.test.js:readySession",
+      "type": "function",
+      "name": "readySession",
+      "filePath": "backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "summary": "Menjalankan logika readySession di 27_whitebox_session_service_lifecycle.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        40
+      ]
+    },
+    {
+      "id": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "type": "file",
+      "name": "29_whitebox_pdf_report_builder.test.js",
+      "filePath": "backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "summary": "Menguji penyusunan dan tata letak laporan diagnostik PDF.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/29_whitebox_pdf_report_builder.test.js:reportText",
+      "type": "function",
+      "name": "reportText",
+      "filePath": "backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "summary": "Menjalankan logika reportText di 29_whitebox_pdf_report_builder.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        23
+      ]
+    },
+    {
+      "id": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "file",
+      "name": "30_whitebox_workbench_validation.test.js",
+      "filePath": "backend/tests/30_whitebox_workbench_validation.test.js",
+      "summary": "Menguji validasi unggahan audio dan parameter Workbench.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/30_whitebox_workbench_validation.test.js:makeMiniWavBuffer",
+      "type": "function",
+      "name": "makeMiniWavBuffer",
+      "filePath": "backend/tests/30_whitebox_workbench_validation.test.js",
+      "summary": "Menjalankan logika makeMiniWavBuffer di 30_whitebox_workbench_validation.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        27
+      ]
+    },
+    {
+      "id": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "file",
+      "name": "35_perf_worker_daemon_and_zip_stream.test.js",
+      "filePath": "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "summary": "Menguji pembatasan konkurensi, aliran ZIP, dan klien daemon Python.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/36_whitebox_python_worker_client.test.js",
+      "type": "file",
+      "name": "36_whitebox_python_worker_client.test.js",
+      "filePath": "backend/tests/36_whitebox_python_worker_client.test.js",
+      "summary": "Menguji peluncuran, komunikasi, dan kegagalan worker Python.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/36_whitebox_python_worker_client.test.js:setEnvironment",
+      "type": "function",
+      "name": "setEnvironment",
+      "filePath": "backend/tests/36_whitebox_python_worker_client.test.js",
+      "summary": "Menjalankan logika setEnvironment di 36_whitebox_python_worker_client.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        26
+      ]
+    },
+    {
+      "id": "function:backend/tests/36_whitebox_python_worker_client.test.js:mockWorkerProcesses",
+      "type": "function",
+      "name": "mockWorkerProcesses",
+      "filePath": "backend/tests/36_whitebox_python_worker_client.test.js",
+      "summary": "Menjalankan logika mockWorkerProcesses di 36_whitebox_python_worker_client.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        54
+      ]
+    },
+    {
+      "id": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "type": "file",
+      "name": "37_whitebox_session_staging.test.js",
+      "filePath": "backend/tests/37_whitebox_session_staging.test.js",
+      "summary": "Menguji unggahan langsung ke penyimpanan sementara dan percobaan ulang.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/37_whitebox_session_staging.test.js:stereoWav",
+      "type": "function",
+      "name": "stereoWav",
+      "filePath": "backend/tests/37_whitebox_session_staging.test.js",
+      "summary": "Menjalankan logika stereoWav di 37_whitebox_session_staging.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        55,
+        72
+      ]
+    },
+    {
+      "id": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "file",
+      "name": "38_whitebox_workbench_recovery.test.js",
+      "filePath": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "summary": "Menguji pemulihan catatan Workbench ketika status pekerjaan berubah atau hilang.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/38_whitebox_workbench_recovery.test.js:mockExportWorker",
+      "type": "function",
+      "name": "mockExportWorker",
+      "filePath": "backend/tests/38_whitebox_workbench_recovery.test.js",
+      "summary": "Menjalankan logika mockExportWorker di 38_whitebox_workbench_recovery.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        48
+      ]
+    },
+    {
+      "id": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "file",
+      "name": "39_whitebox_session_job_recovery.test.js",
+      "filePath": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "summary": "Menguji pengambilan berkala dan pemulihan status pekerjaan Studio.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/39_whitebox_session_job_recovery.test.js:studioSession",
+      "type": "function",
+      "name": "studioSession",
+      "filePath": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "summary": "Menjalankan logika studioSession di 39_whitebox_session_job_recovery.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        51
+      ]
+    },
+    {
+      "id": "function:backend/tests/39_whitebox_session_job_recovery.test.js:mockStudioJobStore",
+      "type": "function",
+      "name": "mockStudioJobStore",
+      "filePath": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "summary": "Menjalankan logika mockStudioJobStore di 39_whitebox_session_job_recovery.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        63,
+        81
+      ]
+    },
+    {
+      "id": "function:backend/tests/39_whitebox_session_job_recovery.test.js:workerResponse",
+      "type": "function",
+      "name": "workerResponse",
+      "filePath": "backend/tests/39_whitebox_session_job_recovery.test.js",
+      "summary": "Menjalankan logika workerResponse di 39_whitebox_session_job_recovery.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        100
+      ]
+    },
+    {
+      "id": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "file",
+      "name": "40_whitebox_session_io_edges.test.js",
+      "filePath": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "summary": "Menguji kasus batas unggahan sesi dan akses berkas masukan maupun keluaran.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/40_whitebox_session_io_edges.test.js:wavWithOptionalPadding",
+      "type": "function",
+      "name": "wavWithOptionalPadding",
+      "filePath": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "summary": "Menjalankan logika wavWithOptionalPadding di 40_whitebox_session_io_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        61
+      ]
+    },
+    {
+      "id": "function:backend/tests/40_whitebox_session_io_edges.test.js:mockExportWorker",
+      "type": "function",
+      "name": "mockExportWorker",
+      "filePath": "backend/tests/40_whitebox_session_io_edges.test.js",
+      "summary": "Menjalankan logika mockExportWorker di 40_whitebox_session_io_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        319,
+        345
+      ]
+    },
+    {
+      "id": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "file",
+      "name": "41_whitebox_workbench_lifecycle_edges.test.js",
+      "filePath": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "summary": "Menguji kasus batas siklus pekerjaan Workbench, ekspor, dan akses hasil.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:makePcmWav",
+      "type": "function",
+      "name": "makePcmWav",
+      "filePath": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "summary": "Menjalankan logika makePcmWav di 41_whitebox_workbench_lifecycle_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        48
+      ]
+    },
+    {
+      "id": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockRedis",
+      "type": "function",
+      "name": "mockRedis",
+      "filePath": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "summary": "Menjalankan logika mockRedis di 41_whitebox_workbench_lifecycle_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        58,
+        73
+      ]
+    },
+    {
+      "id": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockWorker",
+      "type": "function",
+      "name": "mockWorker",
+      "filePath": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "summary": "Menjalankan logika mockWorker di 41_whitebox_workbench_lifecycle_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        75,
+        96
+      ]
+    },
+    {
+      "id": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockDiskStorage",
+      "type": "function",
+      "name": "mockDiskStorage",
+      "filePath": "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "summary": "Menjalankan logika mockDiskStorage di 41_whitebox_workbench_lifecycle_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        98,
+        109
+      ]
+    },
+    {
+      "id": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "file",
+      "name": "44_whitebox_workbench_remaining.test.js",
+      "filePath": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "summary": "Menguji cabang lain layanan Workbench pada operasi audio dan penyimpanan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/44_whitebox_workbench_remaining.test.js:mockRedis",
+      "type": "function",
+      "name": "mockRedis",
+      "filePath": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "summary": "Menjalankan logika mockRedis di 44_whitebox_workbench_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        25,
+        40
+      ]
+    },
+    {
+      "id": "function:backend/tests/44_whitebox_workbench_remaining.test.js:mockWorker",
+      "type": "function",
+      "name": "mockWorker",
+      "filePath": "backend/tests/44_whitebox_workbench_remaining.test.js",
+      "summary": "Menjalankan logika mockWorker di 44_whitebox_workbench_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        63
+      ]
+    },
+    {
+      "id": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "file",
+      "name": "45_whitebox_session_remaining.test.js",
+      "filePath": "backend/tests/45_whitebox_session_remaining.test.js",
+      "summary": "Menguji cabang lain layanan sesi, termasuk masukan arsip dan penanganan status.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/45_whitebox_session_remaining.test.js:mockWorker",
+      "type": "function",
+      "name": "mockWorker",
+      "filePath": "backend/tests/45_whitebox_session_remaining.test.js",
+      "summary": "Menjalankan logika mockWorker di 45_whitebox_session_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        56
+      ]
+    },
+    {
+      "id": "function:backend/tests/45_whitebox_session_remaining.test.js:sessionWith",
+      "type": "function",
+      "name": "sessionWith",
+      "filePath": "backend/tests/45_whitebox_session_remaining.test.js",
+      "summary": "Menjalankan logika sessionWith di 45_whitebox_session_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        58,
+        70
+      ]
+    },
+    {
+      "id": "function:backend/tests/45_whitebox_session_remaining.test.js:mockStudioPersistence",
+      "type": "function",
+      "name": "mockStudioPersistence",
+      "filePath": "backend/tests/45_whitebox_session_remaining.test.js",
+      "summary": "Menjalankan logika mockStudioPersistence di 45_whitebox_session_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        72,
+        95
+      ]
+    },
+    {
+      "id": "function:backend/tests/45_whitebox_session_remaining.test.js:makeWav",
+      "type": "function",
+      "name": "makeWav",
+      "filePath": "backend/tests/45_whitebox_session_remaining.test.js",
+      "summary": "Menjalankan logika makeWav di 45_whitebox_session_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        101,
+        117
+      ]
+    },
+    {
+      "id": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "type": "file",
+      "name": "51_whitebox_workbench_controller.test.js",
+      "filePath": "backend/tests/51_whitebox_workbench_controller.test.js",
+      "summary": "Menguji nilai bawaan, validasi, dan ekspor dari controller Workbench.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/51_whitebox_workbench_controller.test.js:responseRecorder",
+      "type": "function",
+      "name": "responseRecorder",
+      "filePath": "backend/tests/51_whitebox_workbench_controller.test.js",
+      "summary": "Menjalankan logika responseRecorder di 51_whitebox_workbench_controller.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "file",
+      "name": "52_whitebox_workbench_edge_branches.test.js",
+      "filePath": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "summary": "Menguji cabang kasus batas pada pemrosesan audio Workbench.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockRedis",
+      "type": "function",
+      "name": "mockRedis",
+      "filePath": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "summary": "Menjalankan logika mockRedis di 52_whitebox_workbench_edge_branches.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        30
+      ]
+    },
+    {
+      "id": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockStagedAudio",
+      "type": "function",
+      "name": "mockStagedAudio",
+      "filePath": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "summary": "Menjalankan logika mockStagedAudio di 52_whitebox_workbench_edge_branches.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        41
+      ]
+    },
+    {
+      "id": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockWorker",
+      "type": "function",
+      "name": "mockWorker",
+      "filePath": "backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "summary": "Menjalankan logika mockWorker di 52_whitebox_workbench_edge_branches.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        43,
+        59
+      ]
+    },
+    {
+      "id": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "file",
+      "name": "53_whitebox_session_edge_branches.test.js",
+      "filePath": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "summary": "Menguji cabang kasus batas saat membaca dan mengolah audio sesi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/53_whitebox_session_edge_branches.test.js:makeAiff",
+      "type": "function",
+      "name": "makeAiff",
+      "filePath": "backend/tests/53_whitebox_session_edge_branches.test.js",
+      "summary": "Menjalankan logika makeAiff di 53_whitebox_session_edge_branches.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        22,
+        36
+      ]
+    },
+    {
+      "id": "file:backend/tests/54_whitebox_upload_edges.test.js",
+      "type": "file",
+      "name": "54_whitebox_upload_edges.test.js",
+      "filePath": "backend/tests/54_whitebox_upload_edges.test.js",
+      "summary": "Menguji batas jumlah dan ukuran berkas pada middleware unggahan ke disk.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/54_whitebox_upload_edges.test.js:multipartRequest",
+      "type": "function",
+      "name": "multipartRequest",
+      "filePath": "backend/tests/54_whitebox_upload_edges.test.js",
+      "summary": "Menjalankan logika multipartRequest di 54_whitebox_upload_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        25
+      ]
+    },
+    {
+      "id": "function:backend/tests/54_whitebox_upload_edges.test.js:runUpload",
+      "type": "function",
+      "name": "runUpload",
+      "filePath": "backend/tests/54_whitebox_upload_edges.test.js",
+      "summary": "Menjalankan logika runUpload di 54_whitebox_upload_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        27,
+        40
+      ]
+    },
+    {
+      "id": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "file",
+      "name": "57_whitebox_session_metadata_bounds.test.js",
+      "filePath": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "summary": "Menguji validasi metadata track dan finalisasi ulang setelah berkas diganti.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/57_whitebox_session_metadata_bounds.test.js:pcmWav",
+      "type": "function",
+      "name": "pcmWav",
+      "filePath": "backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "summary": "Menjalankan logika pcmWav di 57_whitebox_session_metadata_bounds.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        32
+      ]
+    },
+    {
+      "id": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "file",
+      "name": "59_whitebox_server_startup.test.js",
+      "filePath": "backend/tests/59_whitebox_server_startup.test.js",
+      "summary": "Menguji server saat dinyalakan dan pemeriksaan koneksi Socket.IO.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/59_whitebox_server_startup.test.js:configureRuntime",
+      "type": "function",
+      "name": "configureRuntime",
+      "filePath": "backend/tests/59_whitebox_server_startup.test.js",
+      "summary": "Menjalankan logika configureRuntime di 59_whitebox_server_startup.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        30
+      ]
+    },
+    {
+      "id": "file:backend/tests/65_whitebox_zip_stream.test.js",
+      "type": "file",
+      "name": "65_whitebox_zip_stream.test.js",
+      "filePath": "backend/tests/65_whitebox_zip_stream.test.js",
+      "summary": "Menguji pengarsipan sumber biner, penanganan sumber kosong, dan aliran ZIP.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/65_whitebox_zip_stream.test.js:trackEntryIteration",
+      "type": "function",
+      "name": "trackEntryIteration",
+      "filePath": "backend/tests/65_whitebox_zip_stream.test.js",
+      "summary": "Menjalankan logika trackEntryIteration di 65_whitebox_zip_stream.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        44
+      ]
+    },
+    {
+      "id": "file:backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "type": "file",
+      "name": "71_whitebox_concurrency_defaults.test.js",
+      "filePath": "backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "summary": "Menguji nilai bawaan dan perilaku kasus kosong untuk eksekusi paralel.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+      "type": "file",
+      "name": "74_whitebox_server_storage_ready.test.js",
+      "filePath": "backend/tests/74_whitebox_server_storage_ready.test.js",
+      "summary": "Menguji penjadwalan pembersihan unggahan setelah penyimpanan siap.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "file",
+      "name": "75_whitebox_workbench_audio_metadata.test.js",
+      "filePath": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "summary": "Menguji pemeriksaan metadata audio tahap unggahan dari respons parsial S3.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/75_whitebox_workbench_audio_metadata.test.js:checkStagedFlac",
+      "type": "function",
+      "name": "checkStagedFlac",
+      "filePath": "backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "summary": "Menjalankan logika checkStagedFlac di 75_whitebox_workbench_audio_metadata.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        10,
+        85
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "target": "function:backend/tests/27_whitebox_session_service_lifecycle.test.js:readySession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "target": "file:backend/src/services/pdfReportBuilder.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/pdfReportBuilder.js",
+      "target": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "target": "function:backend/tests/29_whitebox_pdf_report_builder.test.js:reportText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "target": "function:backend/tests/30_whitebox_workbench_validation.test.js:makeMiniWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "target": "file:backend/src/services/pythonWorkerClient.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/pythonWorkerClient.js",
+      "target": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "target": "file:backend/src/utils/concurrency.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/utils/concurrency.js",
+      "target": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "target": "file:backend/src/utils/zipStream.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/utils/zipStream.js",
+      "target": "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/36_whitebox_python_worker_client.test.js",
+      "target": "file:backend/src/services/pythonWorkerClient.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/pythonWorkerClient.js",
+      "target": "file:backend/tests/36_whitebox_python_worker_client.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/36_whitebox_python_worker_client.test.js",
+      "target": "function:backend/tests/36_whitebox_python_worker_client.test.js:setEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/36_whitebox_python_worker_client.test.js",
+      "target": "function:backend/tests/36_whitebox_python_worker_client.test.js:mockWorkerProcesses",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "target": "function:backend/tests/37_whitebox_session_staging.test.js:stereoWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "target": "function:backend/tests/38_whitebox_workbench_recovery.test.js:mockExportWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "function:backend/tests/39_whitebox_session_job_recovery.test.js:studioSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "function:backend/tests/39_whitebox_session_job_recovery.test.js:mockStudioJobStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "target": "function:backend/tests/39_whitebox_session_job_recovery.test.js:workerResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "file:backend/src/middlewares/upload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/upload.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "file:backend/src/utils/s3AudioMeta.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/utils/s3AudioMeta.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "function:backend/tests/40_whitebox_session_io_edges.test.js:wavWithOptionalPadding",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "target": "function:backend/tests/40_whitebox_session_io_edges.test.js:mockExportWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:makePcmWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "target": "function:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js:mockDiskStorage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "function:backend/tests/44_whitebox_workbench_remaining.test.js:mockRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "target": "function:backend/tests/44_whitebox_workbench_remaining.test.js:mockWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "function:backend/tests/45_whitebox_session_remaining.test.js:mockWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "function:backend/tests/45_whitebox_session_remaining.test.js:sessionWith",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "function:backend/tests/45_whitebox_session_remaining.test.js:mockStudioPersistence",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "target": "function:backend/tests/45_whitebox_session_remaining.test.js:makeWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/tests/45_whitebox_session_remaining.test.js:mockStudioPersistence",
+      "target": "function:backend/tests/45_whitebox_session_remaining.test.js:sessionWith",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "target": "file:backend/src/controllers/workbenchController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/workbenchController.js",
+      "target": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/51_whitebox_workbench_controller.test.js",
+      "target": "function:backend/tests/51_whitebox_workbench_controller.test.js:responseRecorder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockStagedAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "target": "function:backend/tests/52_whitebox_workbench_edge_branches.test.js:mockWorker",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "target": "function:backend/tests/53_whitebox_session_edge_branches.test.js:makeAiff",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/54_whitebox_upload_edges.test.js",
+      "target": "file:backend/src/middlewares/upload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/upload.js",
+      "target": "file:backend/tests/54_whitebox_upload_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/54_whitebox_upload_edges.test.js",
+      "target": "function:backend/tests/54_whitebox_upload_edges.test.js:multipartRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/54_whitebox_upload_edges.test.js",
+      "target": "function:backend/tests/54_whitebox_upload_edges.test.js:runUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "target": "function:backend/tests/57_whitebox_session_metadata_bounds.test.js:pcmWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "target": "function:backend/tests/59_whitebox_server_startup.test.js:configureRuntime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/65_whitebox_zip_stream.test.js",
+      "target": "file:backend/src/utils/zipStream.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/utils/zipStream.js",
+      "target": "file:backend/tests/65_whitebox_zip_stream.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/65_whitebox_zip_stream.test.js",
+      "target": "function:backend/tests/65_whitebox_zip_stream.test.js:trackEntryIteration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "target": "file:backend/src/utils/concurrency.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/utils/concurrency.js",
+      "target": "file:backend/tests/71_whitebox_concurrency_defaults.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "target": "function:backend/tests/75_whitebox_workbench_audio_metadata.test.js:checkStagedFlac",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+src/composables/useAuthProviders.js:loadAuthProviders|Mengambil konfigurasi penyedia autentikasi dan memakai permintaan bersama ketika beberapa formulir membutuhkannya.
+src/composables/useAuthProviders.js:useAuthProviders|Memberi formulir akses reaktif ke opsi login Google dan Turnstile.
+src/composables/useDialogFocus.js:getFocusableElements|Memilih elemen dialog yang dapat difokuskan dengan keyboard.
+src/composables/useDialogFocus.js:trapFocusKeydown|Memutar fokus dari batas awal ke akhir dialog, atau sebaliknya, ketika pengguna menekan Tab.
+src/composables/useDialogFocus.js:useDialogFocus|Memasang pengelolaan fokus selama dialog terbuka dan mengembalikan fokus setelah ditutup.
+src/composables/useMultitrackPlayer.js:useMultitrackPlayer|Menyediakan state reaktif dan kontrol pemutar A/B untuk satu jaringan audio multitrack.
+src/composables/useMultitrackPlayer.js:setupMasterBus|Menyusun keluaran master, opsi mono, dan pembacaan sinyal kiri serta kanan untuk meter.
+src/composables/useMultitrackPlayer.js:loadSessionAudio|Mengambil dan mendekode sumber audio sesi sambil menjaga agar hasil dari pemuatan lama tidak menimpa sesi baru.
+src/composables/useMultitrackPlayer.js:startPlaybackNodes|Menjalankan sumber tiap track pada waktu dan posisi awal bersama agar playback tetap sinkron.
+src/composables/useMultitrackPlayer.js:setPlaybackMode|Mengganti campuran dari sumber asli ke hasil perbaikan atau sebaliknya dengan perubahan gain singkat.
+src/composables/useMultitrackPlayer.js:toggleMonoCheck|Mengalihkan keluaran master antara stereo dan penjumlahan mono untuk memeriksa pembatalan fase.
+src/composables/useMultitrackPlayer.js:recalculateAllSoloMuteStates|Menentukan track yang terdengar berdasarkan gabungan pengaturan mute dan solo.
+src/composables/useMultitrackPlayer.js:startTelemetryLoop|Memperbarui posisi playback dan pembacaan meter level serta hubungan fase selama pemutaran.
+src/composables/useMultitrackPlayer.js:dispose|Menghentikan playback dan membersihkan node audio serta pembaruan meter.
+src/composables/useStemAudioPlayer.js:getAudioElement|Membuat elemen Audio bersama saat diperlukan dan menghubungkan perubahan posisinya ke state UI.
+src/composables/useStemAudioPlayer.js:formatTime|Mengubah jumlah detik ke tampilan menit dan detik.
+src/composables/useStemAudioPlayer.js:useStemAudioPlayer|Menyediakan pemutar satu stem yang dipakai bersama oleh kartu track.
+src/composables/useStemAudioPlayer.js:togglePlay|Mengambil tautan audio untuk track, lalu menjeda, melanjutkan, atau berpindah sumber audio sesuai track yang dipilih.
+src/composables/useUserSupportActions.js:useUserSupportActions|Menyatukan aksi pengelolaan pengguna, indikator proses, dan pesan galat untuk panel admin.
+src/stores/workbench.js:extractBlobError|Membaca respons galat berupa blob agar UI dapat menampilkan pesan yang sesuai.
+src/stores/workbench.js:fetchAndTriggerBlobDownload|Mengambil berkas dari API dan memicu unduhan melalui browser.
+src/stores/workbench.js:createEmptySplitterSource|Membuat keadaan awal sumber audio untuk alat pemotong.
+src/stores/workbench.js:extractFilenameFromHeader|Mengambil nama berkas dari header Content-Disposition dengan nama pengganti bila diperlukan.
+src/stores/workbench.js:useWorkbenchStore|Menyimpan keadaan dan menyediakan tindakan untuk alat pemisah stem serta pemotong audio.
+src/stores/auth.js:useAuthStore|Menyediakan identitas pengguna, token, saldo, dan tindakan pemulihan sesi untuk UI.
+src/utils/adminFormatters.js:formatNumberId|Memformat angka dengan konvensi Indonesia.
+src/utils/adminFormatters.js:formatDateId|Mengubah tanggal ke format Indonesia untuk panel admin.
+src/utils/adminFormatters.js:formatDateTimeId|Menampilkan tanggal dan waktu dalam format Indonesia.
+src/utils/adminFormatters.js:getAdminTxMeta|Memetakan jenis transaksi ke label dan gaya yang dapat ditampilkan dalam daftar admin.
+src/utils/adminFormatters.js:getRoleBadgeMeta|Memilih teks dan gaya lencana berdasarkan peran pengguna.
+src/utils/adminFormatters.js:getStatusBadgeMeta|Memilih teks dan gaya lencana berdasarkan status akun.
+src/utils/adminFormatters.js:isTxDebit|Memeriksa apakah transaksi mengurangi saldo token.
+src/utils/adminFormatters.js:getTxAmountClass|Memilih gaya tampilan jumlah token berdasarkan arah transaksi.
+src/utils/adminFormatters.js:formatTxSignedAmount|Memformat jumlah token dengan tanda kredit atau debit.
+src/utils/guest.js:isGuestUser|Mengenali akun tamu dari data pengguna.
+src/utils/presignedUpload.js:inferAudioContentType|Menentukan tipe konten audio yang perlu dikirim saat membuat atau memakai URL unggah.
+src/utils/presignedUpload.js:classifySelectedSessionFiles|Menyaring pilihan menjadi kumpulan track audio atau satu arsip ZIP serta memeriksa batas unggah.
+src/utils/presignedUpload.js:uploadFileToPresignedUrl|Mengirim berkas lewat permintaan PUT dan meneruskan progres atau galat unggah.
+src/utils/waveformPeaks.js:extractAlignedWaveformPeaks|Merangkum puncak amplitudo per interval agar waveform memakai sumbu waktu yang sama dengan sesi.
+src/utils/waveformPeaks.js:mixWaveformPeaks|Menggabungkan puncak waveform dari track yang terdengar sesuai mode playback dan pengaturan mixer.
+src/views/UploadSessionModal.vue:initDirectSession|Meminta daftar URL unggah yang terkait dengan satu sesi Studio.
+src/views/UploadSessionModal.vue:uploadSingleEntry|Mengunggah satu berkas ke URL yang disediakan API dan memperbarui status berkas tersebut.
+src/views/UploadSessionModal.vue:finalizeDirectSession|Meminta API menuntaskan sesi setelah seluruh berkas selesai diunggah.
+src/views/UploadSessionModal.vue:runUploadFlow|Memilih alur berdasarkan jenis unggahan, termasuk penanganan arsip ZIP.
+src/views/UploadSessionModal.vue:retrySingleFile|Menangani percobaan ulang satu berkas sambil menjaga konsistensi sesi unggahan aktif.
+src/views/DashboardView.vue:ensureStudioSocket|Menyambungkan Studio ke Socket.IO dan mendengarkan progres, keberhasilan, atau kegagalan pekerjaan sesi.
+src/views/DashboardView.vue:waitForSessionCompletion|Menunggu hasil pekerjaan sambil memeriksa status melalui jalur API ketika diperlukan.
+src/views/DashboardView.vue:handleClassify|Memicu klasifikasi track melalui API lalu menerapkan hasil ke sesi yang sedang ditampilkan.
+src/views/DashboardView.vue:handleDiagnose|Memulai diagnosis audio dan memperbarui tampilan dengan hasil pemeriksaan ketika tersedia.
+src/views/DashboardView.vue:applyRepairResult|Memasukkan hasil perbaikan ke state Studio dan memperbarui tampilan sesi serta tautan pemutar.
+src/views/DashboardView.vue:handleRepairAuto|Meminta perbaikan otomatis berdasarkan hasil diagnosis sesi.
+src/views/DashboardView.vue:handleRepairCustom|Mengirim pilihan perbaikan per track dari dialog Studio ke API.
+src/views/DashboardView.vue:handleDownloadZip|Meminta arsip audio hasil sesi dalam format yang dipilih pengguna.
+src/views/DashboardView.vue:handleDownloadReport|Mengambil laporan diagnosis sesi dan memicunya sebagai unduhan.
+src/components/audio/MultitrackAuditionPanel.vue:loadAudioSources|Mengambil tautan audio terbaru beserta versi asli dan versi hasil perbaikan untuk diteruskan ke pemutar.
+src/components/audio/MultitrackAuditionPanel.vue:getTrackPeaks|Memilih puncak waveform track berdasarkan mode playback yang aktif.

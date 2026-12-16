@@ -1,0 +1,59 @@
+[
+  {
+    "order": 1,
+    "title": "Mengenal Polaris Audio",
+    "description": "Polaris Audio membantu menyiapkan rekaman multitrack sebelum mixing. Mulai dari README untuk mengenal Studio, tempat pengguna memeriksa dan memperbaiki rekaman per track. Lihat Docker Compose untuk mengetahui layanan yang berjalan bersama, lalu buka skema Prisma untuk melihat bagaimana sesi, track, dan hasil pemeriksaan dicatat.",
+    "nodeIds": ["document:README.md", "service:docker-compose.yml", "schema:backend/prisma/schema.prisma"]
+  },
+  {
+    "order": 2,
+    "title": "Dari Browser ke Studio",
+    "description": "Ikuti titik masuk Vue di main.js untuk melihat bagaimana aplikasi memasang Pinia dan router. Router memilih halaman dan mengalihkan pengguna sesuai status masuk atau perannya. Setelah Studio terbuka, DashboardView menghubungkan tindakan pengguna dengan API, mulai dari membuat sesi hingga mengunduh hasil.",
+    "nodeIds": ["file:frontend/src/main.js", "file:frontend/src/router/index.js", "file:frontend/src/views/DashboardView.vue"],
+    "languageLesson": "Di Vue, Pinia menyimpan keadaan yang dibutuhkan banyak halaman, sedangkan Vue Router menentukan komponen yang ditampilkan untuk alamat tertentu."
+  },
+  {
+    "order": 3,
+    "title": "Mengunggah Rekaman Track",
+    "description": "Pada dialog unggah Studio, ikuti pilihan beberapa berkas audio. Browser meminta sesi dan URL unggah sementara melalui API, memakai URL tersebut untuk mengirim audio langsung ke penyimpanan objek, lalu memberi tahu API ketika seluruh berkas selesai dikirim. Rute sesi menunjukkan cara backend menerima langkah awal dan akhir ini.",
+    "nodeIds": ["file:frontend/src/views/UploadSessionModal.vue", "file:frontend/src/utils/presignedUpload.js", "file:backend/src/routes/sessionRoutes.js"]
+  },
+  {
+    "order": 4,
+    "title": "Menjalankan Pekerjaan Audio",
+    "description": "Saat Studio meminta analisis atau perbaikan, layanan sesi menjadwalkan pekerjaan di dalam proses Node.js sehingga API bisa segera memberi tanda bahwa pekerjaan diterima. Layanan mencatat status di Redis saat tersedia dan mengirim progres atau hasil ke browser lewat Socket.IO. Klien Node.js meneruskan pekerjaan ke daemon Python, yaitu proses yang siap menerima beberapa permintaan, atau menjalankan Python sebagai proses terpisah sesuai mode dan kondisi daemon.",
+    "nodeIds": ["file:backend/src/services/sessionService.js", "file:backend/src/services/pythonWorkerClient.js", "file:worker/src/daemon.py"],
+    "languageLesson": "Promise di JavaScript mewakili hasil yang baru tersedia nanti. Layanan sesi merangkai Promise untuk menentukan urutan pekerjaan Studio."
+  },
+  {
+    "order": 5,
+    "title": "Klasifikasi dan Diagnosis",
+    "description": "Worker Python membaca audio sesi dan memperkirakan jenis instrumen di setiap track. Pendeteksi pasangan mencari rekaman yang kemungkinan berasal dari sumber yang sama, misalnya dua mikrofon pada satu drum. Pada tahap diagnosis, worker mengukur kondisi sinyal seperti true peak, yaitu perkiraan puncak yang bisa muncul di antara sampel digital.",
+    "nodeIds": ["file:worker/src/worker.py", "file:worker/src/ai/pairing_detector.py", "file:worker/src/dsp/signal_metrics.py"]
+  },
+  {
+    "order": 6,
+    "title": "Memperbaiki Audio Sesi",
+    "description": "Setelah diagnosis, pengguna dapat memilih perbaikan otomatis atau menentukan pengaturan untuk track tertentu. Mesin perbaikan menerapkan perubahan seperti membalik polaritas, menyelaraskan waktu, atau mengurangi frekuensi sangat rendah. Worker menulis audio hasil perbaikan sebagai berkas terpisah agar versi asli tetap tersedia untuk perbandingan.",
+    "nodeIds": ["file:worker/src/dsp/repair_engine.py", "file:worker/src/worker.py"]
+  },
+  {
+    "order": 7,
+    "title": "Mendengarkan Perbandingan A/B",
+    "description": "Panel pemutar mengambil tautan versi asli dan hasil perbaikan dari API sesi. Jaringan Web Audio menyelaraskan waktu mulai track lalu mengubah volume kedua versi secara bertahap selama lima milidetik saat pengguna berpindah mode. Pengguna dapat membandingkan kedua versi pada posisi playback yang sama sambil melihat meter level dan visualisasi fase.",
+    "nodeIds": ["file:frontend/src/components/audio/MultitrackAuditionPanel.vue", "file:frontend/src/composables/useMultitrackPlayer.js"],
+    "languageLesson": "Web Audio menyusun pemutar dari node yang saling terhubung. GainNode mengatur volume sinyal dan bisa menjadwalkan perubahan volume menurut jam pemutar audio."
+  },
+  {
+    "order": 8,
+    "title": "Menjelajahi Audio Workbench",
+    "description": "Workbench menyediakan alur untuk memisahkan rekaman menjadi beberapa stem atau memotong audio menjadi bagian-bagian yang dipilih. Store Pinia mengatur unggah, pemantauan status, dan pengambilan hasil, sedangkan layanan backend menjadwalkan pemrosesan dan menyiapkan ekspor. Stem hasil pemisahan juga bisa dikirim ke Studio untuk mengikuti alur pemeriksaan yang sudah dibahas.",
+    "nodeIds": ["file:frontend/src/stores/workbench.js", "file:backend/src/services/workbenchService.js"]
+  },
+  {
+    "order": 9,
+    "title": "Membaca Pengujian Perbaikan",
+    "description": "Bandingkan pengujian API perbaikan dengan pengujian mesin DSP di Python. Tes API memeriksa bagaimana permintaan memengaruhi hasil sesi dan saldo token, sedangkan tes Python memakai sinyal contoh untuk memeriksa perubahan seperti polaritas, offset DC, dan peredaman frekuensi rendah. Dua jenis tes ini membantu menelusuri apakah masalahnya ada pada alur aplikasi atau pada pengolahan sinyal.",
+    "nodeIds": ["file:backend/tests/05_repair_uc14_uc15.test.js", "file:worker/tests/test_repair_engine.py"]
+  }
+]

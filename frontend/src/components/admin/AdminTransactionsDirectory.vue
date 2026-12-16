@@ -80,9 +80,9 @@ function resolveTxIcon(type) {
                 <span v-else class="text-xs italic font-medium text-[#60605e]">Pengguna Tidak Tersedia</span>
               </td>
               <td class="py-3.5 px-4 whitespace-nowrap">
-                <span :class="[PILL_CLS, getAdminTxMeta(tx.type).badgeClass]">
+                <span :class="[PILL_CLS, getAdminTxMeta(tx.type, tx.referenceId).badgeClass]">
                   <component :is="resolveTxIcon(tx.type)" class="w-3 h-3 shrink-0" :stroke-width="2.2" />
-                  <span>{{ getAdminTxMeta(tx.type).label }}</span>
+                  <span>{{ getAdminTxMeta(tx.type, tx.referenceId).label }}</span>
                 </span>
               </td>
               <td class="py-3.5 px-4 whitespace-nowrap">
@@ -138,9 +138,9 @@ function resolveTxIcon(type) {
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <span :class="[PILL_CLS, getAdminTxMeta(tx.type).badgeClass]">
+            <span :class="[PILL_CLS, getAdminTxMeta(tx.type, tx.referenceId).badgeClass]">
               <component :is="resolveTxIcon(tx.type)" class="w-3 h-3 shrink-0" :stroke-width="2.2" />
-              <span>{{ getAdminTxMeta(tx.type).label }}</span>
+              <span>{{ getAdminTxMeta(tx.type, tx.referenceId).label }}</span>
             </span>
             <span
               v-if="tx.referenceId"

@@ -1,0 +1,1340 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 638,
+    "filesWithImports": 173,
+    "totalEdges": 518
+  },
+  "failures": [],
+  "importMap": {
+    ".dockerignore": [],
+    ".env.example": [],
+    ".github/workflows/playwright.yml": [],
+    "AGENTS.md": [],
+    "DESIGN.md": [],
+    "README.md": [],
+    "anti-slop/audit-001-2026-10-18.md": [],
+    "anti-slop/audit-002-2026-10-18.md": [],
+    "backend/Dockerfile": [],
+    "backend/package.json": [],
+    "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql": [],
+    "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql": [],
+    "backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql": [],
+    "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql": [],
+    "backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql": [],
+    "backend/prisma/migrations/migration_lock.toml": [],
+    "backend/prisma/schema.prisma": [],
+    "backend/prisma/seed.js": [],
+    "backend/scripts/verify_redis_auth_live.mjs": [
+      "backend/src/config/redis.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/src/app.js": [
+      "backend/src/config/cors.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/middlewares/rateLimit.js",
+      "backend/src/routes/adminTransactionRoutes.js",
+      "backend/src/routes/adminUserRoutes.js",
+      "backend/src/routes/authRoutes.js",
+      "backend/src/routes/paymentRoutes.js",
+      "backend/src/routes/sessionRoutes.js",
+      "backend/src/routes/walletRoutes.js",
+      "backend/src/routes/workbenchRoutes.js"
+    ],
+    "backend/src/config/cors.js": [],
+    "backend/src/config/guest.js": [],
+    "backend/src/config/jwt.js": [],
+    "backend/src/config/midtrans.js": [],
+    "backend/src/config/pricing.js": [],
+    "backend/src/config/prisma.js": [],
+    "backend/src/config/redis.js": [],
+    "backend/src/config/s3.js": [],
+    "backend/src/controllers/adminTransactionController.js": [
+      "backend/src/config/prisma.js"
+    ],
+    "backend/src/controllers/adminUserController.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/src/controllers/authController.js": [
+      "backend/src/config/guest.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/src/services/googleOAuthService.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/src/services/turnstileService.js",
+      "backend/src/services/verifiedUserService.js",
+      "backend/src/services/walletService.js",
+      "backend/src/utils/clientIp.js"
+    ],
+    "backend/src/controllers/paymentController.js": [
+      "backend/src/config/midtrans.js",
+      "backend/src/config/prisma.js"
+    ],
+    "backend/src/controllers/sessionController.js": [
+      "backend/src/config/pricing.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/src/controllers/walletController.js": [
+      "backend/src/services/walletService.js"
+    ],
+    "backend/src/controllers/workbenchController.js": [
+      "backend/src/services/workbenchService.js",
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/src/middlewares/auth.js": [
+      "backend/src/config/guest.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/src/middlewares/rateLimit.js": [
+      "backend/src/config/redis.js",
+      "backend/src/utils/clientIp.js"
+    ],
+    "backend/src/middlewares/turnstile.js": [
+      "backend/src/services/turnstileService.js"
+    ],
+    "backend/src/middlewares/upload.js": [],
+    "backend/src/routes/adminTransactionRoutes.js": [
+      "backend/src/controllers/adminTransactionController.js",
+      "backend/src/middlewares/auth.js"
+    ],
+    "backend/src/routes/adminUserRoutes.js": [
+      "backend/src/controllers/adminUserController.js",
+      "backend/src/middlewares/auth.js"
+    ],
+    "backend/src/routes/authRoutes.js": [
+      "backend/src/controllers/authController.js",
+      "backend/src/middlewares/auth.js",
+      "backend/src/middlewares/rateLimit.js",
+      "backend/src/middlewares/turnstile.js",
+      "backend/src/services/emailDeliveryService.js"
+    ],
+    "backend/src/routes/paymentRoutes.js": [
+      "backend/src/controllers/paymentController.js",
+      "backend/src/middlewares/auth.js"
+    ],
+    "backend/src/routes/sessionRoutes.js": [
+      "backend/src/controllers/sessionController.js",
+      "backend/src/middlewares/auth.js",
+      "backend/src/middlewares/upload.js"
+    ],
+    "backend/src/routes/walletRoutes.js": [
+      "backend/src/controllers/paymentController.js",
+      "backend/src/controllers/walletController.js",
+      "backend/src/middlewares/auth.js"
+    ],
+    "backend/src/routes/workbenchRoutes.js": [
+      "backend/src/controllers/workbenchController.js",
+      "backend/src/middlewares/auth.js",
+      "backend/src/middlewares/upload.js"
+    ],
+    "backend/src/server.js": [
+      "backend/src/app.js",
+      "backend/src/config/cors.js",
+      "backend/src/config/guest.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/src/utils/socketEmitter.js"
+    ],
+    "backend/src/services/emailDeliveryService.js": [],
+    "backend/src/services/emailVerificationService.js": [
+      "backend/src/config/redis.js"
+    ],
+    "backend/src/services/googleOAuthService.js": [
+      "backend/src/config/guest.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/services/verifiedUserService.js"
+    ],
+    "backend/src/services/loginRateLimiter.js": [
+      "backend/src/config/redis.js"
+    ],
+    "backend/src/services/passwordResetService.js": [
+      "backend/src/config/redis.js"
+    ],
+    "backend/src/services/pdfReportBuilder.js": [],
+    "backend/src/services/pythonWorkerClient.js": [],
+    "backend/src/services/sessionService.js": [
+      "backend/src/config/pricing.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/middlewares/upload.js",
+      "backend/src/services/pdfReportBuilder.js",
+      "backend/src/services/pythonWorkerClient.js",
+      "backend/src/services/walletService.js",
+      "backend/src/utils/concurrency.js",
+      "backend/src/utils/s3AudioMeta.js",
+      "backend/src/utils/socketEmitter.js",
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/src/services/tokenRevocationService.js": [
+      "backend/src/config/redis.js"
+    ],
+    "backend/src/services/turnstileService.js": [],
+    "backend/src/services/verifiedUserService.js": [
+      "backend/src/config/prisma.js"
+    ],
+    "backend/src/services/walletService.js": [
+      "backend/src/config/prisma.js"
+    ],
+    "backend/src/services/workbenchService.js": [
+      "backend/src/config/pricing.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/middlewares/upload.js",
+      "backend/src/services/pythonWorkerClient.js",
+      "backend/src/services/walletService.js",
+      "backend/src/utils/s3AudioMeta.js",
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/src/utils/clientIp.js": [],
+    "backend/src/utils/concurrency.js": [],
+    "backend/src/utils/s3AudioMeta.js": [
+      "backend/src/config/s3.js"
+    ],
+    "backend/src/utils/socketEmitter.js": [],
+    "backend/src/utils/zipStream.js": [],
+    "backend/tests/01_auth.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/02_wallet.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/03_ingestion.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/04_integration_uc12_uc13.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/05_repair_uc14_uc15.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/06_audition_player_uc16.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/07_security_idor_paket1.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/08_input_validation_anti500_paket2.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/09_business_logic_lifecycle_paket3.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/10_admin_role_segregation.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/server.js"
+    ],
+    "backend/tests/10_features_paket4.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/11_admin_transactions_api.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/server.js"
+    ],
+    "backend/tests/11_ui_reactivity_paket5.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/12_admin_user_management.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/13_audio_workbench.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/pythonWorkerClient.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/14_email_delivery_and_verification.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/src/services/verifiedUserService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/14_whitebox_security_services.test.js": [
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/15_whitebox_auth_middleware.test.js": [
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/middlewares/auth.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/16_whitebox_wallet_controller.test.js": [
+      "backend/src/controllers/walletController.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/17_whitebox_payment_controller.test.js": [
+      "backend/src/config/midtrans.js",
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/paymentController.js"
+    ],
+    "backend/tests/18_whitebox_wallet_service.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/19_whitebox_admin_transaction_controller.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/adminTransactionController.js"
+    ],
+    "backend/tests/20_whitebox_admin_user_controller.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/adminUserController.js",
+      "backend/src/services/tokenRevocationService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/21_whitebox_session_controller.test.js": [
+      "backend/src/controllers/sessionController.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/22_whitebox_redis_auth_services.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/middlewares/rateLimit.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/23_whitebox_auth_controller.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/authController.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/24_whitebox_session_service_exports.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/25_whitebox_session_service_mutations.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/26_whitebox_session_upload_direct.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/27_whitebox_session_service_lifecycle.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/28_wallet_transaction_integrity.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/services/walletService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/29_whitebox_pdf_report_builder.test.js": [
+      "backend/src/services/pdfReportBuilder.js"
+    ],
+    "backend/tests/30_whitebox_workbench_validation.test.js": [
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/31_auth_transaction_integrity.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/authController.js",
+      "backend/src/services/emailVerificationService.js"
+    ],
+    "backend/tests/32_google_oauth.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/services/googleOAuthService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/33_cloudflare_turnstile.test.js": [
+      "backend/src/app.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/src/services/googleOAuthService.js",
+      "backend/src/services/turnstileService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/34_security_wave2_perimeter.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js": [
+      "backend/src/services/pythonWorkerClient.js",
+      "backend/src/utils/concurrency.js",
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/tests/36_whitebox_python_worker_client.test.js": [
+      "backend/src/services/pythonWorkerClient.js"
+    ],
+    "backend/tests/37_whitebox_session_staging.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/38_whitebox_workbench_recovery.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/39_whitebox_session_job_recovery.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/40_whitebox_session_io_edges.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/middlewares/upload.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/utils/s3AudioMeta.js"
+    ],
+    "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/42_whitebox_storage_and_email_delivery.test.js": [
+      "backend/src/services/emailDeliveryService.js"
+    ],
+    "backend/tests/43_whitebox_email_verification_redis.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/emailVerificationService.js"
+    ],
+    "backend/tests/44_whitebox_workbench_remaining.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/45_whitebox_session_remaining.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/walletService.js"
+    ],
+    "backend/tests/46_whitebox_google_oauth_remaining.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/googleOAuthService.js"
+    ],
+    "backend/tests/47_whitebox_auth_controller_remaining.test.js": [
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/controllers/authController.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/src/services/googleOAuthService.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js"
+    ],
+    "backend/tests/48_whitebox_rate_limit_remaining.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/middlewares/rateLimit.js"
+    ],
+    "backend/tests/50_whitebox_app_health.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js"
+    ],
+    "backend/tests/51_whitebox_workbench_controller.test.js": [
+      "backend/src/controllers/workbenchController.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/52_whitebox_workbench_edge_branches.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/53_whitebox_session_edge_branches.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/54_whitebox_upload_edges.test.js": [
+      "backend/src/middlewares/upload.js"
+    ],
+    "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js": [
+      "backend/src/services/turnstileService.js"
+    ],
+    "backend/tests/57_whitebox_session_metadata_bounds.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/59_whitebox_server_startup.test.js": [
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/60_whitebox_password_reset_edges.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/passwordResetService.js"
+    ],
+    "backend/tests/61_whitebox_server_test_mode.test.js": [],
+    "backend/tests/62_whitebox_client_ip.test.js": [
+      "backend/src/utils/clientIp.js"
+    ],
+    "backend/tests/63_whitebox_cors_configuration.test.js": [
+      "backend/src/config/cors.js"
+    ],
+    "backend/tests/64_whitebox_redis_configuration.test.js": [],
+    "backend/tests/65_whitebox_zip_stream.test.js": [
+      "backend/src/utils/zipStream.js"
+    ],
+    "backend/tests/66_whitebox_auth_routes_boundaries.test.js": [
+      "backend/src/routes/authRoutes.js",
+      "backend/src/services/emailDeliveryService.js"
+    ],
+    "backend/tests/67_whitebox_email_runtime_modes.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/emailDeliveryService.js",
+      "backend/src/services/emailVerificationService.js"
+    ],
+    "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/loginRateLimiter.js"
+    ],
+    "backend/tests/70_whitebox_token_revocation_runtime.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "backend/tests/71_whitebox_concurrency_defaults.test.js": [
+      "backend/src/utils/concurrency.js"
+    ],
+    "backend/tests/72_whitebox_guest_email_boundaries.test.js": [
+      "backend/src/config/guest.js"
+    ],
+    "backend/tests/73_whitebox_socket_emitter.test.js": [
+      "backend/src/utils/socketEmitter.js"
+    ],
+    "backend/tests/74_whitebox_server_storage_ready.test.js": [
+      "backend/src/config/s3.js",
+      "backend/src/services/sessionService.js"
+    ],
+    "backend/tests/75_whitebox_workbench_audio_metadata.test.js": [
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/src/services/walletService.js",
+      "backend/src/services/workbenchService.js"
+    ],
+    "backend/tests/76_blackbox_auth_boundaries.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/prisma.js",
+      "backend/src/services/emailVerificationService.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/77_blackbox_session_boundaries.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/s3.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/78_blackbox_workbench_boundaries.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/src/config/s3.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/79_blackbox_billing_admin_boundaries.test.js": [
+      "backend/src/app.js",
+      "backend/src/config/jwt.js",
+      "backend/src/config/prisma.js",
+      "backend/src/config/redis.js",
+      "backend/tests/helpers/testDb.js"
+    ],
+    "backend/tests/helpers/testDb.js": [
+      "backend/src/config/guest.js",
+      "backend/src/config/prisma.js",
+      "backend/src/middlewares/rateLimit.js",
+      "backend/src/services/loginRateLimiter.js",
+      "backend/src/services/passwordResetService.js",
+      "backend/src/services/tokenRevocationService.js"
+    ],
+    "design/DESIGN.md": [],
+    "design/theme.css": [],
+    "design/tokens.json": [],
+    "design/variables.css": [],
+    "docker-compose.yml": [],
+    "docs/BLACKBOX_TESTING.md": [],
+    "docs/CONTRIBUTING.md": [],
+    "docs/FEATURE_BACKLOG.md": [],
+    "docs/SDD_11241056_Polaris-Audio_IPPL_B.md": [],
+    "docs/SRS_11241056_Polaris-Audio_IPPL_B.md": [],
+    "docs/UI_MIGRATION_BACKLOG.md": [],
+    "docs/diagrams/activity/activity_uc01.mmd": [],
+    "docs/diagrams/activity/activity_uc01.puml": [],
+    "docs/diagrams/activity/activity_uc02.puml": [],
+    "docs/diagrams/activity/activity_uc03.puml": [],
+    "docs/diagrams/activity/activity_uc04.puml": [],
+    "docs/diagrams/activity/activity_uc05.puml": [],
+    "docs/diagrams/activity/activity_uc06.puml": [],
+    "docs/diagrams/activity/activity_uc07.puml": [],
+    "docs/diagrams/activity/activity_uc08.puml": [],
+    "docs/diagrams/activity/activity_uc09.puml": [],
+    "docs/diagrams/activity/activity_uc10.puml": [],
+    "docs/diagrams/activity/activity_uc11.puml": [],
+    "docs/diagrams/activity/activity_uc12.puml": [],
+    "docs/diagrams/activity/activity_uc13.puml": [],
+    "docs/diagrams/activity/activity_uc14.puml": [],
+    "docs/diagrams/activity/activity_uc15.puml": [],
+    "docs/diagrams/activity/activity_uc16.puml": [],
+    "docs/diagrams/activity/activity_uc17.puml": [],
+    "docs/diagrams/activity/activity_uc18.puml": [],
+    "docs/diagrams/activity/activity_uc24.puml": [],
+    "docs/diagrams/activity/activity_uc25.puml": [],
+    "docs/diagrams/activity/activity_uc26.puml": [],
+    "docs/diagrams/activity/activity_uc27.puml": [],
+    "docs/diagrams/activity/activity_uc28.puml": [],
+    "docs/diagrams/dfd_workbench_level1.dot": [],
+    "docs/diagrams/sequence/sequence_uc01.puml": [],
+    "docs/diagrams/sequence/sequence_uc02.puml": [],
+    "docs/diagrams/sequence/sequence_uc03.puml": [],
+    "docs/diagrams/sequence/sequence_uc04.puml": [],
+    "docs/diagrams/sequence/sequence_uc05.puml": [],
+    "docs/diagrams/sequence/sequence_uc06.puml": [],
+    "docs/diagrams/sequence/sequence_uc07.puml": [],
+    "docs/diagrams/sequence/sequence_uc08.puml": [],
+    "docs/diagrams/sequence/sequence_uc09.puml": [],
+    "docs/diagrams/sequence/sequence_uc10.puml": [],
+    "docs/diagrams/sequence/sequence_uc11.puml": [],
+    "docs/diagrams/sequence/sequence_uc12.puml": [],
+    "docs/diagrams/sequence/sequence_uc13.puml": [],
+    "docs/diagrams/sequence/sequence_uc14.puml": [],
+    "docs/diagrams/sequence/sequence_uc15.puml": [],
+    "docs/diagrams/sequence/sequence_uc16.puml": [],
+    "docs/diagrams/sequence/sequence_uc17.puml": [],
+    "docs/diagrams/sequence/sequence_uc18.puml": [],
+    "docs/diagrams/sequence/sequence_uc24.puml": [],
+    "docs/diagrams/sequence/sequence_uc25.puml": [],
+    "docs/diagrams/sequence/sequence_uc26.puml": [],
+    "docs/diagrams/sequence/sequence_uc27.puml": [],
+    "docs/diagrams/sequence/sequence_uc28.puml": [],
+    "docs/diagrams/usecase_workbench.puml": [],
+    "docs/ideas/polaris-audio-mix-assistant-refinement.md": [],
+    "docs/knowledge/architecture.md": [],
+    "docs/knowledge/audio-processing.md": [],
+    "docs/knowledge/documentation-inventory.md": [],
+    "docs/knowledge/index.md": [],
+    "docs/knowledge/workflows.md": [],
+    "docs/superpowers/plans/2026-11-11-admin-user-management.md": [],
+    "docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md": [],
+    "docs/superpowers/plans/2026-11-22-admin-ui-v2.md": [],
+    "docs/superpowers/plans/2026-11-23-asset-splitter.md": [],
+    "docs/superpowers/plans/2026-11-23-audio-workbench.md": [],
+    "docs/superpowers/specs/2026-11-11-admin-user-management-design.md": [],
+    "docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md": [],
+    "docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md": [],
+    "docs/superpowers/specs/2026-11-23-asset-splitter-design.md": [],
+    "docs/superpowers/specs/2026-11-23-audio-workbench-design.md": [],
+    "docs/verification/BLACK_BOX_TEST_CASES.md": [],
+    "docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md": [],
+    "docs/verification/CODE_COVERAGE_REPORT.md": [],
+    "docs/verification/COVERAGE_MATRIX.md": [],
+    "docs/verification/DEFECT_REPORT.md": [],
+    "docs/verification/E2E_TEST_SCENARIOS.md": [],
+    "docs/verification/FINAL_QUALITY_ASSESSMENT.md": [],
+    "docs/verification/PROGRESS.md": [],
+    "docs/verification/REGRESSION_REPORT.md": [],
+    "docs/verification/SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv": [],
+    "docs/verification/SYSTEM_UNDERSTANDING.md": [],
+    "docs/verification/TEST_EXECUTION_REPORT.md": [],
+    "docs/verification/TEST_STRATEGY.md": [],
+    "docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md": [],
+    "docs/verification/WHITE_BOX_TEST_CASES.md": [],
+    "docs/verification/evidence/backend-coverage-API-COV-008-summary.md": [],
+    "docs/verification/evidence/backend-coverage-run-history-summary.md": [],
+    "docs/verification/evidence/backend-session-worker-test-development-20261128.md": [],
+    "docs/verification/evidence/backend-workbench-test-development-notes-20261128.md": [],
+    "docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md": [],
+    "docs/verification/evidence/e2e-01-registration-live-20261128.md": [],
+    "docs/verification/evidence/e2e-02-live-session-20261128.md": [],
+    "docs/verification/evidence/e2e-03-repair-audition-download-20261128.md": [],
+    "docs/verification/evidence/e2e-04-workbench-live-20261128.md": [],
+    "docs/verification/evidence/e2e-04-workbench-preflight-20261128.md": [],
+    "docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md": [],
+    "docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md": [],
+    "docs/verification/evidence/e2e-06-admin-management-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md": [],
+    "docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md": [],
+    "docs/verification/evidence/frontend-audit.json": [],
+    "docs/verification/evidence/frontend-coverage-html/base.css": [],
+    "docs/verification/evidence/frontend-coverage-html/block-navigation.js": [],
+    "docs/verification/evidence/frontend-coverage-html/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/base.css": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/block-navigation.js": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.css": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.js": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/readex-pro-license.txt": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/sorter.js": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/App.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/AppNavbar.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/DiagnosticTrackCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/HealthScoreGauge.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/SectionBadge.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/TrackClassificationCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminAccountSecurityCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminSecurityConfirmModals.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTokenAdjustmentForm.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTransactionsDirectory.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserLedgerSection.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserOverviewCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUsersDirectory.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/UserSupportDrawer.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/GoniometerVisualizer.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/LedPeakMeter.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/MultitrackAuditionPanel.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/SessionTransportBar.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/TrackTallyButtons.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/WaveformPlayerCanvas.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/WaveformSplitterCanvas.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/TokenLedgerCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/TokenPackageSelector.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/WalletBalanceCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/AssetSplitterTab.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/StemSeparatorTab.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/CustomRepairModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/DeleteSessionModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useDialogFocus.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useMultitrackPlayer.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useStemAudioPlayer.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useUserSupportActions.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/main.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/auth.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/workbench.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/adminFormatters.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/waveformPeaks.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/theme.js": [],
+    "docs/verification/evidence/frontend-coverage-html/lcov.info": [],
+    "docs/verification/evidence/frontend-coverage-html/prettify.css": [],
+    "docs/verification/evidence/frontend-coverage-html/prettify.js": [],
+    "docs/verification/evidence/frontend-coverage-html/readex-pro-license.txt": [],
+    "docs/verification/evidence/frontend-coverage-html/sorter.js": [],
+    "docs/verification/evidence/frontend-coverage-html/src/App.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/AppNavbar.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/DiagnosticTrackCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/HealthScoreGauge.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/SectionBadge.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/TrackClassificationCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/GoniometerVisualizer.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/LedPeakMeter.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/MultitrackAuditionPanel.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/SessionTransportBar.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/TrackTallyButtons.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformPlayerCanvas.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformSplitterCanvas.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenLedgerCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenPackageSelector.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/WalletBalanceCard.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/AssetSplitterTab.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/StemSeparatorTab.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/CustomRepairModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/DeleteSessionModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/composables/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useDialogFocus.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useMultitrackPlayer.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useStemAudioPlayer.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useUserSupportActions.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/main.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/router/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/router/index.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/stores/auth.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/stores/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/stores/workbench.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/utils/adminFormatters.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/utils/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/utils/waveformPeaks.js.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/AdminTransactionsView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/AdminUsersView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/AudioWorkbenchView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/BillingView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/DashboardView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/LandingView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/LoginView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/RegisterView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/UploadSessionModal.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/VerifyEmailView.vue.html": [],
+    "docs/verification/evidence/frontend-coverage-html/src/views/index.html": [],
+    "docs/verification/evidence/frontend-coverage-html/theme.js": [],
+    "docs/verification/evidence/worker-coverage.json": [],
+    "frontend/.dockerignore": [],
+    "frontend/Dockerfile": [],
+    "frontend/README.md": [],
+    "frontend/index.html": [],
+    "frontend/nginx.conf": [],
+    "frontend/package.json": [],
+    "frontend/scripts/e2e/README.md": [],
+    "frontend/scripts/e2e/backend.mjs": [],
+    "frontend/scripts/e2e/chromium.mjs": [],
+    "frontend/scripts/e2e/run.mjs": [],
+    "frontend/scripts/e2e/scenarios/e2e-01-registration.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs",
+      "frontend/scripts/e2e/verifySignup.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs",
+      "frontend/scripts/e2e/verifySignup.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs": [
+      "frontend/scripts/e2e/backend.mjs",
+      "frontend/scripts/e2e/chromium.mjs"
+    ],
+    "frontend/scripts/e2e/verifySignup.mjs": [],
+    "frontend/src/App.vue": [],
+    "frontend/src/components/AppNavbar.vue": [],
+    "frontend/src/components/DiagnosticTrackCard.vue": [],
+    "frontend/src/components/HealthScoreGauge.vue": [],
+    "frontend/src/components/LegalDocumentLayout.vue": [],
+    "frontend/src/components/SectionBadge.vue": [],
+    "frontend/src/components/TrackClassificationCard.vue": [],
+    "frontend/src/components/admin/AdminAccountSecurityCard.vue": [],
+    "frontend/src/components/admin/AdminSecurityConfirmModals.vue": [],
+    "frontend/src/components/admin/AdminTokenAdjustmentForm.vue": [],
+    "frontend/src/components/admin/AdminTransactionsDirectory.vue": [],
+    "frontend/src/components/admin/AdminUserLedgerSection.vue": [],
+    "frontend/src/components/admin/AdminUserOverviewCard.vue": [],
+    "frontend/src/components/admin/AdminUsersDirectory.vue": [],
+    "frontend/src/components/admin/UserSupportDrawer.vue": [],
+    "frontend/src/components/audio/GoniometerVisualizer.vue": [],
+    "frontend/src/components/audio/LedPeakMeter.vue": [],
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue": [],
+    "frontend/src/components/audio/SessionTransportBar.vue": [],
+    "frontend/src/components/audio/TrackTallyButtons.vue": [],
+    "frontend/src/components/audio/WaveformPlayerCanvas.vue": [],
+    "frontend/src/components/audio/WaveformSplitterCanvas.vue": [],
+    "frontend/src/components/auth/ForgotPasswordModal.vue": [],
+    "frontend/src/components/auth/GoogleOAuthButton.vue": [],
+    "frontend/src/components/auth/TurnstileWidget.vue": [],
+    "frontend/src/components/billing/TokenLedgerCard.vue": [],
+    "frontend/src/components/billing/TokenPackageSelector.vue": [],
+    "frontend/src/components/billing/WalletBalanceCard.vue": [],
+    "frontend/src/components/ui/RetroSelect.vue": [],
+    "frontend/src/components/workbench/AssetSplitterTab.vue": [],
+    "frontend/src/components/workbench/StemSeparatorTab.vue": [],
+    "frontend/src/components/workspace/CustomRepairModal.vue": [],
+    "frontend/src/components/workspace/DeleteSessionModal.vue": [],
+    "frontend/src/components/workspace/InsufficientTokenModal.vue": [],
+    "frontend/src/composables/useAuthProviders.js": [],
+    "frontend/src/composables/useDialogFocus.js": [],
+    "frontend/src/composables/useMultitrackPlayer.js": [
+      "frontend/src/utils/waveformPeaks.js"
+    ],
+    "frontend/src/composables/useStemAudioPlayer.js": [],
+    "frontend/src/composables/useUserSupportActions.js": [],
+    "frontend/src/main.js": [
+      "frontend/src/App.vue",
+      "frontend/src/router/index.js",
+      "frontend/src/style.css"
+    ],
+    "frontend/src/router/index.js": [
+      "frontend/src/utils/guest.js",
+      "frontend/src/views/BillingView.vue",
+      "frontend/src/views/DashboardView.vue",
+      "frontend/src/views/LandingView.vue",
+      "frontend/src/views/LoginView.vue",
+      "frontend/src/views/RegisterView.vue"
+    ],
+    "frontend/src/stores/auth.js": [
+      "frontend/src/utils/guest.js"
+    ],
+    "frontend/src/stores/workbench.js": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/utils/presignedUpload.js"
+    ],
+    "frontend/src/style.css": [],
+    "frontend/src/utils/adminFormatters.js": [],
+    "frontend/src/utils/guest.js": [],
+    "frontend/src/utils/presignedUpload.js": [],
+    "frontend/src/utils/waveformPeaks.js": [],
+    "frontend/src/views/AdminTransactionsView.vue": [],
+    "frontend/src/views/AdminUsersView.vue": [],
+    "frontend/src/views/AudioWorkbenchView.vue": [],
+    "frontend/src/views/BillingView.vue": [],
+    "frontend/src/views/DashboardView.vue": [],
+    "frontend/src/views/GoogleCallbackView.vue": [],
+    "frontend/src/views/LandingView.vue": [],
+    "frontend/src/views/LoginView.vue": [],
+    "frontend/src/views/PrivacyView.vue": [],
+    "frontend/src/views/RegisterView.vue": [],
+    "frontend/src/views/TermsView.vue": [],
+    "frontend/src/views/UploadSessionModal.vue": [],
+    "frontend/src/views/VerifyEmailView.vue": [],
+    "frontend/tests/adminDirectories.test.mjs": [
+      "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "frontend/src/components/admin/AdminUsersDirectory.vue"
+    ],
+    "frontend/tests/adminFormatters.test.mjs": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/tests/adminSecurityConfirmModals.test.mjs": [
+      "frontend/src/components/admin/AdminSecurityConfirmModals.vue"
+    ],
+    "frontend/tests/adminSupportCards.test.mjs": [
+      "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "frontend/src/components/admin/AdminUserOverviewCard.vue"
+    ],
+    "frontend/tests/appBootstrap.test.mjs": [
+      "frontend/src/components/SectionBadge.vue"
+    ],
+    "frontend/tests/appNavbar.test.mjs": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/stores/auth.js"
+    ],
+    "frontend/tests/audioComponents.test.mjs": [
+      "frontend/src/components/audio/LedPeakMeter.vue",
+      "frontend/src/components/audio/SessionTransportBar.vue",
+      "frontend/src/components/audio/TrackTallyButtons.vue"
+    ],
+    "frontend/tests/authStore.test.mjs": [
+      "frontend/src/stores/auth.js"
+    ],
+    "frontend/tests/authVerificationFlows.test.mjs": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/views/RegisterView.vue",
+      "frontend/src/views/VerifyEmailView.vue"
+    ],
+    "frontend/tests/authViews.test.mjs": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "frontend/src/router/index.js",
+      "frontend/src/stores/auth.js",
+      "frontend/src/views/LoginView.vue",
+      "frontend/src/views/RegisterView.vue"
+    ],
+    "frontend/tests/billingCardsCoverage.test.mjs": [
+      "frontend/src/components/billing/TokenLedgerCard.vue",
+      "frontend/src/components/billing/TokenPackageSelector.vue",
+      "frontend/src/components/billing/WalletBalanceCard.vue"
+    ],
+    "frontend/tests/criticalViews.test.mjs": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/utils/presignedUpload.js",
+      "frontend/src/views/AdminTransactionsView.vue",
+      "frontend/src/views/AdminUsersView.vue",
+      "frontend/src/views/BillingView.vue",
+      "frontend/src/views/UploadSessionModal.vue"
+    ],
+    "frontend/tests/customRepairModal.test.mjs": [
+      "frontend/src/components/workspace/CustomRepairModal.vue"
+    ],
+    "frontend/tests/dashboardView.test.mjs": [
+      "frontend/src/components/DiagnosticTrackCard.vue",
+      "frontend/src/components/HealthScoreGauge.vue",
+      "frontend/src/components/TrackClassificationCard.vue",
+      "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "frontend/src/components/ui/RetroSelect.vue",
+      "frontend/src/composables/useStemAudioPlayer.js",
+      "frontend/src/stores/auth.js",
+      "frontend/src/views/DashboardView.vue",
+      "frontend/src/views/UploadSessionModal.vue"
+    ],
+    "frontend/tests/diagnosticTrackCard.test.mjs": [
+      "frontend/src/components/DiagnosticTrackCard.vue",
+      "frontend/src/components/audio/LedPeakMeter.vue"
+    ],
+    "frontend/tests/dialogFocus.test.mjs": [
+      "frontend/src/composables/useDialogFocus.js"
+    ],
+    "frontend/tests/forgotPasswordModal.test.mjs": [
+      "frontend/src/components/auth/ForgotPasswordModal.vue"
+    ],
+    "frontend/tests/goniometerVisualizer.test.mjs": [
+      "frontend/src/components/audio/GoniometerVisualizer.vue"
+    ],
+    "frontend/tests/insufficientTokenModal.test.mjs": [
+      "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/views/DashboardView.vue"
+    ],
+    "frontend/tests/landingView.test.mjs": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js",
+      "frontend/src/views/LandingView.vue"
+    ],
+    "frontend/tests/legalViews.test.mjs": [
+      "frontend/src/router/index.js",
+      "frontend/src/views/PrivacyView.vue",
+      "frontend/src/views/TermsView.vue"
+    ],
+    "frontend/tests/multitrackAuditionPanel.test.mjs": [
+      "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "frontend/src/components/audio/TrackTallyButtons.vue",
+      "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "frontend/src/composables/useMultitrackPlayer.js"
+    ],
+    "frontend/tests/multitrackMixerControls.test.mjs": [
+      "frontend/src/composables/useMultitrackPlayer.js"
+    ],
+    "frontend/tests/presignedUpload.test.mjs": [
+      "frontend/src/utils/presignedUpload.js"
+    ],
+    "frontend/tests/retroSelect.test.mjs": [
+      "frontend/src/components/ui/RetroSelect.vue"
+    ],
+    "frontend/tests/routerGuards.test.mjs": [
+      "frontend/src/router/index.js"
+    ],
+    "frontend/tests/stemAudioPlayerControls.test.mjs": [],
+    "frontend/tests/tokenPackageSelector.test.mjs": [
+      "frontend/src/components/billing/TokenPackageSelector.vue"
+    ],
+    "frontend/tests/trackClassificationCard.test.mjs": [
+      "frontend/src/components/TrackClassificationCard.vue",
+      "frontend/src/composables/useStemAudioPlayer.js"
+    ],
+    "frontend/tests/turnstileWidget.test.mjs": [
+      "frontend/src/components/auth/TurnstileWidget.vue"
+    ],
+    "frontend/tests/uploadSessionControls.test.mjs": [
+      "frontend/src/utils/presignedUpload.js",
+      "frontend/src/views/UploadSessionModal.vue"
+    ],
+    "frontend/tests/useMultitrackPlayer.test.mjs": [
+      "frontend/src/composables/useMultitrackPlayer.js"
+    ],
+    "frontend/tests/userSupportActions.test.mjs": [
+      "frontend/src/composables/useUserSupportActions.js"
+    ],
+    "frontend/tests/userSupportDrawer.test.mjs": [
+      "frontend/src/components/admin/UserSupportDrawer.vue",
+      "frontend/src/stores/auth.js"
+    ],
+    "frontend/tests/waveformPeaks.test.mjs": [
+      "frontend/src/utils/waveformPeaks.js"
+    ],
+    "frontend/tests/waveformPlayerCanvas.test.mjs": [
+      "frontend/src/components/audio/WaveformPlayerCanvas.vue"
+    ],
+    "frontend/tests/waveformSplitterCanvas.test.mjs": [
+      "frontend/src/components/audio/WaveformSplitterCanvas.vue"
+    ],
+    "frontend/tests/workbenchActions.test.mjs": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js",
+      "frontend/src/utils/presignedUpload.js"
+    ],
+    "frontend/tests/workbenchComponents.test.mjs": [
+      "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js",
+      "frontend/src/views/AudioWorkbenchView.vue"
+    ],
+    "frontend/tests/workbenchPolling.test.mjs": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js"
+    ],
+    "frontend/tests/workspaceDialogControls.test.mjs": [
+      "frontend/src/components/workspace/DeleteSessionModal.vue",
+      "frontend/src/components/workspace/InsufficientTokenModal.vue"
+    ],
+    "frontend/vite.config.js": [],
+    "openspec/changes/archive/.gitkeep": [],
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/design.md": [],
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/proposal.md": [],
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md": [],
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/tasks.md": [],
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/design.md": [],
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/proposal.md": [],
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md": [],
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/tasks.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md": [],
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md": [],
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md": [],
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md": [],
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md": [],
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md": [],
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/design.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md": [],
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/tasks.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md": [],
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md": [],
+    "openspec/config.yaml": [],
+    "openspec/specs/.gitkeep": [],
+    "openspec/specs/account-verification-and-recovery/spec.md": [],
+    "openspec/specs/api-perimeter-and-rate-limiting/spec.md": [],
+    "openspec/specs/async-studio-processing/spec.md": [],
+    "openspec/specs/cloudflare-turnstile-auth/spec.md": [],
+    "openspec/specs/container-build-hygiene/spec.md": [],
+    "openspec/specs/direct-r2-session-upload/spec.md": [],
+    "openspec/specs/direct-r2-workbench-upload/spec.md": [],
+    "openspec/specs/email-delivery/spec.md": [],
+    "openspec/specs/google-oauth-auth/spec.md": [],
+    "openspec/specs/guest-session-isolation/spec.md": [],
+    "openspec/specs/lossless-audio-storage-and-preview/spec.md": [],
+    "openspec/specs/oauth-identity-foundation/spec.md": [],
+    "openspec/specs/payment-and-ledger-security/spec.md": [],
+    "openspec/specs/upload-dos-and-zip-protection/spec.md": [],
+    "package.json": [],
+    "playwright.config.ts": [],
+    "sample-stems/01_Kick_In.wav": [],
+    "sample-stems/02_Kick_Sub.wav": [],
+    "sample-stems/03_Snare_Top.wav": [],
+    "sample-stems/04_Snare_Btm.wav": [],
+    "sample-stems/05_Bass_DI.wav": [],
+    "sample-stems/06_Bass_Amp.wav": [],
+    "sample-stems/07_Vocal_Lead.wav": [],
+    "sample-stems/08_Guitar_Elec.wav": [],
+    "sample-stems/09_Desync_Synth.wav": [],
+    "scripts/deploy-vps.sh": [],
+    "scripts/generate_sample_stems.py": [],
+    "tests/example.spec.ts": [],
+    "worker/pytest.ini": [],
+    "worker/requirements-dev.txt": [],
+    "worker/requirements.txt": [],
+    "worker/src/ai/huggingface_client.py": [],
+    "worker/src/ai/instrument_classifier.py": [
+      "worker/src/ai/mel_spectrogram.py"
+    ],
+    "worker/src/ai/mel_spectrogram.py": [],
+    "worker/src/ai/pairing_detector.py": [],
+    "worker/src/daemon.py": [],
+    "worker/src/dsp/__init__.py": [],
+    "worker/src/dsp/health_score.py": [],
+    "worker/src/dsp/phase_analyzer.py": [],
+    "worker/src/dsp/repair_engine.py": [],
+    "worker/src/dsp/signal_metrics.py": [],
+    "worker/src/workbench/__init__.py": [
+      "worker/src/workbench/silence_trimmer.py",
+      "worker/src/workbench/stem_separator.py"
+    ],
+    "worker/src/workbench/audio_exporter.py": [],
+    "worker/src/workbench/silence_trimmer.py": [],
+    "worker/src/workbench/stem_separator.py": [],
+    "worker/src/worker.py": [],
+    "worker/tests/test_ai_engine.py": [],
+    "worker/tests/test_audio_exporter_whitebox.py": [
+      "worker/src/workbench/__init__.py",
+      "worker/src/workbench/audio_exporter.py"
+    ],
+    "worker/tests/test_daemon_and_parallel.py": [],
+    "worker/tests/test_dsp_engine.py": [],
+    "worker/tests/test_health_score_whitebox.py": [
+      "worker/src/dsp/health_score.py"
+    ],
+    "worker/tests/test_huggingface_client.py": [
+      "worker/src/ai/huggingface_client.py",
+      "worker/src/ai/instrument_classifier.py"
+    ],
+    "worker/tests/test_huggingface_client_whitebox.py": [],
+    "worker/tests/test_instrument_classifier_whitebox.py": [],
+    "worker/tests/test_mel_spectrogram_whitebox.py": [
+      "worker/src/ai/mel_spectrogram.py"
+    ],
+    "worker/tests/test_pairing_detector_whitebox.py": [
+      "worker/src/ai/pairing_detector.py"
+    ],
+    "worker/tests/test_phase_analyzer_whitebox.py": [
+      "worker/src/dsp/phase_analyzer.py"
+    ],
+    "worker/tests/test_repair_engine.py": [],
+    "worker/tests/test_repair_engine_whitebox.py": [
+      "worker/src/dsp/repair_engine.py"
+    ],
+    "worker/tests/test_signal_metrics_whitebox.py": [],
+    "worker/tests/test_silence_trimmer_whitebox.py": [
+      "worker/src/workbench/__init__.py",
+      "worker/src/workbench/silence_trimmer.py"
+    ],
+    "worker/tests/test_stem_separator_whitebox.py": [
+      "worker/src/workbench/__init__.py",
+      "worker/src/workbench/stem_separator.py"
+    ],
+    "worker/tests/test_workbench.py": [],
+    "worker/tests/test_worker_orchestration.py": []
+  }
+}

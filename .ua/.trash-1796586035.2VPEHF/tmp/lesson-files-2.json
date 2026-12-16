@@ -1,0 +1,34 @@
+[
+  {
+    "filePath": "frontend/src/main.js",
+    "tourOrder": 2
+  },
+  {
+    "filePath": "frontend/src/router/index.js",
+    "tourOrder": 2
+  },
+  {
+    "filePath": "frontend/src/views/DashboardView.vue",
+    "tourOrder": 2
+  },
+  {
+    "filePath": "frontend/src/views/UploadSessionModal.vue",
+    "tourOrder": 3
+  },
+  {
+    "filePath": "frontend/src/utils/presignedUpload.js",
+    "tourOrder": 3
+  },
+  {
+    "filePath": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+    "tourOrder": 7
+  },
+  {
+    "filePath": "frontend/src/composables/useMultitrackPlayer.js",
+    "tourOrder": 7
+  },
+  {
+    "filePath": "frontend/src/stores/workbench.js",
+    "tourOrder": 8
+  }
+]

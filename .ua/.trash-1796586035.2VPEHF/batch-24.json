@@ -1,0 +1,1446 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "type": "document",
+      "name": "BLACK_BOX_TEST_CASES.md",
+      "filePath": "docs/verification/BLACK_BOX_TEST_CASES.md",
+      "summary": "Mendaftar kasus uji dari sudut pandang pengguna atau pemanggil API dan hasil yang diharapkan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "type": "document",
+      "name": "BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "filePath": "docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "summary": "Merangkum pendekatan, pelaksanaan, dan temuan pengujian dari sisi perilaku aplikasi maupun jalur internal kode.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "document",
+      "name": "CODE_COVERAGE_REPORT.md",
+      "filePath": "docs/verification/CODE_COVERAGE_REPORT.md",
+      "summary": "Mencatat hasil cakupan kode untuk frontend, backend, dan worker serta bukti dari pelaksanaan uji.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/COVERAGE_MATRIX.md",
+      "type": "document",
+      "name": "COVERAGE_MATRIX.md",
+      "filePath": "docs/verification/COVERAGE_MATRIX.md",
+      "summary": "Mengaitkan komponen dan fitur dengan jenis verifikasi, bukti yang tersedia, dan ukuran cakupan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "document",
+      "name": "DEFECT_REPORT.md",
+      "filePath": "docs/verification/DEFECT_REPORT.md",
+      "summary": "Mencatat temuan yang dikonfirmasi pada produk dan infrastruktur pengujian serta tindak lanjutnya.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "document",
+      "name": "E2E_TEST_SCENARIOS.md",
+      "filePath": "docs/verification/E2E_TEST_SCENARIOS.md",
+      "summary": "Mendaftar skenario uji menyeluruh yang mengikuti alur nyata di akun, Studio, Workbench, dan panel admin.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "type": "document",
+      "name": "FINAL_QUALITY_ASSESSMENT.md",
+      "filePath": "docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "summary": "Menilai kualitas berdasarkan bukti pengujian, mencatat batas cakupan, dan merangkum risiko yang masih perlu dipantau.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/PROGRESS.md",
+      "type": "document",
+      "name": "PROGRESS.md",
+      "filePath": "docs/verification/PROGRESS.md",
+      "summary": "Mencatat kemajuan verifikasi, pekerjaan yang selesai, dan bukti yang tersedia pada saat laporan ditulis.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/REGRESSION_REPORT.md",
+      "type": "document",
+      "name": "REGRESSION_REPORT.md",
+      "filePath": "docs/verification/REGRESSION_REPORT.md",
+      "summary": "Mendokumentasikan hasil uji regresi, cara mengulangnya, dan kebijakan pemilihan uji setelah perubahan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv",
+      "type": "document",
+      "name": "SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv",
+      "filePath": "docs/verification/SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv",
+      "summary": "Menyimpan matriks uji cepat dan uji menyeluruh dalam format tabel yang dapat dibuka di aplikasi spreadsheet.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "type": "document",
+      "name": "SYSTEM_UNDERSTANDING.md",
+      "filePath": "docs/verification/SYSTEM_UNDERSTANDING.md",
+      "summary": "Memetakan titik masuk, modul, layanan eksternal, dan model data sebagai dasar menyusun uji sistem.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "document",
+      "name": "TEST_EXECUTION_REPORT.md",
+      "filePath": "docs/verification/TEST_EXECUTION_REPORT.md",
+      "summary": "Mencatat hasil pelaksanaan uji serta kondisi lingkungan yang memengaruhi jalannya rangkaian pengujian.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/TEST_STRATEGY.md",
+      "type": "document",
+      "name": "TEST_STRATEGY.md",
+      "filePath": "docs/verification/TEST_STRATEGY.md",
+      "summary": "Menjelaskan tujuan, tingkat pengujian, cakupan, dan cara menyimpan bukti verifikasi Polaris Audio.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "type": "document",
+      "name": "VALIDATED_BEHAVIOR_INVENTORY.md",
+      "filePath": "docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "summary": "Merangkum perilaku yang didukung oleh bukti dan mencatat temuan produk yang terkonfirmasi saat verifikasi.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "type": "document",
+      "name": "WHITE_BOX_TEST_CASES.md",
+      "filePath": "docs/verification/WHITE_BOX_TEST_CASES.md",
+      "summary": "Mendaftar kasus uji yang diturunkan dari jalur dan percabangan di dalam kode aplikasi.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "config:docs/verification/evidence/frontend-audit.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "target": "document:docs/verification/COVERAGE_MATRIX.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "config:docs/verification/evidence/worker-coverage.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "config:docs/verification/evidence/frontend-audit.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "target": "config:docs/verification/evidence/worker-coverage.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/COVERAGE_MATRIX.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/DEFECT_REPORT.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/DEFECT_REPORT.md",
+      "target": "config:docs/verification/evidence/frontend-audit.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/DEFECT_REPORT.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "target": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "target": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/COVERAGE_MATRIX.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/REGRESSION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/PROGRESS.md",
+      "target": "document:docs/knowledge/index.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/REGRESSION_REPORT.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/REGRESSION_REPORT.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "target": "file:backend/src/app.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "target": "schema:backend/prisma/schema.prisma",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "target": "file:frontend/src/main.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/SYSTEM_UNDERSTANDING.md",
+      "target": "file:worker/src/worker.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "config:docs/verification/evidence/worker-coverage.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/16_whitebox_wallet_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/18_whitebox_wallet_service.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/21_whitebox_session_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/25_whitebox_session_service_mutations.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/backend-session-worker-test-development-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_health_score_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_signal_metrics_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_repair_engine_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_stem_separator_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_phase_analyzer_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:frontend/scripts/e2e/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "config:docs/verification/evidence/frontend-audit.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "target": "document:docs/verification/evidence/backend-workbench-test-development-notes-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/TEST_STRATEGY.md",
+      "target": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "target": "document:docs/verification/CODE_COVERAGE_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "target": "document:docs/verification/DEFECT_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "document:docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/18_whitebox_wallet_service.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/16_whitebox_wallet_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/02_wallet.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/03_ingestion.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/07_security_idor_paket1.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/21_whitebox_session_controller.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/25_whitebox_session_service_mutations.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/06_audition_player_uc16.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "config:docs/verification/evidence/worker-coverage.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_signal_metrics_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_repair_engine_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_pairing_detector_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_instrument_classifier_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_huggingface_client_whitebox.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/30_whitebox_workbench_validation.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:worker/tests/test_worker_orchestration.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:backend/tests/11_admin_transactions_api.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:frontend/tests/useMultitrackPlayer.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/WHITE_BOX_TEST_CASES.md",
+      "target": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

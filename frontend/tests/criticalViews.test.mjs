@@ -379,6 +379,105 @@ describe('billing and admin views', () => {
     }
   })
 
+  it('shows fallback wallet and package errors, then reloads both and preserves the default package', async () => {
+    axios.post.mockRejectedValueOnce(new Error('guest unavailable'))
+    axios.get.mockRejectedValueOnce(new Error('wallet unavailable'))
+    axios.get.mockRejectedValueOnce({ response: { data: { error: 'Catalog maintenance' } } })
+    const { host } = mountView(BillingView)
+    await settle()
+    expect(host.textContent).toContain('Tidak dapat terhubung ke layanan dompet token.')
+    expect(host.textContent).toContain('Catalog maintenance')
+    expect(console.warn).toHaveBeenCalledWith('Guest initialization failed', expect.any(Error))
+
+    const button = (label) => [...host.querySelectorAll('button')].find((node) => node.textContent === label)
+    button('refresh wallet').click()
+    axios.get.mockResolvedValueOnce({ data: { packages: [{ id: 'PKG-25' }] } })
+    button('retry packages').click()
+    await settle()
+    expect(host.querySelector('[data-testid="package-selector"]').dataset.selected).toBe('PKG-25')
+    expect(host.querySelector('[data-testid="ledger"]').dataset.count).toBe('1')
+
+    axios.get.mockResolvedValueOnce({ data: {} })
+    button('retry packages').click()
+    await settle()
+    expect(host.querySelector('[data-testid="package-error"]').textContent).toBe('')
+  })
+
+  it('offers account administration and reports network failures for token actions', async () => {
+    axios.get.mockImplementation(async (url) => {
+      if (url === '/api/v1/auth/me') return { data: { user: { id: 'admin', role: 'ADMIN' }, wallet: { balance: 10 } } }
+      if (url === '/api/v1/wallet/details') return { data: defaultWallet }
+      throw new Error('catalog offline')
+    })
+    const { host } = mountView(BillingView, (state) => state.setAuth({ id: 'admin', role: 'ADMIN' }, 'token', 10))
+    await settle()
+    expect(host.querySelector('a[href="/admin/users"]').textContent.trim()).toBe('Admin Users')
+    expect(host.querySelector('[data-testid="package-error"]').textContent).toContain('Tidak dapat mengambil daftar paket Midtrans')
+
+    axios.post.mockRejectedValueOnce(new Error('daily claim offline'))
+    const claim = [...host.querySelectorAll('button')].find((button) => button.textContent.includes('Klaim Token Harian'))
+    claim.click()
+    await settle()
+    expect(host.querySelector('[role="alert"]').textContent).toContain('Gagal klaim token harian')
+
+    axios.post.mockRejectedValueOnce(new Error('checkout offline'))
+    host.querySelector('[data-testid="package-selector"] button:nth-of-type(2)').click()
+    await settle()
+    expect(host.querySelector('[role="status"]').textContent).toContain('Gagal memulai checkout Midtrans')
+  })
+
+  it('skips overlapping polls and discards a failed poll after cancellation', async () => {
+    vi.useFakeTimers()
+    const { host } = mountView(BillingView, (state) => state.setAuth({ id: 'member' }, 'token', 10))
+    await settle()
+    const selector = host.querySelector('[data-testid="package-selector"]')
+    const [, checkout, , cancel] = selector.querySelectorAll('button')
+    checkout.click()
+    await settle()
+
+    const pending = deferred()
+    axios.get.mockImplementationOnce(() => pending.promise)
+    const requestsBeforePolling = axios.get.mock.calls.length
+    await vi.advanceTimersByTimeAsync(10000)
+    expect(axios.get).toHaveBeenCalledTimes(requestsBeforePolling + 1)
+
+    cancel.click()
+    pending.reject({ response: { status: 404, data: { error: 'Order expired' } } })
+    await settle()
+    await vi.advanceTimersByTimeAsync(10000)
+    expect(axios.get).toHaveBeenCalledTimes(requestsBeforePolling + 1)
+    expect(selector.dataset.order).toBe('')
+    expect(host.querySelector('[role="status"]')).toBeNull()
+  })
+
+  it('expires pending notices and stops silent polling after the attempt limit', async () => {
+    vi.useFakeTimers()
+    const { host } = mountView(BillingView, (state) => state.setAuth({ id: 'member' }, 'token', 10))
+    await settle()
+    const selector = host.querySelector('[data-testid="package-selector"]')
+    const [, checkout, checkStatus] = selector.querySelectorAll('button')
+    checkStatus.click()
+    expect(axios.get.mock.calls.some(([url]) => url.includes('/status'))).toBe(false)
+    checkout.click()
+    await settle()
+    const paymentStatus = '/api/v1/payments/orders/order-1/status'
+    const pending = deferred()
+    axios.get.mockImplementation((url) => {
+      expect(url).toBe(paymentStatus)
+      return Promise.resolve({ data: { status: 'PENDING' } })
+    })
+    axios.get.mockImplementationOnce(() => pending.promise)
+    checkStatus.click()
+    checkStatus.click()
+    expect(axios.get.mock.calls.filter(([url]) => url === paymentStatus)).toHaveLength(1)
+    pending.resolve({ data: { status: 'PENDING' } })
+    await settle()
+    expect(host.querySelector('[role="status"]').textContent).toContain('masih menunggu')
+    await vi.advanceTimersByTimeAsync(610000)
+    expect(host.querySelector('[role="status"]')).toBeNull()
+    expect(axios.get.mock.calls.filter(([url]) => url === paymentStatus)).toHaveLength(121)
+  })
+
   it('loads admin user records, filters, paginates, clears filters, and manages a user', async () => {
     const { host } = mountView(AdminUsersView)
     await settle()
@@ -496,7 +595,7 @@ describe('billing and admin views', () => {
     expect(axios.get).toHaveBeenLastCalledWith('/api/v1/admin/users', { params: { page: 1, limit: 20 } })
   })
 
-  it('ignores stale user responses after a newer filter request completes', async () => {
+  it.each(['success', 'failure'])('ignores stale user request %s after a newer filter request completes', async (outcome) => {
     const pending = deferred()
     axios.get.mockImplementationOnce(() => pending.promise)
     const { host } = mountView(AdminUsersView)
@@ -507,9 +606,11 @@ describe('billing and admin views', () => {
     await settle()
     expect(host.querySelector('[data-testid="users-directory"]').dataset.users).toBe('user-1')
 
-    pending.reject({ response: { data: { error: 'stale failure' } } })
+    if (outcome === 'success') pending.resolve({ data: { users: [{ id: 'stale-user' }] } })
+    else pending.reject({ response: { data: { error: 'stale failure' } } })
     await settle()
     expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(host.querySelector('[data-testid="users-directory"]').dataset.users).toBe('user-1')
     expect(host.querySelector('[data-testid="users-directory"]').textContent).not.toContain('stale failure')
   })
 
@@ -547,6 +648,22 @@ describe('billing and admin views', () => {
     directory.querySelector('[data-action="clear-filters"]').click()
     await settle()
     expect(axios.get).toHaveBeenLastCalledWith('/api/v1/admin/transactions', { params: { page: 1, limit: 20 } })
+  })
+
+  it('requests separate filters for manual deductions and usage in the admin audit', async () => {
+    const { host } = mountView(AdminTransactionsView)
+    await settle()
+    const filters = [...host.querySelectorAll('[aria-label="Filter tipe transaksi"] button')]
+    for (const [label, source] of [['Deduction', 'admin'], ['Pemakaian', 'usage']]) {
+      const filter = filters.find((button) => button.textContent === label)
+      expect(filter).toBeDefined()
+      filter.click()
+      await settle()
+      expect(filter.getAttribute('aria-pressed')).toBe('true')
+      expect(axios.get).toHaveBeenLastCalledWith('/api/v1/admin/transactions', {
+        params: { page: 1, limit: 20, type: 'DEDUCTION', source },
+      })
+    }
   })
 
   it('covers transaction filter no-ops, page boundaries, retry errors, and fallback response data', async () => {
@@ -608,7 +725,7 @@ describe('billing and admin views', () => {
     expect(axios.get).toHaveBeenLastCalledWith('/api/v1/admin/transactions', { params: { page: 1, limit: 20 } })
   })
 
-  it('ignores a stale transaction response after a newer filter response', async () => {
+  it.each(['success', 'failure'])('ignores stale transaction request %s after a newer filter response', async (outcome) => {
     const pending = deferred()
     axios.get.mockImplementationOnce(() => pending.promise)
     const { host } = mountView(AdminTransactionsView)
@@ -617,13 +734,38 @@ describe('billing and admin views', () => {
     await settle()
     expect(host.querySelector('[data-testid="transactions-directory"]').dataset.ids).toBe('tx-1')
 
-    pending.resolve({ data: {
-      transactions: [{ id: 'stale-tx' }],
-      pagination: { page: 1, totalPages: 1 },
-      metrics: { totalInCirculation: 0, totalPurchased: 0, totalBurned: 0, totalGrants: 0 },
-    } })
+    if (outcome === 'success') pending.resolve({ data: { transactions: [{ id: 'stale-tx' }] } })
+    else pending.reject({ response: { data: { error: 'stale failure' } } })
     await settle()
     expect(host.querySelector('[data-testid="transactions-directory"]').dataset.ids).toBe('tx-1')
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(host.querySelector('[data-testid="transactions-directory"]').textContent).not.toContain('stale failure')
+  })
+
+  it.each([
+    ['users', AdminUsersView, 'Gagal memuat direktori pengguna'],
+    ['transactions', AdminTransactionsView, 'Gagal memuat rekam jejak transaksi token'],
+  ])('recovers the %s directory from an initial network failure', async (resource, component, message) => {
+    axios.get.mockRejectedValueOnce(new Error('offline'))
+    const { host } = mountView(component)
+    await settle()
+    const directory = host.querySelector(`[data-testid="${resource}-directory"]`)
+    expect(directory.textContent).toContain(message)
+    directory.querySelector('[data-action="clear-filters"]').click()
+    expect(axios.get).toHaveBeenCalledTimes(1)
+
+    directory.querySelector('[data-action="retry"]').click()
+    await settle()
+    expect(axios.get).toHaveBeenLastCalledWith(`/api/v1/admin/${resource}`, { params: { page: 1, limit: 20 } })
+    expect(directory.textContent).not.toContain(message)
+
+    directory.querySelector('[data-action="page-two"]').click()
+    await settle()
+    expect(directory.dataset.page).toBe('2')
+    directory.querySelector('[data-action="clear-filters"]').click()
+    await settle()
+    expect(axios.get).toHaveBeenLastCalledWith(`/api/v1/admin/${resource}`, { params: { page: 1, limit: 20 } })
+    expect(directory.dataset.page).toBe('1')
   })
 })
 

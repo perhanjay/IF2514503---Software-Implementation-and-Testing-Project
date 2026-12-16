@@ -1,0 +1,4462 @@
+{
+  "nodes": [
+    {
+      "id": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "type": "file",
+      "name": "verify_redis_auth_live.mjs",
+      "filePath": "backend/scripts/verify_redis_auth_live.mjs",
+      "summary": "Memverifikasi alur autentikasi yang memakai Redis pada lingkungan yang sedang berjalan.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/scripts/verify_redis_auth_live.mjs:runChildMode",
+      "type": "function",
+      "name": "runChildMode",
+      "filePath": "backend/scripts/verify_redis_auth_live.mjs",
+      "summary": "Menjalankan logika runChildMode di verify_redis_auth_live.mjs.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        55
+      ]
+    },
+    {
+      "id": "function:backend/scripts/verify_redis_auth_live.mjs:runChildAsync",
+      "type": "function",
+      "name": "runChildAsync",
+      "filePath": "backend/scripts/verify_redis_auth_live.mjs",
+      "summary": "Menjalankan logika runChildAsync di verify_redis_auth_live.mjs.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        67,
+        85
+      ]
+    },
+    {
+      "id": "function:backend/scripts/verify_redis_auth_live.mjs:runIntegration",
+      "type": "function",
+      "name": "runIntegration",
+      "filePath": "backend/scripts/verify_redis_auth_live.mjs",
+      "summary": "Menjalankan logika runIntegration di verify_redis_auth_live.mjs.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        87,
+        154
+      ]
+    },
+    {
+      "id": "file:backend/src/config/redis.js",
+      "type": "file",
+      "name": "redis.js",
+      "filePath": "backend/src/config/redis.js",
+      "summary": "Membuat koneksi Redis dan menyediakan pemeriksaan kesiapan koneksi untuk layanan backend.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/config/redis.js:isRedisReady",
+      "type": "function",
+      "name": "isRedisReady",
+      "filePath": "backend/src/config/redis.js",
+      "summary": "Menjalankan logika isRedisReady di redis.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        52
+      ]
+    },
+    {
+      "id": "file:backend/src/controllers/authController.js",
+      "type": "file",
+      "name": "authController.js",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menerima permintaan pendaftaran, masuk, sesi tamu, verifikasi email, pemulihan kata sandi, dan autentikasi Google.",
+      "tags": [
+        "api",
+        "kode",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/controllers/authController.js:AuthController",
+      "type": "class",
+      "name": "AuthController",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menangani permintaan masuk, pendaftaran, sesi tamu, verifikasi, dan pemulihan akun.",
+      "tags": [
+        "api",
+        "kelas",
+        "akun"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        57,
+        753
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.register",
+      "type": "function",
+      "name": "register",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Memeriksa data calon pengguna dan memulai pendaftaran yang menunggu verifikasi.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        61,
+        154
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.verifyEmail",
+      "type": "function",
+      "name": "verifyEmail",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Memakai token verifikasi untuk menyelesaikan pendaftaran dan mengaktifkan akun.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        159,
+        202
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.resendVerification",
+      "type": "function",
+      "name": "resendVerification",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Mengganti token verifikasi dan mengirim kembali email sesuai batas pengiriman.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        207,
+        251
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.login",
+      "type": "function",
+      "name": "login",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Memeriksa kredensial dan kondisi akun sebelum menerbitkan token masuk.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        256,
+        321
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.updateProfile",
+      "type": "function",
+      "name": "updateProfile",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menjalankan operasi updateProfile pada AuthController.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        326,
+        362
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.changePassword",
+      "type": "function",
+      "name": "changePassword",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menjalankan operasi changePassword pada AuthController.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        367,
+        426
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.guestSession",
+      "type": "function",
+      "name": "guestSession",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Membuat sesi untuk pengguna yang mencoba studio sebagai tamu.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        431,
+        486
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.getMe",
+      "type": "function",
+      "name": "getMe",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menjalankan operasi getMe pada AuthController.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        491,
+        500
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.forgotPassword",
+      "type": "function",
+      "name": "forgotPassword",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Memulai permintaan email pemulihan kata sandi.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        505,
+        560
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.resetPassword",
+      "type": "function",
+      "name": "resetPassword",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menukar token pemulihan yang valid dengan pembaruan kata sandi.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        565,
+        633
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.getAuthProviders",
+      "type": "function",
+      "name": "getAuthProviders",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menjalankan operasi getAuthProviders pada AuthController.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        638,
+        643
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.googleInit",
+      "type": "function",
+      "name": "googleInit",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Memulai proses masuk melalui Google.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        648,
+        659
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.googleCallback",
+      "type": "function",
+      "name": "googleCallback",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menerima jawaban Google dan menyiapkan hasil autentikasi untuk frontend.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        664,
+        705
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:AuthController.googleExchange",
+      "type": "function",
+      "name": "googleExchange",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menukar kode sementara dengan sesi aplikasi.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        710,
+        752
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "function",
+      "name": "serializeAuthUser",
+      "filePath": "backend/src/controllers/authController.js",
+      "summary": "Menjalankan logika serializeAuthUser di authController.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        55
+      ]
+    },
+    {
+      "id": "file:backend/src/middlewares/rateLimit.js",
+      "type": "file",
+      "name": "rateLimit.js",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Membatasi frekuensi permintaan API dengan penyimpanan Redis dan cadangan dalam memori untuk kondisi tertentu.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore",
+      "type": "class",
+      "name": "HybridRedisMemoryStore",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Mengelompokkan logika HybridRedisMemoryStore dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        31,
+        130
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.increment",
+      "type": "function",
+      "name": "increment",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan operasi increment pada HybridRedisMemoryStore.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        51,
+        95
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.decrement",
+      "type": "function",
+      "name": "decrement",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan operasi decrement pada HybridRedisMemoryStore.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        97,
+        113
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.resetKey",
+      "type": "function",
+      "name": "resetKey",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan operasi resetKey pada HybridRedisMemoryStore.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        115,
+        125
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:clearAllRateLimitStores",
+      "type": "function",
+      "name": "clearAllRateLimitStores",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan logika clearAllRateLimitStores di rateLimit.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        132,
+        136
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:isStatusPollingRequest",
+      "type": "function",
+      "name": "isStatusPollingRequest",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan logika isStatusPollingRequest di rateLimit.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        138,
+        145
+      ]
+    },
+    {
+      "id": "function:backend/src/middlewares/rateLimit.js:createRateLimiter",
+      "type": "function",
+      "name": "createRateLimiter",
+      "filePath": "backend/src/middlewares/rateLimit.js",
+      "summary": "Menjalankan logika createRateLimiter di rateLimit.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        147,
+        173
+      ]
+    },
+    {
+      "id": "file:backend/src/middlewares/turnstile.js",
+      "type": "file",
+      "name": "turnstile.js",
+      "filePath": "backend/src/middlewares/turnstile.js",
+      "summary": "Memeriksa bukti Turnstile untuk tindakan autentikasi yang dipasangi verifikasi antispam.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/middlewares/turnstile.js:requireTurnstile",
+      "type": "function",
+      "name": "requireTurnstile",
+      "filePath": "backend/src/middlewares/turnstile.js",
+      "summary": "Menjalankan logika requireTurnstile di turnstile.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        34
+      ]
+    },
+    {
+      "id": "file:backend/src/routes/authRoutes.js",
+      "type": "file",
+      "name": "authRoutes.js",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Memasang rute autentikasi dan memadukan validasi bot serta batas permintaan sesuai jenis tindakan.",
+      "tags": [
+        "api",
+        "kode",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/providers",
+      "type": "endpoint",
+      "name": "GET /api/v1/auth/providers",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getAuthProviders.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        25,
+        25
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google",
+      "type": "endpoint",
+      "name": "GET /api/v1/auth/google",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan googleInit.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        26
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google/callback",
+      "type": "endpoint",
+      "name": "GET /api/v1/auth/google/callback",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan googleCallback.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        27,
+        27
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/google/exchange",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/google/exchange",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan googleExchange.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        28
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/register",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/register",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan register.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        29
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/verify-email",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/verify-email",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan verifyEmail.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        30,
+        30
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/resend-verification",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/resend-verification",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan resendVerification.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        31
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/login",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/login",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan login.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/guest-session",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/guest-session",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan guestSession.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        33,
+        33
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/forgot-password",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/forgot-password",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan forgotPassword.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        34,
+        34
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/reset-password",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/reset-password",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan resetPassword.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        35,
+        35
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/me",
+      "type": "endpoint",
+      "name": "GET /api/v1/auth/me",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan getMe.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        36,
+        36
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/profile",
+      "type": "endpoint",
+      "name": "PUT /api/v1/auth/profile",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan PUT ke penangan updateProfile.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        37,
+        37
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:PATCH /api/v1/auth/profile",
+      "type": "endpoint",
+      "name": "PATCH /api/v1/auth/profile",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan PATCH ke penangan updateProfile.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/change-password",
+      "type": "endpoint",
+      "name": "PUT /api/v1/auth/change-password",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan PUT ke penangan changePassword.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        39
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/change-password",
+      "type": "endpoint",
+      "name": "POST /api/v1/auth/change-password",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Meneruskan permintaan POST ke penangan changePassword.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        40,
+        40
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/test-outbox",
+      "type": "endpoint",
+      "name": "GET /api/v1/auth/test-outbox",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Melayani permintaan GET /api/v1/auth/test-outbox.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        43
+      ]
+    },
+    {
+      "id": "endpoint:backend/src/routes/authRoutes.js:DELETE /api/v1/auth/test-outbox",
+      "type": "endpoint",
+      "name": "DELETE /api/v1/auth/test-outbox",
+      "filePath": "backend/src/routes/authRoutes.js",
+      "summary": "Melayani permintaan DELETE /api/v1/auth/test-outbox.",
+      "tags": [
+        "api",
+        "rute-api",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        53
+      ]
+    },
+    {
+      "id": "file:backend/src/services/emailDeliveryService.js",
+      "type": "file",
+      "name": "emailDeliveryService.js",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menyusun dan mengirim email verifikasi serta pemulihan kata sandi melalui Resend. Mode penangkapan email tersedia untuk pengujian.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "type": "class",
+      "name": "EmailDeliveryService",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Mengelompokkan logika EmailDeliveryService dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        120,
+        201
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendVerificationEmail",
+      "type": "function",
+      "name": "sendVerificationEmail",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi sendVerificationEmail pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        121,
+        146
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendPasswordResetEmail",
+      "type": "function",
+      "name": "sendPasswordResetEmail",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi sendPasswordResetEmail pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        148,
+        174
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.isCaptureEnabled",
+      "type": "function",
+      "name": "isCaptureEnabled",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi isCaptureEnabled pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        176,
+        178
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getCapturedEmails",
+      "type": "function",
+      "name": "getCapturedEmails",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi getCapturedEmails pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        180,
+        187
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getLastCapturedEmail",
+      "type": "function",
+      "name": "getLastCapturedEmail",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi getLastCapturedEmail pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        189,
+        192
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.clearCapturedEmails",
+      "type": "function",
+      "name": "clearCapturedEmails",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan operasi clearCapturedEmails pada EmailDeliveryService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        194,
+        196
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:resolveResendClient",
+      "type": "function",
+      "name": "resolveResendClient",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan logika resolveResendClient di emailDeliveryService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        54
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailDeliveryService.js:dispatchTransactionalEmail",
+      "type": "function",
+      "name": "dispatchTransactionalEmail",
+      "filePath": "backend/src/services/emailDeliveryService.js",
+      "summary": "Menjalankan logika dispatchTransactionalEmail di emailDeliveryService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        56,
+        118
+      ]
+    },
+    {
+      "id": "file:backend/src/services/emailVerificationService.js",
+      "type": "file",
+      "name": "emailVerificationService.js",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menyimpan pendaftaran yang menunggu verifikasi dan mengatur penerbitan, penggantian, serta pemakaian token verifikasi.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "type": "class",
+      "name": "EmailVerificationService",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Mengelola pendaftaran yang belum dikonfirmasi dan token verifikasi sekali pakai.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        119,
+        292
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.createPendingSignup",
+      "type": "function",
+      "name": "createPendingSignup",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menyimpan data pendaftaran yang menunggu konfirmasi alamat email.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        120,
+        124
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rollbackPendingSignup",
+      "type": "function",
+      "name": "rollbackPendingSignup",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menjalankan operasi rollbackPendingSignup pada EmailVerificationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        126,
+        148
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rotateVerificationToken",
+      "type": "function",
+      "name": "rotateVerificationToken",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menerbitkan token pengganti setelah aturan jeda dipenuhi.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        150,
+        203
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.consumeVerificationToken",
+      "type": "function",
+      "name": "consumeVerificationToken",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Memeriksa token yang diterima dan mengambil data pendaftaran untuk penyelesaian akun.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        205,
+        266
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.clearAll",
+      "type": "function",
+      "name": "clearAll",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menjalankan operasi clearAll pada EmailVerificationService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        268,
+        287
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:assertNotInCooldown",
+      "type": "function",
+      "name": "assertNotInCooldown",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menjalankan logika assertNotInCooldown di emailVerificationService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        46,
+        65
+      ]
+    },
+    {
+      "id": "function:backend/src/services/emailVerificationService.js:storePendingPayload",
+      "type": "function",
+      "name": "storePendingPayload",
+      "filePath": "backend/src/services/emailVerificationService.js",
+      "summary": "Menjalankan logika storePendingPayload di emailVerificationService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        67,
+        117
+      ]
+    },
+    {
+      "id": "file:backend/src/services/loginRateLimiter.js",
+      "type": "file",
+      "name": "loginRateLimiter.js",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menghitung kegagalan masuk dan membatasi percobaan ulang berdasarkan identitas yang digunakan dalam pemeriksaan.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "type": "class",
+      "name": "LoginRateLimiter",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Mengelompokkan logika LoginRateLimiter dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        19,
+        198
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "function",
+      "name": "normalizeEmail",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi normalizeEmail pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        22
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "function",
+      "name": "buildKey",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi buildKey pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        24,
+        29
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.isLocked",
+      "type": "function",
+      "name": "isLocked",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi isLocked pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        35,
+        80
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.recordFailedAttempt",
+      "type": "function",
+      "name": "recordFailedAttempt",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi recordFailedAttempt pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        86,
+        139
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.resetAttempts",
+      "type": "function",
+      "name": "resetAttempts",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi resetAttempts pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        144,
+        180
+      ]
+    },
+    {
+      "id": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.clearAll",
+      "type": "function",
+      "name": "clearAll",
+      "filePath": "backend/src/services/loginRateLimiter.js",
+      "summary": "Menjalankan operasi clearAll pada LoginRateLimiter.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        185,
+        197
+      ]
+    },
+    {
+      "id": "file:backend/src/services/passwordResetService.js",
+      "type": "file",
+      "name": "passwordResetService.js",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Membuat token pemulihan sekali pakai dan mengatur jeda pengiriman email pemulihan.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "type": "class",
+      "name": "PasswordResetService",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Mengelompokkan logika PasswordResetService dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        24,
+        205
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.createResetToken",
+      "type": "function",
+      "name": "createResetToken",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi createResetToken pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        57
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.verifyResetToken",
+      "type": "function",
+      "name": "verifyResetToken",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi verifyResetToken pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        62,
+        94
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.consumeResetToken",
+      "type": "function",
+      "name": "consumeResetToken",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi consumeResetToken pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        99,
+        145
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.claimEmailCooldown",
+      "type": "function",
+      "name": "claimEmailCooldown",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi claimEmailCooldown pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        151,
+        181
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearEmailCooldown",
+      "type": "function",
+      "name": "clearEmailCooldown",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi clearEmailCooldown pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        183,
+        195
+      ]
+    },
+    {
+      "id": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearAll",
+      "type": "function",
+      "name": "clearAll",
+      "filePath": "backend/src/services/passwordResetService.js",
+      "summary": "Menjalankan operasi clearAll pada PasswordResetService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        200,
+        204
+      ]
+    },
+    {
+      "id": "file:backend/src/services/turnstileService.js",
+      "type": "file",
+      "name": "turnstileService.js",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menyediakan konfigurasi publik Turnstile dan memvalidasi token melalui layanan Cloudflare.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "type": "class",
+      "name": "TurnstileService",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Mengelompokkan logika TurnstileService dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        39,
+        184
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "function",
+      "name": "getSiteKey",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi getSiteKey pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        46
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "function",
+      "name": "getSecretKey",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi getSecretKey pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        48,
+        50
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "type": "function",
+      "name": "isConfigured",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi isConfigured pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        54
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "type": "function",
+      "name": "isPartiallyConfigured",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi isPartiallyConfigured pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        56,
+        58
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.getPublicConfig",
+      "type": "function",
+      "name": "getPublicConfig",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi getPublicConfig pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        60,
+        66
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.extractClientIp",
+      "type": "function",
+      "name": "extractClientIp",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi extractClientIp pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        68,
+        81
+      ]
+    },
+    {
+      "id": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "type": "function",
+      "name": "verifyToken",
+      "filePath": "backend/src/services/turnstileService.js",
+      "summary": "Menjalankan operasi verifyToken pada TurnstileService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        86,
+        183
+      ]
+    },
+    {
+      "id": "file:backend/src/utils/clientIp.js",
+      "type": "file",
+      "name": "clientIp.js",
+      "filePath": "backend/src/utils/clientIp.js",
+      "summary": "Menormalkan alamat jaringan dan menentukan alamat klien yang dipakai untuk pembatasan permintaan dan Turnstile.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/src/utils/clientIp.js:normalizeValidatedIp",
+      "type": "function",
+      "name": "normalizeValidatedIp",
+      "filePath": "backend/src/utils/clientIp.js",
+      "summary": "Menjalankan logika normalizeValidatedIp di clientIp.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "function:backend/src/utils/clientIp.js:resolveClientIp",
+      "type": "function",
+      "name": "resolveClientIp",
+      "filePath": "backend/src/utils/clientIp.js",
+      "summary": "Menjalankan logika resolveClientIp di clientIp.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        36
+      ]
+    },
+    {
+      "id": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "file",
+      "name": "14_whitebox_security_services.test.js",
+      "filePath": "backend/tests/14_whitebox_security_services.test.js",
+      "summary": "Menguji cabang layanan pembatasan masuk, pemulihan, dan pencabutan token.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "file",
+      "name": "22_whitebox_redis_auth_services.test.js",
+      "filePath": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "summary": "Menguji operasi Redis untuk pembatasan percobaan masuk, pemulihan, dan pencabutan token.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/22_whitebox_redis_auth_services.test.js:withRedisStubs",
+      "type": "function",
+      "name": "withRedisStubs",
+      "filePath": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "summary": "Menjalankan logika withRedisStubs di 22_whitebox_redis_auth_services.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        33
+      ]
+    },
+    {
+      "id": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "file",
+      "name": "23_whitebox_auth_controller.test.js",
+      "filePath": "backend/tests/23_whitebox_auth_controller.test.js",
+      "summary": "Menguji cabang alur controller autentikasi dan akun.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/23_whitebox_auth_controller.test.js:withMocks",
+      "type": "function",
+      "name": "withMocks",
+      "filePath": "backend/tests/23_whitebox_auth_controller.test.js",
+      "summary": "Menjalankan logika withMocks di 23_whitebox_auth_controller.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        38
+      ]
+    },
+    {
+      "id": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "file",
+      "name": "31_auth_transaction_integrity.test.js",
+      "filePath": "backend/tests/31_auth_transaction_integrity.test.js",
+      "summary": "Menguji keutuhan transaksi pendaftaran dan token awal di PostgreSQL.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "type": "file",
+      "name": "42_whitebox_storage_and_email_delivery.test.js",
+      "filePath": "backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "summary": "Menguji konfigurasi bucket penyimpanan serta pengiriman email.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/42_whitebox_storage_and_email_delivery.test.js:applyEnvironment",
+      "type": "function",
+      "name": "applyEnvironment",
+      "filePath": "backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "summary": "Menjalankan logika applyEnvironment di 42_whitebox_storage_and_email_delivery.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        19
+      ]
+    },
+    {
+      "id": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "type": "file",
+      "name": "43_whitebox_email_verification_redis.test.js",
+      "filePath": "backend/tests/43_whitebox_email_verification_redis.test.js",
+      "summary": "Menguji penyimpanan verifikasi email pada Redis.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/43_whitebox_email_verification_redis.test.js:setupRedis",
+      "type": "function",
+      "name": "setupRedis",
+      "filePath": "backend/tests/43_whitebox_email_verification_redis.test.js",
+      "summary": "Menjalankan logika setupRedis di 43_whitebox_email_verification_redis.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        22,
+        48
+      ]
+    },
+    {
+      "id": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "file",
+      "name": "46_whitebox_google_oauth_remaining.test.js",
+      "filePath": "backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "summary": "Menguji validasi dan penyimpanan akun di kasus batas Google OAuth.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/46_whitebox_google_oauth_remaining.test.js:installRedis",
+      "type": "function",
+      "name": "installRedis",
+      "filePath": "backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "summary": "Menjalankan logika installRedis di 46_whitebox_google_oauth_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        34
+      ]
+    },
+    {
+      "id": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "file",
+      "name": "47_whitebox_auth_controller_remaining.test.js",
+      "filePath": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "summary": "Menguji validasi, pemulihan, dan aturan bawaan pada controller autentikasi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/47_whitebox_auth_controller_remaining.test.js:request",
+      "type": "function",
+      "name": "request",
+      "filePath": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "summary": "Menjalankan logika request di 47_whitebox_auth_controller_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        28
+      ]
+    },
+    {
+      "id": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "type": "file",
+      "name": "48_whitebox_rate_limit_remaining.test.js",
+      "filePath": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "summary": "Menguji penyimpanan dan pemulihan pembatas permintaan berbasis Redis dan memori.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/48_whitebox_rate_limit_remaining.test.js:setupLimiter",
+      "type": "function",
+      "name": "setupLimiter",
+      "filePath": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "summary": "Menjalankan logika setupLimiter di 48_whitebox_rate_limit_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        35
+      ]
+    },
+    {
+      "id": "function:backend/tests/48_whitebox_rate_limit_remaining.test.js:runRequest",
+      "type": "function",
+      "name": "runRequest",
+      "filePath": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "summary": "Menjalankan logika runRequest di 48_whitebox_rate_limit_remaining.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        37,
+        58
+      ]
+    },
+    {
+      "id": "file:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "type": "file",
+      "name": "55_whitebox_midtrans_turnstile_configuration.test.js",
+      "filePath": "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "summary": "Menguji perilaku Midtrans dan Turnstile ketika konfigurasinya belum lengkap.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js:setEnvironment",
+      "type": "function",
+      "name": "setEnvironment",
+      "filePath": "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "summary": "Menjalankan logika setEnvironment di 55_whitebox_midtrans_turnstile_configuration.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "type": "file",
+      "name": "60_whitebox_password_reset_edges.test.js",
+      "filePath": "backend/tests/60_whitebox_password_reset_edges.test.js",
+      "summary": "Menguji kesiapan Redis dan jeda permintaan pada pemulihan kata sandi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/60_whitebox_password_reset_edges.test.js:configureResetStore",
+      "type": "function",
+      "name": "configureResetStore",
+      "filePath": "backend/tests/60_whitebox_password_reset_edges.test.js",
+      "summary": "Menjalankan logika configureResetStore di 60_whitebox_password_reset_edges.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        17
+      ]
+    },
+    {
+      "id": "file:backend/tests/62_whitebox_client_ip.test.js",
+      "type": "file",
+      "name": "62_whitebox_client_ip.test.js",
+      "filePath": "backend/tests/62_whitebox_client_ip.test.js",
+      "summary": "Menguji normalisasi dan validasi alamat IPv4 serta IPv6.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "type": "file",
+      "name": "66_whitebox_auth_routes_boundaries.test.js",
+      "filePath": "backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "summary": "Menguji pembatasan akses ke kotak keluar email untuk pengujian.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/66_whitebox_auth_routes_boundaries.test.js:useCaptureMode",
+      "type": "function",
+      "name": "useCaptureMode",
+      "filePath": "backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "summary": "Menjalankan logika useCaptureMode di 66_whitebox_auth_routes_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "file",
+      "name": "67_whitebox_email_runtime_modes.test.js",
+      "filePath": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "summary": "Menguji pemilihan mode pengiriman email dan verifikasi saat pengujian.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/67_whitebox_email_runtime_modes.test.js:setEnvironment",
+      "type": "function",
+      "name": "setEnvironment",
+      "filePath": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "summary": "Menjalankan logika setEnvironment di 67_whitebox_email_runtime_modes.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "type": "file",
+      "name": "68_whitebox_login_rate_limiter_runtime.test.js",
+      "filePath": "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "summary": "Menguji isolasi pencatat percobaan masuk pada lingkungan pengujian.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js:configureRuntime",
+      "type": "function",
+      "name": "configureRuntime",
+      "filePath": "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "summary": "Menjalankan logika configureRuntime di 68_whitebox_login_rate_limiter_runtime.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        26
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "function:backend/scripts/verify_redis_auth_live.mjs:runChildMode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "function:backend/scripts/verify_redis_auth_live.mjs:runChildAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/scripts/verify_redis_auth_live.mjs",
+      "target": "function:backend/scripts/verify_redis_auth_live.mjs:runIntegration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/scripts/verify_redis_auth_live.mjs:runIntegration",
+      "target": "function:backend/scripts/verify_redis_auth_live.mjs:runChildAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/32_google_oauth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "function:backend/src/config/redis.js:isRedisReady",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "function:backend/src/config/redis.js:isRedisReady",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/turnstileService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/verifiedUserService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/utils/clientIp.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Pendaftaran membuat catatan tertunda hingga alamat email dikonfirmasi."
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Masuk melalui Google memakai proses otorisasi dan pengaitan akun."
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/src/services/verifiedUserService.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Pendaftaran yang dikonfirmasi membuat pengguna beserta dompet dan token awal."
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "class:backend/src/controllers/authController.js:AuthController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "class:backend/src/controllers/authController.js:AuthController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.register",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.register",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.verifyEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.verifyEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.resendVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.resendVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.updateProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.updateProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.changePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.changePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.guestSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.guestSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.getMe",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.getMe",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.forgotPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.forgotPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.resetPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.resetPassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.getAuthProviders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.getAuthProviders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleInit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleInit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleCallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleCallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleExchange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/authController.js:AuthController",
+      "target": "function:backend/src/controllers/authController.js:AuthController.googleExchange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/authController.js",
+      "target": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/controllers/authController.js:AuthController.verifyEmail",
+      "target": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/authController.js:AuthController.login",
+      "target": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/authController.js:AuthController.getMe",
+      "target": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/controllers/authController.js:AuthController.googleExchange",
+      "target": "function:backend/src/controllers/authController.js:serializeAuthUser",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "file:backend/src/utils/clientIp.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "class:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.increment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.increment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.decrement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.decrement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.resetKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore",
+      "target": "function:backend/src/middlewares/rateLimit.js:HybridRedisMemoryStore.resetKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:clearAllRateLimitStores",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:clearAllRateLimitStores",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:isStatusPollingRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:isStatusPollingRequest",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:createRateLimiter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/rateLimit.js",
+      "target": "function:backend/src/middlewares/rateLimit.js:createRateLimiter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/middlewares/turnstile.js",
+      "target": "file:backend/src/services/turnstileService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/middlewares/turnstile.js",
+      "target": "function:backend/src/middlewares/turnstile.js:requireTurnstile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/middlewares/turnstile.js",
+      "target": "function:backend/src/middlewares/turnstile.js:requireTurnstile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/middlewares/turnstile.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Rute autentikasi memilih tindakan masuk, pendaftaran, pemulihan, atau verifikasi."
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/providers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/providers",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google/callback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/google/callback",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/google/exchange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/google/exchange",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/register",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/register",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/verify-email",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/verify-email",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/resend-verification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/resend-verification",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/login",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/guest-session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/guest-session",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/forgot-password",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/forgot-password",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/reset-password",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/reset-password",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/me",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/me",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/profile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/profile",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:PATCH /api/v1/auth/profile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:PATCH /api/v1/auth/profile",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/change-password",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:PUT /api/v1/auth/change-password",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/change-password",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/authRoutes.js:POST /api/v1/auth/change-password",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:GET /api/v1/auth/test-outbox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/routes/authRoutes.js",
+      "target": "endpoint:backend/src/routes/authRoutes.js:DELETE /api/v1/auth/test-outbox",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendVerificationEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendVerificationEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendPasswordResetEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendPasswordResetEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.isCaptureEnabled",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.isCaptureEnabled",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getCapturedEmails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getCapturedEmails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getLastCapturedEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getLastCapturedEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.clearCapturedEmails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailDeliveryService.js:EmailDeliveryService",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.clearCapturedEmails",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:resolveResendClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "function:backend/src/services/emailDeliveryService.js:dispatchTransactionalEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/emailDeliveryService.js:dispatchTransactionalEmail",
+      "target": "function:backend/src/services/emailDeliveryService.js:resolveResendClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendVerificationEmail",
+      "target": "function:backend/src/services/emailDeliveryService.js:dispatchTransactionalEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.sendPasswordResetEmail",
+      "target": "function:backend/src/services/emailDeliveryService.js:dispatchTransactionalEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getLastCapturedEmail",
+      "target": "function:backend/src/services/emailDeliveryService.js:EmailDeliveryService.getCapturedEmails",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.createPendingSignup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.createPendingSignup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rollbackPendingSignup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rollbackPendingSignup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rotateVerificationToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rotateVerificationToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.consumeVerificationToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.consumeVerificationToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/emailVerificationService.js:EmailVerificationService",
+      "target": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:assertNotInCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "function:backend/src/services/emailVerificationService.js:storePendingPayload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.createPendingSignup",
+      "target": "function:backend/src/services/emailVerificationService.js:assertNotInCooldown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.createPendingSignup",
+      "target": "function:backend/src/services/emailVerificationService.js:storePendingPayload",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rotateVerificationToken",
+      "target": "function:backend/src/services/emailVerificationService.js:assertNotInCooldown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/emailVerificationService.js:EmailVerificationService.rotateVerificationToken",
+      "target": "function:backend/src/services/emailVerificationService.js:storePendingPayload",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.isLocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.isLocked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.recordFailedAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.recordFailedAttempt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.resetAttempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.resetAttempts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/loginRateLimiter.js:LoginRateLimiter",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.isLocked",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.isLocked",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.recordFailedAttempt",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.resetAttempts",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.normalizeEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.resetAttempts",
+      "target": "function:backend/src/services/loginRateLimiter.js:LoginRateLimiter.buildKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.createResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.createResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.verifyResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.verifyResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.consumeResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.consumeResetToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.claimEmailCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.claimEmailCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearEmailCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearEmailCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/passwordResetService.js:PasswordResetService",
+      "target": "function:backend/src/services/passwordResetService.js:PasswordResetService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "file:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getPublicConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getPublicConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.extractClientIp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.extractClientIp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/turnstileService.js:TurnstileService",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.getPublicConfig",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.getPublicConfig",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSiteKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isPartiallyConfigured",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.isConfigured",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/turnstileService.js:TurnstileService.verifyToken",
+      "target": "function:backend/src/services/turnstileService.js:TurnstileService.getSecretKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/utils/clientIp.js",
+      "target": "file:backend/tests/62_whitebox_client_ip.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/utils/clientIp.js",
+      "target": "function:backend/src/utils/clientIp.js:normalizeValidatedIp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/utils/clientIp.js",
+      "target": "function:backend/src/utils/clientIp.js:normalizeValidatedIp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/utils/clientIp.js",
+      "target": "function:backend/src/utils/clientIp.js:resolveClientIp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/utils/clientIp.js",
+      "target": "function:backend/src/utils/clientIp.js:resolveClientIp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/utils/clientIp.js:resolveClientIp",
+      "target": "function:backend/src/utils/clientIp.js:normalizeValidatedIp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/tests/14_whitebox_security_services.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/14_whitebox_security_services.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/14_whitebox_security_services.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/14_whitebox_security_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+      "target": "function:backend/tests/22_whitebox_redis_auth_services.test.js:withRedisStubs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "target": "function:backend/tests/23_whitebox_auth_controller.test.js:withMocks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "target": "function:backend/tests/42_whitebox_storage_and_email_delivery.test.js:applyEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+      "target": "function:backend/tests/43_whitebox_email_verification_redis.test.js:setupRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "target": "function:backend/tests/46_whitebox_google_oauth_remaining.test.js:installRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "target": "function:backend/tests/47_whitebox_auth_controller_remaining.test.js:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "target": "function:backend/tests/48_whitebox_rate_limit_remaining.test.js:setupLimiter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "target": "function:backend/tests/48_whitebox_rate_limit_remaining.test.js:runRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "target": "file:backend/src/services/turnstileService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "target": "function:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js:setEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+      "target": "function:backend/tests/60_whitebox_password_reset_edges.test.js:configureResetStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/62_whitebox_client_ip.test.js",
+      "target": "file:backend/src/utils/clientIp.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "target": "function:backend/tests/66_whitebox_auth_routes_boundaries.test.js:useCaptureMode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "target": "function:backend/tests/67_whitebox_email_runtime_modes.test.js:setEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "target": "function:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js:configureRuntime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

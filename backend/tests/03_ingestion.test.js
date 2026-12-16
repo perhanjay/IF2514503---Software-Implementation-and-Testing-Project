@@ -12,9 +12,9 @@ import prisma from '../src/config/prisma.js';
 import { s3Client, BUCKET_NAME } from '../src/config/s3.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
-function makeWavBuffer(durationSec = 1.0, sampleRate = 48000, numChannels = 1) {
-  const numSamples = Math.floor(durationSec * sampleRate);
-  const bytesPerSample = 2; // 16-bit
+function makeWavBuffer(durationSec = 1.0, sampleRate = 48000, numChannels = 1, { bitDepth = 16, silent = false } = {}) {
+  const numSamples = Math.round(durationSec * sampleRate);
+  const bytesPerSample = bitDepth / 8;
   const blockAlign = numChannels * bytesPerSample;
   const dataSize = numSamples * blockAlign;
   const buffer = Buffer.alloc(44 + dataSize);
@@ -32,12 +32,20 @@ function makeWavBuffer(durationSec = 1.0, sampleRate = 48000, numChannels = 1) {
   buffer.writeUInt32LE(sampleRate, 24);
   buffer.writeUInt32LE(sampleRate * blockAlign, 28);
   buffer.writeUInt16LE(blockAlign, 32);
-  buffer.writeUInt16LE(16, 34);
+  buffer.writeUInt16LE(bitDepth, 34);
 
   // data subchunk
   buffer.write('data', 36);
   buffer.writeUInt32LE(dataSize, 40);
 
+  if (!silent) {
+    for (let frame = 0; frame < numSamples; frame++) {
+      const sample = Math.round((2 ** (bitDepth - 3)) * Math.sin(2 * Math.PI * 440 * frame / sampleRate));
+      for (let ch = 0; ch < numChannels; ch++) {
+        buffer.writeIntLE(sample, 44 + frame * blockAlign + ch * bytesPerSample, bytesPerSample);
+      }
+    }
+  }
   return buffer;
 }
 
@@ -65,6 +73,7 @@ function makeAiffBuffer(durationSec = 0.2, sampleRate = 48000, numChannels = 1) 
   buffer.writeUInt32BE(8 + dataSize, 42);
   buffer.writeUInt32BE(0, 46);
   buffer.writeUInt32BE(0, 50);
+  buffer.writeInt16BE(1024, 54);
 
   return buffer;
 }
@@ -91,6 +100,74 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
 
   after(async () => {
     await cleanupTestData();
+  });
+
+  describe('Studio ZIP integrity regression', () => {
+    async function uploadAndVerify(t, first, second) {
+      const archive = new AdmZip();
+      archive.addFile('First.wav', first);
+      archive.addFile('Second.wav', second);
+      const authorize = (req) => req.set('Authorization', `Bearer ${userJwtToken}`);
+      const uploaded = await authorize(request(app).post('/api/v1/sessions/upload-direct'))
+        .field('title', 'Integrity regression')
+        .attach('files', archive.toBuffer(), 'stems.zip');
+      assert.equal(uploaded.status, 201, uploaded.text);
+      const session = uploaded.body.session;
+      const endpoint = `/api/v1/sessions/${session.id}`;
+      t.after(async () => {
+        const deleted = await authorize(request(app).delete(endpoint));
+        assert.equal(deleted.status, 200);
+      });
+      const verified = await authorize(request(app).post(`${endpoint}/verify-integrity`));
+      assert.equal(verified.status, 200, verified.text);
+      return { session, verification: verified.body.verificationSummary, verifiedSession: verified.body.session };
+    }
+
+    it('warns about 44.1 and 48 kHz stems even at matching duration', async (t) => {
+      const { session, verification } = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer(1, 44100));
+      assert.equal(verification.status, 'WARNING');
+      assert.equal(verification.isZeroAligned, true);
+      assert.match(verification.sampleRateConsistency, /44\.1.*48/);
+      assert.match(verification.message, /sample rate/i);
+      assert.equal(session.sampleRate, null);
+    });
+
+    it('reports uniform 44.1 kHz accurately and warns that Studio expects 48 kHz', async (t) => {
+      const { session, verification } = await uploadAndVerify(t, makeWavBuffer(1, 44100), makeWavBuffer(1, 44100));
+      assert.equal(session.sampleRate, 44100);
+      assert.equal(verification.sampleRateConsistency, '44.1 kHz Uniform');
+      assert.equal(verification.status, 'WARNING');
+      assert.match(verification.message, /48 kHz/);
+    });
+
+    it('warns when a stem is digitally silent without misreporting alignment', async (t) => {
+      const { verification } = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer(1, 48000, 1, { silent: true }));
+      assert.equal(verification.status, 'WARNING');
+      assert.equal(verification.allTracksAudible, false);
+      assert.equal(verification.isZeroAligned, true);
+      assert.match(verification.message, /Second\.wav.*hening|hening.*Second\.wav/i);
+    });
+
+    it('records a common 16-bit depth and leaves mixed bit depths unspecified', async (t) => {
+      const uniform = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer());
+      assert.equal(uniform.session.bitDepth, 16);
+      assert.equal(uniform.verifiedSession.bitDepth, 16);
+      const mixed = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer(1, 48000, 1, { bitDepth: 24 }));
+      assert.equal(mixed.session.bitDepth, null);
+      assert.equal(mixed.verifiedSession.bitDepth, null);
+      assert.equal(mixed.verification.status, 'PASSED');
+    });
+
+    it('accepts a difference of exactly 0.1 seconds and warns one sample beyond it', async (t) => {
+      const aligned = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer(1.1));
+      assert.equal(aligned.verification.status, 'PASSED');
+      assert.equal(aligned.verification.isZeroAligned, true);
+      assert.equal(aligned.verification.durationDeviationSec, 0.1);
+      const drifted = await uploadAndVerify(t, makeWavBuffer(), makeWavBuffer(1.1 + 1 / 48000));
+      assert.equal(drifted.verification.status, 'WARNING');
+      assert.equal(drifted.verification.isZeroAligned, false);
+      assert.ok(drifted.verification.durationDeviationSec > 0.1);
+    });
   });
 
   // ==========================================
@@ -541,6 +618,8 @@ describe('Phase T3: Multitrack Ingestion & Alignment Verification (UC-10, UC-11)
       assert.equal(completeRes.status, 200);
       assert.equal(completeRes.body.session.status, 'READY');
       assert.equal(completeRes.body.session.tracks.length, 2);
+      assert.equal(completeRes.body.session.sampleRate, 48000);
+      assert.equal(completeRes.body.session.bitDepth, 16);
 
       for (const track of completeRes.body.session.tracks) {
         assert.equal(track.status, 'ANALYZED');

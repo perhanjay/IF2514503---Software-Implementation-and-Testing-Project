@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml",
+      "type": "config",
+      "name": ".openspec.yaml",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml",
+      "summary": "Menyimpan metadata skema OpenSpec untuk perubahan terkait penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "tags": [
+        "spesifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md",
+      "type": "document",
+      "name": "design.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md",
+      "summary": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "type": "document",
+      "name": "proposal.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "summary": "Mengarsipkan alasan dan cakupan usulan untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md",
+      "type": "document",
+      "name": "tasks.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md",
+      "summary": "Mengarsipkan daftar pekerjaan dan verifikasi untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml",
+      "target": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md",
+      "target": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md",
+      "target": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

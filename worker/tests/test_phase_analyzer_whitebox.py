@@ -61,6 +61,38 @@ def test_pair_phase_analyzer_downmixes_stereo_and_aligns_unequal_lengths():
     assert pair["has_polarity_invert"] is False
 
 
+def test_pair_phase_distinguishes_a_delay_from_a_polarity_inversion():
+    sample_rate = 48_000
+    delay = 60
+    reference = np.zeros(24_000)
+    time = np.arange(8_000) / sample_rate
+    reference[3_000:11_000] = np.hanning(time.size) * (
+        np.cos(2 * np.pi * 400 * time) + 0.4 * np.cos(2 * np.pi * 681 * time)
+    )
+    delayed = np.r_[np.zeros(delay), reference[:-delay]]
+    result = analyze_track_pair_phase(reference, delayed, sample_rate)
+
+    assert result["correlation"] < -0.7
+    assert result["peak_correlation"] > 0.99
+    assert result["delay_samples"] == -delay
+    assert result["has_comb_filtering"] is True
+    assert result["has_polarity_invert"] is False
+
+
+def test_pair_phase_keeps_zero_lag_when_a_periodic_half_cycle_has_similar_correlation():
+    sample_rate = 44_100
+    time = np.arange(sample_rate // 2) / sample_rate
+    tone = np.sin(2 * np.pi * 200 * time)
+    reference = -np.floor(tone * 20_000) / 32_768
+    near_aligned = np.r_[np.zeros(110), -np.floor(-tone[:-110] * 20_000) / 32_768]
+    result = analyze_track_pair_phase(reference, near_aligned, sample_rate)
+
+    assert result["correlation"] > 0.99
+    assert result["delay_samples"] == 0
+    assert result["has_polarity_invert"] is False
+    assert result["has_comb_filtering"] is False
+
+
 def test_module_demo_examples_execute_with_deterministic_noise(monkeypatch, capsys):
     def seeded_noise(mean, std, size):
         return np.random.default_rng(123).normal(mean, std, size)

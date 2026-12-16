@@ -101,7 +101,39 @@ def test_classify_session_skips_missing_keys_and_returns_fallback_for_failed_tra
     assert "Error processing track failed" in capsys.readouterr().err
 
 
-def test_diagnose_session_covers_mono_stereo_pair_and_error_fallbacks(monkeypatch, capsys):
+def test_integrity_scan_reports_original_formats_and_detects_signal_after_leading_silence(monkeypatch):
+    silent = io.BytesIO()
+    sf.write(silent, np.zeros(70000), 44100, format="WAV", subtype="PCM_16")
+    late_signal = np.zeros(70000)
+    late_signal[-1] = 0.25
+    audible = io.BytesIO()
+    sf.write(audible, late_signal, 48000, format="FLAC", subtype="PCM_24")
+    storage = FakeS3({"silent.wav": silent.getvalue(), "late.flac": audible.getvalue()})
+    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: storage)
+
+    assert worker_mod.dispatch_worker_mode("--verify-integrity-stdin", {
+        "tracks": [
+            {"fileName": name, "originalStorageKey": name}
+            for name in ("silent.wav", "late.flac")
+        ],
+    }) == {"tracks": [
+        {"sampleRate": 44100, "bitDepth": 16, "frames": 70000, "audible": False},
+        {"sampleRate": 48000, "bitDepth": 24, "frames": 70000, "audible": True},
+    ]}
+
+
+@pytest.mark.parametrize("contents", [
+    b"not audio",
+    _wav_bytes(np.empty(0, dtype=np.float32)),
+    _wav_bytes(np.array([0, np.nan], dtype=np.float32)),
+])
+def test_integrity_scan_rejects_unreadable_or_invalid_samples(monkeypatch, contents):
+    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: FakeS3({"bad.wav": contents}))
+    with pytest.raises(ValueError, match=r'bad\.wav.*tidak dapat diperiksa'):
+        worker_mod.inspect_session_integrity([{"fileName": "bad.wav", "originalStorageKey": "bad.wav"}])
+
+
+def test_diagnose_session_covers_mono_stereo_and_pairs(monkeypatch):
     audio_stereo = _make_audio(channels=2)
     audio_mono = _make_audio(channels=1)
     s3 = FakeS3({
@@ -157,27 +189,45 @@ def test_diagnose_session_covers_mono_stereo_pair_and_error_fallbacks(monkeypatc
     result = worker_mod.diagnose_session_tracks([
         {"id": "stereo", "fileName": "stereo.wav", "originalStorageKey": "stereo.wav"},
         {"id": "mono", "fileName": "mono.wav", "originalStorageKey": "mono.wav"},
-        {"id": "lost", "fileName": "lost.wav", "originalStorageKey": "lost.wav"},
-        {"id": "no-key", "fileName": "skip.wav"},
     ], [
         {"id": "pair-ok", "trackAId": "stereo", "trackBId": "mono"},
         {"id": "pair-missing", "trackAId": "stereo", "trackBId": "lost"},
     ])
 
     assert result["sessionHealth"]["health_score"] == 92
-    assert [track["trackId"] for track in result["tracksDiagnostics"]] == ["stereo", "mono", "lost"]
+    assert [track["trackId"] for track in result["tracksDiagnostics"]] == ["stereo", "mono"]
     assert result["tracksDiagnostics"][0]["rawMetrics"]["pairDelayMs"] == -0.0625
     assert result["tracksDiagnostics"][1]["rawMetrics"]["pairDelayMs"] == 0.0625
-    assert result["tracksDiagnostics"][2]["rawMetrics"]["channels"] == 1
     assert len(result["pairsDiagnostics"]) == 1
-    assert "Error diagnosing track lost" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("key, contents", [
+    (None, None),
+    ("broken.wav", None),
+    ("broken.wav", b"not audio"),
+    ("broken.wav", _wav_bytes(np.empty(0, dtype=np.float32))),
+])
+def test_diagnose_rejects_a_session_with_an_unreadable_stem(monkeypatch, key, contents):
+    objects = {"good.wav": _wav_bytes(_make_audio(channels=1))}
+    if contents is not None:
+        objects[key] = contents
+    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: FakeS3(objects))
+
+    with pytest.raises(ValueError, match=r'broken\.wav.*tidak dapat dibaca'):
+        worker_mod.diagnose_session_tracks([
+            {"id": "good", "fileName": "good.wav", "originalStorageKey": "good.wav"},
+            {"id": "broken", "fileName": "broken.wav", "originalStorageKey": key},
+        ])
 
 
 def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkeypatch):
-    audio = _make_audio()
-    s3 = FakeS3({"a.wav": _wav_bytes(audio), "b.wav": _wav_bytes(audio)})
+    rng = np.random.default_rng(524)
+    reference = rng.uniform(-0.3, 0.3, (_make_audio().shape[0], 2)).astype(np.float32) + 0.2
+    delay = 12
+    inverted = np.zeros_like(reference)
+    inverted[delay:] = -reference[:-delay]
+    s3 = FakeS3({"a.wav": _wav_bytes(reference), "b.wav": _wav_bytes(inverted)})
     monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
-    monkeypatch.setattr(worker_mod, "align_pair_microdelay", lambda *args, **kwargs: (audio, 4, 0.8))
     calls = []
 
     def apply_repairs(track_audio, sample_rate, **kwargs):
@@ -202,7 +252,7 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
         },
         {
             "id": "b",
-            "fileName": "kick out.wav",
+            "fileName": "kick_in.wav",
             "originalStorageKey": "b.wav",
             "instrumentLabel": "Kick",
             "diagnostic": {"hasCombFiltering": False},
@@ -211,19 +261,24 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
     ], [{"trackAId": "a", "trackBId": "b"}, {"trackAId": "a", "trackBId": "absent"}])
 
     assert len(result["tracksRepaired"]) == 2
-    assert result["tracksRepaired"][0]["repairedStorageKey"] == "sessions/session-1/repaired/FIXED_kick_in.flac"
+    assert [(item["trackId"], item["repairedStorageKey"]) for item in result["tracksRepaired"]] == [
+        ("a", "sessions/session-1/repaired/a/FIXED_kick_in.flac"),
+        ("b", "sessions/session-1/repaired/b/FIXED_kick_in.flac"),
+    ]
     assert result["tracksRepaired"][0]["repairedPreviewKey"] == "sessions/session-1/preview/repaired_a.mp3"
-    assert result["sessionHealth"]["clean_tracks"] == 2
+    assert result["sessionHealth"]["clean_tracks"] == 0
+    assert all(item["hasDcOffset"] for item in result["tracksDiagnostics"])
     assert calls[0]["options"] == {
-        "flipPolarity": True,
+        "flipPolarity": False,
         "alignDelay": False,
         "fixFakeStereo": True,
         "removeDcOffset": True,
         "filterSubRumble": True,
         "gainStaging": True,
     }
+    assert calls[1]["options"]["flipPolarity"] is True
     assert calls[1]["options"]["alignDelay"] is True
-    assert calls[1]["pair_lag_samples"] == 4
+    assert calls[1]["pair_lag_samples"] == delay
     assert calls[1]["instrument_label"] == "Kick"
     repaired_uploads = [item for k, item in s3.uploads.items() if "/repaired/" in k]
     preview_uploads = [item for k, item in s3.uploads.items() if "/preview/" in k]
@@ -235,13 +290,47 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
     assert all(item["content_type"] == "audio/mpeg" for item in preview_uploads)
 
 
+@pytest.mark.parametrize("mode, delay, inverted", [("AUTO", 0, False), ("CUSTOM", 12, False), ("CUSTOM", 12, True)])
+def test_repair_honors_polarity_and_alignment(monkeypatch, mode, delay, inverted):
+    rng = np.random.default_rng(167)
+    reference = np.zeros(4_800, dtype=np.float32)
+    reference[300:4_500] = rng.uniform(-0.4, 0.4, 4_200)
+    second_audio = np.roll(-reference if inverted else reference, delay)
+    s3 = FakeS3({"a.wav": _wav_bytes(reference), "b.wav": _wav_bytes(second_audio)})
+    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
+    modules = {
+        "flipPolarity": False, "alignDelay": False, "fixFakeStereo": False,
+        "removeDcOffset": False, "filterSubRumble": False, "gainStaging": False,
+    }
+    result = worker_mod.repair_session_tracks(
+        "session-alignment", [
+            {"id": "a", "originalStorageKey": "a.wav"},
+            {"id": "b", "originalStorageKey": "b.wav"},
+        ],
+        [{"trackAId": "a", "trackBId": "b"}],
+        repair_mode=mode,
+        custom_settings={"a": modules, "b": {**modules, "alignDelay": True, "flipPolarity": inverted}},
+    )
+
+    for item in result["tracksRepaired"]:
+        master = s3.uploads[item["repairedStorageKey"]]["body"]
+        samples, _ = sf.read(io.BytesIO(master))
+        np.testing.assert_allclose(samples, reference, atol=2**-23, rtol=0)
+    first, second = result["tracksRepaired"]
+    assert first["actionsApplied"] == []
+    expected_actions = ["Polarity Inverted (180°)"] if inverted else []
+    if delay:
+        expected_actions.append("Micro-delay Aligned (0.25 ms)")
+    assert second["actionsApplied"] == expected_actions
+
+
 def test_repair_session_custom_settings_and_default_custom_options(monkeypatch):
     audio = _make_audio()
     s3 = FakeS3({"one.wav": _wav_bytes(audio), "two.wav": _wav_bytes(audio)})
     monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
     calls = []
     monkeypatch.setattr(worker_mod, "execute_track_repairs", lambda track_audio, sr, **kwargs: (
-        calls.append(kwargs) or (track_audio, [])
+        calls.append(kwargs) or (-track_audio, ["Polarity Inverted (180°)"])
     ))
 
     worker_mod.repair_session_tracks("session-2", [
@@ -380,8 +469,11 @@ def test_export_workbench_audio_validates_items_and_writes_transcoded_files(monk
         "tracksDiagnostics": [], "pairsDiagnostics": [],
     }),
     ("--repair-stdin", {"tracks": [], "pairs": []}, {
-        "sessionHealth": {"health_score": 98.0, "status": "EXCELLENT", "clean_tracks": 0,
-                          "warning_tracks": 0, "critical_tracks": 0, "estimated_tokens": 0},
+        "sessionHealth": {"health_score": 100.0, "session_rating": "EXCELLENT", "status": "EXCELLENT",
+                          "rating_label": "Optimal & Siap Mix", "total_tracks": 1,
+                          "clean_tracks": 0, "warning_tracks": 0, "critical_tracks": 0,
+                          "estimated_tokens": 0},
+        "tracksDiagnostics": [], "pairsDiagnostics": [],
         "tracksRepaired": [],
     }),
 ])

@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml",
+      "type": "config",
+      "name": ".openspec.yaml",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml",
+      "summary": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "tags": [
+        "spesifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md",
+      "type": "document",
+      "name": "design.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md",
+      "summary": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "type": "document",
+      "name": "proposal.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "summary": "Mengarsipkan alasan dan cakupan usulan untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md",
+      "type": "document",
+      "name": "tasks.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md",
+      "summary": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml",
+      "target": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md",
+      "target": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md",
+      "target": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

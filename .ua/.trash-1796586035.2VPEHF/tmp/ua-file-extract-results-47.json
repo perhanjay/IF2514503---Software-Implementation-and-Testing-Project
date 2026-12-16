@@ -1,0 +1,24 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/src/composables/index.html",
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useDialogFocus.js.html",
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useMultitrackPlayer.js.html",
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useStemAudioPlayer.js.html",
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useUserSupportActions.js.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

@@ -1,0 +1,795 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/tests/adminFormatters.test.mjs",
+      "type": "file",
+      "name": "adminFormatters.test.mjs",
+      "filePath": "frontend/tests/adminFormatters.test.mjs",
+      "summary": "Menguji format angka, tanggal, transaksi, dan lencana untuk panel admin.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "type": "file",
+      "name": "adminSecurityConfirmModals.test.mjs",
+      "filePath": "frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "summary": "Menguji dialog konfirmasi tindakan admin dan navigasi fokus.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/appBootstrap.test.mjs",
+      "type": "file",
+      "name": "appBootstrap.test.mjs",
+      "filePath": "frontend/tests/appBootstrap.test.mjs",
+      "summary": "Menguji pemasangan Vue, Pinia, dan router serta pemulihan header autentikasi.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/customRepairModal.test.mjs",
+      "type": "file",
+      "name": "customRepairModal.test.mjs",
+      "filePath": "frontend/tests/customRepairModal.test.mjs",
+      "summary": "Menguji masukan dan tindakan pada dialog perbaikan audio kustom.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/dialogFocus.test.mjs",
+      "type": "file",
+      "name": "dialogFocus.test.mjs",
+      "filePath": "frontend/tests/dialogFocus.test.mjs",
+      "summary": "Menguji pengalihan serta pemulihan fokus keyboard saat dialog dibuka dan ditutup.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/goniometerVisualizer.test.mjs",
+      "type": "file",
+      "name": "goniometerVisualizer.test.mjs",
+      "filePath": "frontend/tests/goniometerVisualizer.test.mjs",
+      "summary": "Menguji perilaku kanvas visualisasi fase dan penghentian pembaruan.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/tests/goniometerVisualizer.test.mjs:makeCanvasContext",
+      "type": "function",
+      "name": "makeCanvasContext",
+      "filePath": "frontend/tests/goniometerVisualizer.test.mjs",
+      "summary": "Menjalankan logika makeCanvasContext di goniometerVisualizer.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "file:frontend/tests/stemAudioPlayerControls.test.mjs",
+      "type": "file",
+      "name": "stemAudioPlayerControls.test.mjs",
+      "filePath": "frontend/tests/stemAudioPlayerControls.test.mjs",
+      "summary": "Menguji posisi, volume, jeda, dan pembersihan pemutar satu stem.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/turnstileWidget.test.mjs",
+      "type": "file",
+      "name": "turnstileWidget.test.mjs",
+      "filePath": "frontend/tests/turnstileWidget.test.mjs",
+      "summary": "Menguji pemasangan widget Turnstile dan penanganan token serta galat.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/userSupportActions.test.mjs",
+      "type": "file",
+      "name": "userSupportActions.test.mjs",
+      "filePath": "frontend/tests/userSupportActions.test.mjs",
+      "summary": "Menguji permintaan API untuk status akun, token, dan pencabutan sesi oleh admin.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "frontend/vite.config.js",
+      "summary": "Mengatur plugin Vue dan Tailwind, alias impor, proxy pengembangan ke backend, serta cakupan tes Vitest.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:openspec/changes/archive/.gitkeep",
+      "type": "file",
+      "name": ".gitkeep",
+      "filePath": "openspec/changes/archive/.gitkeep",
+      "summary": "Berkas penanda agar direktori arsip perubahan OpenSpec tercatat di Git.",
+      "tags": [
+        "spesifikasi",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pendaftaran dan masuk melalui Google OAuth.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk verifikasi akun lewat email dan pemulihan kata sandi.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pengiriman email transaksional melalui penyedia email.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk model identitas akun untuk penyedia OAuth.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk aturan kebersihan build kontainer dan pengelolaan konfigurasi.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemeriksaan pembayaran dan integritas catatan transaksi token.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemrosesan audio Studio yang berlangsung di latar belakang.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk unggahan audio Workbench langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk penyimpanan hasil audio tanpa kehilangan kualitas dan mekanisme pratinjau.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pengaturan akses API dan pembatasan permintaan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemisahan sesi dan data antarpengguna tamu.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md",
+      "type": "document",
+      "name": "spec.md",
+      "filePath": "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md",
+      "summary": "Menyimpan persyaratan perubahan yang diarsipkan untuk batas ukuran unggahan dan pemeriksaan arsip ZIP sebelum diproses.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/tests/adminFormatters.test.mjs",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/utils/adminFormatters.js",
+      "target": "file:frontend/tests/adminFormatters.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "target": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "target": "file:frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/appBootstrap.test.mjs",
+      "target": "file:frontend/src/components/SectionBadge.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/SectionBadge.vue",
+      "target": "file:frontend/tests/appBootstrap.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/customRepairModal.test.mjs",
+      "target": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "target": "file:frontend/tests/customRepairModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/dialogFocus.test.mjs",
+      "target": "file:frontend/src/composables/useDialogFocus.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/composables/useDialogFocus.js",
+      "target": "file:frontend/tests/dialogFocus.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/goniometerVisualizer.test.mjs",
+      "target": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "target": "file:frontend/tests/goniometerVisualizer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/goniometerVisualizer.test.mjs",
+      "target": "function:frontend/tests/goniometerVisualizer.test.mjs:makeCanvasContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/turnstileWidget.test.mjs",
+      "target": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "file:frontend/tests/turnstileWidget.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/userSupportActions.test.mjs",
+      "target": "file:frontend/src/composables/useUserSupportActions.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/composables/useUserSupportActions.js",
+      "target": "file:frontend/tests/userSupportActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/vite.config.js",
+      "target": "file:frontend/src/main.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Mengatur kompilasi Vue, alias impor, dan proxy API untuk aplikasi frontend."
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md",
+      "target": "file:backend/src/middlewares/turnstile.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md",
+      "target": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md",
+      "target": "document:openspec/specs/cloudflare-turnstile-auth/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "target": "file:frontend/src/views/GoogleCallbackView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "target": "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md",
+      "target": "document:openspec/specs/google-oauth-auth/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md",
+      "target": "document:openspec/specs/account-verification-and-recovery/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md",
+      "target": "document:openspec/specs/email-delivery/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md",
+      "target": "schema:backend/prisma/schema.prisma",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md",
+      "target": "document:openspec/specs/oauth-identity-foundation/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "target": "service:backend/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "target": "service:frontend/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "target": "service:.dockerignore",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md",
+      "target": "document:openspec/specs/container-build-hygiene/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md",
+      "target": "document:openspec/specs/payment-and-ledger-security/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md",
+      "target": "document:openspec/specs/direct-r2-session-upload/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "target": "file:backend/src/services/pythonWorkerClient.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "target": "file:worker/src/worker.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md",
+      "target": "document:openspec/specs/async-studio-processing/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "target": "file:backend/src/routes/workbenchRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md",
+      "target": "document:openspec/specs/direct-r2-workbench-upload/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md",
+      "target": "file:worker/src/workbench/audio_exporter.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md",
+      "target": "document:openspec/specs/lossless-audio-storage-and-preview/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "target": "file:backend/src/app.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "target": "file:backend/src/config/cors.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md",
+      "target": "document:openspec/specs/api-perimeter-and-rate-limiting/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "target": "file:backend/src/config/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md",
+      "target": "document:openspec/specs/guest-session-isolation/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md",
+      "target": "file:backend/src/middlewares/upload.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md",
+      "target": "document:openspec/specs/upload-dos-and-zip-protection/spec.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "frontend/src/components/billing/TokenLedgerCard.vue",
+    "frontend/src/components/billing/TokenPackageSelector.vue",
+    "frontend/src/components/billing/WalletBalanceCard.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/tests/billingCardsCoverage.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 306,
+      "nonEmptyLines": 264,
+      "functions": [
+        {
+          "name": "controlByText",
+          "startLine": 9,
+          "endLine": 13,
+          "params": [
+            "wrapper",
+            "selector",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "controlByText",
+          "callee": "wrapper.findAll(selector).find",
+          "lineNumber": 10
+        },
+        {
+          "caller": "controlByText",
+          "callee": "wrapper.findAll",
+          "lineNumber": 10
+        },
+        {
+          "caller": "controlByText",
+          "callee": "candidate.text",
+          "lineNumber": 10
+        },
+        {
+          "caller": "controlByText",
+          "callee": "expect(control, `Missing control: ${label}`).toBeDefined",
+          "lineNumber": 11
+        },
+        {
+          "caller": "controlByText",
+          "callee": "expect",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tab",
+          "callee": "controlByText",
+          "lineNumber": 71
+        },
+        {
+          "caller": "descriptions",
+          "callee": "wrapper.findAll('li p').map",
+          "lineNumber": 72
+        },
+        {
+          "caller": "descriptions",
+          "callee": "wrapper.findAll",
+          "lineNumber": 72
+        },
+        {
+          "caller": "descriptions",
+          "callee": "row.text",
+          "lineNumber": 72
+        },
+        {
+          "caller": "radio",
+          "callee": "label.get",
+          "lineNumber": 239
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/tests/tokenPackageSelector.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 30,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

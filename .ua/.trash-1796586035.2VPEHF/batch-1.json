@@ -1,0 +1,3222 @@
+{
+  "nodes": [
+    {
+      "id": "file:backend/src/app.js",
+      "type": "file",
+      "name": "app.js",
+      "filePath": "backend/src/app.js",
+      "summary": "Menyiapkan aplikasi Express, memasang rute API, dan menyediakan pemeriksaan kesehatan serta penanganan kesalahan terpusat.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/src/app.js:globalErrorHandler",
+      "type": "function",
+      "name": "globalErrorHandler",
+      "filePath": "backend/src/app.js",
+      "summary": "Menjalankan logika globalErrorHandler di app.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        90,
+        108
+      ]
+    },
+    {
+      "id": "file:backend/src/config/prisma.js",
+      "type": "file",
+      "name": "prisma.js",
+      "filePath": "backend/src/config/prisma.js",
+      "summary": "Menyediakan satu klien Prisma yang dipakai layanan untuk membaca dan menulis data PostgreSQL.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/src/controllers/adminTransactionController.js",
+      "type": "file",
+      "name": "adminTransactionController.js",
+      "filePath": "backend/src/controllers/adminTransactionController.js",
+      "summary": "Menyajikan riwayat transaksi token lintas pengguna kepada admin, termasuk pencarian, filter, dan paginasi.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:backend/src/controllers/adminTransactionController.js:AdminTransactionController",
+      "type": "class",
+      "name": "AdminTransactionController",
+      "filePath": "backend/src/controllers/adminTransactionController.js",
+      "summary": "Mengelompokkan logika AdminTransactionController dan metode terkait.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        3,
+        96
+      ]
+    },
+    {
+      "id": "function:backend/src/controllers/adminTransactionController.js:AdminTransactionController.listTransactions",
+      "type": "function",
+      "name": "listTransactions",
+      "filePath": "backend/src/controllers/adminTransactionController.js",
+      "summary": "Menjalankan operasi listTransactions pada AdminTransactionController.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        4,
+        95
+      ]
+    },
+    {
+      "id": "file:backend/src/routes/adminTransactionRoutes.js",
+      "type": "file",
+      "name": "adminTransactionRoutes.js",
+      "filePath": "backend/src/routes/adminTransactionRoutes.js",
+      "summary": "Mengarahkan permintaan riwayat transaksi ke controller admin dan mewajibkan peran admin.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:backend/src/routes/adminTransactionRoutes.js:GET /api/v1/admin/transactions",
+      "type": "endpoint",
+      "name": "GET /api/v1/admin/transactions",
+      "filePath": "backend/src/routes/adminTransactionRoutes.js",
+      "summary": "Meneruskan permintaan GET ke penangan listTransactions.",
+      "tags": [
+        "api",
+        "rute-api"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "file:backend/src/services/googleOAuthService.js",
+      "type": "file",
+      "name": "googleOAuthService.js",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menyiapkan alur masuk dengan Google, memvalidasi hasilnya, dan menghubungkan profil Google dengan akun lokal.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "type": "class",
+      "name": "GoogleOAuthService",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Mengelola hubungan antara proses autentikasi Google dan akun lokal Polaris Audio.",
+      "tags": [
+        "api",
+        "kelas"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        176,
+        468
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.isConfigured",
+      "type": "function",
+      "name": "isConfigured",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan operasi isConfigured pada GoogleOAuthService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        180,
+        183
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.getAppBaseUrl",
+      "type": "function",
+      "name": "getAppBaseUrl",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan operasi getAppBaseUrl pada GoogleOAuthService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        188,
+        200
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createAuthorizationUrl",
+      "type": "function",
+      "name": "createAuthorizationUrl",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Membuat alamat untuk mengarahkan pengguna ke halaman persetujuan Google.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        205,
+        233
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.verifyCallbackAndExtractProfile",
+      "type": "function",
+      "name": "verifyCallbackAndExtractProfile",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Memvalidasi respons Google dan mengambil profil yang telah dikonfirmasi.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        238,
+        314
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createExchangeCode",
+      "type": "function",
+      "name": "createExchangeCode",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan operasi createExchangeCode pada GoogleOAuthService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        319,
+        321
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.consumeExchangeCode",
+      "type": "function",
+      "name": "consumeExchangeCode",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Mengambil dan menghabiskan kode sementara satu kali setelah autentikasi berhasil.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        326,
+        328
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.resolveOrProvisionGoogleUser",
+      "type": "function",
+      "name": "resolveOrProvisionGoogleUser",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Mencari atau membuat akun lokal lalu mengaitkannya dengan identitas Google.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        333,
+        444
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.clearAll",
+      "type": "function",
+      "name": "clearAll",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan operasi clearAll pada GoogleOAuthService.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        449,
+        452
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:createEphemeralTokenStore",
+      "type": "function",
+      "name": "createEphemeralTokenStore",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan logika createEphemeralTokenStore di googleOAuthService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        42,
+        140
+      ]
+    },
+    {
+      "id": "function:backend/src/services/googleOAuthService.js:getOAuthClient",
+      "type": "function",
+      "name": "getOAuthClient",
+      "filePath": "backend/src/services/googleOAuthService.js",
+      "summary": "Menjalankan logika getOAuthClient di googleOAuthService.js.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        162,
+        174
+      ]
+    },
+    {
+      "id": "file:backend/src/services/verifiedUserService.js",
+      "type": "file",
+      "name": "verifiedUserService.js",
+      "filePath": "backend/src/services/verifiedUserService.js",
+      "summary": "Membuat akun terverifikasi, dompet, dan kredit awal dalam satu transaksi basis data.",
+      "tags": [
+        "api",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/src/services/verifiedUserService.js:createVerifiedUserWithWelcomeGrant",
+      "type": "function",
+      "name": "createVerifiedUserWithWelcomeGrant",
+      "filePath": "backend/src/services/verifiedUserService.js",
+      "summary": "Membuat akun, dompet, dan catatan token awal sebagai satu transaksi Prisma.",
+      "tags": [
+        "api",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        8,
+        64
+      ]
+    },
+    {
+      "id": "file:backend/tests/01_auth.test.js",
+      "type": "file",
+      "name": "01_auth.test.js",
+      "filePath": "backend/tests/01_auth.test.js",
+      "summary": "Menguji pendaftaran, masuk, profil akun, dan sesi tamu.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/02_wallet.test.js",
+      "type": "file",
+      "name": "02_wallet.test.js",
+      "filePath": "backend/tests/02_wallet.test.js",
+      "summary": "Menguji saldo virtual, klaim harian, dan pembayaran Midtrans.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/03_ingestion.test.js",
+      "type": "file",
+      "name": "03_ingestion.test.js",
+      "filePath": "backend/tests/03_ingestion.test.js",
+      "summary": "Menguji unggahan multitrack dan pemeriksaan keselarasan audio.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/03_ingestion.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/03_ingestion.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 03_ingestion.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        42
+      ]
+    },
+    {
+      "id": "function:backend/tests/03_ingestion.test.js:makeAiffBuffer",
+      "type": "function",
+      "name": "makeAiffBuffer",
+      "filePath": "backend/tests/03_ingestion.test.js",
+      "summary": "Menjalankan logika makeAiffBuffer di 03_ingestion.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        70
+      ]
+    },
+    {
+      "id": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "type": "file",
+      "name": "04_integration_uc12_uc13.test.js",
+      "filePath": "backend/tests/04_integration_uc12_uc13.test.js",
+      "summary": "Menguji alur klasifikasi instrumen dan diagnostik DSP melalui API.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/04_integration_uc12_uc13.test.js:makeWavBufferWithTone",
+      "type": "function",
+      "name": "makeWavBufferWithTone",
+      "filePath": "backend/tests/04_integration_uc12_uc13.test.js",
+      "summary": "Menjalankan logika makeWavBufferWithTone di 04_integration_uc12_uc13.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        47
+      ]
+    },
+    {
+      "id": "function:backend/tests/04_integration_uc12_uc13.test.js:pollSessionJobUntilDone",
+      "type": "function",
+      "name": "pollSessionJobUntilDone",
+      "filePath": "backend/tests/04_integration_uc12_uc13.test.js",
+      "summary": "Menjalankan logika pollSessionJobUntilDone di 04_integration_uc12_uc13.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        49,
+        62
+      ]
+    },
+    {
+      "id": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "file",
+      "name": "05_repair_uc14_uc15.test.js",
+      "filePath": "backend/tests/05_repair_uc14_uc15.test.js",
+      "summary": "Menguji perbaikan DSP otomatis dan pengaturan perbaikan per track.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/05_repair_uc14_uc15.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/05_repair_uc14_uc15.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 05_repair_uc14_uc15.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        51
+      ]
+    },
+    {
+      "id": "function:backend/tests/05_repair_uc14_uc15.test.js:pollSessionJobUntilDone",
+      "type": "function",
+      "name": "pollSessionJobUntilDone",
+      "filePath": "backend/tests/05_repair_uc14_uc15.test.js",
+      "summary": "Menjalankan logika pollSessionJobUntilDone di 05_repair_uc14_uc15.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        66
+      ]
+    },
+    {
+      "id": "file:backend/tests/06_audition_player_uc16.test.js",
+      "type": "file",
+      "name": "06_audition_player_uc16.test.js",
+      "filePath": "backend/tests/06_audition_player_uc16.test.js",
+      "summary": "Menguji pengambilan sumber audio asli dan hasil perbaikan untuk pemutar A/B.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/07_security_idor_paket1.test.js",
+      "type": "file",
+      "name": "07_security_idor_paket1.test.js",
+      "filePath": "backend/tests/07_security_idor_paket1.test.js",
+      "summary": "Menguji pembatasan akses ke sumber daya milik akun lain.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "type": "file",
+      "name": "08_input_validation_anti500_paket2.test.js",
+      "filePath": "backend/tests/08_input_validation_anti500_paket2.test.js",
+      "summary": "Menguji penolakan masukan yang tidak valid dengan status HTTP yang sesuai.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/08_input_validation_anti500_paket2.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/08_input_validation_anti500_paket2.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 08_input_validation_anti500_paket2.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        37
+      ]
+    },
+    {
+      "id": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "file",
+      "name": "09_business_logic_lifecycle_paket3.test.js",
+      "filePath": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "summary": "Menguji prasyarat tindakan, transisi status, dan penanganan pengulangan permintaan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/09_business_logic_lifecycle_paket3.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 09_business_logic_lifecycle_paket3.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        47
+      ]
+    },
+    {
+      "id": "function:backend/tests/09_business_logic_lifecycle_paket3.test.js:pollSessionJobUntilDone",
+      "type": "function",
+      "name": "pollSessionJobUntilDone",
+      "filePath": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "summary": "Menjalankan logika pollSessionJobUntilDone di 09_business_logic_lifecycle_paket3.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        49,
+        62
+      ]
+    },
+    {
+      "id": "file:backend/tests/10_features_paket4.test.js",
+      "type": "file",
+      "name": "10_features_paket4.test.js",
+      "filePath": "backend/tests/10_features_paket4.test.js",
+      "summary": "Menguji perilaku fitur tambahan dan respons API terkait.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/10_features_paket4.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/10_features_paket4.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 10_features_paket4.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        46
+      ]
+    },
+    {
+      "id": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "file",
+      "name": "11_ui_reactivity_paket5.test.js",
+      "filePath": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "summary": "Menguji data dan respons API yang mendukung pembaruan status antarmuka.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/11_ui_reactivity_paket5.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 11_ui_reactivity_paket5.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        43
+      ]
+    },
+    {
+      "id": "function:backend/tests/11_ui_reactivity_paket5.test.js:pollSessionJobUntilDone",
+      "type": "function",
+      "name": "pollSessionJobUntilDone",
+      "filePath": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "summary": "Menjalankan logika pollSessionJobUntilDone di 11_ui_reactivity_paket5.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        45,
+        58
+      ]
+    },
+    {
+      "id": "file:backend/tests/12_admin_user_management.test.js",
+      "type": "file",
+      "name": "12_admin_user_management.test.js",
+      "filePath": "backend/tests/12_admin_user_management.test.js",
+      "summary": "Menguji manajemen akun oleh admin dan pembatasan aksesnya.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "file",
+      "name": "13_audio_workbench.test.js",
+      "filePath": "backend/tests/13_audio_workbench.test.js",
+      "summary": "Menguji pemisahan stem, pemotongan audio, ekspor, dan pemindahan hasil ke sesi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/13_audio_workbench.test.js:makeWavBuffer",
+      "type": "function",
+      "name": "makeWavBuffer",
+      "filePath": "backend/tests/13_audio_workbench.test.js",
+      "summary": "Menjalankan logika makeWavBuffer di 13_audio_workbench.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        69
+      ]
+    },
+    {
+      "id": "function:backend/tests/13_audio_workbench.test.js:makeMultiBurstWavBuffer",
+      "type": "function",
+      "name": "makeMultiBurstWavBuffer",
+      "filePath": "backend/tests/13_audio_workbench.test.js",
+      "summary": "Menjalankan logika makeMultiBurstWavBuffer di 13_audio_workbench.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        71,
+        116
+      ]
+    },
+    {
+      "id": "function:backend/tests/13_audio_workbench.test.js:pollJobUntilDone",
+      "type": "function",
+      "name": "pollJobUntilDone",
+      "filePath": "backend/tests/13_audio_workbench.test.js",
+      "summary": "Menjalankan logika pollJobUntilDone di 13_audio_workbench.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        118,
+        132
+      ]
+    },
+    {
+      "id": "function:backend/tests/13_audio_workbench.test.js:binaryParser",
+      "type": "function",
+      "name": "binaryParser",
+      "filePath": "backend/tests/13_audio_workbench.test.js",
+      "summary": "Menjalankan logika binaryParser di 13_audio_workbench.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        134,
+        143
+      ]
+    },
+    {
+      "id": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "file",
+      "name": "14_email_delivery_and_verification.test.js",
+      "filePath": "backend/tests/14_email_delivery_and_verification.test.js",
+      "summary": "Menguji pengiriman email dan verifikasi pendaftaran.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "file",
+      "name": "19_whitebox_admin_transaction_controller.test.js",
+      "filePath": "backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "summary": "Menguji filter, paginasi, dan respons daftar transaksi admin.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/19_whitebox_admin_transaction_controller.test.js:mockPrisma",
+      "type": "function",
+      "name": "mockPrisma",
+      "filePath": "backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "summary": "Menjalankan logika mockPrisma di 19_whitebox_admin_transaction_controller.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        25
+      ]
+    },
+    {
+      "id": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "file",
+      "name": "28_wallet_transaction_integrity.test.js",
+      "filePath": "backend/tests/28_wallet_transaction_integrity.test.js",
+      "summary": "Menguji rollback transaksi dan perubahan saldo saat permintaan berjalan bersamaan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/32_google_oauth.test.js",
+      "type": "file",
+      "name": "32_google_oauth.test.js",
+      "filePath": "backend/tests/32_google_oauth.test.js",
+      "summary": "Menguji verifikasi alur Google OAuth dan pertukaran kode masuk sekali pakai.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "file",
+      "name": "33_cloudflare_turnstile.test.js",
+      "filePath": "backend/tests/33_cloudflare_turnstile.test.js",
+      "summary": "Menguji konfigurasi Turnstile, pemeriksaan tindakan, dan respons saat layanan terganggu.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "file",
+      "name": "50_whitebox_app_health.test.js",
+      "filePath": "backend/tests/50_whitebox_app_health.test.js",
+      "summary": "Menguji endpoint kesehatan Express dan status layanan pendukung.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/50_whitebox_app_health.test.js:mockHealthChecks",
+      "type": "function",
+      "name": "mockHealthChecks",
+      "filePath": "backend/tests/50_whitebox_app_health.test.js",
+      "summary": "Menjalankan logika mockHealthChecks di 50_whitebox_app_health.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        44
+      ]
+    },
+    {
+      "id": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "file",
+      "name": "76_blackbox_auth_boundaries.test.js",
+      "filePath": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "summary": "Menguji status HTTP untuk input, sesi, dan kasus batas autentikasi dari sudut pandang klien.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/76_blackbox_auth_boundaries.test.js:pendingSignup",
+      "type": "function",
+      "name": "pendingSignup",
+      "filePath": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "summary": "Menjalankan logika pendingSignup di 76_blackbox_auth_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        76,
+        88
+      ]
+    },
+    {
+      "id": "function:backend/tests/76_blackbox_auth_boundaries.test.js:assertActivatedOnce",
+      "type": "function",
+      "name": "assertActivatedOnce",
+      "filePath": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "summary": "Menjalankan logika assertActivatedOnce di 76_blackbox_auth_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        90,
+        100
+      ]
+    },
+    {
+      "id": "function:backend/tests/76_blackbox_auth_boundaries.test.js:resetFixture",
+      "type": "function",
+      "name": "resetFixture",
+      "filePath": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "summary": "Menjalankan logika resetFixture di 76_blackbox_auth_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        110,
+        119
+      ]
+    },
+    {
+      "id": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "file",
+      "name": "77_blackbox_session_boundaries.test.js",
+      "filePath": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "summary": "Menguji kasus batas unggahan serta akses dan tindakan sesi melalui API.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/77_blackbox_session_boundaries.test.js:sessionFixture",
+      "type": "function",
+      "name": "sessionFixture",
+      "filePath": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "summary": "Menjalankan logika sessionFixture di 77_blackbox_session_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        39
+      ]
+    },
+    {
+      "id": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "file",
+      "name": "78_blackbox_workbench_boundaries.test.js",
+      "filePath": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "summary": "Menguji kasus batas unggahan, pekerjaan, dan pemrosesan Workbench melalui API.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:backend/tests/78_blackbox_workbench_boundaries.test.js:oneSecondWav24",
+      "type": "function",
+      "name": "oneSecondWav24",
+      "filePath": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "summary": "Menjalankan logika oneSecondWav24 di 78_blackbox_workbench_boundaries.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        42
+      ]
+    },
+    {
+      "id": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "file",
+      "name": "79_blackbox_billing_admin_boundaries.test.js",
+      "filePath": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "summary": "Menguji otorisasi dan validasi pada API penagihan serta administrasi.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend/tests/helpers/testDb.js",
+      "type": "file",
+      "name": "testDb.js",
+      "filePath": "backend/tests/helpers/testDb.js",
+      "summary": "Menyediakan bantuan basis data untuk menyiapkan atau membersihkan keadaan pengujian backend.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/helpers/testDb.js:createTestUser",
+      "type": "function",
+      "name": "createTestUser",
+      "filePath": "backend/tests/helpers/testDb.js",
+      "summary": "Menjalankan logika createTestUser di testDb.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        47
+      ]
+    },
+    {
+      "id": "function:backend/tests/helpers/testDb.js:cleanupTestData",
+      "type": "function",
+      "name": "cleanupTestData",
+      "filePath": "backend/tests/helpers/testDb.js",
+      "summary": "Menjalankan logika cleanupTestData di testDb.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        70
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/config/cors.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/adminTransactionRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/adminUserRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/paymentRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/walletRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/src/routes/workbenchRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/02_wallet.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/03_ingestion.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/06_audition_player_uc16.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/32_google_oauth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "function:backend/src/app.js:globalErrorHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/app.js",
+      "target": "function:backend/src/app.js:globalErrorHandler",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/02_wallet.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/03_ingestion.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/06_audition_player_uc16.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/10_admin_role_segregation.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/11_admin_transactions_api.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/15_whitebox_auth_middleware.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/17_whitebox_payment_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/18_whitebox_wallet_service.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/23_whitebox_auth_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/24_whitebox_session_service_exports.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/25_whitebox_session_service_mutations.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/26_whitebox_session_upload_direct.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/31_auth_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/32_google_oauth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/34_security_wave2_perimeter.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/37_whitebox_session_staging.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/40_whitebox_session_io_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/45_whitebox_session_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/59_whitebox_server_startup.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/config/prisma.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/adminTransactionController.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/controllers/adminTransactionController.js",
+      "target": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/controllers/adminTransactionController.js",
+      "target": "class:backend/src/controllers/adminTransactionController.js:AdminTransactionController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/controllers/adminTransactionController.js",
+      "target": "class:backend/src/controllers/adminTransactionController.js:AdminTransactionController",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/controllers/adminTransactionController.js",
+      "target": "function:backend/src/controllers/adminTransactionController.js:AdminTransactionController.listTransactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/controllers/adminTransactionController.js:AdminTransactionController",
+      "target": "function:backend/src/controllers/adminTransactionController.js:AdminTransactionController.listTransactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/routes/adminTransactionRoutes.js",
+      "target": "file:backend/src/controllers/adminTransactionController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/adminTransactionRoutes.js",
+      "target": "file:backend/src/middlewares/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/routes/adminTransactionRoutes.js",
+      "target": "file:backend/src/controllers/adminTransactionController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Rute admin menyajikan riwayat transaksi antarpengguna."
+    },
+    {
+      "source": "file:backend/src/routes/adminTransactionRoutes.js",
+      "target": "endpoint:backend/src/routes/adminTransactionRoutes.js:GET /api/v1/admin/transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "endpoint:backend/src/routes/adminTransactionRoutes.js:GET /api/v1/admin/transactions",
+      "target": "file:backend/src/controllers/adminTransactionController.js",
+      "type": "routes",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/src/services/verifiedUserService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/32_google_oauth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.isConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.isConfigured",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.getAppBaseUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.getAppBaseUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createAuthorizationUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createAuthorizationUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.verifyCallbackAndExtractProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.verifyCallbackAndExtractProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createExchangeCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createExchangeCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.consumeExchangeCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.consumeExchangeCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.resolveOrProvisionGoogleUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.resolveOrProvisionGoogleUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:backend/src/services/googleOAuthService.js:GoogleOAuthService",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.clearAll",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:createEphemeralTokenStore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/googleOAuthService.js",
+      "target": "function:backend/src/services/googleOAuthService.js:getOAuthClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.createAuthorizationUrl",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.isConfigured",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.verifyCallbackAndExtractProfile",
+      "target": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.isConfigured",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:backend/src/services/googleOAuthService.js:GoogleOAuthService.verifyCallbackAndExtractProfile",
+      "target": "function:backend/src/services/googleOAuthService.js:getOAuthClient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/src/services/verifiedUserService.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/verifiedUserService.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Prisma membuat pengguna, dompet, dan kredit awal dalam satu transaksi."
+    },
+    {
+      "source": "file:backend/src/services/verifiedUserService.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/src/services/verifiedUserService.js",
+      "target": "function:backend/src/services/verifiedUserService.js:createVerifiedUserWithWelcomeGrant",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/src/services/verifiedUserService.js",
+      "target": "function:backend/src/services/verifiedUserService.js:createVerifiedUserWithWelcomeGrant",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/tests/01_auth.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/01_auth.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/01_auth.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/01_auth.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/01_auth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/01_auth.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/02_wallet.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/02_wallet.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/02_wallet.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/03_ingestion.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "function:backend/tests/03_ingestion.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/03_ingestion.test.js",
+      "target": "function:backend/tests/03_ingestion.test.js:makeAiffBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "target": "function:backend/tests/04_integration_uc12_uc13.test.js:makeWavBufferWithTone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/04_integration_uc12_uc13.test.js",
+      "target": "function:backend/tests/04_integration_uc12_uc13.test.js:pollSessionJobUntilDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/sessionService.js",
+      "target": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "function:backend/tests/05_repair_uc14_uc15.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/05_repair_uc14_uc15.test.js",
+      "target": "function:backend/tests/05_repair_uc14_uc15.test.js:pollSessionJobUntilDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/06_audition_player_uc16.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/06_audition_player_uc16.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/06_audition_player_uc16.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/07_security_idor_paket1.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/07_security_idor_paket1.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/07_security_idor_paket1.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/07_security_idor_paket1.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/07_security_idor_paket1.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+      "target": "function:backend/tests/08_input_validation_anti500_paket2.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/loginRateLimiter.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "function:backend/tests/09_business_logic_lifecycle_paket3.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "target": "function:backend/tests/09_business_logic_lifecycle_paket3.test.js:pollSessionJobUntilDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/passwordResetService.js",
+      "target": "file:backend/tests/10_features_paket4.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/10_features_paket4.test.js",
+      "target": "function:backend/tests/10_features_paket4.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "function:backend/tests/11_ui_reactivity_paket5.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/11_ui_reactivity_paket5.test.js",
+      "target": "function:backend/tests/11_ui_reactivity_paket5.test.js:pollSessionJobUntilDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/12_admin_user_management.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/12_admin_user_management.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/12_admin_user_management.test.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/tokenRevocationService.js",
+      "target": "file:backend/tests/12_admin_user_management.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/12_admin_user_management.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/services/pythonWorkerClient.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/pythonWorkerClient.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/workbenchService.js",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "function:backend/tests/13_audio_workbench.test.js:makeWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "function:backend/tests/13_audio_workbench.test.js:makeMultiBurstWavBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "function:backend/tests/13_audio_workbench.test.js:pollJobUntilDone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/13_audio_workbench.test.js",
+      "target": "function:backend/tests/13_audio_workbench.test.js:binaryParser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/src/services/verifiedUserService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/14_email_delivery_and_verification.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "target": "file:backend/src/controllers/adminTransactionController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "target": "function:backend/tests/19_whitebox_admin_transaction_controller.test.js:mockPrisma",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/walletService.js",
+      "target": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/28_wallet_transaction_integrity.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/32_google_oauth.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/32_google_oauth.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/32_google_oauth.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/32_google_oauth.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/32_google_oauth.test.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/32_google_oauth.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/src/services/emailDeliveryService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailDeliveryService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/src/services/turnstileService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/turnstileService.js",
+      "target": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/33_cloudflare_turnstile.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/50_whitebox_app_health.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/50_whitebox_app_health.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/50_whitebox_app_health.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/50_whitebox_app_health.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/50_whitebox_app_health.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/50_whitebox_app_health.test.js",
+      "target": "function:backend/tests/50_whitebox_app_health.test.js:mockHealthChecks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "file:backend/src/services/emailVerificationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/services/emailVerificationService.js",
+      "target": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "function:backend/tests/76_blackbox_auth_boundaries.test.js:pendingSignup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "function:backend/tests/76_blackbox_auth_boundaries.test.js:assertActivatedOnce",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+      "target": "function:backend/tests/76_blackbox_auth_boundaries.test.js:resetFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/77_blackbox_session_boundaries.test.js",
+      "target": "function:backend/tests/77_blackbox_session_boundaries.test.js:sessionFixture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/src/config/s3.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/s3.js",
+      "target": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "target": "function:backend/tests/78_blackbox_workbench_boundaries.test.js:oneSecondWav24",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "target": "file:backend/src/app.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "target": "file:backend/src/config/jwt.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/jwt.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "target": "file:backend/src/config/redis.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/src/config/redis.js",
+      "target": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "target": "file:backend/tests/helpers/testDb.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/config/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/config/prisma.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/middlewares/rateLimit.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/services/loginRateLimiter.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "file:backend/src/services/tokenRevocationService.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "function:backend/tests/helpers/testDb.js:createTestUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "function:backend/tests/helpers/testDb.js:createTestUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "function:backend/tests/helpers/testDb.js:cleanupTestData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/helpers/testDb.js",
+      "target": "function:backend/tests/helpers/testDb.js:cleanupTestData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

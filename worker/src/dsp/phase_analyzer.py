@@ -142,12 +142,18 @@ def analyze_track_pair_phase(sig_a, sig_b, sample_rate, pair_type="MIC_PAIR"):
 
     abs_window = np.abs(norm_window)
     best_idx = np.argmax(abs_window)
+    zero_idx = len(norm_window) // 2
+    # A nearly coherent zero-lag signal takes precedence over a similar peak
+    # at another half-cycle of a sustained tone.
+    if abs(zero_corr) >= max(0.95, 0.99 * abs_window[best_idx]):
+        best_idx = zero_idx
+
     best_corr = float(norm_window[best_idx])
-    lag_samples = int(best_idx - (len(norm_window) // 2))
+    lag_samples = int(best_idx - zero_idx)
     lag_ms = float((lag_samples / sample_rate) * 1000.0)
 
-    # Polarity Inversion: If Snare Top/Bottom or Kick In/Out has negative correlation
-    has_polarity_invert = bool(best_corr < -0.35 or zero_corr < -0.40)
+    # Evaluate polarity at the selected alignment.
+    has_polarity_invert = bool(best_corr < -0.35)
 
     # Comb filtering: When non-zero delay between 0.15ms and 15ms is present with high correlation
     has_comb_filtering = bool(abs(lag_ms) >= 0.15 and abs(lag_ms) <= 15.0 and abs(best_corr) > 0.40)

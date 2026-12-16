@@ -1,0 +1,121 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+    "frontend/src/components/admin/AdminUsersDirectory.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/tests/adminDirectories.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 232,
+      "nonEmptyLines": 201,
+      "functions": [
+        {
+          "name": "button",
+          "startLine": 23,
+          "endLine": 27,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "paginationControls",
+          "startLine": 29,
+          "endLine": 31,
+          "params": [
+            "wrapper"
+          ]
+        },
+        {
+          "name": "assertPagesDisabled",
+          "startLine": 33,
+          "endLine": 35,
+          "params": [
+            "wrapper",
+            "previous",
+            "next"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 24
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 24
+        },
+        {
+          "caller": "button",
+          "callee": "candidate.text",
+          "lineNumber": 24
+        },
+        {
+          "caller": "button",
+          "callee": "expect(match, `Expected a button labeled '${label}'`).toBeDefined",
+          "lineNumber": 25
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 25
+        },
+        {
+          "caller": "paginationControls",
+          "callee": "button",
+          "lineNumber": 30
+        },
+        {
+          "caller": "paginationControls",
+          "callee": "button",
+          "lineNumber": 30
+        },
+        {
+          "caller": "assertPagesDisabled",
+          "callee": "expect(paginationControls(wrapper).map((control) => control.element.disabled)).toEqual",
+          "lineNumber": 34
+        },
+        {
+          "caller": "assertPagesDisabled",
+          "callee": "expect",
+          "lineNumber": 34
+        },
+        {
+          "caller": "assertPagesDisabled",
+          "callee": "paginationControls(wrapper).map",
+          "lineNumber": 34
+        },
+        {
+          "caller": "assertPagesDisabled",
+          "callee": "paginationControls",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    }
+  ]
+}

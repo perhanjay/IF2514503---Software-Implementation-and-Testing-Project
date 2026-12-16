@@ -127,13 +127,16 @@ function drawMetadataCard(doc, session, startY) {
   const statusText = session.status === 'REPAIRED' ? 'Diperbaiki DSP' : cleanPdfText(session.status, 'Siap');
   const statusBg = session.status === 'REPAIRED' ? COLORS.greenSoft : COLORS.blue;
   const auditDate = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' });
-  const audioSpec = `${(session.sampleRate || 48000) / 1000} kHz / ${session.bitDepth || 24}-bit Float`;
+  const sampleRateText = session.sampleRate ? `${session.sampleRate / 1000} kHz` : null;
+  const bitDepthText = session.bitDepth ? `${session.bitDepth}-bit` : null;
+  const encodingText = [bitDepthText, session.sourceEncoding].filter(Boolean).join(' ');
+  const audioSpec = [sampleRateText, encodingText].filter(Boolean).join(' / ') || 'Tidak diketahui';
   const stemCount = `${(session.tracks || []).length} Stem`;
 
   const cols = [
     { x: MARGIN_X + 14, label: 'STATUS SESI', isPill: true, val: statusText, bg: statusBg },
     { x: MARGIN_X + 150, label: 'TANGGAL AUDIT', val: auditDate },
-    { x: MARGIN_X + 275, label: 'FORMAT AUDIO', val: audioSpec, mono: true },
+    { x: MARGIN_X + 275, label: 'FORMAT SUMBER', val: audioSpec, mono: true },
     { x: MARGIN_X + 425, label: 'TOTAL TREK', val: stemCount }
   ];
 
@@ -150,22 +153,25 @@ function drawMetadataCard(doc, session, startY) {
 }
 
 function drawHealthScoreCard(doc, session, startY) {
-  const score = Math.round(session.healthScore ?? 100);
+  const score = session.healthScore ?? 100;
+  const diagnostics = (session.tracks || []).map((track) => track.diagnosticResult);
+  const hasCritical = diagnostics.some((diag) => diag?.healthStatus === 'Critical');
+  const hasWarning = diagnostics.some((diag) => diag?.healthStatus === 'Warning' || diag?.hasDcOffset);
   let statusCategory = 'Optimal (Bersih)';
   let boxBg = COLORS.greenSoft;
   let scoreTextColor = COLORS.emeraldText;
   let statusDesc = 'Sesi selaras sempurna (zero-aligned), tanpa anomali polaritas fasa atau digital clipping.';
 
-  if (score < 65) {
+  if (hasCritical || score < 65) {
     statusCategory = 'Kritis (Perlu Tindakan)';
     boxBg = COLORS.pinkSoft;
     scoreTextColor = COLORS.roseText;
-    statusDesc = 'Ditemukan pembatalan fasa 180 deg atau clipping inter-sample kritis. Perbaikan DSP sangat disarankan.';
-  } else if (score < 90) {
+    statusDesc = 'Diagnosis menemukan anomali audio kritis. Lihat status trek dan rekomendasi perbaikan DSP.';
+  } else if (hasWarning || score < 90) {
     statusCategory = 'Perlu Penyesuaian';
     boxBg = COLORS.yellowSoft;
     scoreTextColor = COLORS.amberText;
-    statusDesc = 'Ditemukan anomali fasa ringan, DC offset, atau headroom staging yang perlu diselaraskan.';
+    statusDesc = 'Diagnosis menemukan kondisi audio yang perlu ditinjau. Lihat status trek dan rekomendasi.';
   }
 
   const cardH = 68;
@@ -179,7 +185,7 @@ function drawHealthScoreCard(doc, session, startY) {
   doc.restore();
 
   doc.fillColor(COLORS.ink).font('Helvetica-Bold').fontSize(6.8).text('MIX HEALTH SCORE', bx + 10, by + 8, { lineBreak: false });
-  const scoreStr = `${score}`;
+  const scoreStr = `${Math.round(score)}`;
   doc.fillColor(scoreTextColor).font('Helvetica-Bold').fontSize(21).text(scoreStr, bx + 10, by + 20, { lineBreak: false });
   const scoreW = doc.widthOfString(scoreStr);
   doc.fillColor(COLORS.slate).font('Helvetica-Bold').fontSize(9.5).text('/ 100', bx + 14 + scoreW, by + 28, { lineBreak: false });
@@ -207,9 +213,12 @@ function buildTrackRowInfo(doc, track) {
   if (diag.hasFakeStereo) issues.push('Haas Stereo');
   if (diag.hasSubRumble) issues.push('Sub-Rumble');
   if (diag.hasCombFiltering) issues.push('Comb Filter');
+  if (diag.hasDcOffset) issues.push('DC Offset');
 
-  const isClean = issues.length === 0;
-  const issueStr = isClean ? 'Bersih' : issues.join(', ');
+  const isCritical = diag.healthStatus === 'Critical' || diag.hasPolarityInvert || diag.hasClipping;
+  const isWarning = diag.healthStatus === 'Warning';
+  const isClean = issues.length === 0 && !isWarning && !isCritical;
+  const issueStr = issues.length > 0 ? issues.join(', ') : isCritical ? 'Kritis' : isWarning ? 'Peringatan' : 'Bersih';
   doc.font('Helvetica-Bold').fontSize(7.5);
   const statusH = isClean ? 14 : doc.heightOfString(issueStr, { width: 96 });
   const rowH = Math.max(24, Math.ceil(statusH) + 11);
@@ -225,7 +234,7 @@ function buildTrackRowInfo(doc, track) {
     dcColor: diag.hasDcOffset ? COLORS.amberText : COLORS.ink,
     isClean,
     issueStr,
-    issueColor: isClean ? COLORS.emeraldText : (diag.hasPolarityInvert || diag.hasClipping ? COLORS.roseText : COLORS.amberText),
+    issueColor: isClean ? COLORS.emeraldText : (isCritical ? COLORS.roseText : COLORS.amberText),
     rowH
   };
 }

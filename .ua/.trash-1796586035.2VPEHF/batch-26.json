@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-08-live-20261129.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-08 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-09-live-20261129.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-09 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-10-live-20261129.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-10 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/verification/evidence/frontend-audit.json",
+      "type": "config",
+      "name": "frontend-audit.json",
+      "filePath": "docs/verification/evidence/frontend-audit.json",
+      "summary": "Menyimpan keluaran audit dependensi frontend dalam format JSON sebagai bukti verifikasi.",
+      "tags": [
+        "verifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:docs/verification/evidence/worker-coverage.json",
+      "type": "config",
+      "name": "worker-coverage.json",
+      "filePath": "docs/verification/evidence/worker-coverage.json",
+      "summary": "Menyimpan cakupan pengujian Python per berkas dan ringkasan keseluruhan dalam format JSON.",
+      "tags": [
+        "verifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

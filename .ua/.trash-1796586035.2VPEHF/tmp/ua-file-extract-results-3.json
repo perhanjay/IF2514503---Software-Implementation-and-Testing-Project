@@ -1,0 +1,2342 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 23,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 23,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/config/cors.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 62,
+      "functions": [
+        {
+          "name": "tryNormalizeOrigin",
+          "startLine": 8,
+          "endLine": 21,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "resolveAllowedOrigins",
+          "startLine": 26,
+          "endLine": 48,
+          "params": []
+        },
+        {
+          "name": "createCorsOriginValidator",
+          "startLine": 53,
+          "endLine": 62,
+          "params": []
+        },
+        {
+          "name": "createCorsOptions",
+          "startLine": 64,
+          "endLine": 70,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "resolveAllowedOrigins",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "createCorsOriginValidator",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "createCorsOptions",
+          "line": 64,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "tryNormalizeOrigin",
+          "callee": "raw.trim",
+          "lineNumber": 10
+        },
+        {
+          "caller": "resolveAllowedOrigins",
+          "callee": "(process.env.ALLOWED_ORIGINS || '').split",
+          "lineNumber": 29
+        },
+        {
+          "caller": "resolveAllowedOrigins",
+          "callee": "tryNormalizeOrigin",
+          "lineNumber": 35
+        },
+        {
+          "caller": "resolveAllowedOrigins",
+          "callee": "allowed.add",
+          "lineNumber": 37
+        },
+        {
+          "caller": "resolveAllowedOrigins",
+          "callee": "allowed.add",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createCorsOriginValidator",
+          "callee": "callback",
+          "lineNumber": 56
+        },
+        {
+          "caller": "createCorsOriginValidator",
+          "callee": "resolveAllowedOrigins",
+          "lineNumber": 59
+        },
+        {
+          "caller": "createCorsOriginValidator",
+          "callee": "callback",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createCorsOriginValidator",
+          "callee": "allowedOrigins.has",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createCorsOptions",
+          "callee": "createCorsOriginValidator",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/guest.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "isGuestEmail",
+          "startLine": 9,
+          "endLine": 14,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "createGuestEmail",
+          "startLine": 19,
+          "endLine": 21,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GUEST_LEGACY_EMAIL",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "GUEST_EMAIL_DOMAIN",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "isGuestEmail",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "createGuestEmail",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isGuestEmail",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 11
+        },
+        {
+          "caller": "isGuestEmail",
+          "callee": "email.trim",
+          "lineNumber": 11
+        },
+        {
+          "caller": "isGuestEmail",
+          "callee": "normalized.endsWith",
+          "lineNumber": 13
+        },
+        {
+          "caller": "createGuestEmail",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/jwt.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "functions": [
+        {
+          "name": "getJwtSecret",
+          "startLine": 4,
+          "endLine": 18,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getJwtSecret",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getJwtSecret",
+          "callee": "process.env.JWT_SECRET?.trim",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/midtrans.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "getMidtransServerKey",
+          "startLine": 13,
+          "endLine": 29,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "MIDTRANS_DEMO_PLACEHOLDER_CLIENT_KEY",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "getMidtransServerKey",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "snap",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "coreApi",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "TOKEN_PACKAGES",
+          "line": 50,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getMidtransServerKey",
+          "callee": "process.env.MIDTRANS_SERVER_KEY.trim",
+          "lineNumber": 15
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/controllers/adminUserController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 338,
+      "nonEmptyLines": 298,
+      "classes": [
+        {
+          "name": "AdminUserController",
+          "startLine": 5,
+          "endLine": 336,
+          "methods": [
+            "listUsers",
+            "getUserDetail",
+            "updateRole",
+            "updateStatus",
+            "adjustTokens",
+            "revokeSessions"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminUserController",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listUsers",
+          "callee": "Math.max",
+          "lineNumber": 12
+        },
+        {
+          "caller": "listUsers",
+          "callee": "parseInt",
+          "lineNumber": 12
+        },
+        {
+          "caller": "listUsers",
+          "callee": "Math.min",
+          "lineNumber": 13
+        },
+        {
+          "caller": "listUsers",
+          "callee": "Math.max",
+          "lineNumber": 13
+        },
+        {
+          "caller": "listUsers",
+          "callee": "parseInt",
+          "lineNumber": 13
+        },
+        {
+          "caller": "listUsers",
+          "callee": "q.trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "listUsers",
+          "callee": "q.trim",
+          "lineNumber": 22
+        },
+        {
+          "caller": "listUsers",
+          "callee": "['AUDIO_ENGINEER', 'ADMIN'].includes",
+          "lineNumber": 30
+        },
+        {
+          "caller": "listUsers",
+          "callee": "['ACTIVE', 'SUSPENDED'].includes",
+          "lineNumber": 35
+        },
+        {
+          "caller": "listUsers",
+          "callee": "Promise.all",
+          "lineNumber": 51
+        },
+        {
+          "caller": "listUsers",
+          "callee": "prisma.user.count",
+          "lineNumber": 52
+        },
+        {
+          "caller": "listUsers",
+          "callee": "prisma.user.findMany",
+          "lineNumber": 53
+        },
+        {
+          "caller": "listUsers",
+          "callee": "prisma.user.count",
+          "lineNumber": 79
+        },
+        {
+          "caller": "listUsers",
+          "callee": "prisma.user.count",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listUsers",
+          "callee": "prisma.user.count",
+          "lineNumber": 81
+        },
+        {
+          "caller": "listUsers",
+          "callee": "Math.ceil",
+          "lineNumber": 84
+        },
+        {
+          "caller": "listUsers",
+          "callee": "users.map",
+          "lineNumber": 86
+        },
+        {
+          "caller": "listUsers",
+          "callee": "res.json",
+          "lineNumber": 91
+        },
+        {
+          "caller": "listUsers",
+          "callee": "next",
+          "lineNumber": 106
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 118
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "res.status(404).json",
+          "lineNumber": 151
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "res.status",
+          "lineNumber": 151
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "Promise.all",
+          "lineNumber": 155
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "prisma.session.count",
+          "lineNumber": 156
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "prisma.session.count",
+          "lineNumber": 157
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "prisma.session.count",
+          "lineNumber": 163
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "res.json",
+          "lineNumber": 171
+        },
+        {
+          "caller": "getUserDetail",
+          "callee": "next",
+          "lineNumber": 184
+        },
+        {
+          "caller": "updateRole",
+          "callee": "res.status(400).json",
+          "lineNumber": 193
+        },
+        {
+          "caller": "updateRole",
+          "callee": "res.status",
+          "lineNumber": 193
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "['ACTIVE', 'SUSPENDED'].includes",
+          "lineNumber": 208
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status(400).json",
+          "lineNumber": 209
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status",
+          "lineNumber": 209
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status(400).json",
+          "lineNumber": 213
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status",
+          "lineNumber": 213
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 216
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status(404).json",
+          "lineNumber": 222
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.status",
+          "lineNumber": 222
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "TokenRevocationService.revokeUserTokens",
+          "lineNumber": 226
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "prisma.user.update",
+          "lineNumber": 229
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "res.json",
+          "lineNumber": 247
+        },
+        {
+          "caller": "updateStatus",
+          "callee": "next",
+          "lineNumber": 252
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "Number.isInteger",
+          "lineNumber": 265
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status(400).json",
+          "lineNumber": 266
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status",
+          "lineNumber": 266
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "['TOPUP', 'REFUND', 'DEDUCTION'].includes",
+          "lineNumber": 269
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status(400).json",
+          "lineNumber": 270
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status",
+          "lineNumber": 270
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "description.trim",
+          "lineNumber": 273
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status(400).json",
+          "lineNumber": 274
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status",
+          "lineNumber": 274
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 277
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status(404).json",
+          "lineNumber": 283
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status",
+          "lineNumber": 283
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "description.trim",
+          "lineNumber": 286
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status(400).json",
+          "lineNumber": 292
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.status",
+          "lineNumber": 292
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "WalletService.debitToken",
+          "lineNumber": 294
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "WalletService.creditToken",
+          "lineNumber": 296
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "res.json",
+          "lineNumber": 299
+        },
+        {
+          "caller": "adjustTokens",
+          "callee": "next",
+          "lineNumber": 306
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 318
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "res.status(404).json",
+          "lineNumber": 324
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "res.status",
+          "lineNumber": 324
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "TokenRevocationService.revokeUserTokens",
+          "lineNumber": 327
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "res.json",
+          "lineNumber": 329
+        },
+        {
+          "caller": "revokeSessions",
+          "callee": "next",
+          "lineNumber": 333
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/controllers/paymentController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 360,
+      "nonEmptyLines": 310,
+      "functions": [
+        {
+          "name": "verifyConstantTimeSha512",
+          "startLine": 13,
+          "endLine": 22,
+          "params": [
+            "expectedHex",
+            "providedHex"
+          ]
+        },
+        {
+          "name": "canSyncMidtransOrder",
+          "startLine": 26,
+          "endLine": 35,
+          "params": [
+            "order"
+          ]
+        },
+        {
+          "name": "applyMidtransTransactionStatus",
+          "startLine": 37,
+          "endLine": 98,
+          "params": [
+            "order"
+          ]
+        },
+        {
+          "name": "syncPendingOrderFromMidtrans",
+          "startLine": 100,
+          "endLine": 132,
+          "params": [
+            "order"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PaymentController",
+          "startLine": 134,
+          "endLine": 360,
+          "methods": [
+            "getPackages",
+            "checkout",
+            "handleWebhook",
+            "getOrderStatus"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PaymentController",
+          "line": 134,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "providedHex.trim().toLowerCase",
+          "lineNumber": 15
+        },
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "providedHex.trim",
+          "lineNumber": 15
+        },
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "SHA512_HEX_REGEX.test",
+          "lineNumber": 16
+        },
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "Buffer.from",
+          "lineNumber": 18
+        },
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "Buffer.from",
+          "lineNumber": 19
+        },
+        {
+          "caller": "verifyConstantTimeSha512",
+          "callee": "crypto.timingSafeEqual",
+          "lineNumber": 21
+        },
+        {
+          "caller": "canSyncMidtransOrder",
+          "callee": "order.snapToken.startsWith",
+          "lineNumber": 28
+        },
+        {
+          "caller": "canSyncMidtransOrder",
+          "callee": "process.env.MIDTRANS_SERVER_KEY.trim",
+          "lineNumber": 32
+        },
+        {
+          "caller": "canSyncMidtransOrder",
+          "callee": "Boolean",
+          "lineNumber": 34
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "prisma.$transaction",
+          "lineNumber": 43
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "tx.tokenOrder.updateMany",
+          "lineNumber": 44
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "payment_type.trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "payment_type.trim",
+          "lineNumber": 50
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "tx.wallet.findUnique",
+          "lineNumber": 60
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "tx.wallet.update",
+          "lineNumber": 67
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "tx.tokenTransaction.create",
+          "lineNumber": 72
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "TERMINAL_FAILURE_STATUSES.has",
+          "lineNumber": 89
+        },
+        {
+          "caller": "applyMidtransTransactionStatus",
+          "callee": "prisma.tokenOrder.updateMany",
+          "lineNumber": 90
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "canSyncMidtransOrder",
+          "lineNumber": 101
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "coreApi.transaction.status",
+          "lineNumber": 105
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "Number",
+          "lineNumber": 107
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "console.warn",
+          "lineNumber": 109
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "Number",
+          "lineNumber": 117
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "String(gatewayStatus.gross_amount).trim",
+          "lineNumber": 117
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "String",
+          "lineNumber": 117
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "Number.isFinite",
+          "lineNumber": 118
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "applyMidtransTransactionStatus",
+          "lineNumber": 123
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "console.log",
+          "lineNumber": 125
+        },
+        {
+          "caller": "syncPendingOrderFromMidtrans",
+          "callee": "prisma.tokenOrder.findUnique",
+          "lineNumber": 128
+        },
+        {
+          "caller": "getPackages",
+          "callee": "res.json",
+          "lineNumber": 139
+        },
+        {
+          "caller": "checkout",
+          "callee": "TOKEN_PACKAGES.find",
+          "lineNumber": 150
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status(400).json",
+          "lineNumber": 153
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status",
+          "lineNumber": 153
+        },
+        {
+          "caller": "checkout",
+          "callee": "getMidtransServerKey",
+          "lineNumber": 157
+        },
+        {
+          "caller": "checkout",
+          "callee": "Date.now",
+          "lineNumber": 159
+        },
+        {
+          "caller": "checkout",
+          "callee": "crypto.randomBytes(3).toString",
+          "lineNumber": 159
+        },
+        {
+          "caller": "checkout",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 159
+        },
+        {
+          "caller": "checkout",
+          "callee": "prisma.tokenOrder.create",
+          "lineNumber": 162
+        },
+        {
+          "caller": "checkout",
+          "callee": "snap.createTransaction",
+          "lineNumber": 195
+        },
+        {
+          "caller": "checkout",
+          "callee": "prisma.tokenOrder.update",
+          "lineNumber": 199
+        },
+        {
+          "caller": "checkout",
+          "callee": "console.warn",
+          "lineNumber": 204
+        },
+        {
+          "caller": "checkout",
+          "callee": "prisma.tokenOrder.update",
+          "lineNumber": 207
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status(502).json",
+          "lineNumber": 214
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status",
+          "lineNumber": 214
+        },
+        {
+          "caller": "checkout",
+          "callee": "prisma.tokenOrder.update",
+          "lineNumber": 221
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status(201).json",
+          "lineNumber": 227
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status",
+          "lineNumber": 227
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status(503).json",
+          "lineNumber": 236
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status",
+          "lineNumber": 236
+        },
+        {
+          "caller": "checkout",
+          "callee": "console.error",
+          "lineNumber": 238
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status(500).json",
+          "lineNumber": 239
+        },
+        {
+          "caller": "checkout",
+          "callee": "res.status",
+          "lineNumber": 239
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "Array.isArray",
+          "lineNumber": 249
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "order_id.trim",
+          "lineNumber": 263
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(400).json",
+          "lineNumber": 265
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 265
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "signature_key.trim",
+          "lineNumber": 268
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(401).json",
+          "lineNumber": 269
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 269
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "String(status_code).trim",
+          "lineNumber": 274
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "String",
+          "lineNumber": 274
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "String(gross_amount).trim",
+          "lineNumber": 278
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "String",
+          "lineNumber": 278
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(400).json",
+          "lineNumber": 282
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 282
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "getMidtransServerKey",
+          "lineNumber": 285
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "crypto\n        .createHash('sha512')\n        .update(`${orderId}${statusCodeStr}${grossAmountStr}${serverKey}`)\n        .digest",
+          "lineNumber": 286
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "crypto\n        .createHash('sha512')\n        .update",
+          "lineNumber": 286
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "crypto\n        .createHash",
+          "lineNumber": 286
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "verifyConstantTimeSha512",
+          "lineNumber": 291
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(401).json",
+          "lineNumber": 292
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 292
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "prisma.tokenOrder.findUnique",
+          "lineNumber": 295
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(404).json",
+          "lineNumber": 300
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 300
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "Number",
+          "lineNumber": 303
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "Number.isFinite",
+          "lineNumber": 304
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(400).json",
+          "lineNumber": 305
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 305
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "applyMidtransTransactionStatus",
+          "lineNumber": 308
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(200).json",
+          "lineNumber": 315
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 315
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "console.log",
+          "lineNumber": 318
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(200).json",
+          "lineNumber": 319
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 319
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(200).json",
+          "lineNumber": 322
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 322
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(200).json",
+          "lineNumber": 325
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 325
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(err.statusCode).json",
+          "lineNumber": 328
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 328
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "console.error",
+          "lineNumber": 330
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status(500).json",
+          "lineNumber": 331
+        },
+        {
+          "caller": "handleWebhook",
+          "callee": "res.status",
+          "lineNumber": 331
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "prisma.tokenOrder.findUnique",
+          "lineNumber": 341
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status(404).json",
+          "lineNumber": 346
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status",
+          "lineNumber": 346
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status(403).json",
+          "lineNumber": 350
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status",
+          "lineNumber": 350
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "syncPendingOrderFromMidtrans",
+          "lineNumber": 353
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.json",
+          "lineNumber": 354
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "console.error",
+          "lineNumber": 356
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status(500).json",
+          "lineNumber": 357
+        },
+        {
+          "caller": "getOrderStatus",
+          "callee": "res.status",
+          "lineNumber": 357
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/middlewares/auth.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "authenticate",
+          "startLine": 7,
+          "endLine": 57,
+          "params": [
+            "req",
+            "res",
+            "next"
+          ]
+        },
+        {
+          "name": "requireAdmin",
+          "startLine": 59,
+          "endLine": 64,
+          "params": [
+            "req",
+            "res",
+            "next"
+          ]
+        },
+        {
+          "name": "requireAudioEngineer",
+          "startLine": 66,
+          "endLine": 73,
+          "params": [
+            "req",
+            "res",
+            "next"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "authenticate",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "requireAdmin",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "requireAudioEngineer",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "authenticate",
+          "callee": "authHeader.startsWith",
+          "lineNumber": 9
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(401).json",
+          "lineNumber": 10
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 10
+        },
+        {
+          "caller": "authenticate",
+          "callee": "authHeader.split",
+          "lineNumber": 13
+        },
+        {
+          "caller": "authenticate",
+          "callee": "getJwtSecret",
+          "lineNumber": 15
+        },
+        {
+          "caller": "authenticate",
+          "callee": "jwt.verify",
+          "lineNumber": 16
+        },
+        {
+          "caller": "authenticate",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 19
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(401).json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 25
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(403).json",
+          "lineNumber": 29
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 29
+        },
+        {
+          "caller": "authenticate",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 33
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(401).json",
+          "lineNumber": 40
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 40
+        },
+        {
+          "caller": "authenticate",
+          "callee": "Boolean",
+          "lineNumber": 46
+        },
+        {
+          "caller": "authenticate",
+          "callee": "isGuestEmail",
+          "lineNumber": 46
+        },
+        {
+          "caller": "authenticate",
+          "callee": "next",
+          "lineNumber": 47
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(500).json",
+          "lineNumber": 50
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 50
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(401).json",
+          "lineNumber": 53
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 53
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status(401).json",
+          "lineNumber": 55
+        },
+        {
+          "caller": "authenticate",
+          "callee": "res.status",
+          "lineNumber": 55
+        },
+        {
+          "caller": "requireAdmin",
+          "callee": "res.status(403).json",
+          "lineNumber": 61
+        },
+        {
+          "caller": "requireAdmin",
+          "callee": "res.status",
+          "lineNumber": 61
+        },
+        {
+          "caller": "requireAdmin",
+          "callee": "next",
+          "lineNumber": 63
+        },
+        {
+          "caller": "requireAudioEngineer",
+          "callee": "res.status(403).json",
+          "lineNumber": 68
+        },
+        {
+          "caller": "requireAudioEngineer",
+          "callee": "res.status",
+          "lineNumber": 68
+        },
+        {
+          "caller": "requireAudioEngineer",
+          "callee": "next",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/routes/adminUserRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 13,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/routes/paymentRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 11,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/routes/walletRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 13,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/server.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 109,
+      "functions": [
+        {
+          "name": "createSocketAuthError",
+          "startLine": 14,
+          "endLine": 16,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "authenticateSocket",
+          "startLine": 21,
+          "endLine": 73,
+          "params": [
+            "socket",
+            "next"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "authenticateSocket",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "io",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "emitToUser",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "server",
+          "line": 126,
+          "isDefault": false
+        },
+        {
+          "name": "app",
+          "line": 126,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "authenticateSocket",
+          "callee": "socket.handshake.auth.token.trim",
+          "lineNumber": 24
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "socket.handshake.auth.token.trim",
+          "lineNumber": 25
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "authHeader.startsWith",
+          "lineNumber": 30
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "authHeader.slice(7).trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "authHeader.slice",
+          "lineNumber": 31
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 36
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 36
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "jwt.verify",
+          "lineNumber": 39
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "getJwtSecret",
+          "lineNumber": 39
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 41
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 46
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 50
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 50
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 53
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 59
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 59
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "Boolean",
+          "lineNumber": 64
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "isGuestEmail",
+          "lineNumber": 64
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 66
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 69
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 69
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "next",
+          "lineNumber": 71
+        },
+        {
+          "caller": "authenticateSocket",
+          "callee": "createSocketAuthError",
+          "lineNumber": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 9,
+        "exportCount": 5,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/services/tokenRevocationService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 91,
+      "nonEmptyLines": 79,
+      "functions": [
+        {
+          "name": "isTestEnv",
+          "startLine": 3,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "TokenRevocationService",
+          "startLine": 15,
+          "endLine": 89,
+          "methods": [
+            "revokeUserTokens",
+            "revokeAllUserTokens",
+            "isTokenRevoked",
+            "clearAll"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TokenRevocationService",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestEnv",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 7
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.argv.some",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "/(?:^|[\\\\/]).*\\.test\\.m?js$/.test",
+          "lineNumber": 8
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "Date.now",
+          "lineNumber": 21
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "passwordChangedAtMap.set",
+          "lineNumber": 22
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "isTestEnv",
+          "lineNumber": 25
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "isRedisReady",
+          "lineNumber": 25
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "redis.set",
+          "lineNumber": 26
+        },
+        {
+          "caller": "revokeUserTokens",
+          "callee": "String",
+          "lineNumber": 26
+        },
+        {
+          "caller": "revokeAllUserTokens",
+          "callee": "this.revokeUserTokens",
+          "lineNumber": 39
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "isTestEnv",
+          "lineNumber": 50
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "isRedisReady",
+          "lineNumber": 50
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "redis.get",
+          "lineNumber": 51
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "Number",
+          "lineNumber": 52
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "passwordChangedAtMap.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "isTokenRevoked",
+          "callee": "Math.floor",
+          "lineNumber": 66
+        },
+        {
+          "caller": "clearAll",
+          "callee": "passwordChangedAtMap.clear",
+          "lineNumber": 77
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isTestEnv",
+          "lineNumber": 79
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isRedisReady",
+          "lineNumber": 79
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.keys",
+          "lineNumber": 80
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.del",
+          "lineNumber": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/utils/socketEmitter.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "setSocketServer",
+          "startLine": 6,
+          "endLine": 8,
+          "params": [
+            "io"
+          ]
+        },
+        {
+          "name": "emitToUser",
+          "startLine": 13,
+          "endLine": 20,
+          "params": [
+            "userId",
+            "event",
+            "payload"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "setSocketServer",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "emitToUser",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "emitToUser",
+          "callee": "socketServer.to(`user:${userId}`).emit",
+          "lineNumber": 16
+        },
+        {
+          "caller": "emitToUser",
+          "callee": "socketServer.to",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/10_admin_role_segregation.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 161,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/11_admin_transactions_api.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 153,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/15_whitebox_auth_middleware.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 279,
+      "nonEmptyLines": 252,
+      "functions": [
+        {
+          "name": "responseRecorder",
+          "startLine": 12,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "stubUserLookup",
+          "startLine": 27,
+          "endLine": 31,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "invokeGuard",
+          "startLine": 33,
+          "endLine": 38,
+          "params": [
+            "middleware",
+            "user"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "invokeGuard",
+          "callee": "responseRecorder",
+          "lineNumber": 34
+        },
+        {
+          "caller": "invokeGuard",
+          "callee": "middleware",
+          "lineNumber": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/17_whitebox_payment_controller.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 745,
+      "nonEmptyLines": 694,
+      "functions": [
+        {
+          "name": "responseRecorder",
+          "startLine": 8,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "replace",
+          "startLine": 23,
+          "endLine": 27,
+          "params": [
+            "target",
+            "key",
+            "implementation"
+          ]
+        },
+        {
+          "name": "withMocks",
+          "startLine": 29,
+          "endLine": 36,
+          "params": [
+            "stubs",
+            "callback"
+          ]
+        },
+        {
+          "name": "signMidtrans",
+          "startLine": 38,
+          "endLine": 40,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withMocks",
+          "callee": "stubs.map",
+          "lineNumber": 30
+        },
+        {
+          "caller": "withMocks",
+          "callee": "replace",
+          "lineNumber": 30
+        },
+        {
+          "caller": "withMocks",
+          "callee": "callback",
+          "lineNumber": 32
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restorers.reverse().forEach",
+          "lineNumber": 34
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restorers.reverse",
+          "lineNumber": 34
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restore",
+          "lineNumber": 34
+        },
+        {
+          "caller": "signMidtrans",
+          "callee": "crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest",
+          "lineNumber": 39
+        },
+        {
+          "caller": "signMidtrans",
+          "callee": "crypto.createHash('sha512').update",
+          "lineNumber": 39
+        },
+        {
+          "caller": "signMidtrans",
+          "callee": "crypto.createHash",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setGatewayKey",
+          "callee": "t.after",
+          "lineNumber": 526
+        },
+        {
+          "caller": "pollOrder",
+          "callee": "responseRecorder",
+          "lineNumber": 535
+        },
+        {
+          "caller": "pollOrder",
+          "callee": "PaymentController.getOrderStatus",
+          "lineNumber": 536
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/20_whitebox_admin_user_controller.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 268,
+      "nonEmptyLines": 241,
+      "functions": [
+        {
+          "name": "replace",
+          "startLine": 8,
+          "endLine": 12,
+          "params": [
+            "target",
+            "key",
+            "implementation"
+          ]
+        },
+        {
+          "name": "setup",
+          "startLine": 14,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "capture",
+          "startLine": 28,
+          "endLine": 35,
+          "params": []
+        },
+        {
+          "name": "stub",
+          "startLine": 37,
+          "endLine": 40,
+          "params": [
+            "entries"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setup",
+          "callee": "replace",
+          "lineNumber": 18
+        },
+        {
+          "caller": "setup",
+          "callee": "replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setup",
+          "callee": "calls.count.push",
+          "lineNumber": 20
+        },
+        {
+          "caller": "setup",
+          "callee": "restores.reverse().forEach",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setup",
+          "callee": "restores.reverse",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setup",
+          "callee": "fn",
+          "lineNumber": 25
+        },
+        {
+          "caller": "stub",
+          "callee": "entries.map",
+          "lineNumber": 38
+        },
+        {
+          "caller": "stub",
+          "callee": "replace",
+          "lineNumber": 38
+        },
+        {
+          "caller": "stub",
+          "callee": "restores.reverse().forEach",
+          "lineNumber": 39
+        },
+        {
+          "caller": "stub",
+          "callee": "restores.reverse",
+          "lineNumber": 39
+        },
+        {
+          "caller": "stub",
+          "callee": "restore",
+          "lineNumber": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/34_security_wave2_perimeter.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 456,
+      "nonEmptyLines": 418,
+      "callGraph": [
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "jwt.sign",
+          "lineNumber": 419
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "Date.now",
+          "lineNumber": 419
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "getJwtSecret",
+          "lineNumber": 419
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling`)).text",
+          "lineNumber": 420
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "await",
+          "lineNumber": 420
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "fetch",
+          "lineNumber": 420
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "hs.match",
+          "lineNumber": 421
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "assert.ok",
+          "lineNumber": 422
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "fetch",
+          "lineNumber": 423
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "JSON.stringify",
+          "lineNumber": 425
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "await (await fetch(`http://127.0.0.1:${port}/socket.io/?EIO=4&transport=polling&sid=${sid}`)).text",
+          "lineNumber": 427
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "await",
+          "lineNumber": 427
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "fetch",
+          "lineNumber": 427
+        },
+        {
+          "caller": "connectAuthedPolling",
+          "callee": "assert.match",
+          "lineNumber": 428
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/63_whitebox_cors_configuration.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 54,
+      "functions": [
+        {
+          "name": "setEnvironment",
+          "startLine": 6,
+          "endLine": 17,
+          "params": [
+            "t",
+            "updates"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 7
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/70_whitebox_token_revocation_runtime.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 43,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/72_whitebox_guest_email_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 9,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/73_whitebox_socket_emitter.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

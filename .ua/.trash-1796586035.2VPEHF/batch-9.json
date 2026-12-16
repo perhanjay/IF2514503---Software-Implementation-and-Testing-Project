@@ -1,0 +1,1319 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "file",
+      "name": "backend.mjs",
+      "filePath": "frontend/scripts/e2e/backend.mjs",
+      "summary": "Menjalankan pemeriksaan atau persiapan data backend yang dibutuhkan skenario E2E.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/backend.mjs:backendResult",
+      "type": "function",
+      "name": "backendResult",
+      "filePath": "frontend/scripts/e2e/backend.mjs",
+      "summary": "Menjalankan logika backendResult di backend.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        17
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "file",
+      "name": "chromium.mjs",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan Chromium dengan profil sementara dan menghubungkannya ke skrip E2E melalui Chrome DevTools Protocol.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "type": "class",
+      "name": "ChromiumSession",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Mengelompokkan logika ChromiumSession dan metode terkait.",
+      "tags": [
+        "antarmuka",
+        "kelas"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        26,
+        194
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.launch",
+      "type": "function",
+      "name": "launch",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi launch pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        27,
+        74
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.constructor",
+      "type": "function",
+      "name": "constructor",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi constructor pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        76,
+        97
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "function",
+      "name": "command",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi command pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        99,
+        109
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.on",
+      "type": "function",
+      "name": "on",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi on pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        111,
+        116
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "function",
+      "name": "evaluate",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi evaluate pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        118,
+        126
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.waitFor",
+      "type": "function",
+      "name": "waitFor",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi waitFor pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        128,
+        140
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.navigate",
+      "type": "function",
+      "name": "navigate",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi navigate pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        142,
+        144
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.reload",
+      "type": "function",
+      "name": "reload",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi reload pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        146,
+        148
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setValue",
+      "type": "function",
+      "name": "setValue",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi setValue pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        150,
+        161
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.clickButton",
+      "type": "function",
+      "name": "clickButton",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi clickButton pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        163,
+        170
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setFileInput",
+      "type": "function",
+      "name": "setFileInput",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi setFileInput pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        172,
+        178
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.close",
+      "type": "function",
+      "name": "close",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan operasi close pada ChromiumSession.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        180,
+        193
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/chromium.mjs:freePort",
+      "type": "function",
+      "name": "freePort",
+      "filePath": "frontend/scripts/e2e/chromium.mjs",
+      "summary": "Menjalankan logika freePort di chromium.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        24
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "type": "file",
+      "name": "e2e-01-registration.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "summary": "Menguji pendaftaran dan verifikasi akun melalui browser.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "type": "file",
+      "name": "e2e-02-studio-preparation.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "summary": "Menguji penyiapan sesi Studio dan alur pengolahan awal berkas audio.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "summary": "Menjalankan logika cleanup di e2e-02-studio-preparation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        27,
+        41
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "type": "file",
+      "name": "e2e-03-repair-audition-download.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "summary": "Menguji perbaikan audio, perbandingan playback, dan unduhan hasil melalui browser.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:addTopUp",
+      "type": "function",
+      "name": "addTopUp",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "summary": "Menjalankan logika addTopUp di e2e-03-repair-audition-download.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        29
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "summary": "Menjalankan logika cleanup di e2e-03-repair-audition-download.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        41,
+        55
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:captureResponse",
+      "type": "function",
+      "name": "captureResponse",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "summary": "Menjalankan logika captureResponse di e2e-03-repair-audition-download.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        57,
+        100
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "type": "file",
+      "name": "e2e-04-workbench-separation.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menguji pemisahan stem dan penanganan hasil di Audio Workbench melalui browser.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:makeSyntheticWav",
+      "type": "function",
+      "name": "makeSyntheticWav",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menjalankan logika makeSyntheticWav di e2e-04-workbench-separation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        47
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:captureResponse",
+      "type": "function",
+      "name": "captureResponse",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menjalankan logika captureResponse di e2e-04-workbench-separation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        49,
+        90
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:inspectWorkbench",
+      "type": "function",
+      "name": "inspectWorkbench",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menjalankan logika inspectWorkbench di e2e-04-workbench-separation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        92,
+        103
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menjalankan logika cleanup di e2e-04-workbench-separation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        115,
+        135
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:zipEntryNames",
+      "type": "function",
+      "name": "zipEntryNames",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "summary": "Menjalankan logika zipEntryNames di e2e-04-workbench-separation.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        137,
+        149
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "type": "file",
+      "name": "e2e-05-asset-splitter.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menguji pemotongan audio menjadi region dan ekspor hasil di Workbench melalui browser.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:makeBurstWav",
+      "type": "function",
+      "name": "makeBurstWav",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menjalankan logika makeBurstWav di e2e-05-asset-splitter.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        24,
+        52
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:captureResponse",
+      "type": "function",
+      "name": "captureResponse",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menjalankan logika captureResponse di e2e-05-asset-splitter.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        63,
+        104
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:inspectSplit",
+      "type": "function",
+      "name": "inspectSplit",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menjalankan logika inspectSplit di e2e-05-asset-splitter.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        106,
+        116
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menjalankan logika cleanup di e2e-05-asset-splitter.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        118,
+        139
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:zipEntryNames",
+      "type": "function",
+      "name": "zipEntryNames",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "summary": "Menjalankan logika zipEntryNames di e2e-05-asset-splitter.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        141,
+        153
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "type": "file",
+      "name": "e2e-06-admin-management.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "summary": "Menguji pengelolaan akun pengguna dari antarmuka admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs:cleanupTarget",
+      "type": "function",
+      "name": "cleanupTarget",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "summary": "Menjalankan logika cleanupTarget di e2e-06-admin-management.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        53
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+      "type": "file",
+      "name": "e2e-07-admin-transactions.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+      "summary": "Menguji direktori transaksi admin dan akses ke informasi pengguna terkait.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "type": "file",
+      "name": "e2e-08-account-settings.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "summary": "Menguji perubahan profil atau kata sandi dari menu pengaturan akun.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:inspectUser",
+      "type": "function",
+      "name": "inspectUser",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "summary": "Menjalankan logika inspectUser di e2e-08-account-settings.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        29
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:cleanupUser",
+      "type": "function",
+      "name": "cleanupUser",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "summary": "Menjalankan logika cleanupUser di e2e-08-account-settings.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        42
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:setPasswordInputs",
+      "type": "function",
+      "name": "setPasswordInputs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "summary": "Menjalankan logika setPasswordInputs di e2e-08-account-settings.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        66
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+      "type": "file",
+      "name": "e2e-09-wallet-daily-claim.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+      "summary": "Menguji alur klaim token harian dan pembaruan saldo di halaman dompet.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "type": "file",
+      "name": "e2e-10-payment-checkout-pending.mjs",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "summary": "Menguji proses checkout token dengan pesanan yang masih menunggu pembayaran.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs:cleanupAccount",
+      "type": "function",
+      "name": "cleanupAccount",
+      "filePath": "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "summary": "Menjalankan logika cleanupAccount di e2e-10-payment-checkout-pending.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        24,
+        33
+      ]
+    },
+    {
+      "id": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "type": "file",
+      "name": "verifySignup.mjs",
+      "filePath": "frontend/scripts/e2e/verifySignup.mjs",
+      "summary": "Mendaftarkan akun uji dan mengambil token dari kotak tangkapan email lingkungan pengujian untuk menyelesaikan verifikasi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:frontend/scripts/e2e/verifySignup.mjs:fetchCapturedEmailToken",
+      "type": "function",
+      "name": "fetchCapturedEmailToken",
+      "filePath": "frontend/scripts/e2e/verifySignup.mjs",
+      "summary": "Menjalankan logika fetchCapturedEmailToken di verifySignup.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        16
+      ]
+    },
+    {
+      "id": "function:frontend/scripts/e2e/verifySignup.mjs:registerAndVerifyViaCapture",
+      "type": "function",
+      "name": "registerAndVerifyViaCapture",
+      "filePath": "frontend/scripts/e2e/verifySignup.mjs",
+      "summary": "Menjalankan logika registerAndVerifyViaCapture di verifySignup.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        36
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/scripts/e2e/backend.mjs",
+      "target": "function:frontend/scripts/e2e/backend.mjs:backendResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/backend.mjs",
+      "target": "function:frontend/scripts/e2e/backend.mjs:backendResult",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.launch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.launch",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.constructor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.constructor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.on",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.on",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.waitFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.waitFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.navigate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.navigate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.reload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.reload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setValue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.clickButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.clickButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setFileInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setFileInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.close",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:frontend/scripts/e2e/chromium.mjs:ChromiumSession",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.close",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/chromium.mjs",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:freePort",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.launch",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:freePort",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.waitFor",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.navigate",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.reload",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setValue",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.clickButton",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.evaluate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.setFileInput",
+      "target": "function:frontend/scripts/e2e/chromium.mjs:ChromiumSession.command",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "target": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:addTopUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs:captureResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:makeSyntheticWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:captureResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:inspectWorkbench",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs:zipEntryNames",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:makeBurstWav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:captureResponse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:inspectSplit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs:zipEntryNames",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs:cleanupTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:inspectUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:cleanupUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs:setPasswordInputs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "target": "file:frontend/scripts/e2e/backend.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "target": "file:frontend/scripts/e2e/chromium.mjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "target": "function:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs:cleanupAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "target": "function:frontend/scripts/e2e/verifySignup.mjs:fetchCapturedEmailToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "target": "function:frontend/scripts/e2e/verifySignup.mjs:fetchCapturedEmailToken",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "target": "function:frontend/scripts/e2e/verifySignup.mjs:registerAndVerifyViaCapture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/scripts/e2e/verifySignup.mjs",
+      "target": "function:frontend/scripts/e2e/verifySignup.mjs:registerAndVerifyViaCapture",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/scripts/e2e/verifySignup.mjs:registerAndVerifyViaCapture",
+      "target": "function:frontend/scripts/e2e/verifySignup.mjs:fetchCapturedEmailToken",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

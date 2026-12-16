@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    {
+      "id": "document:frontend/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "frontend/README.md",
+      "summary": "Memperkenalkan cara mengembangkan frontend Vue dengan Vite dan pengaturan editor yang terkait.",
+      "tags": [
+        "antarmuka",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "frontend/index.html",
+      "summary": "Menyediakan elemen tempat aplikasi Vue dipasang dan memuat titik masuk JavaScript.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:frontend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "frontend/package.json",
+      "summary": "Mendaftar dependensi Vue, Pinia, dan Vite serta perintah pengembangan, build, pengujian, dan skenario browser.",
+      "tags": [
+        "antarmuka",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/index.html",
+      "target": "file:frontend/src/main.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Halaman HTML memuat titik masuk Vue sebagai modul."
+    }
+  ]
+}

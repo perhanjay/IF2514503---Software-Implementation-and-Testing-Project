@@ -5,6 +5,9 @@ import io
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from shutil import copyfileobj
+from tempfile import TemporaryFile
 import redis
 import boto3
 from botocore.config import Config as BotoConfig
@@ -244,6 +247,41 @@ def classify_session_tracks(tracks_data):
         "detectedPairs": detected_pairs
     }
 
+def inspect_session_integrity(tracks):
+    """Read original stem formats and detect digital silence with bounded decoding memory."""
+    s3 = get_s3_client()
+    bit_depth_by_subtype = {
+        "PCM_S8": 8, "PCM_U8": 8, "PCM_16": 16, "PCM_24": 24, "PCM_32": 32,
+        "FLOAT": 32, "DOUBLE": 64,
+    }
+
+    def inspect_track(track):
+        with TemporaryFile() as source:
+            with closing(s3.get_object(Bucket=S3_BUCKET, Key=track["originalStorageKey"])["Body"]) as body:
+                copyfileobj(body, source, length=1024 * 1024)
+            source.seek(0)
+            try:
+                with sf.SoundFile(source) as audio:
+                    if audio.frames <= 0:
+                        raise ValueError("Audio tidak memiliki sampel")
+                    audible = False
+                    for block in audio.blocks(blocksize=65536, dtype="float64"):
+                        if not np.isfinite(block).all():
+                            raise ValueError("Audio memuat sampel tidak valid")
+                        audible |= bool(np.any(block))
+                    return {
+                        "sampleRate": audio.samplerate,
+                        "bitDepth": bit_depth_by_subtype.get(audio.subtype),
+                        "frames": audio.frames,
+                        "audible": audible,
+                    }
+            except (RuntimeError, ValueError) as err:
+                raise ValueError(f'Berkas audio "{track["fileName"]}" tidak dapat diperiksa.') from err
+
+    with ThreadPoolExecutor(max_workers=min(S3_IO_WORKERS, max(1, len(tracks)))) as executor:
+        return {"tracks": list(executor.map(inspect_track, tracks))}
+
+
 def diagnose_session_tracks(tracks_data, pairs_data=None):
     """
     Executes Core DSP Diagnostics Engine for Session Tracks (UC-13):
@@ -252,16 +290,20 @@ def diagnose_session_tracks(tracks_data, pairs_data=None):
     3. Computes Stereo Correlation & Haas Fake Stereo for stereo files.
     4. Computes Multi-mic cross-correlation, polarity inversion, comb filtering for pairs.
     5. Calculates Mix Health Score (0-100) and actionable recommendations.
+
+    Every source must be readable to publish a session score.
     """
     if pairs_data is None:
         pairs_data = []
 
     s3 = get_s3_client()
-    valid_items = [item for item in tracks_data if item.get("originalStorageKey")]
     downloaded = _download_s3_objects_parallel(
-        s3, [item.get("originalStorageKey") for item in valid_items]
+        s3, [item.get("originalStorageKey") for item in tracks_data]
     )
+    return _diagnose_track_audio(tracks_data, pairs_data, downloaded)
 
+
+def _diagnose_track_audio(tracks_data, pairs_data, downloaded):
     audio_map = {}
     raw_track_metrics = {}
 
@@ -272,81 +314,63 @@ def diagnose_session_tracks(tracks_data, pairs_data=None):
         storage_key = item.get("originalStorageKey")
         instrument_label = item.get("instrumentLabel") or item.get("detectedLabel") or "Other"
 
-        try:
-            audio_bytes, dl_err = downloaded.get(storage_key, (None, KeyError(storage_key)))
-            if dl_err is not None:
-                raise dl_err
+        error_message = f'Berkas audio "{file_name}" tidak dapat dibaca untuk diagnosis.'
+        audio_bytes, download_error = downloaded.get(storage_key, (None, None))
+        if audio_bytes is None:
+            raise ValueError(error_message) from download_error
 
+        try:
             with sf.SoundFile(io.BytesIO(audio_bytes)) as snd:
                 sample_rate = snd.samplerate
                 audio_data = snd.read(dtype='float32')
                 channels = snd.channels
+        except (RuntimeError, ValueError) as err:
+            raise ValueError(error_message) from err
+        if audio_data.size == 0:
+            raise ValueError(error_message)
 
-            # Single track signal metrics
-            sig_metrics = analyze_track_signals(audio_data, sample_rate, instrument_label=instrument_label)
+        sig_metrics = analyze_track_signals(audio_data, sample_rate, instrument_label=instrument_label)
 
-            # Stereo Phase Analysis
-            stereo_corr = 1.0
-            fake_stereo_info = {"has_fake_stereo": False, "is_haas_effect": False, "haas_delay_ms": 0.0}
+        stereo_corr = 1.0
+        fake_stereo_info = {"has_fake_stereo": False, "is_haas_effect": False, "haas_delay_ms": 0.0}
+        if channels == 2 and audio_data.ndim == 2:
+            left = audio_data[:, 0]
+            right = audio_data[:, 1]
+            stereo_corr = compute_stereo_correlation(left, right)
+            fake_stereo_info = detect_fake_stereo(left, right, sample_rate)
 
-            if channels == 2 and audio_data.ndim == 2:
-                left = audio_data[:, 0]
-                right = audio_data[:, 1]
-                stereo_corr = compute_stereo_correlation(left, right)
-                fake_stereo_info = detect_fake_stereo(left, right, sample_rate)
+        return track_id, {
+            "audio": audio_data,
+            "sr": sample_rate,
+            "fileName": file_name,
+            "channels": channels
+        }, {
+            "trackId": track_id,
+            "fileName": file_name,
+            "channels": channels,
+            "phaseCorrelation": stereo_corr,
+            "hasFakeStereo": fake_stereo_info.get("has_fake_stereo", False),
+            "haasDelayMs": fake_stereo_info.get("haas_delay_ms", 0.0),
+            "truePeakDbfs": sig_metrics["true_peak_dbfs"],
+            "isClipping": sig_metrics["is_clipping"],
+            "clampedEventCount": sig_metrics["clamped_event_count"],
+            "crestFactor": sig_metrics["crest_factor_db"],
+            "hasDcOffset": sig_metrics["has_dc_offset"],
+            "dcOffsetPct": sig_metrics["dc_offset_pct"],
+            "hasSubRumble": sig_metrics["has_sub_rumble"],
+            "subEnergyRatio": sig_metrics["sub_energy_ratio"],
+            "peakDbfs": sig_metrics["peak_dbfs"],
+            "rmsDbfs": sig_metrics["rms_dbfs"]
+        }
 
-            return track_id, {
-                "audio": audio_data,
-                "sr": sample_rate,
-                "fileName": file_name,
-                "channels": channels
-            }, {
-                "trackId": track_id,
-                "fileName": file_name,
-                "channels": channels,
-                "phaseCorrelation": stereo_corr,
-                "hasFakeStereo": fake_stereo_info.get("has_fake_stereo", False),
-                "haasDelayMs": fake_stereo_info.get("haas_delay_ms", 0.0),
-                "truePeakDbfs": sig_metrics["true_peak_dbfs"],
-                "isClipping": sig_metrics["is_clipping"],
-                "clampedEventCount": sig_metrics["clamped_event_count"],
-                "crestFactor": sig_metrics["crest_factor_db"],
-                "hasDcOffset": sig_metrics["has_dc_offset"],
-                "dcOffsetPct": sig_metrics["dc_offset_pct"],
-                "hasSubRumble": sig_metrics["has_sub_rumble"],
-                "subEnergyRatio": sig_metrics["sub_energy_ratio"],
-                "peakDbfs": sig_metrics["peak_dbfs"],
-                "rmsDbfs": sig_metrics["rms_dbfs"]
-            }
-        except Exception as err:
-            sys.stderr.write(f"Error diagnosing track {track_id} ({file_name}): {err}\n")
-            return track_id, None, {
-                "trackId": track_id,
-                "fileName": file_name,
-                "channels": 1,
-                "phaseCorrelation": 1.0,
-                "hasFakeStereo": False,
-                "haasDelayMs": 0.0,
-                "truePeakDbfs": -6.0,
-                "isClipping": False,
-                "clampedEventCount": 0,
-                "crestFactor": 12.0,
-                "hasDcOffset": False,
-                "dcOffsetPct": 0.0,
-                "hasSubRumble": False,
-                "subEnergyRatio": 0.0,
-                "error": str(err)
-            }
-
-    if len(valid_items) > 1 and S3_IO_WORKERS > 1:
-        with ThreadPoolExecutor(max_workers=min(S3_IO_WORKERS, len(valid_items))) as executor:
-            analyzed = list(executor.map(analyze_single_track, valid_items))
+    if len(tracks_data) > 1 and S3_IO_WORKERS > 1:
+        with ThreadPoolExecutor(max_workers=min(S3_IO_WORKERS, len(tracks_data))) as executor:
+            analyzed = list(executor.map(analyze_single_track, tracks_data))
     else:
-        analyzed = [analyze_single_track(item) for item in valid_items]
+        analyzed = [analyze_single_track(item) for item in tracks_data]
 
     for track_id, audio_entry, metric_entry in analyzed:
-        if audio_entry is not None:
-            audio_map[track_id] = audio_entry
+        audio_map[track_id] = audio_entry
         raw_track_metrics[track_id] = metric_entry
 
     # 2. Compute Paired Track Metrics (Multi-mic, Snare Top/Btm, Kick In/Sub, Bass DI/Mic)
@@ -462,24 +486,33 @@ def diagnose_session_tracks(tracks_data, pairs_data=None):
         "pairsDiagnostics": pairs_diagnostics
     }
 
-def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode="AUTO", custom_settings=None):
+def repair_session_tracks(
+    session_id, tracks_data, pairs_data=None, repair_mode="AUTO", custom_settings=None,
+    repair_job_id=None, refresh_source_diagnostics=False
+):
     """
     UC-14 & UC-15: Executes deterministic DSP repair operations on session tracks:
     1. Downloads audio stems from MinIO S3 bucket in parallel.
     2. Runs polarity flip, micro-delay alignment, fake stereo collapse, DC offset removal,
        sub-rumble filter, and headroom gain staging.
-    3. Uploads repaired 24-bit PCM WAV stems back to MinIO S3 in parallel under repaired/ prefix.
-    4. Computes post-repair health score.
+    3. Diagnoses the encoded 24-bit FLAC masters before publishing them to object storage.
     """
     s3 = get_s3_client()
     pairs_data = pairs_data or []
     custom_settings = custom_settings or {}
+    repair_directory = f"sessions/{session_id}/repaired"
+    if repair_job_id:
+        repair_directory = f"{repair_directory}/{repair_job_id}"
 
     # 1. Download and decode all tracks into memory cache in parallel
     valid_items = [item for item in tracks_data if item.get("originalStorageKey")]
     downloaded = _download_s3_objects_parallel(
         s3, [item.get("originalStorageKey") for item in valid_items]
     )
+    source_diagnostics = {}
+    if repair_mode == "AUTO" and refresh_source_diagnostics:
+        original = _diagnose_track_audio(valid_items, pairs_data, downloaded)
+        source_diagnostics = {item["trackId"]: item for item in original["tracksDiagnostics"]}
 
     audio_cache = {}
     sample_rates = {}
@@ -497,8 +530,9 @@ def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode=
             audio_cache[track_id] = audio
             sample_rates[track_id] = sr
 
-    # 2. Compute inter-mic micro-delay alignment for paired tracks
+    # 2. Plan alignment against each pair's reference microphone (track A).
     pair_lags = {}
+    polarity_flips = set()
     for pair in pairs_data:
         track_a_id = pair.get("trackAId")
         track_b_id = pair.get("trackBId")
@@ -507,11 +541,30 @@ def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode=
             sig_a = audio_cache[track_a_id]
             sig_b = audio_cache[track_b_id]
             sr = sample_rates[track_a_id]
-            _, lag_samples, _ = align_pair_microdelay(sig_a, sig_b, sr, max_delay_ms=25.0)
-            pair_lags[track_b_id] = lag_samples
+            if repair_mode == "CUSTOM":
+                options_b = custom_settings.get(track_b_id) or {}
+                if not options_b.get("alignDelay"):
+                    continue
+                options_a = custom_settings.get(track_a_id) or {}
+                flip_relative_polarity = bool(options_a.get("flipPolarity")) != bool(options_b.get("flipPolarity"))
+                _, lag_samples, _ = align_pair_microdelay(
+                    sig_a, sig_b, sr, invert_for_correlation=flip_relative_polarity
+                )
+                pair_lags[track_b_id] = lag_samples
+            else:
+                phase = analyze_track_pair_phase(sig_a, sig_b, sr, pair_type=pair.get("pairType", "MIC_PAIR"))
+                if phase["has_polarity_invert"]:
+                    polarity_flips.add(track_b_id)
+                if phase["has_comb_filtering"]:
+                    # The correlation lag is negative when B is late. A positive
+                    # repair shift advances B to match A.
+                    pair_lags[track_b_id] = -phase["delay_samples"]
 
     # 3. Apply repairs in deterministic track order, then upload fixed stems to S3 in parallel
     tracks_repaired = []
+    masters_to_diagnose = []
+    encoded_masters = {}
+    custom_audio_changed = False
     upload_items = []
 
     for item in tracks_data:
@@ -537,10 +590,10 @@ def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode=
             })
         else:
             # AUTO mode: determine from diagnostic findings
-            diag = item.get("diagnostic") or {}
+            diag = source_diagnostics.get(track_id) or item.get("diagnostic") or {}
             options = {
-                "flipPolarity": bool(diag.get("hasPolarityInvert")),
-                "alignDelay": bool(diag.get("hasCombFiltering") or track_id in pair_lags),
+                "flipPolarity": track_id in polarity_flips,
+                "alignDelay": track_id in pair_lags,
                 "fixFakeStereo": bool(diag.get("hasFakeStereo")),
                 "removeDcOffset": bool(diag.get("hasDcOffset")),
                 "filterSubRumble": bool(diag.get("hasSubRumble")),
@@ -555,21 +608,29 @@ def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode=
             options=options,
             pair_lag_samples=pair_lag
         )
+        if repair_mode == "CUSTOM" and actions and not custom_audio_changed:
+            custom_audio_changed = not np.array_equal(audio, repaired_audio)
 
         # Encode repaired audio into lossless 24-bit FLAC while preserving mono/stereo channels
         repaired_bytes = encode_flac_bytes(repaired_audio, sr, subtype="PCM_24", preserve_mono=True)
 
-        # Sanitize filename for S3 storage (.flac master)
+        # Distinct tracks can share a FLAC filename. Each job also owns its own outputs.
         safe_name = os.path.basename(file_name.replace(" ", "_"))
         base_stem = os.path.splitext(safe_name)[0] or f"track_{track_id}"
-        repaired_key = f"sessions/{session_id}/repaired/FIXED_{base_stem}.flac"
+        track_directory = f"{repair_directory}/{track_id}"
+        repaired_key = f"{track_directory}/FIXED_{base_stem}.flac"
 
+        masters_to_diagnose.append({**item, "originalStorageKey": repaired_key})
+        encoded_masters[repaired_key] = (repaired_bytes, None)
         upload_items.append((repaired_key, repaired_bytes, "audio/flac"))
 
         preview_bytes = encode_preview_mp3_bytes(repaired_audio, sr, bitrate_kbps=192, best_effort=True)
         repaired_preview_key = None
         if preview_bytes:
-            repaired_preview_key = f"sessions/{session_id}/preview/repaired_{track_id}.mp3"
+            repaired_preview_key = (
+                f"{track_directory}/preview.mp3" if repair_job_id
+                else f"sessions/{session_id}/preview/repaired_{track_id}.mp3"
+            )
             upload_items.append((repaired_preview_key, preview_bytes, "audio/mpeg"))
 
         tracks_repaired.append({
@@ -577,24 +638,25 @@ def repair_session_tracks(session_id, tracks_data, pairs_data=None, repair_mode=
             "fileName": file_name,
             "repairedStorageKey": repaired_key,
             "repairedPreviewKey": repaired_preview_key,
-            "actionsApplied": actions,
-            "newHealthStatus": "Clean"
+            "actionsApplied": actions
         })
+
+    if repair_mode == "CUSTOM" and not custom_audio_changed:
+        raise ValueError("Modul perbaikan kustom yang dipilih tidak menghasilkan perubahan audio.")
+
+    downloaded.clear()
+    audio_cache.clear()
+    diagnostics = _diagnose_track_audio(masters_to_diagnose, pairs_data, encoded_masters)
+    diagnostics["sessionHealth"]["estimated_tokens"] = 0
+    diagnostics["sessionHealth"]["status"] = diagnostics["sessionHealth"]["session_rating"]
+    track_health = {item["trackId"]: item["healthStatus"] for item in diagnostics["tracksDiagnostics"]}
+    for track in tracks_repaired:
+        track["newHealthStatus"] = track_health[track["trackId"]]
 
     _upload_s3_objects_parallel(s3, upload_items)
 
-    # Post-repair optimal health score
-    session_health = {
-        "health_score": 98.0,
-        "status": "EXCELLENT",
-        "clean_tracks": len(tracks_repaired),
-        "warning_tracks": 0,
-        "critical_tracks": 0,
-        "estimated_tokens": 0
-    }
-
     return {
-        "sessionHealth": session_health,
+        **diagnostics,
         "tracksRepaired": tracks_repaired
     }
 
@@ -888,6 +950,8 @@ def dispatch_worker_mode(mode, payload):
     """Execute a worker operation by CLI mode name and return JSON-safe output."""
     if mode == "--classify-stdin":
         output = classify_session_tracks(payload.get("tracks", []))
+    elif mode == "--verify-integrity-stdin":
+        output = inspect_session_integrity(payload["tracks"])
     elif mode == "--diagnose-stdin":
         output = diagnose_session_tracks(payload.get("tracks", []), payload.get("pairs", []))
     elif mode == "--repair-stdin":
@@ -897,6 +961,8 @@ def dispatch_worker_mode(mode, payload):
             pairs_data=payload.get("pairs", []),
             repair_mode=payload.get("repairMode", "AUTO"),
             custom_settings=payload.get("customSettings", {}),
+            repair_job_id=payload.get("repairJobId"),
+            refresh_source_diagnostics=payload.get("refreshSourceDiagnostics", False),
         )
     elif mode == "--separate-stdin":
         output = separate_workbench_audio(payload)
@@ -952,6 +1018,11 @@ if __name__ == "__main__":
         input_data = sys.stdin.read()
         payload = json.loads(input_data)
         print(json.dumps(dispatch_worker_mode("--diagnose-stdin", payload)))
+        sys.exit(0)
+
+    elif "--verify-integrity-stdin" in sys.argv:
+        payload = json.load(sys.stdin)
+        print(json.dumps(dispatch_worker_mode("--verify-integrity-stdin", payload)))
         sys.exit(0)
 
     elif "--repair-stdin" in sys.argv:

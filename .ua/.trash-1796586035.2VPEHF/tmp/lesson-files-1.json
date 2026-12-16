@@ -1,0 +1,26 @@
+[
+  {
+    "filePath": "backend/prisma/schema.prisma",
+    "tourOrder": 1
+  },
+  {
+    "filePath": "backend/src/routes/sessionRoutes.js",
+    "tourOrder": 3
+  },
+  {
+    "filePath": "backend/src/services/sessionService.js",
+    "tourOrder": 4
+  },
+  {
+    "filePath": "backend/src/services/pythonWorkerClient.js",
+    "tourOrder": 4
+  },
+  {
+    "filePath": "backend/src/services/workbenchService.js",
+    "tourOrder": 8
+  },
+  {
+    "filePath": "backend/tests/05_repair_uc14_uc15.test.js",
+    "tourOrder": 9
+  }
+]

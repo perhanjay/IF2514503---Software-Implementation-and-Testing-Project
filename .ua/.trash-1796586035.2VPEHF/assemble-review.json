@@ -1,0 +1,45 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Seluruh 638 berkas inventaris memiliki simpul tingkat berkas. Seluruh 518 pengimporan yang ditemukan pemindai muncul pada graf.",
+    "Penggabungan menghapus 183 hubungan uji duplikat dan enam hubungan keliru ke testDb.js, yaitu pembantu pengujian. Sebanyak 343 hubungan sah dari kode ke berkas uji tetap ada.",
+    "Dua rentang tahap Dockerfile melewati akhir berkas satu baris. Perbaikan yang diusulkan tercatat pada bagian perbaikan.",
+    "Dua tes memuat modul yang diuji melalui import() dinamis. Keduanya layak memperoleh hubungan uji langsung.",
+    "Ada 33 simpul tanpa hubungan, termasuk WAV contoh, penanda direktori, dan metadata. Hubungan antarberkas yang bermakna dapat ditambahkan jika ada bukti di sumber."
+  ],
+  "suggestedFixes": {
+    "lineRanges": {
+      "service:backend/Dockerfile:node": [
+        1,
+        46
+      ],
+      "service:frontend/Dockerfile:production": [
+        15,
+        19
+      ]
+    },
+    "testedBy": [
+      {
+        "source": "file:backend/src/server.js",
+        "target": "file:backend/tests/61_whitebox_server_test_mode.test.js",
+        "type": "tested_by",
+        "direction": "forward",
+        "weight": 0.5,
+        "description": "Memeriksa bahwa server tidak mulai mendengarkan ketika Node dijalankan sebagai penguji."
+      },
+      {
+        "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+        "target": "file:frontend/tests/stemAudioPlayerControls.test.mjs",
+        "type": "tested_by",
+        "direction": "forward",
+        "weight": 0.5,
+        "description": "Menguji kontrol pemutar stem dan sinkronisasi status pemutaran."
+      }
+    ]
+  }
+}

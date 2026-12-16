@@ -1,0 +1,269 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 2,
+  "filesSkipped": [
+    "design/theme.css",
+    "design/variables.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 2,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "design/DESIGN.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 401,
+      "nonEmptyLines": 318,
+      "sections": [
+        {
+          "heading": "Epidemicsound — Style Reference",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Tokens — Colors",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Tokens — Typography",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "Inter — Workhorse sans for body copy, navigation, buttons, icons, badges, and all functional UI. Tight tracking at 0.1em on small/uppercase text gives a controlled, label-like feel rather than the looser default sans treatment. · `--font-inter`",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "sebentaFont (custom editorial serif) — Display and large headings only. A high-contrast contemporary serif used at hero scale (64–128px) with heavy negative tracking. The italic cut is the brand's voice — emphasis words like 'the sound' are set italic in the same family rather than recolored or underlined, giving headlines a literary, editorial cadence. · `--font-sebentafont-custom-editorial-serif`",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "Type Scale",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Tokens — Spacing & Shapes",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "Spacing Scale",
+          "level": 3,
+          "line": 67
+        },
+        {
+          "heading": "Border Radius",
+          "level": 3,
+          "line": 84
+        },
+        {
+          "heading": "Layout",
+          "level": 3,
+          "line": 94
+        },
+        {
+          "heading": "Components",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "Announcement Bar",
+          "level": 3,
+          "line": 103
+        },
+        {
+          "heading": "Primary Navigation",
+          "level": 3,
+          "line": 108
+        },
+        {
+          "heading": "Hero Headline",
+          "level": 3,
+          "line": 113
+        },
+        {
+          "heading": "Primary Button",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "Secondary Button",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "Brand Showcase Card",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "Feature Highlight Block (Pink Studio)",
+          "level": 3,
+          "line": 133
+        },
+        {
+          "heading": "Feature Highlight Block (Blue Studio)",
+          "level": 3,
+          "line": 138
+        },
+        {
+          "heading": "FAQ Accordion Row",
+          "level": 3,
+          "line": 143
+        },
+        {
+          "heading": "New Badge",
+          "level": 3,
+          "line": 148
+        },
+        {
+          "heading": "Inline Text Link",
+          "level": 3,
+          "line": 153
+        },
+        {
+          "heading": "Carousel Arrow Button",
+          "level": 3,
+          "line": 158
+        },
+        {
+          "heading": "Footer",
+          "level": 3,
+          "line": 163
+        },
+        {
+          "heading": "Do's and Don'ts",
+          "level": 2,
+          "line": 168
+        },
+        {
+          "heading": "Do",
+          "level": 3,
+          "line": 170
+        },
+        {
+          "heading": "Don't",
+          "level": 3,
+          "line": 179
+        },
+        {
+          "heading": "Surfaces",
+          "level": 2,
+          "line": 188
+        },
+        {
+          "heading": "Elevation",
+          "level": 2,
+          "line": 198
+        },
+        {
+          "heading": "Imagery",
+          "level": 2,
+          "line": 202
+        },
+        {
+          "heading": "Layout",
+          "level": 2,
+          "line": 206
+        },
+        {
+          "heading": "Agent Prompt Guide",
+          "level": 2,
+          "line": 210
+        },
+        {
+          "heading": "Chromatic Cadence",
+          "level": 2,
+          "line": 231
+        },
+        {
+          "heading": "Similar Brands",
+          "level": 2,
+          "line": 235
+        },
+        {
+          "heading": "Quick Start",
+          "level": 2,
+          "line": 242
+        },
+        {
+          "heading": "CSS Custom Properties",
+          "level": 3,
+          "line": 244
+        },
+        {
+          "heading": "Tailwind v4",
+          "level": 3,
+          "line": 337
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 37
+      }
+    },
+    {
+      "path": "design/tokens.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 432,
+      "nonEmptyLines": 432,
+      "sections": [
+        {
+          "heading": "color",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "font",
+          "level": 1,
+          "line": 74
+        },
+        {
+          "heading": "typography",
+          "level": 1,
+          "line": 86
+        },
+        {
+          "heading": "spacing",
+          "level": 1,
+          "line": 330
+        },
+        {
+          "heading": "surface",
+          "level": 1,
+          "line": 397
+        },
+        {
+          "heading": "$extensions",
+          "level": 1,
+          "line": 424
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    }
+  ]
+}

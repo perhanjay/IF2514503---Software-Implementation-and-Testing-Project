@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "service:frontend/.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": "frontend/.dockerignore",
+      "summary": "Mengecualikan berkas pengembangan dan hasil build tertentu dari konteks build Docker frontend.",
+      "tags": [
+        "antarmuka",
+        "infrastruktur"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:frontend/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "frontend/Dockerfile",
+      "summary": "Menyiapkan tahap pengembangan Vite, membangun frontend, lalu menyajikan hasil build dengan Nginx.",
+      "tags": [
+        "antarmuka",
+        "infrastruktur"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:frontend/Dockerfile:development",
+      "type": "service",
+      "name": "development",
+      "filePath": "frontend/Dockerfile",
+      "summary": "Tahap build development yang memakai image node:26-alpine.",
+      "tags": [
+        "antarmuka",
+        "infrastruktur"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        2,
+        10
+      ]
+    },
+    {
+      "id": "service:frontend/Dockerfile:build",
+      "type": "service",
+      "name": "build",
+      "filePath": "frontend/Dockerfile",
+      "summary": "Tahap build build yang memakai image development.",
+      "tags": [
+        "antarmuka",
+        "infrastruktur"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        14
+      ]
+    },
+    {
+      "id": "service:frontend/Dockerfile:production",
+      "type": "service",
+      "name": "production",
+      "filePath": "frontend/Dockerfile",
+      "summary": "Tahap build production yang memakai image nginx:alpine.",
+      "tags": [
+        "antarmuka",
+        "infrastruktur"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        19
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "file:frontend/nginx.conf",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "file:frontend/src/main.js",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Membangun aplikasi Vue lalu memuat hasil build ke image produksi Nginx."
+    },
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "file:frontend/nginx.conf",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Menyalin konfigurasi Nginx ke container produksi."
+    },
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "service:frontend/Dockerfile:development",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "service:frontend/Dockerfile:build",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:frontend/Dockerfile",
+      "target": "service:frontend/Dockerfile:production",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

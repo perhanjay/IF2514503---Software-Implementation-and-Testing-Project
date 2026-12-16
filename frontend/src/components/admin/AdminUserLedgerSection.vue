@@ -60,11 +60,11 @@ function resolveTxIcon(type) {
         <div class="flex items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 min-w-0">
             <span
-              :class="getAdminTxMeta(tx.type).badgeClass"
+              :class="getAdminTxMeta(tx.type, tx.referenceId).badgeClass"
               class="inline-flex items-center gap-1 rounded-full border border-[#111111] px-2 py-0.5 text-[10px] font-bold leading-none"
             >
               <component :is="resolveTxIcon(tx.type)" class="w-3 h-3 shrink-0" :stroke-width="2.2" />
-              <span>{{ getAdminTxMeta(tx.type).label }}</span>
+              <span>{{ getAdminTxMeta(tx.type, tx.referenceId).label }}</span>
             </span>
 
             <span
@@ -82,7 +82,7 @@ function resolveTxIcon(type) {
         </div>
 
         <p class="text-xs font-medium text-[#111111] leading-snug">
-          {{ tx.description || getAdminTxMeta(tx.type).label }}
+          {{ tx.description || getAdminTxMeta(tx.type, tx.referenceId).label }}
         </p>
 
         <div class="text-[11px] font-medium text-[#60605e] tabular-nums">

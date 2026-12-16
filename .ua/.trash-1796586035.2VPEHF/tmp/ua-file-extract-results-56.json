@@ -1,0 +1,203 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "sections": [
+        {
+          "heading": "schema",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "created",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 44,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Design: Direct-to-R2 Presigned Session Upload",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Goals / Non-Goals",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "1. Zero-Migration Staging-to-Raw Key Promotion",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "2. Bounded Streaming Metadata Extraction from R2",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "3. Per-File Progress & Isolated `PUT` Client in `UploadSessionModal.vue`",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "4. Lifecycle Guards, `verifySession`, & Abandoned Staging Cleanup",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "Risks / Trade-offs",
+          "level": 2,
+          "line": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 27,
+      "nonEmptyLines": 18,
+      "sections": [
+        {
+          "heading": "Proposal",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Why",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "What Changes",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Capabilities",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "New Capabilities",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Modified Capabilities",
+          "level": 3,
+          "line": 19
+        },
+        {
+          "heading": "Impact",
+          "level": 2,
+          "line": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 23,
+      "nonEmptyLines": 13,
+      "sections": [
+        {
+          "heading": "Tasks",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Staging Init Validation & Presigned Key Isolation",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Upload Completion, R2 Verification & Staging Cleanup",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "3. Browser Direct-to-R2 Upload UI & Per-File Retry",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "4. R2 Deployment Documentation & Full Verification",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Workflow follow-up",
+          "level": 2,
+          "line": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    }
+  ]
+}

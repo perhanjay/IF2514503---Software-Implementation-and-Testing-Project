@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { EventEmitter } from 'node:events'
 import { SessionController } from '../src/controllers/sessionController.js'
 import { SessionService } from '../src/services/sessionService.js'
 
@@ -14,7 +15,7 @@ function replace(target, key, implementation) {
 }
 
 function response() {
-  return {
+  return Object.assign(new EventEmitter(), {
     statusCode: 200,
     headers: {},
     body: undefined,
@@ -22,7 +23,7 @@ function response() {
     json(body) { this.body = body; return body },
     setHeader(name, value) { this.headers[name] = value },
     send(body) { this.body = body; return body },
-  }
+  })
 }
 
 function req({ id = sessionId, userId = 'user-1', role = 'AUDIO_ENGINEER', body = {}, params = {}, files = undefined } = {}) {
@@ -42,6 +43,35 @@ async function withService(methods, callback) {
 }
 
 describe('session controller white-box branches', () => {
+  it('rejects absent pairing and custom repair bodies before calling the service', async () => {
+    const request = req()
+    delete request.body
+
+    await withService({
+      createTrackPair: async () => assert.fail('Pairing requires a request body'),
+      repairSession: async () => assert.fail('Custom repair requires a request body'),
+    }, async () => {
+      const pair = response()
+      await SessionController.createPair(request, pair)
+      assert.equal(pair.statusCode, 400)
+      assert.deepEqual(pair.body, { error: 'ID kedua trek wajib ditentukan untuk berpasangan' })
+
+      const repair = response()
+      await SessionController.repairCustom(request, repair)
+      assert.equal(repair.statusCode, 400)
+      assert.deepEqual(repair.body, { error: 'Konfigurasi perbaikan kustom (customSettings) wajib disertakan' })
+    })
+  })
+
+  it('uses the session list fallback message when the service error has no message', async () => {
+    await withService({ getUserSessions: async () => { throw new Error() } }, async () => {
+      const res = response()
+      await SessionController.listSessions(req(), res)
+      assert.equal(res.statusCode, 500)
+      assert.deepEqual(res.body, { error: 'Gagal memuat daftar sesi' })
+    })
+  })
+
   it('covers upload initialization validation, success, and service failures', async () => {
     await withService({ initSession: async (...args) => ({ args }) }, async () => {
       const missing = response()

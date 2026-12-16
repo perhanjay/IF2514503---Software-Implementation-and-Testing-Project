@@ -6,12 +6,23 @@ export class AdminTransactionController {
       const page = Math.max(1, parseInt(req.query.page, 10) || 1);
       const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 20));
       const skip = (page - 1) * limit;
-      const { q, type, startDate, endDate } = req.query;
+      const { q, type, source, startDate, endDate } = req.query;
 
       const where = {};
 
       if (type && ['WELCOME_GRANT', 'TOPUP', 'DEDUCTION', 'REFUND'].includes(type)) {
         where.type = type;
+      }
+
+      if (type === 'DEDUCTION') {
+        const adminReference = { startsWith: 'ADM:' };
+        if (source === 'admin') {
+          where.referenceId = adminReference;
+        } else if (source === 'usage') {
+          where.AND = [{
+            OR: [{ referenceId: null }, { NOT: { referenceId: adminReference } }]
+          }];
+        }
       }
 
       if (startDate || endDate) {

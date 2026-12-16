@@ -39,6 +39,23 @@ describe('auth store state and persistence', () => {
     expect(axios.defaults.headers.common.Authorization).toBe('Bearer token-1')
   })
 
+  it('restores the persisted session and bearer header on startup', async () => {
+    const user = { id: 'u-persisted', email: 'restored@example.test' }
+    localStorage.setItem('polaris_user', JSON.stringify(user))
+    localStorage.setItem('polaris_token', 'persisted-token')
+    localStorage.setItem('polaris_wallet_balance', '17')
+    vi.resetModules()
+
+    const { useAuthStore: useRestoredAuthStore } = await import('../src/stores/auth.js')
+    const restored = useRestoredAuthStore(createPinia())
+
+    expect(restored.user).toEqual(user)
+    expect(restored.isAuthenticated).toBe(true)
+    expect(restored.token).toBe('persisted-token')
+    expect(restored.walletBalance).toBe(17)
+    expect(axios.defaults.headers.common.Authorization).toBe('Bearer persisted-token')
+  })
+
   it('updates the wallet balance in memory and local storage', () => {
     store.updateBalance(23)
 
@@ -96,5 +113,23 @@ describe('auth store state and persistence', () => {
     expect(store.isAuthenticated).toBe(false)
     expect(store.user).toBeNull()
     expect(localStorage.getItem('polaris_token')).toBeNull()
+  })
+
+  it.each([
+    new Error('Network offline'),
+    { response: { status: 503 } },
+  ])('keeps the current session when refreshing fails with %j', async (failure) => {
+    const user = { id: 'u-retry', email: 'retry@example.test' }
+    store.setAuth(user, 'retry-token', 8)
+    axios.get.mockRejectedValueOnce(failure)
+
+    await store.fetchMe()
+
+    expect(axios.get).toHaveBeenCalledWith('/api/v1/auth/me')
+    expect(store.user).toEqual(user)
+    expect(store.walletBalance).toBe(8)
+    expect(store.token).toBe('retry-token')
+    expect(localStorage.getItem('polaris_token')).toBe('retry-token')
+    expect(axios.defaults.headers.common.Authorization).toBe('Bearer retry-token')
   })
 })

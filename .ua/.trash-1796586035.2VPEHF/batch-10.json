@@ -1,0 +1,1951 @@
+{
+  "nodes": [
+    {
+      "id": "file:worker/src/workbench/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "worker/src/workbench/__init__.py",
+      "summary": "Menandai paket alat untuk memisahkan, memotong, dan mengekspor audio.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:worker/src/workbench/audio_exporter.py",
+      "type": "file",
+      "name": "audio_exporter.py",
+      "filePath": "worker/src/workbench/audio_exporter.py",
+      "summary": "Mengubah format audio dan menghasilkan pratinjau MP3, dengan pilihan untuk mempertahankan jumlah kanal.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/src/workbench/audio_exporter.py:_encode_mp3_bytes",
+      "type": "function",
+      "name": "_encode_mp3_bytes",
+      "filePath": "worker/src/workbench/audio_exporter.py",
+      "summary": "Menjalankan logika _encode_mp3_bytes di audio_exporter.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        36,
+        88
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/audio_exporter.py:encode_preview_mp3_bytes",
+      "type": "function",
+      "name": "encode_preview_mp3_bytes",
+      "filePath": "worker/src/workbench/audio_exporter.py",
+      "summary": "Menjalankan logika encode_preview_mp3_bytes di audio_exporter.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        91,
+        105
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/audio_exporter.py:transcode_audio_bytes",
+      "type": "function",
+      "name": "transcode_audio_bytes",
+      "filePath": "worker/src/workbench/audio_exporter.py",
+      "summary": "Mengubah data audio menjadi WAV, FLAC, atau MP3 sesuai opsi ekspor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        108,
+        141
+      ]
+    },
+    {
+      "id": "file:worker/src/workbench/silence_trimmer.py",
+      "type": "file",
+      "name": "silence_trimmer.py",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Mendekode audio, mencari bagian bersuara, lalu memotongnya menjadi klip terpisah dengan peredam singkat di tepi potongan.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "function",
+      "name": "_normalize_audio_channels",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _normalize_audio_channels di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        36
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_ensure_stereo_2d",
+      "type": "function",
+      "name": "_ensure_stereo_2d",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _ensure_stereo_2d di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        41
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_decode_with_ffmpeg",
+      "type": "function",
+      "name": "_decode_with_ffmpeg",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _decode_with_ffmpeg di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        44,
+        104
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "type": "function",
+      "name": "_decode_audio_core",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _decode_audio_core di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        107,
+        132
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:decode_audio_bytes",
+      "type": "function",
+      "name": "decode_audio_bytes",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika decode_audio_bytes di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        135,
+        137
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:decode_audio_preserving_channels",
+      "type": "function",
+      "name": "decode_audio_preserving_channels",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika decode_audio_preserving_channels di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        140,
+        142
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:encode_wav_bytes",
+      "type": "function",
+      "name": "encode_wav_bytes",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika encode_wav_bytes di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        145,
+        157
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:encode_flac_bytes",
+      "type": "function",
+      "name": "encode_flac_bytes",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika encode_flac_bytes di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        160,
+        171
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:extract_waveform_peaks",
+      "type": "function",
+      "name": "extract_waveform_peaks",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika extract_waveform_peaks di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        174,
+        193
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "type": "function",
+      "name": "_slice_and_fade",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _slice_and_fade di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        196,
+        242
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:detect_active_regions",
+      "type": "function",
+      "name": "detect_active_regions",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Mencari bagian bersuara memakai ambang level dan durasi, lalu menggabungkan jeda singkat jika sesuai.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        245,
+        328
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:_sanitize_asset_name",
+      "type": "function",
+      "name": "_sanitize_asset_name",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Menjalankan logika _sanitize_asset_name di silence_trimmer.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        331,
+        347
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "type": "function",
+      "name": "split_audio_by_regions",
+      "filePath": "worker/src/workbench/silence_trimmer.py",
+      "summary": "Mengiris bagian yang dipilih, memberi fade pendek pada tepi, dan menamai klip hasilnya.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        350,
+        444
+      ]
+    },
+    {
+      "id": "file:worker/src/workbench/stem_separator.py",
+      "type": "file",
+      "name": "stem_separator.py",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Memisahkan satu rekaman menjadi kelompok vokal, drum, bass, dan instrumen lain serta melaporkan kemajuan pemrosesan.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/src/workbench/stem_separator.py:_notify_progress",
+      "type": "function",
+      "name": "_notify_progress",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Menjalankan logika _notify_progress di stem_separator.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/stem_separator.py:_fast_crossover_separate",
+      "type": "function",
+      "name": "_fast_crossover_separate",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Menjalankan logika _fast_crossover_separate di stem_separator.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        49
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/stem_separator.py:_align_sample_length",
+      "type": "function",
+      "name": "_align_sample_length",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Menjalankan logika _align_sample_length di stem_separator.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        60
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "type": "function",
+      "name": "_demucs_separate",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Menjalankan logika _demucs_separate di stem_separator.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        63,
+        117
+      ]
+    },
+    {
+      "id": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "type": "function",
+      "name": "separate_audio_stems",
+      "filePath": "worker/src/workbench/stem_separator.py",
+      "summary": "Menjalankan logika separate_audio_stems di stem_separator.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        120,
+        160
+      ]
+    },
+    {
+      "id": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "type": "file",
+      "name": "test_audio_exporter_whitebox.py",
+      "filePath": "worker/tests/test_audio_exporter_whitebox.py",
+      "summary": "Menguji konversi format dan pembuatan pratinjau pada worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+      "type": "function",
+      "name": "test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+      "filePath": "worker/tests/test_audio_exporter_whitebox.py",
+      "summary": "Menguji skenario test_transcode_wav_and_flac_variants_normalize_format_and_subtype di test_audio_exporter_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        37
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+      "type": "function",
+      "name": "test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+      "filePath": "worker/tests/test_audio_exporter_whitebox.py",
+      "summary": "Menguji skenario test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files di test_audio_exporter_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        41,
+        68
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+      "type": "function",
+      "name": "test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+      "filePath": "worker/tests/test_audio_exporter_whitebox.py",
+      "summary": "Menguji skenario test_mp3_encoder_errors_are_normalized_and_temp_files_removed di test_audio_exporter_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        80,
+        105
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_mp3_selects_requested_or_fixed_bitrate",
+      "type": "function",
+      "name": "test_transcode_mp3_selects_requested_or_fixed_bitrate",
+      "filePath": "worker/tests/test_audio_exporter_whitebox.py",
+      "summary": "Menguji skenario test_transcode_mp3_selects_requested_or_fixed_bitrate di test_audio_exporter_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        109,
+        119
+      ]
+    },
+    {
+      "id": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "type": "file",
+      "name": "test_silence_trimmer_whitebox.py",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji deteksi serta pemotongan bagian bersuara pada worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+      "type": "function",
+      "name": "test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_ensure_stereo_normalizes_mono_and_truncates_extra_channels di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        28
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_rejects_empty_and_invalid_decoded_audio",
+      "type": "function",
+      "name": "test_decode_rejects_empty_and_invalid_decoded_audio",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_decode_rejects_empty_and_invalid_decoded_audio di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        41
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+      "type": "function",
+      "name": "test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        50
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+      "type": "function",
+      "name": "test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        54,
+        57
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+      "type": "function",
+      "name": "test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        60,
+        83
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+      "type": "function",
+      "name": "test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        86,
+        94
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+      "type": "function",
+      "name": "test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_extract_waveform_peaks_empty_input_and_more_bins_than_samples di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        97,
+        100
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+      "type": "function",
+      "name": "test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_slice_and_fade_pads_requested_tail_and_supports_zero_fade di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        103,
+        113
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+      "type": "function",
+      "name": "test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        116,
+        133
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_region_collections_and_bounds",
+      "type": "function",
+      "name": "test_split_rejects_invalid_region_collections_and_bounds",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_split_rejects_invalid_region_collections_and_bounds di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        141,
+        144
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+      "type": "function",
+      "name": "test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        147,
+        159
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_fade_values",
+      "type": "function",
+      "name": "test_split_rejects_invalid_fade_values",
+      "filePath": "worker/tests/test_silence_trimmer_whitebox.py",
+      "summary": "Menguji skenario test_split_rejects_invalid_fade_values di test_silence_trimmer_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        163,
+        167
+      ]
+    },
+    {
+      "id": "file:worker/tests/test_stem_separator_whitebox.py",
+      "type": "file",
+      "name": "test_stem_separator_whitebox.py",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menguji pemisahan stem dan kemajuan pemrosesan pada worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "type": "class",
+      "name": "_Tensor",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Mengelompokkan logika _Tensor dan metode terkait.",
+      "tags": [
+        "pemrosesan-audio",
+        "kelas",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        36
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.float",
+      "type": "function",
+      "name": "float",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi float pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        18
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.unsqueeze",
+      "type": "function",
+      "name": "unsqueeze",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi unsqueeze pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.to",
+      "type": "function",
+      "name": "to",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi to pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.cpu",
+      "type": "function",
+      "name": "cpu",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi cpu pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        25,
+        27
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.numpy",
+      "type": "function",
+      "name": "numpy",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi numpy pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        28,
+        30
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.T",
+      "type": "function",
+      "name": "T",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi T pada _Tensor.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        34
+      ]
+    },
+    {
+      "id": "class:worker/tests/test_stem_separator_whitebox.py:_Model",
+      "type": "class",
+      "name": "_Model",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Mengelompokkan logika _Model dan metode terkait.",
+      "tags": [
+        "pemrosesan-audio",
+        "kelas",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        50
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Model.eval",
+      "type": "function",
+      "name": "eval",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi eval pada _Model.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        46,
+        48
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_Model.to",
+      "type": "function",
+      "name": "to",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan operasi to pada _Model.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        49,
+        50
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:_install_fake_demucs",
+      "type": "function",
+      "name": "_install_fake_demucs",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menjalankan logika _install_fake_demucs di test_stem_separator_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        85
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_cache_missing_sources_and_length_padding",
+      "type": "function",
+      "name": "test_demucs_cache_missing_sources_and_length_padding",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menguji skenario test_demucs_cache_missing_sources_and_length_padding di test_stem_separator_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        88,
+        111
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_gpu_resampling_and_length_trimming",
+      "type": "function",
+      "name": "test_demucs_gpu_resampling_and_length_trimming",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menguji skenario test_demucs_gpu_resampling_and_length_trimming di test_stem_separator_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        114,
+        124
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_stem_separator_whitebox.py:test_public_separator_defaults_to_demucs_and_forwards_progress",
+      "type": "function",
+      "name": "test_public_separator_defaults_to_demucs_and_forwards_progress",
+      "filePath": "worker/tests/test_stem_separator_whitebox.py",
+      "summary": "Menguji skenario test_public_separator_defaults_to_demucs_and_forwards_progress di test_stem_separator_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        127,
+        159
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:worker/src/workbench/__init__.py",
+      "target": "file:worker/src/workbench/silence_trimmer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/__init__.py",
+      "target": "file:worker/src/workbench/stem_separator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:_encode_mp3_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:_encode_mp3_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:encode_preview_mp3_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:encode_preview_mp3_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:transcode_audio_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "function:worker/src/workbench/audio_exporter.py:transcode_audio_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/audio_exporter.py:encode_preview_mp3_bytes",
+      "target": "function:worker/src/workbench/audio_exporter.py:_encode_mp3_bytes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/audio_exporter.py:transcode_audio_bytes",
+      "target": "function:worker/src/workbench/audio_exporter.py:_encode_mp3_bytes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_ensure_stereo_2d",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_ensure_stereo_2d",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_with_ffmpeg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_with_ffmpeg",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:decode_audio_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:decode_audio_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:decode_audio_preserving_channels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:decode_audio_preserving_channels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_wav_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_wav_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_flac_bytes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_flac_bytes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:extract_waveform_peaks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:extract_waveform_peaks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:detect_active_regions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:detect_active_regions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_sanitize_asset_name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_sanitize_asset_name",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:_ensure_stereo_2d",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_with_ffmpeg",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:decode_audio_bytes",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:decode_audio_preserving_channels",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_decode_audio_core",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:encode_wav_bytes",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:encode_flac_bytes",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "target": "function:worker/src/workbench/silence_trimmer.py:extract_waveform_peaks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:detect_active_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_ensure_stereo_2d",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_normalize_audio_channels",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_sanitize_asset_name",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:_slice_and_fade",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_wav_bytes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/silence_trimmer.py:split_audio_by_regions",
+      "target": "function:worker/src/workbench/silence_trimmer.py:encode_flac_bytes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_notify_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_notify_progress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_fast_crossover_separate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_fast_crossover_separate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_align_sample_length",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_align_sample_length",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "target": "function:worker/src/workbench/stem_separator.py:_notify_progress",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "target": "function:worker/src/workbench/stem_separator.py:_align_sample_length",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "target": "function:worker/src/workbench/stem_separator.py:_notify_progress",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "target": "function:worker/src/workbench/stem_separator.py:_fast_crossover_separate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "target": "function:worker/src/workbench/stem_separator.py:_demucs_separate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/workbench/stem_separator.py:separate_audio_stems",
+      "target": "function:worker/src/workbench/stem_separator.py:_align_sample_length",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "file:worker/src/workbench/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/__init__.py",
+      "target": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "file:worker/src/workbench/audio_exporter.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/audio_exporter.py",
+      "target": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_wav_and_flac_variants_normalize_format_and_subtype",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_clamps_bitrate_and_cleans_successful_temp_files",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_mp3_encoder_errors_are_normalized_and_temp_files_removed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_mp3_selects_requested_or_fixed_bitrate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_audio_exporter_whitebox.py",
+      "target": "function:worker/tests/test_audio_exporter_whitebox.py:test_transcode_mp3_selects_requested_or_fixed_bitrate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "file:worker/src/workbench/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/__init__.py",
+      "target": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "file:worker/src/workbench/silence_trimmer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/silence_trimmer.py",
+      "target": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ensure_stereo_normalizes_mono_and_truncates_extra_channels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_rejects_empty_and_invalid_decoded_audio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_rejects_empty_and_invalid_decoded_audio",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_decode_replaces_nonfinite_samples_and_returns_contiguous_stereo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_normalizes_missing_or_unexpected_decoder_errors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_ffmpeg_fallback_sanitizes_extension_reads_output_and_removes_temps",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_encode_wav_stereo_conversion_clamps_pcm_and_preserves_float_headroom",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_extract_waveform_peaks_empty_input_and_more_bins_than_samples",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_slice_and_fade_pads_requested_tail_and_supports_zero_fade",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_active_regions_handles_subframe_tail_invalid_sample_rate_and_nonfinite_config",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_region_collections_and_bounds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_region_collections_and_bounds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_accepts_camel_case_bounds_overshoot_and_sanitizes_names",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_fade_values",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_silence_trimmer_whitebox.py",
+      "target": "function:worker/tests/test_silence_trimmer_whitebox.py:test_split_rejects_invalid_fade_values",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "file:worker/src/workbench/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/__init__.py",
+      "target": "file:worker/tests/test_stem_separator_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "file:worker/src/workbench/stem_separator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/workbench/stem_separator.py",
+      "target": "file:worker/tests/test_stem_separator_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.float",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.float",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.unsqueeze",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.unsqueeze",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.to",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.to",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.cpu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.cpu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.numpy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.numpy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.T",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Tensor",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Tensor.T",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "class:worker/tests/test_stem_separator_whitebox.py:_Model",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "class:worker/tests/test_stem_separator_whitebox.py:_Model",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Model.eval",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Model",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Model.eval",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Model.to",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "class:worker/tests/test_stem_separator_whitebox.py:_Model",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_Model.to",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_install_fake_demucs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_install_fake_demucs",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_cache_missing_sources_and_length_padding",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_cache_missing_sources_and_length_padding",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_gpu_resampling_and_length_trimming",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_gpu_resampling_and_length_trimming",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_public_separator_defaults_to_demucs_and_forwards_progress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_stem_separator_whitebox.py",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:test_public_separator_defaults_to_demucs_and_forwards_progress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_cache_missing_sources_and_length_padding",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_install_fake_demucs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/tests/test_stem_separator_whitebox.py:test_demucs_gpu_resampling_and_length_trimming",
+      "target": "function:worker/tests/test_stem_separator_whitebox.py:_install_fake_demucs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

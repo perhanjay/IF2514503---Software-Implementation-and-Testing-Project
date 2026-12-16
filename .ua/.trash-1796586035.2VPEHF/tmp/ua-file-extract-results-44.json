@@ -1,0 +1,23 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenLedgerCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenPackageSelector.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/WalletBalanceCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

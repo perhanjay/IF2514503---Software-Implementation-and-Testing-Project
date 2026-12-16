@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/playwright.yml",
+      "type": "pipeline",
+      "name": "playwright.yml",
+      "filePath": ".github/workflows/playwright.yml",
+      "summary": "Menjalankan skenario Playwright di GitHub Actions dan menyimpan laporan pengujian sebagai artefak.",
+      "tags": [
+        "proyek",
+        "integrasi-berkelanjutan"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline:.github/workflows/playwright.yml",
+      "target": "file:playwright.config.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

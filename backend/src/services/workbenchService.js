@@ -42,6 +42,7 @@ const MAX_SYNC_DURATION_DRIFT_SEC = 0.1;
 
 // In-process FIFO queue serializing heavy Demucs separation processes (concurrency = 1)
 let separationQueueTail = Promise.resolve();
+const activeSeparationJobs = new Map();
 
 export function enqueueSeparationTask(taskFn) {
   const run = separationQueueTail.then(() => taskFn());
@@ -87,16 +88,23 @@ async function ensureRedisConnected() {
   }
 }
 
+async function readJobRecord(jobId) {
+  const activeJob = activeSeparationJobs.get(jobId);
+  const raw = await redis.get(`workbench:job:${jobId}`);
+  // Worker progress can recreate a missing Redis record without the job metadata.
+  return raw ? { ...activeJob, ...JSON.parse(raw) } : activeJob;
+}
+
 async function getJobRecord(jobId) {
   if (!isValidUuid(jobId)) {
     throw createHttpError(404, 'Pekerjaan workbench tidak ditemukan');
   }
   await ensureRedisConnected();
-  const raw = await redis.get(`workbench:job:${jobId}`);
-  if (!raw) {
+  const job = await readJobRecord(jobId);
+  if (!job) {
     throw createHttpError(404, 'Pekerjaan workbench tidak ditemukan');
   }
-  return JSON.parse(raw);
+  return job;
 }
 
 async function saveJobRecord(job) {
@@ -106,13 +114,10 @@ async function saveJobRecord(job) {
 
 async function mergeJobUpdate(jobId, patch) {
   await ensureRedisConnected();
-  const raw = await redis.get(`workbench:job:${jobId}`);
-  const existing = raw ? JSON.parse(raw) : { jobId };
-  const merged = {
-    ...existing,
-    ...patch
-  };
+  const job = await readJobRecord(jobId);
+  const merged = { ...job, ...patch };
   await redis.set(`workbench:job:${jobId}`, JSON.stringify(merged), 'EX', WORKBENCH_JOB_TTL_SEC);
+  activeSeparationJobs.set(jobId, merged);
   return merged;
 }
 
@@ -337,6 +342,15 @@ function itemsAlreadyMatchTargetFormat(items, spec) {
   return items.length > 0 && items.every((item) => String(item.sourceStorageKey || '').toLowerCase().endsWith(spec.ext));
 }
 
+async function runExportWorker(items) {
+  const result = await runPythonWorker({ items }, '--export-stdin', 180000);
+  const output = result?.items;
+  if (!Array.isArray(output) || output.length === 0) {
+    throw createHttpError(502, 'Worker tidak mengembalikan hasil ekspor audio');
+  }
+  return output;
+}
+
 async function buildStreamingOrBufferedAudioZip(items, spec, rawSourceName, suffix, { stream = false } = {}) {
   const baseName = path.basename(rawSourceName || 'Workbench', path.extname(rawSourceName || ''));
   const safeTitle = sanitizeFileName(baseName) || 'Workbench';
@@ -382,13 +396,7 @@ async function buildStreamingOrBufferedAudioZip(items, spec, rawSourceName, suff
         fileName: item.fileName || `${item.name || 'audio'}.flac`
       }));
 
-      const result = await runPythonWorker(
-        { items: workerItems },
-        '--export-stdin',
-        180000
-      );
-
-      const outItems = result.items || [];
+      const outItems = await runExportWorker(workerItems);
       onCleanup = () => fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
       entries = outItems.map((entry, idx) => ({
         name: `${entry.name || workerItems[idx].name}${entry.ext || spec.ext}`,
@@ -457,13 +465,7 @@ async function transcodeStorageItems(items, spec) {
       fileName: item.fileName || `${item.name || 'audio'}.wav`
     }));
 
-    const result = await runPythonWorker(
-      { items: workerItems },
-      '--export-stdin',
-      180000
-    );
-
-    const outItems = result.items || [];
+    const outItems = await runExportWorker(workerItems);
     return Promise.all(
       outItems.map(async (entry, idx) => ({
         name: entry.name || workerItems[idx].name,
@@ -681,6 +683,7 @@ export class WorkbenchService {
       throw err;
     }
 
+    activeSeparationJobs.set(jobId, initialJob);
     enqueueSeparationTask(async () => {
       const redisKey = `workbench:job:${jobId}`;
       try {
@@ -735,6 +738,7 @@ export class WorkbenchService {
           tokenRefunded: Boolean(refundRes)
         }).catch(() => {});
       } finally {
+        activeSeparationJobs.delete(jobId);
         await cleanupWorkbenchStagingKey(userId, sourceStorageKey);
       }
     }).catch(() => {});

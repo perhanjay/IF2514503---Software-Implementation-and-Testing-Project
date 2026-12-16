@@ -117,7 +117,7 @@ describe('direct session upload white-box paths', () => {
       assert.ok(puts[0].Key.endsWith('Lead_Vocal.wav'))
       assert.ok(puts[1].Key.endsWith('Snare_Top.wav'))
       assert.ok(puts.every((put) => put.ContentType === 'audio/wav'))
-      assert.deepEqual(sessionUpdates[0].data, { status: 'READY', sampleRate: 48000, bitDepth: 24 })
+      assert.deepEqual(sessionUpdates[0].data, { status: 'READY', sampleRate: 44100, bitDepth: 16 })
     })
   })
 

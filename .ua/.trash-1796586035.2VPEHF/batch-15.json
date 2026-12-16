@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    {
+      "id": "service:backend/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "backend/Dockerfile",
+      "summary": "Membangun kontainer backend yang memuat aplikasi Node.js, Prisma, dan lingkungan Python untuk memproses audio.",
+      "tags": [
+        "api",
+        "infrastruktur"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:backend/Dockerfile:node",
+      "type": "service",
+      "name": "node",
+      "filePath": "backend/Dockerfile",
+      "summary": "Tahap build node yang memakai image node:26-slim.",
+      "tags": [
+        "api",
+        "infrastruktur"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        46
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:backend/Dockerfile",
+      "target": "file:worker/src/worker.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Kontainer menyertakan kode Python untuk tugas pengolahan audio."
+    },
+    {
+      "source": "service:backend/Dockerfile",
+      "target": "file:backend/src/server.js",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Kontainer menjalankan server Node.js yang menerima permintaan API dan koneksi Socket.IO."
+    },
+    {
+      "source": "service:backend/Dockerfile",
+      "target": "service:backend/Dockerfile:node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

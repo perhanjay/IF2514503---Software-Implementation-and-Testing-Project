@@ -46,17 +46,16 @@ export class WalletService {
   /**
    * Menambahkan saldo token (Credit) secara ACID Transaction
    */
-  static async creditToken(userId, amount, type, description, referenceId = null) {
-    return await prisma.$transaction(async (tx) =>
-      this._creditInTransaction(tx, userId, amount, type, description, referenceId)
-    );
+  static async creditToken(userId, amount, type, description, referenceId = null, transaction = null) {
+    const credit = (tx) => this._creditInTransaction(tx, userId, amount, type, description, referenceId);
+    return transaction ? credit(transaction) : prisma.$transaction(credit);
   }
 
   /**
    * Memotong saldo token (Debit) secara ACID Transaction
    */
-  static async debitToken(userId, amount, type, description, referenceId = null) {
-    return await prisma.$transaction(async (tx) => {
+  static async debitToken(userId, amount, type, description, referenceId = null, transaction = null) {
+    const debit = async (tx) => {
       const wallet = await tx.wallet.findUnique({ where: { userId } });
       if (!wallet) throw new Error('Dompet tidak ditemukan');
 
@@ -89,7 +88,8 @@ export class WalletService {
       });
 
       return { wallet: updatedWallet, transaction: txRecord };
-    });
+    };
+    return transaction ? debit(transaction) : prisma.$transaction(debit);
   }
 
   /**

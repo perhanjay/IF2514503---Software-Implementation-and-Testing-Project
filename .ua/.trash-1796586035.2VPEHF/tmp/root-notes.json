@@ -1,0 +1,260 @@
+{
+  "summaries": {
+    ".dockerignore": "Menentukan berkas lokal dan artefak yang tidak dikirim sebagai konteks saat Docker membangun image.",
+    ".env.example": "Contoh konfigurasi lingkungan untuk API, database, Redis, penyimpanan objek, pembayaran, dan integrasi opsional.",
+    ".github/workflows/playwright.yml": "Menjalankan skenario Playwright di GitHub Actions dan menyimpan laporan pengujian sebagai artefak.",
+    "AGENTS.md": "Mencatat cara menjalankan proyek dan konvensi pengembangan untuk API, DSP, penyimpanan, serta antarmuka.",
+    "README.md": "Memperkenalkan Polaris Audio, fitur penyiapan sesi multitrack, serta langkah menjalankan proyek secara lokal.",
+    "DESIGN.md": "Menetapkan sistem desain antarmuka studio, termasuk palet, tipografi, komponen, dan interaksi.",
+    "docker-compose.yml": "Menjalankan API, antarmuka web, PostgreSQL, Redis, dan MinIO bersama untuk pengembangan lokal.",
+    "package.json": "Menyatukan perintah pengujian tingkat repositori dan dependensi Playwright.",
+    "playwright.config.ts": "Mengatur lokasi skenario, proyek browser, dan laporan Playwright.",
+    "scripts/deploy-vps.sh": "Menjalankan langkah penerapan layanan Polaris Audio di VPS.",
+    "scripts/generate_sample_stems.py": "Membuat trek WAV sintetis dan arsip sesi dengan masalah audio terukur untuk demonstrasi dan pengujian.",
+    "tests/example.spec.ts": "Memuat skenario contoh Playwright untuk memeriksa cara kerja pengujian browser.",
+    "worker/pytest.ini": "Mengatur cara Pytest menemukan dan menjalankan pengujian worker Python.",
+    "worker/requirements-dev.txt": "Mendaftar paket Python tambahan untuk pengembangan dan pengujian worker.",
+    "worker/requirements.txt": "Mendaftar kebutuhan runtime worker untuk pemrosesan sinyal, pembacaan audio, penyimpanan, dan model AI.",
+    "worker/src/worker.py": "Mengorkestrasi klasifikasi, diagnosis, perbaikan, pratinjau, serta Audio Workbench. Worker membaca dan menulis objek audio melalui antarmuka S3.",
+    "worker/src/daemon.py": "Menjalankan server HTTP worker yang bertahan di memori, menerima perintah dari backend, dan menyediakan pemeriksaan kesehatan.",
+    "worker/src/ai/huggingface_client.py": "Menyiapkan potongan audio untuk model Hugging Face dan memetakan label model ke kategori instrumen Polaris.",
+    "worker/src/ai/instrument_classifier.py": "Menggabungkan prediksi model, ciri akustik, dan petunjuk nama berkas untuk menentukan kategori instrumen serta kebutuhan tinjauan.",
+    "worker/src/ai/mel_spectrogram.py": "Mengubah gelombang audio menjadi representasi frekuensi skala mel dan ciri spektral untuk pengelompokan instrumen.",
+    "worker/src/ai/pairing_detector.py": "Mencari kandidat trek yang merupakan rekaman dari sumber yang sama, seperti mikrofon kick dalam dan luar atau sinyal bass DI dan amplifier.",
+    "worker/src/dsp/__init__.py": "Menandai paket Python yang berisi pengukuran dan perbaikan sinyal audio.",
+    "worker/src/dsp/health_score.py": "Menerjemahkan hasil pengukuran menjadi rekomendasi, status setiap trek, dan skor kesehatan sesi.",
+    "worker/src/dsp/phase_analyzer.py": "Mengukur hubungan fase antar kanal atau antartrek untuk menemukan pembatalan mono, stereo semu, polaritas terbalik, dan selisih waktu.",
+    "worker/src/dsp/repair_engine.py": "Menerapkan perbaikan sinyal seperti koreksi polaritas, penyelarasan waktu, penghapusan DC offset, filter 35 Hz, dan penyesuaian puncak ke −3 dBFS.",
+    "worker/src/dsp/signal_metrics.py": "Mengukur true peak dengan oversampling 4×, serta clipping, rentang dinamis, DC offset, dan energi sub-rumble di bawah 35 Hz.",
+    "worker/src/workbench/__init__.py": "Menandai paket alat untuk memisahkan, memotong, dan mengekspor audio.",
+    "worker/src/workbench/audio_exporter.py": "Mengubah format audio dan menghasilkan pratinjau MP3, dengan pilihan untuk mempertahankan jumlah kanal.",
+    "worker/src/workbench/silence_trimmer.py": "Mendekode audio, mencari bagian bersuara, lalu memotongnya menjadi klip terpisah dengan peredam singkat di tepi potongan.",
+    "worker/src/workbench/stem_separator.py": "Memisahkan satu rekaman menjadi kelompok vokal, drum, bass, dan instrumen lain serta melaporkan kemajuan pemrosesan.",
+    "worker/tests/test_ai_engine.py": "Menguji klasifikasi instrumen dan pencocokan trek menggunakan masukan normal, batas, dan ekstrem.",
+    "worker/tests/test_dsp_engine.py": "Memeriksa kalibrasi dan perilaku pengukuran sinyal dengan audio sintetis.",
+    "worker/tests/test_workbench.py": "Menguji pemotongan bagian hening, pemisahan stem, perubahan format, serta penyimpanan hasil Audio Workbench.",
+    "worker/tests/test_daemon_and_parallel.py": "Menguji penerimaan tugas oleh daemon, pelaksanaan paralel, perbaikan mono, dan pembuatan pratinjau.",
+    "worker/tests/test_worker_orchestration.py": "Menguji alur ujung-ke-ujung fungsi worker dengan pengganti penyimpanan objek, termasuk jalur kegagalan dan keluaran CLI."
+  },
+  "symbols": {
+    "worker/src/worker.py:classify_session_tracks": "Membaca trek sesi dari penyimpanan, menilai kategorinya, lalu menyusun kandidat pasangan rekaman.",
+    "worker/src/worker.py:diagnose_session_tracks": "Membaca sinyal setiap trek dan pasangan, mengukur masalah audio, lalu merangkum kesehatan sesi.",
+    "worker/src/worker.py:repair_session_tracks": "Menghitung aksi perbaikan berdasarkan mode yang dipilih dan menyimpan salinan hasil dengan awalan FIXED_.",
+    "worker/src/worker.py:generate_session_previews": "Membuat pratinjau MP3 untuk pemutaran di browser dan menyimpannya di penyimpanan objek.",
+    "worker/src/worker.py:dispatch_worker_mode": "Memetakan nama perintah dari backend ke fungsi worker yang tepat.",
+    "worker/src/worker.py:separate_workbench_audio": "Memisahkan rekaman menjadi stem, menyimpan hasil, dan memperbarui kemajuan tugas.",
+    "worker/src/worker.py:split_workbench_audio": "Memotong bagian audio yang dipilih dan menyimpan klip hasil pemotongan.",
+    "worker/src/worker.py:export_workbench_audio": "Menyiapkan berkas hasil ekspor dalam format audio pilihan.",
+    "worker/src/daemon.py:run_daemon_server": "Melayani permintaan kesehatan dan perintah pemrosesan audio pada proses Python yang tetap hidup.",
+    "worker/src/ai/instrument_classifier.py:classify_track": "Menggabungkan petunjuk model, karakter spektrum, dan nama berkas untuk memprediksi instrumen.",
+    "worker/src/ai/pairing_detector.py:detect_track_pairs": "Mengusulkan pasangan trek dari pola nama dan kategori instrumen, lalu memberi tingkat keyakinan.",
+    "worker/src/dsp/signal_metrics.py:compute_true_peak": "Memperkirakan puncak yang dapat muncul di antara sampel dengan menaikkan laju sampel 4×.",
+    "worker/src/dsp/signal_metrics.py:detect_sub_rumble": "Memeriksa energi frekuensi di bawah 35 Hz sambil memperhitungkan kategori instrumen.",
+    "worker/src/dsp/phase_analyzer.py:analyze_track_pair_phase": "Membandingkan dua sinyal untuk mengukur korelasi, polaritas, dan pergeseran waktu.",
+    "worker/src/dsp/phase_analyzer.py:detect_fake_stereo": "Memeriksa apakah dua kanal memiliki lebar stereo yang nyata dan apakah keduanya saling melemahkan saat dijumlahkan.",
+    "worker/src/dsp/health_score.py:calculate_session_health": "Menggabungkan status semua trek dan pasangan menjadi skor kesehatan sesi.",
+    "worker/src/dsp/repair_engine.py:execute_track_repairs": "Menjalankan rangkaian perbaikan yang dipilih dan mencatat aksi yang diterapkan per trek.",
+    "worker/src/dsp/repair_engine.py:filter_sub_rumble": "Mengurangi frekuensi rendah dengan filter Butterworth high-pass.",
+    "worker/src/dsp/repair_engine.py:align_pair_microdelay": "Mengestimasi selisih waktu kecil antara dua trek dan kemudian menyelaraskannya.",
+    "worker/src/dsp/repair_engine.py:apply_gain_staging": "Menyesuaikan level audio menuju target puncak dengan batas penguatan.",
+    "worker/src/workbench/silence_trimmer.py:detect_active_regions": "Mencari bagian bersuara memakai ambang level dan durasi, lalu menggabungkan jeda singkat jika sesuai.",
+    "worker/src/workbench/silence_trimmer.py:split_audio_by_regions": "Mengiris bagian yang dipilih, memberi fade pendek pada tepi, dan menamai klip hasilnya.",
+    "worker/src/workbench/audio_exporter.py:transcode_audio_bytes": "Mengubah data audio menjadi WAV, FLAC, atau MP3 sesuai opsi ekspor."
+  },
+  "edges": [
+    [
+      "README.md",
+      "frontend/src/main.js",
+      "documents"
+    ],
+    [
+      "README.md",
+      "backend/src/app.js",
+      "documents"
+    ],
+    [
+      "README.md",
+      "worker/src/worker.py",
+      "documents"
+    ],
+    [
+      "docker-compose.yml",
+      "backend/Dockerfile",
+      "depends_on"
+    ],
+    [
+      "docker-compose.yml",
+      "frontend/Dockerfile",
+      "depends_on"
+    ],
+    [
+      "docker-compose.yml",
+      "backend/src/server.js",
+      "deploys"
+    ],
+    [
+      "docker-compose.yml",
+      "frontend/src/main.js",
+      "deploys"
+    ],
+    [
+      "backend/Dockerfile",
+      "worker/src/worker.py",
+      "deploys"
+    ],
+    [
+      "backend/Dockerfile",
+      "backend/src/server.js",
+      "deploys"
+    ],
+    [
+      "frontend/Dockerfile",
+      "frontend/nginx.conf",
+      "configures"
+    ],
+    [
+      "worker/src/worker.py",
+      "backend/src/config/redis.js",
+      "related",
+      "Keduanya memakai Redis untuk pertukaran status dan kemajuan tugas."
+    ],
+    [
+      "worker/src/worker.py",
+      "backend/src/config/s3.js",
+      "related",
+      "API dan worker mengakses penyimpanan objek yang sama untuk audio sesi."
+    ],
+    [
+      "worker/src/worker.py",
+      "worker/src/daemon.py",
+      "calls",
+      "Mode server meneruskan permintaan HTTP ke fungsi pemrosesan inti."
+    ],
+    [
+      "worker/src/worker.py",
+      "worker/src/dsp/repair_engine.py",
+      "calls",
+      "Perintah repair menjalankan perbaikan DSP sebelum hasil ditulis ke penyimpanan objek."
+    ],
+    [
+      "worker/src/worker.py",
+      "worker/src/dsp/health_score.py",
+      "calls",
+      "Hasil pengukuran trek dan pasangan dirangkum menjadi skor kesehatan sesi."
+    ],
+    [
+      "worker/src/worker.py",
+      "worker/src/ai/instrument_classifier.py",
+      "calls",
+      "Worker meminta label instrumen untuk setiap trek sesi."
+    ],
+    [
+      "worker/src/worker.py",
+      "worker/src/ai/pairing_detector.py",
+      "calls",
+      "Worker mengusulkan pasangan trek setelah tahap klasifikasi."
+    ],
+    [
+      "worker/src/ai/instrument_classifier.py",
+      "worker/src/ai/mel_spectrogram.py",
+      "calls",
+      "Ciri spektral membantu klasifikasi jika prediksi model perlu dilengkapi."
+    ],
+    [
+      "playwright.config.ts",
+      "tests/example.spec.ts",
+      "configures"
+    ],
+    [
+      ".github/workflows/playwright.yml",
+      "playwright.config.ts",
+      "triggers"
+    ],
+    [
+      "backend/src/server.js",
+      "backend/tests/61_whitebox_server_test_mode.test.js",
+      "tested_by",
+      "Menguji inisialisasi server pada mode pengujian."
+    ],
+    [
+      "frontend/src/composables/useStemAudioPlayer.js",
+      "frontend/tests/stemAudioPlayerControls.test.mjs",
+      "tested_by",
+      "Menguji kontrol pemain stem secara langsung."
+    ],
+    [
+      "worker/requirements.txt",
+      "worker/src/worker.py",
+      "configures"
+    ],
+    [
+      "worker/pytest.ini",
+      "worker/tests/test_dsp_engine.py",
+      "configures"
+    ],
+    [
+      "worker/requirements-dev.txt",
+      "worker/tests/test_dsp_engine.py",
+      "depends_on"
+    ],
+    [
+      "DESIGN.md",
+      "frontend/src/style.css",
+      "documents"
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/01_Kick_In.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/02_Kick_Sub.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/03_Snare_Top.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/04_Snare_Btm.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/05_Bass_DI.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/06_Bass_Amp.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/07_Vocal_Lead.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/08_Guitar_Elec.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ],
+    [
+      "scripts/generate_sample_stems.py",
+      "sample-stems/09_Desync_Synth.wav",
+      "writes_to",
+      "Menyediakan trek WAV sintetis untuk sesi contoh."
+    ]
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "sections": [
+        {
+          "heading": "schema",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "created",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 66,
+      "nonEmptyLines": 51,
+      "sections": [
+        {
+          "heading": "Design",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Goals / Non-Goals",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Decision 1: `EmailDeliveryService` with Adapter Pattern (`Resend` + Test Capture)",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "Decision 2: Pending Signup in Redis + Atomic `GETDEL` Claim (Option 1)",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Decision 3: OAuth-Ready Schema & Shared Verified-Account Helper",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "Decision 4: Live E2E & Integration Test Compatibility",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Risks / Trade-offs",
+          "level": 2,
+          "line": 54
+        },
+        {
+          "heading": "Migration Plan",
+          "level": 2,
+          "line": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 31,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "Proposal",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Why",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "What Changes",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Capabilities",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "New Capabilities",
+          "level": 3,
+          "line": 18
+        },
+        {
+          "heading": "Modified Capabilities",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Impact",
+          "level": 2,
+          "line": 26
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 33,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "Tasks",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Database Schema & Configuration Setup",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Backend Email Delivery, Verification & OAuth-Ready Auth",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "3. Frontend Verification & Recovery UX",
+          "level": 2,
+          "line": 23
+        },
+        {
+          "heading": "4. End-to-End Integration Verification",
+          "level": 2,
+          "line": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    }
+  ]
+}

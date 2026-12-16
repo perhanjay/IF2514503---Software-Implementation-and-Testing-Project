@@ -1,5 +1,6 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
@@ -146,10 +147,13 @@ describe('Paket 1: Keamanan, Akses Kontrol & IDOR Integration Tests', () => {
       }
     });
 
-    // 7. Create Test Order owned by Owner
+    const [top, bottom] = await Promise.all([
+      readFile(new URL('../../sample-stems/03_Snare_Top.wav', import.meta.url)),
+      readFile(new URL('../../sample-stems/04_Snare_Btm.wav', import.meta.url)),
+    ]);
     await Promise.all([
-      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackA.originalStorageKey, Body: Buffer.from('RIFFtest'), ContentType: 'audio/wav' })),
-      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackB.originalStorageKey, Body: Buffer.from('RIFFtest'), ContentType: 'audio/wav' })),
+      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackA.originalStorageKey, Body: top, ContentType: 'audio/wav' })),
+      s3Client.send(new PutObjectCommand({ Bucket: BUCKET_NAME, Key: trackB.originalStorageKey, Body: bottom, ContentType: 'audio/wav' })),
     ]);
 
     testOrder = await prisma.tokenOrder.create({

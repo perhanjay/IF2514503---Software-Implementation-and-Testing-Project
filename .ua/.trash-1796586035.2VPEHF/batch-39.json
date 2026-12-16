@@ -1,0 +1,286 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html",
+      "type": "document",
+      "name": "AdminTransactionsView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html",
+      "type": "document",
+      "name": "AdminUsersView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html",
+      "type": "document",
+      "name": "AudioWorkbenchView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AudioWorkbenchView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html",
+      "type": "document",
+      "name": "BillingView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk BillingView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi",
+        "pembayaran"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html",
+      "type": "document",
+      "name": "DashboardView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk DashboardView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html",
+      "type": "document",
+      "name": "LandingView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk LandingView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html",
+      "type": "document",
+      "name": "LoginView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk LoginView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html",
+      "type": "document",
+      "name": "RegisterView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk RegisterView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html",
+      "type": "document",
+      "name": "UploadSessionModal.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk UploadSessionModal.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html",
+      "type": "document",
+      "name": "VerifyEmailView.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk VerifyEmailView.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/views.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html",
+      "target": "file:frontend/src/views/AdminTransactionsView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html",
+      "target": "file:frontend/src/views/AdminUsersView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html",
+      "target": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html",
+      "target": "file:frontend/src/views/BillingView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html",
+      "target": "file:frontend/src/views/LandingView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html",
+      "target": "file:frontend/src/views/VerifyEmailView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

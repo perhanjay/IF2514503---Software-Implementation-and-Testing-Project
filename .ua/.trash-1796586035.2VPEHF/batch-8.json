@@ -1,0 +1,1562 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/views/RegisterView.vue",
+      "type": "file",
+      "name": "RegisterView.vue",
+      "filePath": "frontend/src/views/RegisterView.vue",
+      "summary": "Mengirim formulir pendaftaran serta menyediakan langkah untuk meminta ulang email verifikasi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/RegisterView.vue:startCooldown",
+      "type": "function",
+      "name": "startCooldown",
+      "filePath": "frontend/src/views/RegisterView.vue",
+      "summary": "Menjalankan logika startCooldown di RegisterView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        52,
+        63
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/RegisterView.vue:handleRegister",
+      "type": "function",
+      "name": "handleRegister",
+      "filePath": "frontend/src/views/RegisterView.vue",
+      "summary": "Menjalankan logika handleRegister di RegisterView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        69,
+        101
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/RegisterView.vue:handleResendVerification",
+      "type": "function",
+      "name": "handleResendVerification",
+      "filePath": "frontend/src/views/RegisterView.vue",
+      "summary": "Menjalankan logika handleResendVerification di RegisterView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        103,
+        136
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/TermsView.vue",
+      "type": "file",
+      "name": "TermsView.vue",
+      "filePath": "frontend/src/views/TermsView.vue",
+      "summary": "Menampilkan ketentuan layanan Polaris Audio dalam tata letak dokumen publik.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "file",
+      "name": "UploadSessionModal.vue",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Memvalidasi pilihan audio atau ZIP, mengunggah ke sesi baru, melacak progres setiap berkas, dan mendukung percobaan ulang.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:applyFileSelection",
+      "type": "function",
+      "name": "applyFileSelection",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Menjalankan logika applyFileSelection di UploadSessionModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        65,
+        86
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:resetAllEntriesForFreshSession",
+      "type": "function",
+      "name": "resetAllEntriesForFreshSession",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Menjalankan logika resetAllEntriesForFreshSession di UploadSessionModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        97,
+        107
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:uploadSingleEntry",
+      "type": "function",
+      "name": "uploadSingleEntry",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Mengunggah satu berkas ke URL yang disediakan API dan memperbarui status berkas tersebut.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        109,
+        147
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:finalizeDirectSession",
+      "type": "function",
+      "name": "finalizeDirectSession",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Meminta API menuntaskan sesi setelah seluruh berkas selesai diunggah.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        149,
+        158
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:initDirectSession",
+      "type": "function",
+      "name": "initDirectSession",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Meminta daftar URL unggah yang terkait dengan satu sesi Studio.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        160,
+        185
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:uploadEntriesAndFinalize",
+      "type": "function",
+      "name": "uploadEntriesAndFinalize",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Menjalankan logika uploadEntriesAndFinalize di UploadSessionModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        187,
+        224
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "type": "function",
+      "name": "runUploadFlow",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Memilih alur berdasarkan jenis unggahan, termasuk penanganan arsip ZIP.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        226,
+        268
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:retrySingleFile",
+      "type": "function",
+      "name": "retrySingleFile",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Menangani percobaan ulang satu berkas sambil menjaga konsistensi sesi unggahan aktif.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        270,
+        294
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/UploadSessionModal.vue:startUpload",
+      "type": "function",
+      "name": "startUpload",
+      "filePath": "frontend/src/views/UploadSessionModal.vue",
+      "summary": "Menjalankan logika startUpload di UploadSessionModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        296,
+        313
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/VerifyEmailView.vue",
+      "type": "file",
+      "name": "VerifyEmailView.vue",
+      "filePath": "frontend/src/views/VerifyEmailView.vue",
+      "summary": "Menukarkan token verifikasi email melalui API, menyimpan sesi jika berhasil, dan menampilkan hasilnya kepada pengguna.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/views/VerifyEmailView.vue:claimVerificationToken",
+      "type": "function",
+      "name": "claimVerificationToken",
+      "filePath": "frontend/src/views/VerifyEmailView.vue",
+      "summary": "Menjalankan logika claimVerificationToken di VerifyEmailView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        52
+      ]
+    },
+    {
+      "id": "file:frontend/tests/appNavbar.test.mjs",
+      "type": "file",
+      "name": "appNavbar.test.mjs",
+      "filePath": "frontend/tests/appNavbar.test.mjs",
+      "summary": "Menguji navigasi, menu akun, pengaturan profil, dan perubahan kata sandi.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/authStore.test.mjs",
+      "type": "file",
+      "name": "authStore.test.mjs",
+      "filePath": "frontend/tests/authStore.test.mjs",
+      "summary": "Menguji penyimpanan sesi autentikasi dan pembaruan data pengguna.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "type": "file",
+      "name": "authVerificationFlows.test.mjs",
+      "filePath": "frontend/tests/authVerificationFlows.test.mjs",
+      "summary": "Menguji verifikasi email, pendaftaran, dan perpindahan setelah login Google.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/authVerificationFlows.test.mjs:mountAt",
+      "type": "function",
+      "name": "mountAt",
+      "filePath": "frontend/tests/authVerificationFlows.test.mjs",
+      "summary": "Menjalankan logika mountAt di authVerificationFlows.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        13,
+        30
+      ]
+    },
+    {
+      "id": "file:frontend/tests/authViews.test.mjs",
+      "type": "file",
+      "name": "authViews.test.mjs",
+      "filePath": "frontend/tests/authViews.test.mjs",
+      "summary": "Menguji verifikasi email, pemulihan akun, dan perilaku tampilan login.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/authViews.test.mjs:makeTestRouter",
+      "type": "function",
+      "name": "makeTestRouter",
+      "filePath": "frontend/tests/authViews.test.mjs",
+      "summary": "Menjalankan logika makeTestRouter di authViews.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        30
+      ]
+    },
+    {
+      "id": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "file",
+      "name": "criticalViews.test.mjs",
+      "filePath": "frontend/tests/criticalViews.test.mjs",
+      "summary": "Menguji alur halaman yang langsung memanggil API, termasuk admin dan tagihan.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/criticalViews.test.mjs:mount",
+      "type": "function",
+      "name": "mount",
+      "filePath": "frontend/tests/criticalViews.test.mjs",
+      "summary": "Menjalankan logika mount di criticalViews.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        146,
+        159
+      ]
+    },
+    {
+      "id": "file:frontend/tests/forgotPasswordModal.test.mjs",
+      "type": "file",
+      "name": "forgotPasswordModal.test.mjs",
+      "filePath": "frontend/tests/forgotPasswordModal.test.mjs",
+      "summary": "Menguji permintaan tautan reset dan penggantian kata sandi melalui dialog pemulihan.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "file",
+      "name": "insufficientTokenModal.test.mjs",
+      "filePath": "frontend/tests/insufficientTokenModal.test.mjs",
+      "summary": "Menguji perilaku Studio saat saldo tidak cukup dan tindakan pada dialog terkait.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/tests/insufficientTokenModal.test.mjs:stubComponent",
+      "type": "function",
+      "name": "stubComponent",
+      "filePath": "frontend/tests/insufficientTokenModal.test.mjs",
+      "summary": "Menjalankan logika stubComponent di insufficientTokenModal.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        29
+      ]
+    },
+    {
+      "id": "file:frontend/tests/landingView.test.mjs",
+      "type": "file",
+      "name": "landingView.test.mjs",
+      "filePath": "frontend/tests/landingView.test.mjs",
+      "summary": "Menguji halaman utama, pilihan Studio dan Workbench, serta alur tamu.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/legalViews.test.mjs",
+      "type": "file",
+      "name": "legalViews.test.mjs",
+      "filePath": "frontend/tests/legalViews.test.mjs",
+      "summary": "Menguji halaman kebijakan privasi dan ketentuan layanan publik.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/tests/presignedUpload.test.mjs",
+      "type": "file",
+      "name": "presignedUpload.test.mjs",
+      "filePath": "frontend/tests/presignedUpload.test.mjs",
+      "summary": "Menguji validasi pilihan berkas, unggahan bertanda tangan, dan pemetaan galat.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/tests/presignedUpload.test.mjs:makeFakeXhr",
+      "type": "function",
+      "name": "makeFakeXhr",
+      "filePath": "frontend/tests/presignedUpload.test.mjs",
+      "summary": "Menjalankan logika makeFakeXhr di presignedUpload.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        39
+      ]
+    },
+    {
+      "id": "file:frontend/tests/routerGuards.test.mjs",
+      "type": "file",
+      "name": "routerGuards.test.mjs",
+      "filePath": "frontend/tests/routerGuards.test.mjs",
+      "summary": "Menguji akses halaman dan pengalihan untuk tamu, pengguna, dan admin.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "type": "file",
+      "name": "uploadSessionControls.test.mjs",
+      "filePath": "frontend/tests/uploadSessionControls.test.mjs",
+      "summary": "Menguji pemilihan berkas, progres unggah, dan pemulihan saat unggah gagal.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "type": "file",
+      "name": "userSupportDrawer.test.mjs",
+      "filePath": "frontend/tests/userSupportDrawer.test.mjs",
+      "summary": "Menguji interaksi pada panel pengelolaan akun dan tanggapan atas perubahan pengguna.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/waveformSplitterCanvas.test.mjs",
+      "type": "file",
+      "name": "waveformSplitterCanvas.test.mjs",
+      "filePath": "frontend/tests/waveformSplitterCanvas.test.mjs",
+      "summary": "Menguji pemilihan region, penggeseran batas, dan pemotongan melalui kanvas.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "file",
+      "name": "workbenchActions.test.mjs",
+      "filePath": "frontend/tests/workbenchActions.test.mjs",
+      "summary": "Menguji aksi Workbench untuk pekerjaan pemisahan, ekspor, dan pengiriman ke Studio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "file",
+      "name": "workbenchComponents.test.mjs",
+      "filePath": "frontend/tests/workbenchComponents.test.mjs",
+      "summary": "Menguji perilaku halaman Workbench dan komponen tiap alat.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/workbenchComponents.test.mjs:audioBuffer",
+      "type": "function",
+      "name": "audioBuffer",
+      "filePath": "frontend/tests/workbenchComponents.test.mjs",
+      "summary": "Menjalankan logika audioBuffer di workbenchComponents.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        14,
+        27
+      ]
+    },
+    {
+      "id": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "file",
+      "name": "workbenchPolling.test.mjs",
+      "filePath": "frontend/tests/workbenchPolling.test.mjs",
+      "summary": "Menguji pembaruan berkala status pekerjaan dan penghentian siklus polling.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "alat-audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "file",
+      "name": "workspaceDialogControls.test.mjs",
+      "filePath": "frontend/tests/workspaceDialogControls.test.mjs",
+      "summary": "Menguji kontrol menutup dan mengonfirmasi tindakan pada dialog Studio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/src/composables/useAuthProviders.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman mengirim pendaftaran atau meminta ulang email verifikasi."
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "function:frontend/src/views/RegisterView.vue:startCooldown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "function:frontend/src/views/RegisterView.vue:handleRegister",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/RegisterView.vue",
+      "target": "function:frontend/src/views/RegisterView.vue:handleResendVerification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/RegisterView.vue:handleResendVerification",
+      "target": "function:frontend/src/views/RegisterView.vue:startCooldown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/TermsView.vue",
+      "target": "file:frontend/src/components/LegalDocumentLayout.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/TermsView.vue",
+      "target": "file:frontend/tests/legalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Dialog membuat sesi unggah, meminta tautan, dan mengonfirmasi unggahan lewat API sesi."
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:applyFileSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:resetAllEntriesForFreshSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:uploadSingleEntry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:finalizeDirectSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:initDirectSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:uploadEntriesAndFinalize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:retrySingleFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:startUpload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:uploadSingleEntry",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:resetAllEntriesForFreshSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:uploadEntriesAndFinalize",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:finalizeDirectSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:initDirectSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:finalizeDirectSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:uploadEntriesAndFinalize",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:retrySingleFile",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:retrySingleFile",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:uploadSingleEntry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:retrySingleFile",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:finalizeDirectSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/UploadSessionModal.vue:startUpload",
+      "target": "function:frontend/src/views/UploadSessionModal.vue:runUploadFlow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/VerifyEmailView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/VerifyEmailView.vue",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman menukarkan token verifikasi email dengan sesi pengguna."
+    },
+    {
+      "source": "file:frontend/src/views/VerifyEmailView.vue",
+      "target": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/VerifyEmailView.vue",
+      "target": "function:frontend/src/views/VerifyEmailView.vue:claimVerificationToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/appNavbar.test.mjs",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/appNavbar.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authStore.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authStore.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "target": "file:frontend/src/views/VerifyEmailView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "target": "function:frontend/tests/authVerificationFlows.test.mjs:mountAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/router/index.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/authViews.test.mjs",
+      "target": "function:frontend/tests/authViews.test.mjs:makeTestRouter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/views/AdminTransactionsView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/views/AdminUsersView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/views/BillingView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/criticalViews.test.mjs",
+      "target": "function:frontend/tests/criticalViews.test.mjs:mount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/forgotPasswordModal.test.mjs",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/tests/forgotPasswordModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "target": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "target": "function:frontend/tests/insufficientTokenModal.test.mjs:stubComponent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/landingView.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/landingView.test.mjs",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/landingView.test.mjs",
+      "target": "file:frontend/src/views/LandingView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/legalViews.test.mjs",
+      "target": "file:frontend/src/router/index.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/legalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/legalViews.test.mjs",
+      "target": "file:frontend/src/views/PrivacyView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/PrivacyView.vue",
+      "target": "file:frontend/tests/legalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/legalViews.test.mjs",
+      "target": "file:frontend/src/views/TermsView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/presignedUpload.test.mjs",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/presignedUpload.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/presignedUpload.test.mjs",
+      "target": "function:frontend/tests/presignedUpload.test.mjs:makeFakeXhr",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/routerGuards.test.mjs",
+      "target": "file:frontend/src/router/index.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/routerGuards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/waveformSplitterCanvas.test.mjs",
+      "target": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "file:frontend/tests/waveformSplitterCanvas.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchActions.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchActions.test.mjs",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchActions.test.mjs",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchComponents.test.mjs",
+      "target": "function:frontend/tests/workbenchComponents.test.mjs:audioBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/workbenchPolling.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workbenchPolling.test.mjs",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "target": "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+      "target": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "target": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -363,7 +363,7 @@ export class SessionController {
     } catch (err) {
       console.error('[Delete Session Error]', err);
       const isNotFound = err.message === 'Sesi tidak ditemukan';
-      return sendSessionError(res, err, isNotFound ? 404 : 500, 'Gagal menghapus sesi');
+      return sendSessionError(res, err, err.statusCode || (isNotFound ? 404 : 500), 'Gagal menghapus sesi');
     }
   }
 
@@ -459,10 +459,19 @@ export class SessionController {
    * UC-17: Unduh Stem Hasil Perbaikan ZIP Lossless
    */
   static async downloadSession(req, res) {
+    const cancellation = new AbortController();
+    const abortDownload = () => cancellation.abort();
+    res.once('close', abortDownload);
     try {
       const { id } = req.params;
       const format = req.query?.format || 'auto';
-      const { filename, stream, buffer } = await SessionService.downloadSessionRepairedZip(id, req.user.id, { stream: true, format });
+      const { filename, stream, buffer } = await SessionService.downloadSessionRepairedZip(id, req.user.id, {
+        stream: true, format, signal: cancellation.signal
+      });
+      if (cancellation.signal.aborted) {
+        stream?.destroy();
+        return;
+      }
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
       if (stream) {
@@ -471,12 +480,15 @@ export class SessionController {
       res.setHeader('Content-Length', buffer.length);
       return res.send(buffer);
     } catch (err) {
+      if (cancellation.signal.aborted) return;
       console.error('[Download Session Error]', err);
       const isNotFound = err.message === 'Sesi tidak ditemukan';
       const isForbidden = err.message?.includes('Akses ditolak');
       const isBadRequest = err.message?.includes('belum melalui') || err.message?.includes('belum memiliki');
       const status = err.statusCode || (isForbidden ? 403 : (isNotFound ? 404 : (isBadRequest ? 400 : 500)));
       return sendSessionError(res, err, status, 'Gagal mengunduh berkas perbaikan sesi');
+    } finally {
+      res.off('close', abortDownload);
     }
   }
 

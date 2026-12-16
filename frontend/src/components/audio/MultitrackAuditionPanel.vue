@@ -397,6 +397,9 @@ onUnmounted(() => {
                   {{ formatTime(t.duration) }}
                 </span>
               </div>
+              <p v-if="player.playbackMode.value === 'B' && t.isRepairedAudioUnavailable" class="mt-1 text-xs font-medium text-[#60605e]">
+                Hasil perbaikan tidak tersedia
+              </p>
             </div>
 
             <!-- Synchronized Mini Stem Waveform Strip -->

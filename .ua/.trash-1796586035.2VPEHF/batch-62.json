@@ -1,0 +1,651 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc13.puml",
+      "type": "document",
+      "name": "sequence_uc13.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc13.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi peninjauan skor kesehatan sesi dan ringkasan masalah audio.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc14.puml",
+      "type": "document",
+      "name": "sequence_uc14.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc14.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perbaikan sesi otomatis.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc15.puml",
+      "type": "document",
+      "name": "sequence_uc15.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc15.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi penyesuaian parameter perbaikan audio.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc16.puml",
+      "type": "document",
+      "name": "sequence_uc16.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc16.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perbandingan dengar audio asli dan hasil perbaikan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc17.puml",
+      "type": "document",
+      "name": "sequence_uc17.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc17.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengunduhan stem hasil perbaikan.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc18.puml",
+      "type": "document",
+      "name": "sequence_uc18.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc18.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengunduhan laporan diagnosis sesi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc24.puml",
+      "type": "document",
+      "name": "sequence_uc24.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc24.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemisahan satu rekaman menjadi empat stem berbantuan AI.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc25.puml",
+      "type": "document",
+      "name": "sequence_uc25.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc25.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengiriman stem ke Studio atau Asset Splitter.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc26.puml",
+      "type": "document",
+      "name": "sequence_uc26.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc26.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemecahan audio menjadi beberapa aset melalui editor visual.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc27.puml",
+      "type": "document",
+      "name": "sequence_uc27.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc27.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi ekspor dan unduhan hasil Workbench dalam beberapa format.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/sequence/sequence_uc28.puml",
+      "type": "document",
+      "name": "sequence_uc28.puml",
+      "filePath": "docs/diagrams/sequence/sequence_uc28.puml",
+      "summary": "Menunjukkan urutan interaksi antarkomponen ketika terjadi akses aplikasi melalui sesi tamu yang terisolasi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/usecase_workbench.puml",
+      "type": "document",
+      "name": "usecase_workbench.puml",
+      "filePath": "docs/diagrams/usecase_workbench.puml",
+      "summary": "Memetakan tindakan pengguna di Workbench, dari pemisahan stem dan pemecahan audio hingga pengiriman dan ekspor hasil.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/ideas/polaris-audio-mix-assistant-refinement.md",
+      "type": "document",
+      "name": "polaris-audio-mix-assistant-refinement.md",
+      "filePath": "docs/ideas/polaris-audio-mix-assistant-refinement.md",
+      "summary": "Mengusulkan arah pengembangan asisten mixing berdasarkan kemampuan aplikasi saat ini dan masalah yang dihadapi pengguna.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/block-navigation.js",
+      "type": "document",
+      "name": "block-navigation.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/block-navigation.js",
+      "summary": "Menangani pintasan navigasi di antara bagian kode yang ditandai pada laporan cakupan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/block-navigation.js",
+      "type": "document",
+      "name": "block-navigation.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/block-navigation.js",
+      "summary": "Menangani pintasan navigasi di antara bagian kode yang ditandai pada laporan cakupan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.js",
+      "type": "document",
+      "name": "prettify.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.js",
+      "summary": "Menyorot sintaks kode di halaman laporan cakupan frontend.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/sorter.js",
+      "type": "document",
+      "name": "sorter.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/sorter.js",
+      "summary": "Menangani pengurutan kolom di halaman ringkasan laporan cakupan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html",
+      "type": "document",
+      "name": "ForgotPasswordModal.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk ForgotPasswordModal.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/auth.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html",
+      "type": "document",
+      "name": "RetroSelect.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk RetroSelect.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/ui.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/router.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html",
+      "type": "document",
+      "name": "index.js.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk index.js.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/theme.js",
+      "type": "document",
+      "name": "theme.js",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov-report/theme.js",
+      "summary": "Mengatur tema tampilan halaman laporan cakupan frontend.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/lcov.info",
+      "type": "document",
+      "name": "lcov.info",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/lcov.info",
+      "summary": "Menyimpan data cakupan frontend dalam format LCOV agar dapat dibaca oleh alat pelaporan.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc13.puml",
+      "target": "file:worker/src/dsp/health_score.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc13.puml",
+      "target": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc13.puml",
+      "target": "document:docs/diagrams/activity/activity_uc13.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc14.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc14.puml",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc14.puml",
+      "target": "document:docs/diagrams/activity/activity_uc14.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc15.puml",
+      "target": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc15.puml",
+      "target": "file:worker/src/dsp/repair_engine.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc15.puml",
+      "target": "document:docs/diagrams/activity/activity_uc15.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc16.puml",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc16.puml",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc16.puml",
+      "target": "document:docs/diagrams/activity/activity_uc16.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc17.puml",
+      "target": "file:backend/src/controllers/sessionController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc17.puml",
+      "target": "file:backend/src/utils/zipStream.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc17.puml",
+      "target": "document:docs/diagrams/activity/activity_uc17.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc18.puml",
+      "target": "file:backend/src/services/pdfReportBuilder.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc18.puml",
+      "target": "document:docs/diagrams/activity/activity_uc18.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc24.puml",
+      "target": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc24.puml",
+      "target": "file:worker/src/workbench/stem_separator.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc24.puml",
+      "target": "document:docs/diagrams/activity/activity_uc24.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc25.puml",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc25.puml",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc25.puml",
+      "target": "document:docs/diagrams/activity/activity_uc25.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc26.puml",
+      "target": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc26.puml",
+      "target": "file:worker/src/workbench/silence_trimmer.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc26.puml",
+      "target": "document:docs/diagrams/activity/activity_uc26.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc27.puml",
+      "target": "file:backend/src/services/workbenchService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc27.puml",
+      "target": "file:worker/src/workbench/audio_exporter.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc27.puml",
+      "target": "document:docs/diagrams/activity/activity_uc27.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc28.puml",
+      "target": "file:backend/src/config/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc28.puml",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/sequence/sequence_uc28.puml",
+      "target": "document:docs/diagrams/activity/activity_uc28.puml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/usecase_workbench.puml",
+      "target": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/usecase_workbench.puml",
+      "target": "file:backend/src/routes/workbenchRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/block-navigation.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/block-navigation.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/sorter.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html",
+      "target": "file:frontend/src/router/index.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/theme.js",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/lcov.info",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -97,6 +97,24 @@ describe('GoniometerVisualizer component', () => {
     unmount()
   })
 
+  it('keeps the correlation finite for silent channels and ignores frames after unmount', () => {
+    const getData = vi.fn((left, right) => {
+      left.fill(0)
+      right.fill(0)
+      return true
+    })
+    const { host, unmount } = mount({ getData, isPlaying: true })
+    expect(host.textContent).toContain('+1.00')
+    expect(context.strokeStyle).toBe('#16a34a')
+    expect(context.moveTo).toHaveBeenLastCalledWith(120, 120)
+
+    const queuedDraw = animationCallbacks.get(1)
+    unmount()
+    queuedDraw()
+    expect(getData).toHaveBeenCalledOnce()
+    expect(animationCallbacks.size).toBe(0)
+  })
+
   it('renders an inverted red trace and negative correlation telemetry', async () => {
     const getData = vi.fn((left, right) => {
       left.fill(0.5)

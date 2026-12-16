@@ -137,7 +137,6 @@ export function useMultitrackPlayer() {
     const decodedByTrack = tracksData.map(() => ({
       rawBuffer: null,
       repairedBuffer: null,
-      hasRepairedAudio: false,
     }))
     let maxDur = 0
     let totalLoadedSteps = 0
@@ -161,24 +160,24 @@ export function useMultitrackPlayer() {
           if (jobIdx >= jobs.length) return
 
           const { idx, kind, track } = jobs[jobIdx]
-          const rawSourceUrl = track.rawPreviewUrl || track.rawAudioUrl
-          const repairedSourceUrl = track.repairedPreviewUrl || track.repairedAudioUrl
 
           if (kind === 'raw') {
             try {
-              decodedByTrack[idx].rawBuffer = await fetchAndDecode(ctx, rawSourceUrl)
+              decodedByTrack[idx].rawBuffer = await fetchAndDecode(ctx, track.rawPreviewUrl || track.rawAudioUrl)
             } catch (err) {
               console.warn(`Gagal memuat raw buffer untuk stem ${track.name}:`, err)
             }
-          } else if (repairedSourceUrl) {
-            try {
-              const buf = await fetchAndDecode(ctx, repairedSourceUrl)
-              decodedByTrack[idx].repairedBuffer = buf
-              decodedByTrack[idx].hasRepairedAudio = Boolean(buf)
-            } catch (err) {
-              console.warn(`Gagal memuat repaired buffer untuk stem ${track.name}, fallback ke raw:`, err)
-              decodedByTrack[idx].repairedBuffer = null
-              decodedByTrack[idx].hasRepairedAudio = false
+          } else {
+            // Prefer the preview, then try the repaired master if the preview cannot play.
+            for (const url of new Set([track.repairedPreviewUrl, track.repairedAudioUrl])) {
+              if (!url) continue
+              try {
+                decodedByTrack[idx].repairedBuffer = await fetchAndDecode(ctx, url)
+                break
+              } catch (err) {
+                if (currentToken !== loadToken) return
+                console.warn(`Gagal memuat repaired buffer untuk stem ${track.fileName || track.name}:`, err)
+              }
             }
           }
 
@@ -194,7 +193,8 @@ export function useMultitrackPlayer() {
       const newTracks = tracksData.map((t, idx) => {
         const entry = decodedByTrack[idx]
         const rawBuffer = entry.rawBuffer
-        const repairedBuffer = entry.hasRepairedAudio ? entry.repairedBuffer : rawBuffer
+        const hasRepairedSource = Boolean(t.repairedPreviewUrl || t.repairedAudioUrl)
+        const repairedBuffer = hasRepairedSource ? entry.repairedBuffer : rawBuffer
         const trackDuration = Math.max(
           rawBuffer ? rawBuffer.duration : 0,
           repairedBuffer ? repairedBuffer.duration : 0
@@ -214,7 +214,8 @@ export function useMultitrackPlayer() {
           repairedPreviewUrl: t.repairedPreviewUrl || t.repairedAudioUrl,
           rawBuffer,
           repairedBuffer,
-          hasRepairedAudio: entry.hasRepairedAudio,
+          hasRepairedAudio: Boolean(entry.repairedBuffer),
+          isRepairedAudioUnavailable: hasRepairedSource && !entry.repairedBuffer,
           duration: trackDuration,
           volume: 1.0,
           pan: 0.0,

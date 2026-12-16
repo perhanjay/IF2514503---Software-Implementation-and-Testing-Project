@@ -1,0 +1,233 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html",
+      "type": "document",
+      "name": "AdminAccountSecurityCard.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminAccountSecurityCard.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html",
+      "type": "document",
+      "name": "AdminSecurityConfirmModals.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminSecurityConfirmModals.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html",
+      "type": "document",
+      "name": "AdminTokenAdjustmentForm.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTokenAdjustmentForm.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html",
+      "type": "document",
+      "name": "AdminTransactionsDirectory.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsDirectory.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html",
+      "type": "document",
+      "name": "AdminUserLedgerSection.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserLedgerSection.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html",
+      "type": "document",
+      "name": "AdminUserOverviewCard.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserOverviewCard.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html",
+      "type": "document",
+      "name": "AdminUsersDirectory.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersDirectory.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html",
+      "type": "document",
+      "name": "UserSupportDrawer.vue.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html",
+      "summary": "Menampilkan rincian cakupan uji dan penanda per baris untuk UserSupportDrawer.vue.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "type": "document",
+      "name": "index.html",
+      "filePath": "docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "summary": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/admin.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html",
+      "target": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html",
+      "target": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html",
+      "target": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html",
+      "target": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html",
+      "target": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html",
+      "target": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html",
+      "target": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html",
+      "target": "document:docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -106,6 +106,13 @@ if (!isTest) {
   getJwtSecret();
   server.listen(PORT, async () => {
     console.log(`[Polaris Audio Backend] Server running on http://localhost:${PORT}`);
+    const recoverStudioJobs = () => SessionService.recoverInterruptedStudioJobs().catch((err) => {
+      console.warn('[Studio Job Recovery]', err.message);
+    });
+    recoverStudioJobs();
+    const recoveryTimer = setInterval(recoverStudioJobs, 5_000);
+    recoveryTimer.unref?.();
+
     try {
       await ensureBucketExists();
     } catch (err) {
@@ -120,6 +127,7 @@ if (!isTest) {
       });
     }, 6 * 60 * 60 * 1000);
     cleanupTimer.unref?.();
+
   });
 }
 

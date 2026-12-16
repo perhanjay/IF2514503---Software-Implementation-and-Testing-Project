@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import axios from 'axios'
+import { useAuthStore } from '../src/stores/auth.js'
 import { useWorkbenchStore } from '../src/stores/workbench.js'
 
 vi.mock('axios', () => ({
@@ -20,6 +21,7 @@ describe('workbench polling lifecycle', () => {
 
   afterEach(() => {
     store.reset()
+    vi.restoreAllMocks()
     vi.useRealTimers()
   })
 
@@ -88,5 +90,62 @@ describe('workbench polling lifecycle', () => {
 
     expect(store.error).toBe('upstream unavailable')
     expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it.each([
+    ['Decode failed', true, 'Decode failed (Token telah dikembalikan otomatis)'],
+    ['Decode failed', false, 'Decode failed'],
+    [undefined, false, null],
+  ])('stops on a failed job and reconciles the wallet (error %s, refund %s)', async (error, tokenRefunded, message) => {
+    const jobId = 'job-failed'
+    store.job = { jobId, status: 'PROCESSING' }
+    const refreshWallet = vi.spyOn(useAuthStore(), 'fetchMe').mockResolvedValue(undefined)
+    axios.get.mockResolvedValue({ data: { jobId, status: 'FAILED', error, tokenRefunded } })
+
+    store.pollJob(jobId)
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(store.job).toMatchObject({ status: 'FAILED', fileName: '', progress: 0, error: error ?? null })
+    expect(store.error).toBe(message)
+    expect(store.polling).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(refreshWallet).toHaveBeenCalledOnce()
+  })
+
+  it.each(['resolve', 'reject'])('deduplicates polls and ignores an old response after reset (%s)', async (outcome) => {
+    const jobId = 'old-job'
+    store.job = { jobId, status: 'QUEUED' }
+    let settleOldRequest
+    axios.get.mockImplementationOnce(() => new Promise((resolve, reject) => {
+      settleOldRequest = outcome === 'resolve'
+        ? () => resolve({ data: { jobId, status: 'COMPLETED', stems: [{ name: 'vocals' }] } })
+        : () => reject({ response: { status: 404, data: { error: 'Old job missing' } } })
+    }))
+
+    const pending = store.fetchJobStatus(jobId)
+    await expect(store.fetchJobStatus(jobId)).resolves.toBeNull()
+    expect(axios.get).toHaveBeenCalledOnce()
+
+    store.reset()
+    store.job = { jobId: 'new-job', status: 'QUEUED' }
+    settleOldRequest()
+    await expect(pending).resolves.toBeNull()
+    expect(store.job).toEqual({ jobId: 'new-job', status: 'QUEUED' })
+    expect(store.error).toBeNull()
+  })
+
+  it('requires a job identifier and handles a terminal HTTP response without an error body', async () => {
+    store.pollJob()
+    await expect(store.fetchJobStatus()).resolves.toBeNull()
+    expect(axios.get).not.toHaveBeenCalled()
+
+    const jobId = 'missing'
+    store.job = { jobId, status: 'QUEUED' }
+    axios.get.mockRejectedValue({ response: { status: 404 } })
+    store.pollJob(jobId)
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(store.error).toBe('Gagal memantau status pemisahan stem')
+    expect(store.polling).toBe(false)
   })
 })

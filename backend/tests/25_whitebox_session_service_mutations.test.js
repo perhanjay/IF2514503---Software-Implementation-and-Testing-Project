@@ -42,15 +42,34 @@ describe('session service mutation white-box branches', () => {
   })
 
   it('deletes only a session found for the requested owner', async () => {
+    const updatedAt = new Date('2026-11-30T00:00:00Z')
     let deleteArgs
     await withMocks([
       [prisma.session, 'findFirst', async () => null],
       [prisma.session, 'delete', async (args) => { deleteArgs = args; return { id: sessionId } }],
     ], async () => {
       await assert.rejects(SessionService.deleteSession(sessionId, 'user-1'), /Sesi tidak ditemukan/)
-      prisma.session.findFirst = async () => ({ id: sessionId, userId: 'user-1' })
+      prisma.session.findFirst = async () => ({ id: sessionId, userId: 'user-1', status: 'READY', updatedAt })
       assert.deepEqual(await SessionService.deleteSession(sessionId, 'user-1'), { id: sessionId })
-      assert.deepEqual(deleteArgs, { where: { id: sessionId } })
+      assert.deepEqual(deleteArgs, { where: { id: sessionId, userId: 'user-1', status: 'READY', updatedAt } })
+    })
+  })
+
+  it('rejects deleting a processing session and a session changed after it was read', async () => {
+    let session = { id: sessionId, userId: 'user-1', status: 'PROCESSING' }
+    let deleteCalls = 0
+    await withMocks([
+      [prisma.session, 'findFirst', async () => session],
+      [prisma.session, 'delete', async () => {
+        deleteCalls++
+        throw Object.assign(new Error('Session changed'), { code: 'P2025' })
+      }],
+    ], async () => {
+      await assert.rejects(SessionService.deleteSession(sessionId, 'user-1'), { statusCode: 409 })
+      assert.equal(deleteCalls, 0)
+      session = { ...session, status: 'READY' }
+      await assert.rejects(SessionService.deleteSession(sessionId, 'user-1'), { statusCode: 409 })
+      assert.equal(deleteCalls, 1)
     })
   })
 

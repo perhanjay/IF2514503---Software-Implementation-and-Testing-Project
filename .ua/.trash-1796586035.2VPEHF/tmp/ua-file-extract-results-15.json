@@ -1,0 +1,127 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "backend/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 46,
+      "nonEmptyLines": 39,
+      "services": [
+        {
+          "name": "node",
+          "image": "node:26-slim",
+          "ports": [
+            5000
+          ],
+          "startLine": 1,
+          "endLine": 47
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:26-slim",
+          "startLine": 1,
+          "endLine": 1
+        },
+        {
+          "name": "RUN apt-get update && apt-get install -y --no-install-recommends",
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "COPY worker/requirements.txt ./worker/",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "RUN pip3 install --no-cache-dir --break-system-packages \\",
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "name": "COPY backend/package*.json ./backend/",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "COPY backend/prisma ./backend/prisma/",
+          "startLine": 32,
+          "endLine": 32
+        },
+        {
+          "name": "WORKDIR /app/backend",
+          "startLine": 33,
+          "endLine": 33
+        },
+        {
+          "name": "RUN npm install",
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "RUN npx prisma generate",
+          "startLine": 35,
+          "endLine": 35
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 38,
+          "endLine": 38
+        },
+        {
+          "name": "COPY worker/ ./worker/",
+          "startLine": 39,
+          "endLine": 39
+        },
+        {
+          "name": "COPY backend/ ./backend/",
+          "startLine": 40,
+          "endLine": 40
+        },
+        {
+          "name": "WORKDIR /app/backend",
+          "startLine": 42,
+          "endLine": 42
+        },
+        {
+          "name": "EXPOSE 5000",
+          "startLine": 43,
+          "endLine": 43
+        },
+        {
+          "name": "CMD [\"sh\", \"-c\", \"npx prisma migrate deploy && npm start\"]",
+          "startLine": 46,
+          "endLine": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 1,
+        "stepCount": 16
+      }
+    }
+  ]
+}

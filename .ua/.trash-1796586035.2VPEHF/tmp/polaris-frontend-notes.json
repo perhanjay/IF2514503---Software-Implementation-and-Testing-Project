@@ -1,0 +1,1314 @@
+{
+  "summaries": {
+    "frontend/.dockerignore": "Mengecualikan berkas pengembangan dan hasil build tertentu dari konteks build Docker frontend.",
+    "frontend/Dockerfile": "Menyiapkan tahap pengembangan Vite, membangun frontend, lalu menyajikan hasil build dengan Nginx.",
+    "frontend/README.md": "Memperkenalkan cara mengembangkan frontend Vue dengan Vite dan pengaturan editor yang terkait.",
+    "frontend/index.html": "Menyediakan elemen tempat aplikasi Vue dipasang dan memuat titik masuk JavaScript.",
+    "frontend/nginx.conf": "Menyajikan hasil build frontend, mendukung navigasi Vue Router, dan meneruskan permintaan API serta Socket.IO ke backend.",
+    "frontend/package.json": "Mendaftar dependensi Vue, Pinia, dan Vite serta perintah pengembangan, build, pengujian, dan skenario browser.",
+    "frontend/vite.config.js": "Mengatur plugin Vue dan Tailwind, alias impor, proxy pengembangan ke backend, serta cakupan tes Vitest.",
+    "frontend/src/main.js": "Memulai aplikasi Vue, memasang Pinia dan router, serta memulihkan header autentikasi dari token yang tersimpan di browser.",
+    "frontend/src/App.vue": "Menjadi komponen akar Vue yang menampilkan halaman sesuai rute aktif.",
+    "frontend/src/router/index.js": "Mendefinisikan rute halaman dan mengatur pengalihan untuk pengguna yang belum masuk maupun pengguna dengan peran admin.",
+    "frontend/src/style.css": "Menetapkan gaya global, tipografi, dan kelas visual yang dipakai UI Polaris Audio.",
+    "frontend/src/components/AppNavbar.vue": "Menyediakan navigasi aplikasi, menu akun, serta formulir untuk memperbarui profil atau mengganti kata sandi.",
+    "frontend/src/components/DiagnosticTrackCard.vue": "Menyajikan anomali dan metrik per track, termasuk true peak, korelasi fase, serta peringatan teknis.",
+    "frontend/src/components/HealthScoreGauge.vue": "Menampilkan skor kesehatan audio, ringkasan masalah, dan kontrol untuk meminta diagnosis ulang.",
+    "frontend/src/components/LegalDocumentLayout.vue": "Menyediakan tata letak yang dipakai bersama oleh halaman kebijakan privasi dan ketentuan layanan.",
+    "frontend/src/components/SectionBadge.vue": "Menampilkan label kecil yang menandai kategori atau bagian pada antarmuka.",
+    "frontend/src/components/TrackClassificationCard.vue": "Memperlihatkan label instrumen dan pasangan mikrofon per track, serta menyediakan pratinjau audio dan kontrol koreksi.",
+    "frontend/src/components/admin/AdminAccountSecurityCard.vue": "Menampilkan status keamanan akun dan menawarkan tindakan penangguhan, pengaktifan kembali, serta pencabutan sesi.",
+    "frontend/src/components/admin/AdminSecurityConfirmModals.vue": "Meminta konfirmasi sebelum tindakan keamanan admin dan menjaga fokus keyboard di dalam dialog.",
+    "frontend/src/components/admin/AdminTokenAdjustmentForm.vue": "Mengumpulkan penyesuaian jumlah token dan memeriksa masukan sebelum diteruskan ke panel admin.",
+    "frontend/src/components/admin/AdminTransactionsDirectory.vue": "Menyajikan daftar transaksi dengan paginasi dan akses ke detail pengguna terkait.",
+    "frontend/src/components/admin/AdminUserLedgerSection.vue": "Menampilkan catatan perubahan token dari akun yang sedang dikelola admin.",
+    "frontend/src/components/admin/AdminUserOverviewCard.vue": "Meringkas profil, peran, status akun, dan saldo pengguna dalam panel admin.",
+    "frontend/src/components/admin/AdminUsersDirectory.vue": "Menyajikan daftar pengguna dengan paginasi dan tombol untuk membuka informasi pengelolaan akun.",
+    "frontend/src/components/admin/UserSupportDrawer.vue": "Menggabungkan informasi pengguna, riwayat token, dan tindakan admin dalam panel samping.",
+    "frontend/src/components/audio/GoniometerVisualizer.vue": "Menggambar bentuk Lissajous pada kanvas untuk memperlihatkan hubungan fase kanal kiri dan kanan selama pemutaran.",
+    "frontend/src/components/audio/LedPeakMeter.vue": "Mengubah tingkat puncak dalam dBFS menjadi segmen warna agar level sinyal dan clipping mudah dilihat.",
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue": "Mengambil tautan audio sesi lalu menyatukan pemutar A/B, waveform, kontrol mixer, meter level, dan visualisasi fase.",
+    "frontend/src/components/audio/SessionTransportBar.vue": "Menampilkan ringkasan metadata sesi seperti sample rate, kedalaman bit, serta jumlah track mono dan stereo.",
+    "frontend/src/components/audio/TrackTallyButtons.vue": "Mengirim tindakan mute dan solo dari kontrol di setiap track.",
+    "frontend/src/components/audio/WaveformPlayerCanvas.vue": "Menggambar waveform, posisi playback, serta panduan waktu, dan mengirim posisi baru saat pengguna menggeser playback.",
+    "frontend/src/components/audio/WaveformSplitterCanvas.vue": "Menggambar waveform yang bisa diedit dan menangani pemilihan, penggeseran batas, serta pemotongan region.",
+    "frontend/src/components/auth/ForgotPasswordModal.vue": "Meminta tautan pemulihan dan menerima kata sandi baru ketika pengguna memiliki token reset.",
+    "frontend/src/components/auth/GoogleOAuthButton.vue": "Menampilkan opsi login Google sesuai konfigurasi penyedia autentikasi dan mengarahkan pengguna ke alur OAuth.",
+    "frontend/src/components/auth/TurnstileWidget.vue": "Memasang widget Cloudflare Turnstile dan meneruskan token, kedaluwarsa, atau kegagalan verifikasi ke formulir induk.",
+    "frontend/src/components/billing/TokenLedgerCard.vue": "Menampilkan transaksi token dengan filter kredit atau debit dan kontrol untuk memuat riwayat ulang.",
+    "frontend/src/components/billing/TokenPackageSelector.vue": "Menampilkan pilihan paket token serta kontrol untuk membuka checkout dan memeriksa pesanan tertunda.",
+    "frontend/src/components/billing/WalletBalanceCard.vue": "Menampilkan saldo token, status klaim harian, dan tindakan yang tersedia menurut kondisi akun.",
+    "frontend/src/components/ui/RetroSelect.vue": "Menyediakan pilihan berbentuk daftar tarik-turun dengan dukungan keyboard dan indikator opsi aktif.",
+    "frontend/src/components/workbench/AssetSplitterTab.vue": "Memuat audio, mendeteksi area aktif, dan menyediakan penyunting region dengan waveform sebelum mengekspor potongan.",
+    "frontend/src/components/workbench/StemSeparatorTab.vue": "Mengirim audio untuk pemisahan stem, menyajikan hasil dalam pemutar sinkron, serta menyediakan ekspor dan pengiriman ke Studio.",
+    "frontend/src/components/workspace/CustomRepairModal.vue": "Menampilkan pilihan perbaikan audio untuk track yang dipilih sebelum meneruskan konfigurasi ke Studio.",
+    "frontend/src/components/workspace/DeleteSessionModal.vue": "Meminta konfirmasi pengguna sebelum Studio menghapus sesi.",
+    "frontend/src/components/workspace/InsufficientTokenModal.vue": "Menjelaskan saat saldo tidak cukup dan mengarahkan pengguna ke halaman pembelian token atau pendaftaran.",
+    "frontend/src/composables/useAuthProviders.js": "Memuat konfigurasi publik penyedia login dan Turnstile dari API serta membagikan hasilnya ke formulir autentikasi.",
+    "frontend/src/composables/useDialogFocus.js": "Memindahkan fokus ke dialog, membatasi navigasi Tab di dalamnya, lalu mengembalikan fokus setelah dialog ditutup.",
+    "frontend/src/composables/useMultitrackPlayer.js": "Membangun jaringan Web Audio untuk memutar banyak track sekaligus, membandingkan audio asli dan hasil perbaikan, serta menghitung meter level dan fase.",
+    "frontend/src/composables/useStemAudioPlayer.js": "Mengelola pratinjau satu stem melalui elemen Audio bersama, termasuk posisi, volume, dan cache tautan audio per sesi.",
+    "frontend/src/composables/useUserSupportActions.js": "Memuat rincian pengguna dan menjalankan tindakan admin untuk status akun, token, atau pencabutan sesi dengan status proses yang bisa ditampilkan UI.",
+    "frontend/src/stores/auth.js": "Menyimpan identitas dan token sesi di Pinia, menyelaraskan header Axios, dan menyegarkan informasi akun dari API.",
+    "frontend/src/stores/workbench.js": "Mengoordinasikan unggah audio, pemisahan stem, pemotongan region, pemantauan pekerjaan, unduhan hasil, dan pengiriman stem ke Studio.",
+    "frontend/src/utils/adminFormatters.js": "Menyeragamkan tampilan angka, tanggal, status, peran, dan transaksi untuk panel admin.",
+    "frontend/src/utils/guest.js": "Menentukan apakah data akun yang diterima mewakili pengguna tamu.",
+    "frontend/src/utils/presignedUpload.js": "Memeriksa jenis serta batas unggahan dan mengirim berkas langsung ke URL penyimpanan bertanda tangan sambil melaporkan progres.",
+    "frontend/src/utils/waveformPeaks.js": "Mengambil puncak amplitudo per interval, menyelaraskannya ke durasi sesi, dan membentuk tampilan waveform gabungan yang mengikuti mixer.",
+    "frontend/src/views/AdminTransactionsView.vue": "Memuat transaksi admin dari API berdasarkan filter dan halaman, lalu membuka rincian akun dari transaksi yang dipilih.",
+    "frontend/src/views/AdminUsersView.vue": "Memuat daftar pengguna dari API admin serta membuka panel pengelolaan akun untuk baris yang dipilih.",
+    "frontend/src/views/AudioWorkbenchView.vue": "Menampilkan dua alat Workbench, yaitu pemisah stem dan pemotong audio, serta membuka akses awal bagi pengguna tamu.",
+    "frontend/src/views/BillingView.vue": "Mengambil saldo, riwayat, dan paket token, menjalankan klaim harian, dan mengelola proses checkout Midtrans.",
+    "frontend/src/views/DashboardView.vue": "Mengelola alur Studio dari unggah dan pemeriksaan berkas hingga klasifikasi, diagnosis, perbaikan, perbandingan A/B, serta unduhan.",
+    "frontend/src/views/GoogleCallbackView.vue": "Menerima kode dari alur login Google, menukarnya melalui API, lalu menyimpan sesi dan mengarahkan pengguna sesuai peran.",
+    "frontend/src/views/LandingView.vue": "Memperkenalkan Studio dan Workbench serta menyediakan akses cepat untuk pengguna tamu.",
+    "frontend/src/views/LoginView.vue": "Memproses login dengan email dan kata sandi, menyiapkan verifikasi Turnstile bila aktif, dan menampilkan pilihan pemulihan akun.",
+    "frontend/src/views/PrivacyView.vue": "Menampilkan kebijakan privasi Polaris Audio dalam tata letak dokumen publik.",
+    "frontend/src/views/RegisterView.vue": "Mengirim formulir pendaftaran serta menyediakan langkah untuk meminta ulang email verifikasi.",
+    "frontend/src/views/TermsView.vue": "Menampilkan ketentuan layanan Polaris Audio dalam tata letak dokumen publik.",
+    "frontend/src/views/UploadSessionModal.vue": "Memvalidasi pilihan audio atau ZIP, mengunggah ke sesi baru, melacak progres setiap berkas, dan mendukung percobaan ulang.",
+    "frontend/src/views/VerifyEmailView.vue": "Menukarkan token verifikasi email melalui API, menyimpan sesi jika berhasil, dan menampilkan hasilnya kepada pengguna.",
+    "frontend/scripts/e2e/README.md": "Menjelaskan cara menjalankan skenario pengujian ujung ke ujung dengan Chromium dan layanan Polaris Audio lokal.",
+    "frontend/scripts/e2e/backend.mjs": "Menjalankan pemeriksaan atau persiapan data backend yang dibutuhkan skenario E2E.",
+    "frontend/scripts/e2e/chromium.mjs": "Menjalankan Chromium dengan profil sementara dan menghubungkannya ke skrip E2E melalui Chrome DevTools Protocol.",
+    "frontend/scripts/e2e/run.mjs": "Memilih dan menjalankan skenario browser untuk memeriksa alur aplikasi secara menyeluruh.",
+    "frontend/scripts/e2e/verifySignup.mjs": "Mendaftarkan akun uji dan mengambil token dari kotak tangkapan email lingkungan pengujian untuk menyelesaikan verifikasi.",
+    "frontend/scripts/e2e/scenarios/e2e-01-registration.mjs": "Menguji pendaftaran dan verifikasi akun melalui browser.",
+    "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs": "Menguji penyiapan sesi Studio dan alur pengolahan awal berkas audio.",
+    "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs": "Menguji perbaikan audio, perbandingan playback, dan unduhan hasil melalui browser.",
+    "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs": "Menguji pemisahan stem dan penanganan hasil di Audio Workbench melalui browser.",
+    "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs": "Menguji pemotongan audio menjadi region dan ekspor hasil di Workbench melalui browser.",
+    "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs": "Menguji pengelolaan akun pengguna dari antarmuka admin.",
+    "frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs": "Menguji direktori transaksi admin dan akses ke informasi pengguna terkait.",
+    "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs": "Menguji perubahan profil atau kata sandi dari menu pengaturan akun.",
+    "frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs": "Menguji alur klaim token harian dan pembaruan saldo di halaman dompet.",
+    "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs": "Menguji proses checkout token dengan pesanan yang masih menunggu pembayaran.",
+    "frontend/tests/adminDirectories.test.mjs": "Menguji paginasi, indikator proses, dan keadaan galat pada direktori admin.",
+    "frontend/tests/adminFormatters.test.mjs": "Menguji format angka, tanggal, transaksi, dan lencana untuk panel admin.",
+    "frontend/tests/adminSecurityConfirmModals.test.mjs": "Menguji dialog konfirmasi tindakan admin dan navigasi fokus.",
+    "frontend/tests/adminSupportCards.test.mjs": "Menguji kartu pengaturan keamanan, rincian akun, dan riwayat token pengguna.",
+    "frontend/tests/appBootstrap.test.mjs": "Menguji pemasangan Vue, Pinia, dan router serta pemulihan header autentikasi.",
+    "frontend/tests/appNavbar.test.mjs": "Menguji navigasi, menu akun, pengaturan profil, dan perubahan kata sandi.",
+    "frontend/tests/audioComponents.test.mjs": "Menguji kontrol track, transport, dan meter level audio.",
+    "frontend/tests/authStore.test.mjs": "Menguji penyimpanan sesi autentikasi dan pembaruan data pengguna.",
+    "frontend/tests/authVerificationFlows.test.mjs": "Menguji verifikasi email, pendaftaran, dan perpindahan setelah login Google.",
+    "frontend/tests/authViews.test.mjs": "Menguji verifikasi email, pemulihan akun, dan perilaku tampilan login.",
+    "frontend/tests/billingCardsCoverage.test.mjs": "Menguji tampilan dompet, transaksi, dan pilihan paket token.",
+    "frontend/tests/criticalViews.test.mjs": "Menguji alur halaman yang langsung memanggil API, termasuk admin dan tagihan.",
+    "frontend/tests/customRepairModal.test.mjs": "Menguji masukan dan tindakan pada dialog perbaikan audio kustom.",
+    "frontend/tests/dashboardView.test.mjs": "Menguji unggah, diagnosis, perbaikan, dan perubahan status di Studio.",
+    "frontend/tests/diagnosticTrackCard.test.mjs": "Menguji tampilan metrik dan peringatan pada kartu diagnosis track.",
+    "frontend/tests/dialogFocus.test.mjs": "Menguji pengalihan serta pemulihan fokus keyboard saat dialog dibuka dan ditutup.",
+    "frontend/tests/forgotPasswordModal.test.mjs": "Menguji permintaan tautan reset dan penggantian kata sandi melalui dialog pemulihan.",
+    "frontend/tests/goniometerVisualizer.test.mjs": "Menguji perilaku kanvas visualisasi fase dan penghentian pembaruan.",
+    "frontend/tests/insufficientTokenModal.test.mjs": "Menguji perilaku Studio saat saldo tidak cukup dan tindakan pada dialog terkait.",
+    "frontend/tests/landingView.test.mjs": "Menguji halaman utama, pilihan Studio dan Workbench, serta alur tamu.",
+    "frontend/tests/legalViews.test.mjs": "Menguji halaman kebijakan privasi dan ketentuan layanan publik.",
+    "frontend/tests/multitrackAuditionPanel.test.mjs": "Menguji pemuatan sumber audio dan perilaku panel pemutar A/B.",
+    "frontend/tests/multitrackMixerControls.test.mjs": "Menguji perubahan volume, pan, mute, solo, dan kontrol master pada mixer.",
+    "frontend/tests/presignedUpload.test.mjs": "Menguji validasi pilihan berkas, unggahan bertanda tangan, dan pemetaan galat.",
+    "frontend/tests/retroSelect.test.mjs": "Menguji pemilihan opsi dan navigasi keyboard pada daftar tarik-turun.",
+    "frontend/tests/routerGuards.test.mjs": "Menguji akses halaman dan pengalihan untuk tamu, pengguna, dan admin.",
+    "frontend/tests/stemAudioPlayerControls.test.mjs": "Menguji posisi, volume, jeda, dan pembersihan pemutar satu stem.",
+    "frontend/tests/tokenPackageSelector.test.mjs": "Menguji pemilihan paket dan tindakan checkout Midtrans di UI.",
+    "frontend/tests/trackClassificationCard.test.mjs": "Menguji pratinjau audio, perubahan label, dan perubahan pasangan track.",
+    "frontend/tests/turnstileWidget.test.mjs": "Menguji pemasangan widget Turnstile dan penanganan token serta galat.",
+    "frontend/tests/uploadSessionControls.test.mjs": "Menguji pemilihan berkas, progres unggah, dan pemulihan saat unggah gagal.",
+    "frontend/tests/useMultitrackPlayer.test.mjs": "Menguji siklus hidup jaringan Web Audio dan pengendalian playback multitrack.",
+    "frontend/tests/userSupportActions.test.mjs": "Menguji permintaan API untuk status akun, token, dan pencabutan sesi oleh admin.",
+    "frontend/tests/userSupportDrawer.test.mjs": "Menguji interaksi pada panel pengelolaan akun dan tanggapan atas perubahan pengguna.",
+    "frontend/tests/waveformPeaks.test.mjs": "Menguji perhitungan puncak amplitudo yang sejajar dengan durasi sesi.",
+    "frontend/tests/waveformPlayerCanvas.test.mjs": "Menguji gambar waveform dan penentuan posisi playback pada kanvas.",
+    "frontend/tests/waveformSplitterCanvas.test.mjs": "Menguji pemilihan region, penggeseran batas, dan pemotongan melalui kanvas.",
+    "frontend/tests/workbenchActions.test.mjs": "Menguji aksi Workbench untuk pekerjaan pemisahan, ekspor, dan pengiriman ke Studio.",
+    "frontend/tests/workbenchComponents.test.mjs": "Menguji perilaku halaman Workbench dan komponen tiap alat.",
+    "frontend/tests/workbenchPolling.test.mjs": "Menguji pembaruan berkala status pekerjaan dan penghentian siklus polling.",
+    "frontend/tests/workspaceDialogControls.test.mjs": "Menguji kontrol menutup dan mengonfirmasi tindakan pada dialog Studio."
+  },
+  "symbols": {
+    "frontend/src/composables/useAuthProviders.js:loadAuthProviders": "Mengambil konfigurasi penyedia autentikasi dan memakai permintaan bersama ketika beberapa formulir membutuhkannya.",
+    "frontend/src/composables/useAuthProviders.js:useAuthProviders": "Memberi formulir akses reaktif ke opsi login Google dan Turnstile.",
+    "frontend/src/composables/useDialogFocus.js:getFocusableElements": "Memilih elemen dialog yang dapat difokuskan dengan keyboard.",
+    "frontend/src/composables/useDialogFocus.js:trapFocusKeydown": "Memutar fokus dari batas awal ke akhir dialog, atau sebaliknya, ketika pengguna menekan Tab.",
+    "frontend/src/composables/useDialogFocus.js:useDialogFocus": "Memasang pengelolaan fokus selama dialog terbuka dan mengembalikan fokus setelah ditutup.",
+    "frontend/src/composables/useMultitrackPlayer.js:useMultitrackPlayer": "Menyediakan state reaktif dan kontrol pemutar A/B untuk satu jaringan audio multitrack.",
+    "frontend/src/composables/useMultitrackPlayer.js:setupMasterBus": "Menyusun keluaran master, opsi mono, dan pembacaan sinyal kiri serta kanan untuk meter.",
+    "frontend/src/composables/useMultitrackPlayer.js:loadSessionAudio": "Mengambil dan mendekode sumber audio sesi sambil menjaga agar hasil dari pemuatan lama tidak menimpa sesi baru.",
+    "frontend/src/composables/useMultitrackPlayer.js:startPlaybackNodes": "Menjalankan sumber tiap track pada waktu dan posisi awal bersama agar playback tetap sinkron.",
+    "frontend/src/composables/useMultitrackPlayer.js:setPlaybackMode": "Mengganti campuran dari sumber asli ke hasil perbaikan atau sebaliknya dengan perubahan gain singkat.",
+    "frontend/src/composables/useMultitrackPlayer.js:toggleMonoCheck": "Mengalihkan keluaran master antara stereo dan penjumlahan mono untuk memeriksa pembatalan fase.",
+    "frontend/src/composables/useMultitrackPlayer.js:recalculateAllSoloMuteStates": "Menentukan track yang terdengar berdasarkan gabungan pengaturan mute dan solo.",
+    "frontend/src/composables/useMultitrackPlayer.js:startTelemetryLoop": "Memperbarui posisi playback dan pembacaan meter level serta hubungan fase selama pemutaran.",
+    "frontend/src/composables/useMultitrackPlayer.js:dispose": "Menghentikan playback dan membersihkan node audio serta pembaruan meter.",
+    "frontend/src/composables/useStemAudioPlayer.js:getAudioElement": "Membuat elemen Audio bersama saat diperlukan dan menghubungkan perubahan posisinya ke state UI.",
+    "frontend/src/composables/useStemAudioPlayer.js:formatTime": "Mengubah jumlah detik ke tampilan menit dan detik.",
+    "frontend/src/composables/useStemAudioPlayer.js:useStemAudioPlayer": "Menyediakan pemutar satu stem yang dipakai bersama oleh kartu track.",
+    "frontend/src/composables/useStemAudioPlayer.js:togglePlay": "Mengambil tautan audio untuk track, lalu menjeda, melanjutkan, atau berpindah sumber audio sesuai track yang dipilih.",
+    "frontend/src/composables/useUserSupportActions.js:useUserSupportActions": "Menyatukan aksi pengelolaan pengguna, indikator proses, dan pesan galat untuk panel admin.",
+    "frontend/src/stores/workbench.js:extractBlobError": "Membaca respons galat berupa blob agar UI dapat menampilkan pesan yang sesuai.",
+    "frontend/src/stores/workbench.js:fetchAndTriggerBlobDownload": "Mengambil berkas dari API dan memicu unduhan melalui browser.",
+    "frontend/src/stores/workbench.js:createEmptySplitterSource": "Membuat keadaan awal sumber audio untuk alat pemotong.",
+    "frontend/src/stores/workbench.js:extractFilenameFromHeader": "Mengambil nama berkas dari header Content-Disposition dengan nama pengganti bila diperlukan.",
+    "frontend/src/stores/workbench.js:useWorkbenchStore": "Menyimpan keadaan dan menyediakan tindakan untuk alat pemisah stem serta pemotong audio.",
+    "frontend/src/stores/auth.js:useAuthStore": "Menyediakan identitas pengguna, token, saldo, dan tindakan pemulihan sesi untuk UI.",
+    "frontend/src/utils/adminFormatters.js:formatNumberId": "Memformat angka dengan konvensi Indonesia.",
+    "frontend/src/utils/adminFormatters.js:formatDateId": "Mengubah tanggal ke format Indonesia untuk panel admin.",
+    "frontend/src/utils/adminFormatters.js:formatDateTimeId": "Menampilkan tanggal dan waktu dalam format Indonesia.",
+    "frontend/src/utils/adminFormatters.js:getAdminTxMeta": "Memetakan jenis transaksi ke label dan gaya yang dapat ditampilkan dalam daftar admin.",
+    "frontend/src/utils/adminFormatters.js:getRoleBadgeMeta": "Memilih teks dan gaya lencana berdasarkan peran pengguna.",
+    "frontend/src/utils/adminFormatters.js:getStatusBadgeMeta": "Memilih teks dan gaya lencana berdasarkan status akun.",
+    "frontend/src/utils/adminFormatters.js:isTxDebit": "Memeriksa apakah transaksi mengurangi saldo token.",
+    "frontend/src/utils/adminFormatters.js:getTxAmountClass": "Memilih gaya tampilan jumlah token berdasarkan arah transaksi.",
+    "frontend/src/utils/adminFormatters.js:formatTxSignedAmount": "Memformat jumlah token dengan tanda kredit atau debit.",
+    "frontend/src/utils/guest.js:isGuestUser": "Mengenali akun tamu dari data pengguna.",
+    "frontend/src/utils/presignedUpload.js:inferAudioContentType": "Menentukan tipe konten audio yang perlu dikirim saat membuat atau memakai URL unggah.",
+    "frontend/src/utils/presignedUpload.js:classifySelectedSessionFiles": "Menyaring pilihan menjadi kumpulan track audio atau satu arsip ZIP serta memeriksa batas unggah.",
+    "frontend/src/utils/presignedUpload.js:uploadFileToPresignedUrl": "Mengirim berkas lewat permintaan PUT dan meneruskan progres atau galat unggah.",
+    "frontend/src/utils/waveformPeaks.js:extractAlignedWaveformPeaks": "Merangkum puncak amplitudo per interval agar waveform memakai sumbu waktu yang sama dengan sesi.",
+    "frontend/src/utils/waveformPeaks.js:mixWaveformPeaks": "Menggabungkan puncak waveform dari track yang terdengar sesuai mode playback dan pengaturan mixer.",
+    "frontend/src/views/UploadSessionModal.vue:initDirectSession": "Meminta daftar URL unggah yang terkait dengan satu sesi Studio.",
+    "frontend/src/views/UploadSessionModal.vue:uploadSingleEntry": "Mengunggah satu berkas ke URL yang disediakan API dan memperbarui status berkas tersebut.",
+    "frontend/src/views/UploadSessionModal.vue:finalizeDirectSession": "Meminta API menuntaskan sesi setelah seluruh berkas selesai diunggah.",
+    "frontend/src/views/UploadSessionModal.vue:runUploadFlow": "Memilih alur berdasarkan jenis unggahan, termasuk penanganan arsip ZIP.",
+    "frontend/src/views/UploadSessionModal.vue:retrySingleFile": "Menangani percobaan ulang satu berkas sambil menjaga konsistensi sesi unggahan aktif.",
+    "frontend/src/views/DashboardView.vue:ensureStudioSocket": "Menyambungkan Studio ke Socket.IO dan mendengarkan progres, keberhasilan, atau kegagalan pekerjaan sesi.",
+    "frontend/src/views/DashboardView.vue:waitForSessionCompletion": "Menunggu hasil pekerjaan sambil memeriksa status melalui jalur API ketika diperlukan.",
+    "frontend/src/views/DashboardView.vue:handleClassify": "Memicu klasifikasi track melalui API lalu menerapkan hasil ke sesi yang sedang ditampilkan.",
+    "frontend/src/views/DashboardView.vue:handleDiagnose": "Memulai diagnosis audio dan memperbarui tampilan dengan hasil pemeriksaan ketika tersedia.",
+    "frontend/src/views/DashboardView.vue:applyRepairResult": "Memasukkan hasil perbaikan ke state Studio dan memperbarui tampilan sesi serta tautan pemutar.",
+    "frontend/src/views/DashboardView.vue:handleRepairAuto": "Meminta perbaikan otomatis berdasarkan hasil diagnosis sesi.",
+    "frontend/src/views/DashboardView.vue:handleRepairCustom": "Mengirim pilihan perbaikan per track dari dialog Studio ke API.",
+    "frontend/src/views/DashboardView.vue:handleDownloadZip": "Meminta arsip audio hasil sesi dalam format yang dipilih pengguna.",
+    "frontend/src/views/DashboardView.vue:handleDownloadReport": "Mengambil laporan diagnosis sesi dan memicunya sebagai unduhan.",
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue:loadAudioSources": "Mengambil tautan audio terbaru beserta versi asli dan versi hasil perbaikan untuk diteruskan ke pemutar.",
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue:getTrackPeaks": "Memilih puncak waveform track berdasarkan mode playback yang aktif."
+  },
+  "edges": [
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "description": "Studio memanggil API sesi untuk verifikasi, klasifikasi, diagnosis, perbaikan, dan unduhan."
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "backend/src/services/sessionService.js",
+      "type": "subscribes",
+      "description": "Studio menerima progres, keberhasilan, atau kegagalan pekerjaan melalui peristiwa Socket.IO."
+    },
+    {
+      "source": "frontend/src/views/UploadSessionModal.vue",
+      "target": "backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "description": "Dialog membuat sesi unggah, meminta tautan, dan mengonfirmasi unggahan lewat API sesi."
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "description": "Panel mengambil URL audio bertanda tangan untuk versi asli dan versi hasil perbaikan."
+    },
+    {
+      "source": "frontend/src/composables/useStemAudioPlayer.js",
+      "target": "backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "description": "Pemutar satu stem mengambil tautan sumber audio dari API sesi."
+    },
+    {
+      "source": "frontend/src/stores/workbench.js",
+      "target": "backend/src/routes/workbenchRoutes.js",
+      "type": "calls",
+      "description": "Store menjalankan pemisahan stem atau pemotongan audio dan mengambil hasilnya dari API Workbench."
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Store memakai API profil akun untuk menyegarkan identitas dan saldo pengguna."
+    },
+    {
+      "source": "frontend/src/composables/useAuthProviders.js",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Formulir memperoleh konfigurasi publik penyedia login dan Turnstile dari API autentikasi."
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Halaman mengirim kredensial login dan token pemeriksaan saat fitur Turnstile aktif."
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Halaman mengirim pendaftaran atau meminta ulang email verifikasi."
+    },
+    {
+      "source": "frontend/src/views/VerifyEmailView.vue",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Halaman menukarkan token verifikasi email dengan sesi pengguna."
+    },
+    {
+      "source": "frontend/src/views/GoogleCallbackView.vue",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Halaman menukarkan kode Google melalui API autentikasi."
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "description": "Dialog meminta tautan reset dan mengirim kata sandi baru melalui API."
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "backend/src/routes/walletRoutes.js",
+      "type": "calls",
+      "description": "Halaman mengambil rincian dompet dan menjalankan klaim token harian."
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "backend/src/routes/paymentRoutes.js",
+      "type": "calls",
+      "description": "Halaman membaca daftar paket, memulai checkout, dan memeriksa status pembayaran."
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "backend/src/routes/adminUserRoutes.js",
+      "type": "calls",
+      "description": "Halaman mengambil daftar akun untuk pengelolaan pengguna."
+    },
+    {
+      "source": "frontend/src/views/AdminTransactionsView.vue",
+      "target": "backend/src/routes/adminTransactionRoutes.js",
+      "type": "calls",
+      "description": "Halaman mengambil daftar transaksi sesuai filter admin."
+    },
+    {
+      "source": "frontend/src/composables/useUserSupportActions.js",
+      "target": "backend/src/routes/adminUserRoutes.js",
+      "type": "calls",
+      "description": "Fungsi ini mengirim perubahan status, token, atau sesi pengguna ke API admin."
+    },
+    {
+      "source": "frontend/Dockerfile",
+      "target": "frontend/src/main.js",
+      "type": "deploys",
+      "description": "Membangun aplikasi Vue lalu memuat hasil build ke image produksi Nginx."
+    },
+    {
+      "source": "frontend/Dockerfile",
+      "target": "frontend/nginx.conf",
+      "type": "deploys",
+      "description": "Menyalin konfigurasi Nginx ke container produksi."
+    },
+    {
+      "source": "frontend/nginx.conf",
+      "target": "backend/src/app.js",
+      "type": "routes",
+      "description": "Meneruskan permintaan API ke backend Express."
+    },
+    {
+      "source": "frontend/nginx.conf",
+      "target": "backend/src/server.js",
+      "type": "routes",
+      "description": "Meneruskan koneksi Socket.IO ke server backend."
+    },
+    {
+      "source": "frontend/vite.config.js",
+      "target": "frontend/src/main.js",
+      "type": "configures",
+      "description": "Mengatur kompilasi Vue, alias impor, dan proxy API untuk aplikasi frontend."
+    },
+    {
+      "source": "frontend/index.html",
+      "target": "frontend/src/main.js",
+      "type": "depends_on",
+      "description": "Halaman HTML memuat titik masuk Vue sebagai modul."
+    },
+    {
+      "source": "frontend/src/components/AppNavbar.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/TrackClassificationCard.vue",
+      "target": "frontend/src/composables/useStemAudioPlayer.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/TrackClassificationCard.vue",
+      "target": "frontend/src/components/ui/RetroSelect.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "target": "frontend/src/composables/useDialogFocus.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/composables/useDialogFocus.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/composables/useUserSupportActions.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/src/composables/useMultitrackPlayer.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/src/components/audio/TrackTallyButtons.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "frontend/src/composables/useDialogFocus.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "frontend/src/composables/useAuthProviders.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "target": "frontend/src/composables/useAuthProviders.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "frontend/src/components/ui/RetroSelect.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "frontend/src/stores/workbench.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "frontend/src/components/ui/RetroSelect.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "frontend/src/stores/workbench.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminTransactionsView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminTransactionsView.vue",
+      "target": "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminTransactionsView.vue",
+      "target": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "frontend/src/components/ui/RetroSelect.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/src/stores/workbench.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/views/UploadSessionModal.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/TrackClassificationCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/HealthScoreGauge.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/workspace/DeleteSessionModal.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/components/ui/RetroSelect.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/src/composables/useStemAudioPlayer.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/GoogleCallbackView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LandingView.vue",
+      "target": "frontend/src/components/AppNavbar.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LandingView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LandingView.vue",
+      "target": "frontend/src/stores/workbench.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/src/composables/useAuthProviders.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/PrivacyView.vue",
+      "target": "frontend/src/components/LegalDocumentLayout.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/src/composables/useAuthProviders.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/TermsView.vue",
+      "target": "frontend/src/components/LegalDocumentLayout.vue",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/views/VerifyEmailView.vue",
+      "target": "frontend/src/stores/auth.js",
+      "type": "depends_on"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "target": "frontend/tests/adminDirectories.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminUsersDirectory.vue",
+      "target": "frontend/tests/adminDirectories.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/adminFormatters.js",
+      "target": "frontend/tests/adminFormatters.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "target": "frontend/tests/adminSecurityConfirmModals.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "target": "frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "target": "frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "target": "frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "target": "frontend/tests/adminSupportCards.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/SectionBadge.vue",
+      "target": "frontend/tests/appBootstrap.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/AppNavbar.vue",
+      "target": "frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/LedPeakMeter.vue",
+      "target": "frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/SessionTransportBar.vue",
+      "target": "frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/TrackTallyButtons.vue",
+      "target": "frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/authStore.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/VerifyEmailView.vue",
+      "target": "frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/AppNavbar.vue",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/router/index.js",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/LoginView.vue",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/RegisterView.vue",
+      "target": "frontend/tests/authViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/billing/TokenLedgerCard.vue",
+      "target": "frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/billing/TokenPackageSelector.vue",
+      "target": "frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/billing/WalletBalanceCard.vue",
+      "target": "frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/presignedUpload.js",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/AdminTransactionsView.vue",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/AdminUsersView.vue",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/BillingView.vue",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/UploadSessionModal.vue",
+      "target": "frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workspace/CustomRepairModal.vue",
+      "target": "frontend/tests/customRepairModal.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/HealthScoreGauge.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/TrackClassificationCard.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/ui/RetroSelect.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useStemAudioPlayer.js",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/UploadSessionModal.vue",
+      "target": "frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "frontend/tests/diagnosticTrackCard.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/LedPeakMeter.vue",
+      "target": "frontend/tests/diagnosticTrackCard.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useDialogFocus.js",
+      "target": "frontend/tests/dialogFocus.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "frontend/tests/forgotPasswordModal.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "target": "frontend/tests/goniometerVisualizer.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/DashboardView.vue",
+      "target": "frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/landingView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/workbench.js",
+      "target": "frontend/tests/landingView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/LandingView.vue",
+      "target": "frontend/tests/landingView.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/router/index.js",
+      "target": "frontend/tests/legalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/PrivacyView.vue",
+      "target": "frontend/tests/legalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/TermsView.vue",
+      "target": "frontend/tests/legalViews.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/TrackTallyButtons.vue",
+      "target": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useMultitrackPlayer.js",
+      "target": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useMultitrackPlayer.js",
+      "target": "frontend/tests/multitrackMixerControls.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/presignedUpload.js",
+      "target": "frontend/tests/presignedUpload.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/ui/RetroSelect.vue",
+      "target": "frontend/tests/retroSelect.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/router/index.js",
+      "target": "frontend/tests/routerGuards.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/billing/TokenPackageSelector.vue",
+      "target": "frontend/tests/tokenPackageSelector.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/TrackClassificationCard.vue",
+      "target": "frontend/tests/trackClassificationCard.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useStemAudioPlayer.js",
+      "target": "frontend/tests/trackClassificationCard.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/auth/TurnstileWidget.vue",
+      "target": "frontend/tests/turnstileWidget.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/presignedUpload.js",
+      "target": "frontend/tests/uploadSessionControls.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/UploadSessionModal.vue",
+      "target": "frontend/tests/uploadSessionControls.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useMultitrackPlayer.js",
+      "target": "frontend/tests/useMultitrackPlayer.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/composables/useUserSupportActions.js",
+      "target": "frontend/tests/userSupportActions.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/waveformPeaks.js",
+      "target": "frontend/tests/waveformPeaks.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "frontend/tests/waveformPlayerCanvas.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "frontend/tests/waveformSplitterCanvas.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/workbench.js",
+      "target": "frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/utils/presignedUpload.js",
+      "target": "frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/workbench.js",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/views/AudioWorkbenchView.vue",
+      "target": "frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/auth.js",
+      "target": "frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/stores/workbench.js",
+      "target": "frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workspace/DeleteSessionModal.vue",
+      "target": "frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by"
+    },
+    {
+      "source": "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by"
+    }
+  ],
+  "vueImports": {
+    "frontend/src/components/AppNavbar.vue": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/utils/guest.js"
+    ],
+    "frontend/src/components/DiagnosticTrackCard.vue": [
+      "frontend/src/components/audio/LedPeakMeter.vue"
+    ],
+    "frontend/src/components/HealthScoreGauge.vue": [],
+    "frontend/src/components/LegalDocumentLayout.vue": [],
+    "frontend/src/components/SectionBadge.vue": [],
+    "frontend/src/components/TrackClassificationCard.vue": [
+      "frontend/src/composables/useStemAudioPlayer.js",
+      "frontend/src/components/ui/RetroSelect.vue"
+    ],
+    "frontend/src/components/admin/AdminAccountSecurityCard.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/AdminSecurityConfirmModals.vue": [
+      "frontend/src/composables/useDialogFocus.js"
+    ],
+    "frontend/src/components/admin/AdminTokenAdjustmentForm.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/AdminTransactionsDirectory.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/AdminUserLedgerSection.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/AdminUserOverviewCard.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/AdminUsersDirectory.vue": [
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/components/admin/UserSupportDrawer.vue": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/composables/useDialogFocus.js",
+      "frontend/src/composables/useUserSupportActions.js",
+      "frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "frontend/src/components/admin/AdminSecurityConfirmModals.vue"
+    ],
+    "frontend/src/components/audio/GoniometerVisualizer.vue": [],
+    "frontend/src/components/audio/LedPeakMeter.vue": [],
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue": [
+      "frontend/src/composables/useMultitrackPlayer.js",
+      "frontend/src/utils/waveformPeaks.js",
+      "frontend/src/components/audio/GoniometerVisualizer.vue",
+      "frontend/src/components/audio/LedPeakMeter.vue",
+      "frontend/src/components/audio/TrackTallyButtons.vue",
+      "frontend/src/components/audio/WaveformPlayerCanvas.vue"
+    ],
+    "frontend/src/components/audio/SessionTransportBar.vue": [],
+    "frontend/src/components/audio/TrackTallyButtons.vue": [],
+    "frontend/src/components/audio/WaveformPlayerCanvas.vue": [],
+    "frontend/src/components/audio/WaveformSplitterCanvas.vue": [],
+    "frontend/src/components/auth/ForgotPasswordModal.vue": [
+      "frontend/src/composables/useDialogFocus.js",
+      "frontend/src/components/auth/TurnstileWidget.vue",
+      "frontend/src/composables/useAuthProviders.js"
+    ],
+    "frontend/src/components/auth/GoogleOAuthButton.vue": [
+      "frontend/src/composables/useAuthProviders.js"
+    ],
+    "frontend/src/components/auth/TurnstileWidget.vue": [],
+    "frontend/src/components/billing/TokenLedgerCard.vue": [],
+    "frontend/src/components/billing/TokenPackageSelector.vue": [],
+    "frontend/src/components/billing/WalletBalanceCard.vue": [],
+    "frontend/src/components/ui/RetroSelect.vue": [],
+    "frontend/src/components/workbench/AssetSplitterTab.vue": [
+      "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "frontend/src/components/ui/RetroSelect.vue",
+      "frontend/src/stores/workbench.js"
+    ],
+    "frontend/src/components/workbench/StemSeparatorTab.vue": [
+      "frontend/src/components/ui/RetroSelect.vue",
+      "frontend/src/stores/workbench.js"
+    ],
+    "frontend/src/components/workspace/CustomRepairModal.vue": [],
+    "frontend/src/components/workspace/DeleteSessionModal.vue": [],
+    "frontend/src/components/workspace/InsufficientTokenModal.vue": [],
+    "frontend/src/views/AdminTransactionsView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "frontend/src/components/admin/UserSupportDrawer.vue",
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/views/AdminUsersView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/components/ui/RetroSelect.vue",
+      "frontend/src/components/admin/AdminUsersDirectory.vue",
+      "frontend/src/components/admin/UserSupportDrawer.vue",
+      "frontend/src/utils/adminFormatters.js"
+    ],
+    "frontend/src/views/AudioWorkbenchView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js"
+    ],
+    "frontend/src/views/BillingView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/components/billing/WalletBalanceCard.vue",
+      "frontend/src/components/billing/TokenPackageSelector.vue",
+      "frontend/src/components/billing/TokenLedgerCard.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/utils/guest.js"
+    ],
+    "frontend/src/views/DashboardView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/views/UploadSessionModal.vue",
+      "frontend/src/components/TrackClassificationCard.vue",
+      "frontend/src/components/HealthScoreGauge.vue",
+      "frontend/src/components/DiagnosticTrackCard.vue",
+      "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "frontend/src/components/workspace/DeleteSessionModal.vue",
+      "frontend/src/components/workspace/CustomRepairModal.vue",
+      "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "frontend/src/components/ui/RetroSelect.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/composables/useStemAudioPlayer.js",
+      "frontend/src/utils/guest.js"
+    ],
+    "frontend/src/views/GoogleCallbackView.vue": [
+      "frontend/src/stores/auth.js"
+    ],
+    "frontend/src/views/LandingView.vue": [
+      "frontend/src/components/AppNavbar.vue",
+      "frontend/src/stores/auth.js",
+      "frontend/src/stores/workbench.js"
+    ],
+    "frontend/src/views/LoginView.vue": [
+      "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "frontend/src/components/auth/TurnstileWidget.vue",
+      "frontend/src/composables/useAuthProviders.js",
+      "frontend/src/stores/auth.js"
+    ],
+    "frontend/src/views/PrivacyView.vue": [
+      "frontend/src/components/LegalDocumentLayout.vue"
+    ],
+    "frontend/src/views/RegisterView.vue": [
+      "frontend/src/stores/auth.js",
+      "frontend/src/components/auth/GoogleOAuthButton.vue",
+      "frontend/src/components/auth/TurnstileWidget.vue",
+      "frontend/src/composables/useAuthProviders.js"
+    ],
+    "frontend/src/views/TermsView.vue": [
+      "frontend/src/components/LegalDocumentLayout.vue"
+    ],
+    "frontend/src/views/UploadSessionModal.vue": [
+      "frontend/src/utils/presignedUpload.js"
+    ],
+    "frontend/src/views/VerifyEmailView.vue": [
+      "frontend/src/stores/auth.js"
+    ]
+  }
+}

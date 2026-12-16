@@ -1,0 +1,1309 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "file",
+      "name": "DiagnosticTrackCard.vue",
+      "filePath": "frontend/src/components/DiagnosticTrackCard.vue",
+      "summary": "Menyajikan anomali dan metrik per track, termasuk true peak, korelasi fase, serta peringatan teknis.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "file",
+      "name": "HealthScoreGauge.vue",
+      "filePath": "frontend/src/components/HealthScoreGauge.vue",
+      "summary": "Menampilkan skor kesehatan audio, ringkasan masalah, dan kontrol untuk meminta diagnosis ulang.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "file",
+      "name": "TrackClassificationCard.vue",
+      "filePath": "frontend/src/components/TrackClassificationCard.vue",
+      "summary": "Memperlihatkan label instrumen dan pasangan mikrofon per track, serta menyediakan pratinjau audio dan kontrol koreksi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "file",
+      "name": "LedPeakMeter.vue",
+      "filePath": "frontend/src/components/audio/LedPeakMeter.vue",
+      "summary": "Mengubah tingkat puncak dalam dBFS menjadi segmen warna agar level sinyal dan clipping mudah dilihat.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "file",
+      "name": "MultitrackAuditionPanel.vue",
+      "filePath": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "summary": "Mengambil tautan audio sesi lalu menyatukan pemutar A/B, waveform, kontrol mixer, meter level, dan visualisasi fase.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/audio/MultitrackAuditionPanel.vue:loadAudioSources",
+      "type": "function",
+      "name": "loadAudioSources",
+      "filePath": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "summary": "Mengambil tautan audio terbaru beserta versi asli dan versi hasil perbaikan untuk diteruskan ke pemutar.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        101
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/MultitrackAuditionPanel.vue:handleKeydown",
+      "type": "function",
+      "name": "handleKeydown",
+      "filePath": "frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "summary": "Menjalankan logika handleKeydown di MultitrackAuditionPanel.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        103,
+        121
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/audio/SessionTransportBar.vue",
+      "type": "file",
+      "name": "SessionTransportBar.vue",
+      "filePath": "frontend/src/components/audio/SessionTransportBar.vue",
+      "summary": "Menampilkan ringkasan metadata sesi seperti sample rate, kedalaman bit, serta jumlah track mono dan stereo.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "type": "file",
+      "name": "TrackTallyButtons.vue",
+      "filePath": "frontend/src/components/audio/TrackTallyButtons.vue",
+      "summary": "Mengirim tindakan mute dan solo dari kontrol di setiap track.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "file",
+      "name": "WaveformPlayerCanvas.vue",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menggambar waveform, posisi playback, serta panduan waktu, dan mengirim posisi baru saat pengguna menggeser playback.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:drawRoundedRect",
+      "type": "function",
+      "name": "drawRoundedRect",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menjalankan logika drawRoundedRect di WaveformPlayerCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        96
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:renderCanvas",
+      "type": "function",
+      "name": "renderCanvas",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menjalankan logika renderCanvas di WaveformPlayerCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        98,
+        245
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handlePointerDown",
+      "type": "function",
+      "name": "handlePointerDown",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menjalankan logika handlePointerDown di WaveformPlayerCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        286,
+        296
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handlePointerMove",
+      "type": "function",
+      "name": "handlePointerMove",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menjalankan logika handlePointerMove di WaveformPlayerCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        298,
+        312
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handleKeydown",
+      "type": "function",
+      "name": "handleKeydown",
+      "filePath": "frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "summary": "Menjalankan logika handleKeydown di WaveformPlayerCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        320,
+        339
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "file",
+      "name": "RetroSelect.vue",
+      "filePath": "frontend/src/components/ui/RetroSelect.vue",
+      "summary": "Menyediakan pilihan berbentuk daftar tarik-turun dengan dukungan keyboard dan indikator opsi aktif.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "file",
+      "name": "useMultitrackPlayer.js",
+      "filePath": "frontend/src/composables/useMultitrackPlayer.js",
+      "summary": "Membangun jaringan Web Audio untuk memutar banyak track sekaligus, membandingkan audio asli dan hasil perbaikan, serta menghitung meter level dan fase.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/composables/useMultitrackPlayer.js:useMultitrackPlayer",
+      "type": "function",
+      "name": "useMultitrackPlayer",
+      "filePath": "frontend/src/composables/useMultitrackPlayer.js",
+      "summary": "Menyediakan state reaktif dan kontrol pemutar A/B untuk satu jaringan audio multitrack.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        10,
+        619
+      ]
+    },
+    {
+      "id": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "type": "file",
+      "name": "useStemAudioPlayer.js",
+      "filePath": "frontend/src/composables/useStemAudioPlayer.js",
+      "summary": "Mengelola pratinjau satu stem melalui elemen Audio bersama, termasuk posisi, volume, dan cache tautan audio per sesi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/composables/useStemAudioPlayer.js:getAudioElement",
+      "type": "function",
+      "name": "getAudioElement",
+      "filePath": "frontend/src/composables/useStemAudioPlayer.js",
+      "summary": "Membuat elemen Audio bersama saat diperlukan dan menghubungkan perubahan posisinya ke state UI.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        62
+      ]
+    },
+    {
+      "id": "function:frontend/src/composables/useStemAudioPlayer.js:formatTime",
+      "type": "function",
+      "name": "formatTime",
+      "filePath": "frontend/src/composables/useStemAudioPlayer.js",
+      "summary": "Mengubah jumlah detik ke tampilan menit dan detik.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        67,
+        73
+      ]
+    },
+    {
+      "id": "function:frontend/src/composables/useStemAudioPlayer.js:useStemAudioPlayer",
+      "type": "function",
+      "name": "useStemAudioPlayer",
+      "filePath": "frontend/src/composables/useStemAudioPlayer.js",
+      "summary": "Menyediakan pemutar satu stem yang dipakai bersama oleh kartu track.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        75,
+        218
+      ]
+    },
+    {
+      "id": "file:frontend/src/utils/waveformPeaks.js",
+      "type": "file",
+      "name": "waveformPeaks.js",
+      "filePath": "frontend/src/utils/waveformPeaks.js",
+      "summary": "Mengambil puncak amplitudo per interval, menyelaraskannya ke durasi sesi, dan membentuk tampilan waveform gabungan yang mengikuti mixer.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/utils/waveformPeaks.js:extractAlignedWaveformPeaks",
+      "type": "function",
+      "name": "extractAlignedWaveformPeaks",
+      "filePath": "frontend/src/utils/waveformPeaks.js",
+      "summary": "Merangkum puncak amplitudo per interval agar waveform memakai sumbu waktu yang sama dengan sesi.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        54
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/waveformPeaks.js:mixWaveformPeaks",
+      "type": "function",
+      "name": "mixWaveformPeaks",
+      "filePath": "frontend/src/utils/waveformPeaks.js",
+      "summary": "Menggabungkan puncak waveform dari track yang terdengar sesuai mode playback dan pengaturan mixer.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        60,
+        99
+      ]
+    },
+    {
+      "id": "file:frontend/tests/audioComponents.test.mjs",
+      "type": "file",
+      "name": "audioComponents.test.mjs",
+      "filePath": "frontend/tests/audioComponents.test.mjs",
+      "summary": "Menguji kontrol track, transport, dan meter level audio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "file",
+      "name": "dashboardView.test.mjs",
+      "filePath": "frontend/tests/dashboardView.test.mjs",
+      "summary": "Menguji unggah, diagnosis, perbaikan, dan perubahan status di Studio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/dashboardView.test.mjs:makeSession",
+      "type": "function",
+      "name": "makeSession",
+      "filePath": "frontend/tests/dashboardView.test.mjs",
+      "summary": "Menjalankan logika makeSession di dashboardView.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        34,
+        48
+      ]
+    },
+    {
+      "id": "function:frontend/tests/dashboardView.test.mjs:makeAuditedSession",
+      "type": "function",
+      "name": "makeAuditedSession",
+      "filePath": "frontend/tests/dashboardView.test.mjs",
+      "summary": "Menjalankan logika makeAuditedSession di dashboardView.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        58,
+        69
+      ]
+    },
+    {
+      "id": "function:frontend/tests/dashboardView.test.mjs:mockAuditionBrowser",
+      "type": "function",
+      "name": "mockAuditionBrowser",
+      "filePath": "frontend/tests/dashboardView.test.mjs",
+      "summary": "Menjalankan logika mockAuditionBrowser di dashboardView.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        83,
+        145
+      ]
+    },
+    {
+      "id": "file:frontend/tests/diagnosticTrackCard.test.mjs",
+      "type": "file",
+      "name": "diagnosticTrackCard.test.mjs",
+      "filePath": "frontend/tests/diagnosticTrackCard.test.mjs",
+      "summary": "Menguji tampilan metrik dan peringatan pada kartu diagnosis track.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "file",
+      "name": "multitrackAuditionPanel.test.mjs",
+      "filePath": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "summary": "Menguji pemuatan sumber audio dan perilaku panel pemutar A/B.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/multitrackAuditionPanel.test.mjs:makeTrack",
+      "type": "function",
+      "name": "makeTrack",
+      "filePath": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "summary": "Menjalankan logika makeTrack di multitrackAuditionPanel.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "function:frontend/tests/multitrackAuditionPanel.test.mjs:makePlayer",
+      "type": "function",
+      "name": "makePlayer",
+      "filePath": "frontend/tests/multitrackAuditionPanel.test.mjs",
+      "summary": "Menjalankan logika makePlayer di multitrackAuditionPanel.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        78
+      ]
+    },
+    {
+      "id": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "type": "file",
+      "name": "multitrackMixerControls.test.mjs",
+      "filePath": "frontend/tests/multitrackMixerControls.test.mjs",
+      "summary": "Menguji perubahan volume, pan, mute, solo, dan kontrol master pada mixer.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/tests/multitrackMixerControls.test.mjs:audioParam",
+      "type": "function",
+      "name": "audioParam",
+      "filePath": "frontend/tests/multitrackMixerControls.test.mjs",
+      "summary": "Menjalankan logika audioParam di multitrackMixerControls.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        18
+      ]
+    },
+    {
+      "id": "function:frontend/tests/multitrackMixerControls.test.mjs:audioBuffer",
+      "type": "function",
+      "name": "audioBuffer",
+      "filePath": "frontend/tests/multitrackMixerControls.test.mjs",
+      "summary": "Menjalankan logika audioBuffer di multitrackMixerControls.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        30
+      ]
+    },
+    {
+      "id": "function:frontend/tests/multitrackMixerControls.test.mjs:setupBrowserAudio",
+      "type": "function",
+      "name": "setupBrowserAudio",
+      "filePath": "frontend/tests/multitrackMixerControls.test.mjs",
+      "summary": "Menjalankan logika setupBrowserAudio di multitrackMixerControls.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        32,
+        87
+      ]
+    },
+    {
+      "id": "file:frontend/tests/retroSelect.test.mjs",
+      "type": "file",
+      "name": "retroSelect.test.mjs",
+      "filePath": "frontend/tests/retroSelect.test.mjs",
+      "summary": "Menguji pemilihan opsi dan navigasi keyboard pada daftar tarik-turun.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/tests/trackClassificationCard.test.mjs",
+      "type": "file",
+      "name": "trackClassificationCard.test.mjs",
+      "filePath": "frontend/tests/trackClassificationCard.test.mjs",
+      "summary": "Menguji pratinjau audio, perubahan label, dan perubahan pasangan track.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/useMultitrackPlayer.test.mjs",
+      "type": "file",
+      "name": "useMultitrackPlayer.test.mjs",
+      "filePath": "frontend/tests/useMultitrackPlayer.test.mjs",
+      "summary": "Menguji siklus hidup jaringan Web Audio dan pengendalian playback multitrack.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/tests/useMultitrackPlayer.test.mjs:makeAudioContext",
+      "type": "function",
+      "name": "makeAudioContext",
+      "filePath": "frontend/tests/useMultitrackPlayer.test.mjs",
+      "summary": "Menjalankan logika makeAudioContext di useMultitrackPlayer.test.mjs.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        19,
+        56
+      ]
+    },
+    {
+      "id": "file:frontend/tests/waveformPeaks.test.mjs",
+      "type": "file",
+      "name": "waveformPeaks.test.mjs",
+      "filePath": "frontend/tests/waveformPeaks.test.mjs",
+      "summary": "Menguji perhitungan puncak amplitudo yang sejajar dengan durasi sesi.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/waveformPlayerCanvas.test.mjs",
+      "type": "file",
+      "name": "waveformPlayerCanvas.test.mjs",
+      "filePath": "frontend/tests/waveformPlayerCanvas.test.mjs",
+      "summary": "Menguji gambar waveform dan penentuan posisi playback pada kanvas.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "target": "file:frontend/tests/diagnosticTrackCard.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/HealthScoreGauge.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/TrackClassificationCard.vue",
+      "target": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/TrackClassificationCard.vue",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/TrackClassificationCard.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/TrackClassificationCard.vue",
+      "target": "file:frontend/tests/trackClassificationCard.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "target": "file:frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "target": "file:frontend/tests/diagnosticTrackCard.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/utils/waveformPeaks.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/components/audio/GoniometerVisualizer.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Panel mengambil URL audio bertanda tangan untuk versi asli dan versi hasil perbaikan."
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "function:frontend/src/components/audio/MultitrackAuditionPanel.vue:loadAudioSources",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "target": "function:frontend/src/components/audio/MultitrackAuditionPanel.vue:handleKeydown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/SessionTransportBar.vue",
+      "target": "file:frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "target": "file:frontend/tests/audioComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "target": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "file:frontend/tests/waveformPlayerCanvas.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:drawRoundedRect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:renderCanvas",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handlePointerDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handlePointerMove",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:handleKeydown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:renderCanvas",
+      "target": "function:frontend/src/components/audio/WaveformPlayerCanvas.vue:drawRoundedRect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/ui/RetroSelect.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/ui/RetroSelect.vue",
+      "target": "file:frontend/tests/retroSelect.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "file:frontend/src/utils/waveformPeaks.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "file:frontend/tests/useMultitrackPlayer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "function:frontend/src/composables/useMultitrackPlayer.js:useMultitrackPlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "target": "function:frontend/src/composables/useMultitrackPlayer.js:useMultitrackPlayer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "file:frontend/tests/stemAudioPlayerControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Menguji kontrol pemain stem secara langsung."
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Pemutar satu stem mengambil tautan sumber audio dari API sesi."
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "file:frontend/tests/trackClassificationCard.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "function:frontend/src/composables/useStemAudioPlayer.js:getAudioElement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "function:frontend/src/composables/useStemAudioPlayer.js:formatTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "function:frontend/src/composables/useStemAudioPlayer.js:formatTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "function:frontend/src/composables/useStemAudioPlayer.js:useStemAudioPlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "target": "function:frontend/src/composables/useStemAudioPlayer.js:useStemAudioPlayer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/waveformPeaks.js",
+      "target": "file:frontend/tests/waveformPeaks.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/waveformPeaks.js",
+      "target": "function:frontend/src/utils/waveformPeaks.js:extractAlignedWaveformPeaks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/waveformPeaks.js",
+      "target": "function:frontend/src/utils/waveformPeaks.js:extractAlignedWaveformPeaks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/waveformPeaks.js",
+      "target": "function:frontend/src/utils/waveformPeaks.js:mixWaveformPeaks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/waveformPeaks.js",
+      "target": "function:frontend/src/utils/waveformPeaks.js:mixWaveformPeaks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/tests/audioComponents.test.mjs",
+      "target": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/audioComponents.test.mjs",
+      "target": "file:frontend/src/components/audio/SessionTransportBar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/audioComponents.test.mjs",
+      "target": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/UploadSessionModal.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "function:frontend/tests/dashboardView.test.mjs:makeSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "function:frontend/tests/dashboardView.test.mjs:makeAuditedSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/dashboardView.test.mjs",
+      "target": "function:frontend/tests/dashboardView.test.mjs:mockAuditionBrowser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/diagnosticTrackCard.test.mjs",
+      "target": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/diagnosticTrackCard.test.mjs",
+      "target": "file:frontend/src/components/audio/LedPeakMeter.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "file:frontend/src/components/audio/TrackTallyButtons.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "function:frontend/tests/multitrackAuditionPanel.test.mjs:makeTrack",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+      "target": "function:frontend/tests/multitrackAuditionPanel.test.mjs:makePlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "target": "function:frontend/tests/multitrackMixerControls.test.mjs:audioParam",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "target": "function:frontend/tests/multitrackMixerControls.test.mjs:audioBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/multitrackMixerControls.test.mjs",
+      "target": "function:frontend/tests/multitrackMixerControls.test.mjs:setupBrowserAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/tests/multitrackMixerControls.test.mjs:setupBrowserAudio",
+      "target": "function:frontend/tests/multitrackMixerControls.test.mjs:audioBuffer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/tests/multitrackMixerControls.test.mjs:setupBrowserAudio",
+      "target": "function:frontend/tests/multitrackMixerControls.test.mjs:audioParam",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/tests/retroSelect.test.mjs",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/trackClassificationCard.test.mjs",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/trackClassificationCard.test.mjs",
+      "target": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/useMultitrackPlayer.test.mjs",
+      "target": "file:frontend/src/composables/useMultitrackPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/useMultitrackPlayer.test.mjs",
+      "target": "function:frontend/tests/useMultitrackPlayer.test.mjs:makeAudioContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/tests/waveformPeaks.test.mjs",
+      "target": "file:frontend/src/utils/waveformPeaks.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/waveformPlayerCanvas.test.mjs",
+      "target": "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

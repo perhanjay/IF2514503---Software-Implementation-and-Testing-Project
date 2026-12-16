@@ -1,0 +1,615 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [
+    "docs/verification/SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 14
+    }
+  },
+  "results": [
+    {
+      "path": "docs/verification/BLACK_BOX_TEST_CASES.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 44,
+      "nonEmptyLines": 41,
+      "sections": [
+        {
+          "heading": "Black-Box Test Cases",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 70,
+      "nonEmptyLines": 46,
+      "sections": [
+        {
+          "heading": "Black-Box and White-Box Testing Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Executive summary",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Black-box testing conducted",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Scope and method",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Result",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "White-box testing conducted",
+          "level": 2,
+          "line": 31
+        },
+        {
+          "heading": "Scope and method",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "Result",
+          "level": 3,
+          "line": 37
+        },
+        {
+          "heading": "Failures, warnings, and defects",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "Coverage and interpretation limits",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Supporting documents",
+          "level": 2,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "docs/verification/CODE_COVERAGE_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 45,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Code Coverage Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Results",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "How the runs were collected",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Evidence",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "Interpretation and gaps",
+          "level": 2,
+          "line": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/COVERAGE_MATRIX.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 44,
+      "nonEmptyLines": 35,
+      "sections": [
+        {
+          "heading": "Verification Coverage Matrix",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Coverage metrics baseline",
+          "level": 2,
+          "line": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "docs/verification/DEFECT_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 36,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "Defect Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Confirmed product defects",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Test infrastructure finding",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Dependency security finding",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Excluded invalid run",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Open risk areas",
+          "level": 2,
+          "line": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/verification/E2E_TEST_SCENARIOS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 16,
+      "nonEmptyLines": 14,
+      "sections": [
+        {
+          "heading": "End-to-End Test Scenarios",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "docs/verification/FINAL_QUALITY_ASSESSMENT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 53,
+      "nonEmptyLines": 40,
+      "sections": [
+        {
+          "heading": "Quality and Residual Risk Assessment",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Evidence summary",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Coverage and limitations",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Residual risk",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Follow-up needed for release-level confidence",
+          "level": 2,
+          "line": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/PROGRESS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 118,
+      "nonEmptyLines": 86,
+      "sections": [
+        {
+          "heading": "Software Verification Progress",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Mission state",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Completed discovery work",
+          "level": 2,
+          "line": 51
+        },
+        {
+          "heading": "Current evidence",
+          "level": 2,
+          "line": 89
+        },
+        {
+          "heading": "Next work",
+          "level": 2,
+          "line": 107
+        },
+        {
+          "heading": "Constraints and open questions",
+          "level": 2,
+          "line": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": "docs/verification/REGRESSION_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 39,
+      "nonEmptyLines": 26,
+      "sections": [
+        {
+          "heading": "Regression Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Executed regression baseline",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Reproduction procedure",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Change-to-regression policy",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Current status",
+          "level": 2,
+          "line": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/SYSTEM_UNDERSTANDING.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 96,
+      "nonEmptyLines": 69,
+      "sections": [
+        {
+          "heading": "Polaris Audio — System Understanding",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Architecture and entry points",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Modules and external dependencies",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Domain model",
+          "level": 2,
+          "line": 29
+        },
+        {
+          "heading": "API and authorization surface",
+          "level": 2,
+          "line": 47
+        },
+        {
+          "heading": "Observed state models",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "Critical user journeys to validate",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "Existing test infrastructure",
+          "level": 2,
+          "line": 75
+        },
+        {
+          "heading": "Sources inspected",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "Discovery limits",
+          "level": 2,
+          "line": 92
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "docs/verification/TEST_EXECUTION_REPORT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 148,
+      "nonEmptyLines": 134,
+      "sections": [
+        {
+          "heading": "Test Execution Report",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Results",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Worker-suite notes",
+          "level": 2,
+          "line": 130
+        },
+        {
+          "heading": "Backend execution gate",
+          "level": 2,
+          "line": 136
+        },
+        {
+          "heading": "Defects and follow-up",
+          "level": 2,
+          "line": 140
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "docs/verification/TEST_STRATEGY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 47,
+      "nonEmptyLines": 32,
+      "sections": [
+        {
+          "heading": "Polaris Audio Verification Strategy",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Objective",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Scope and test levels",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Evidence protocol",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Environment controls",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Risk priorities",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Entry and exit criteria",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Regression policy",
+          "level": 2,
+          "line": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 78,
+      "nonEmptyLines": 60,
+      "sections": [
+        {
+          "heading": "Polaris Audio — Behavior Inventory",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Evidence hierarchy used",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Confirmed intended behavior",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "Confirmed defects",
+          "level": 2,
+          "line": 38
+        },
+        {
+          "heading": "Ambiguous behavior requiring a decision or targeted verification",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "Legacy behavior requiring a project-owner decision",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Technical implementation details, not requirements",
+          "level": 2,
+          "line": 68
+        },
+        {
+          "heading": "Behavior authority for the next phase",
+          "level": 2,
+          "line": 76
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "docs/verification/WHITE_BOX_TEST_CASES.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 82,
+      "nonEmptyLines": 78,
+      "sections": [
+        {
+          "heading": "White-Box Test Cases",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

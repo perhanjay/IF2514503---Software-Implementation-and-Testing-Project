@@ -97,6 +97,49 @@ describe('workbench store actions', () => {
     expect(store.uploadProgress).toBe(0)
   })
 
+  it('keeps progress and wallet stable when upload progress has no total and the server omits metadata', async () => {
+    const file = new File(['audio'], 'mix.wav')
+    const pollJob = vi.spyOn(store, 'pollJob').mockImplementation(() => {})
+    auth.updateBalance(12)
+    axios.post
+      .mockResolvedValueOnce({ data: { storageKey: 'staged', uploadUrl: 'https://r2.example.test/put' } })
+      .mockResolvedValueOnce({ data: { jobId: 'job-1', status: 'PROCESSING', walletBalance: null } })
+    uploadFileToPresignedUrl.mockImplementationOnce(async ({ onProgress }) => {
+      onProgress({ loaded: 3, total: 0 })
+      expect(store.uploadProgress).toBe(0)
+      onProgress({ loaded: 5, total: 5 })
+      expect(store.uploadProgress).toBe(99)
+    })
+
+    await store.startSeparation(file)
+
+    expect(store.job).toMatchObject({ jobId: 'job-1', fileName: 'mix.wav', status: 'PROCESSING' })
+    expect(auth.walletBalance).toBe(12)
+    expect(pollJob).toHaveBeenCalledExactlyOnceWith('job-1')
+    expect(store.uploadProgress).toBe(0)
+  })
+
+  it.each([
+    ['separation', 'startSeparation', 'Gagal memulai pemisahan stem audio'],
+    ['split', 'executeSplit', 'Gagal memecah segmen audio'],
+    ['Studio handoff', 'sendToStudio', 'Gagal mengirim stem ke Studio Workspace'],
+  ])('shows a fallback when the %s request has no error details', async (_, action, message) => {
+    const file = new File(['audio'], 'mix.wav')
+    store.job = { jobId: 'job-1' }
+    store.openStemInSplitter({ name: 'vocals' })
+    const failure = {}
+    axios.post.mockRejectedValue(failure)
+
+    const args = { startSeparation: [file], executeSplit: [{ regions: [{ startSec: 0, endSec: 1 }] }], sendToStudio: [] }
+    await expect(store[action](...args[action])).rejects.toBe(failure)
+
+    expect(store.error).toBe(message)
+    expect(store.errorStatus).toBeNull()
+    expect(store.isUploading).toBe(false)
+    expect(store.isSplitting).toBe(false)
+    expect(store.isSendingToStudio).toBe(false)
+  })
+
   it('validates splitter source and non-empty regions before posting', async () => {
     await expect(store.executeSplit({ regions: [{ name: 'part', startSec: 0, endSec: 1 }] }))
       .rejects.toThrow('Pilih stem atau unggah berkas audio')
@@ -167,6 +210,26 @@ describe('workbench store actions', () => {
     expect(result.totalAssets).toBe(0)
   })
 
+  it('keeps split progress stable without total bytes and defaults missing result metadata', async () => {
+    const file = new File(['audio'], 'mix.wav')
+    store.loadLocalFileInSplitter(file)
+    axios.post
+      .mockResolvedValueOnce({ data: { storageKey: 'staging/mix.wav', uploadUrl: 'https://r2.example.test/put' } })
+      .mockResolvedValueOnce({ data: { splitId: 'split-1' } })
+    uploadFileToPresignedUrl.mockImplementationOnce(async ({ onProgress }) => {
+      onProgress({ loaded: 3, total: 0 })
+      expect(store.uploadProgress).toBe(0)
+    })
+
+    await expect(store.executeSplit({ regions: [{ startSec: 0, endSec: 1 }] })).resolves.toMatchObject({
+      splitId: 'split-1',
+      sourceFileName: 'mix.wav',
+      totalAssets: 0,
+      assets: [],
+    })
+    expect(store.uploadProgress).toBe(0)
+  })
+
   it('records split API errors and resets the splitting flag', async () => {
     store.loadLocalFileInSplitter(new File(['audio'], 'mix.wav'))
     const failure = { response: { status: 422, data: { error: 'Invalid region' } } }
@@ -220,6 +283,51 @@ describe('workbench store actions', () => {
     expect(store.isDownloadingZip).toBe(false)
   })
 
+  it.each([
+    [new Blob(['{}']), 'Gagal mengunduh berkas stem audio'],
+    [new Blob(['unparseable']), 'Gagal mengunduh berkas stem audio'],
+    [{ error: 'Stem expired' }, 'Stem expired'],
+  ])('reports stem download errors when the response body is %s', async (data, message) => {
+    store.job = { jobId: 'job-1' }
+    const failure = { response: { data } }
+    axios.get.mockRejectedValue(failure)
+
+    await expect(store.downloadStem('vocals')).rejects.toBe(failure)
+
+    expect(store.error).toBe(message)
+  })
+
+  it.each([
+    ["attachment; filename*=UTF-8'' broken%GG.wav ", 'broken%GG.wav'],
+    ['attachment', 'Polaris_Workbench_Stems.zip'],
+    [42, 'Polaris_Workbench_Stems.zip'],
+  ])('downloads with a safe filename from content disposition %s', async (disposition, filename) => {
+    store.job = { jobId: 'job-zip' }
+    axios.get.mockResolvedValue({ data: new Blob(['zip']), headers: { 'content-disposition': disposition } })
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:download')
+    const revoke = vi.spyOn(URL, 'revokeObjectURL')
+    const clickedFileNames = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      clickedFileNames.push(this.download)
+    })
+
+    await expect(store.downloadZip('job-zip', '')).resolves.toBe(filename)
+    expect(axios.get).toHaveBeenLastCalledWith(
+      '/api/v1/workbench/jobs/job-zip/download-zip?format=auto',
+      { responseType: 'blob' },
+    )
+    expect(clickedFileNames).toEqual([filename])
+    expect(store.isDownloadingZip).toBe(false)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:download')
+  })
+
+  it('rejects a Studio handoff without an active job', async () => {
+    await expect(store.sendToStudio()).rejects.toThrow('Tidak ada pekerjaan pemisahan stem yang aktif')
+    expect(axios.post).not.toHaveBeenCalled()
+    expect(store.isSendingToStudio).toBe(false)
+  })
+
   it('includes source-format hints when exporting a split asset', async () => {
     store.splitResult = {
       sourceFormat: { targetFormat: 'mp3', bitrateKbps: 320 },
@@ -238,6 +346,25 @@ describe('workbench store actions', () => {
     expect(query.get('fileName')).toBe('verse.wav')
     expect(query.get('sourceTargetFormat')).toBe('mp3')
     expect(query.get('sourceBitrateKbps')).toBe('320')
+  })
+
+  it('falls back to generic download names and the original format when export metadata is missing', async () => {
+    store.job = { jobId: 'job-1' }
+    store.splitResult = { splitId: 'split-1' }
+    axios.get.mockResolvedValue({ data: new Blob(['audio']), headers: {} })
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:download')
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+
+    await expect(store.downloadStem('vocals', '')).resolves.toBe('vocals.wav')
+    await expect(store.downloadSplitZip('')).resolves.toBe('Polaris_Workbench_Assets.zip')
+    await expect(store.downloadSplitAsset({ storageKey: 'staging/clip' }, '')).resolves.toBe('asset.wav')
+
+    expect(axios.get.mock.calls).toEqual([
+      ['/api/v1/workbench/jobs/job-1/stems/vocals/download?format=auto', { responseType: 'blob' }],
+      ['/api/v1/workbench/splits/split-1/download-zip?format=auto', { responseType: 'blob' }],
+      ['/api/v1/workbench/export?storageKey=staging%2Fclip&format=auto&fileName=asset.wav', { responseType: 'blob' }],
+    ])
+    expect(store.isDownloadingZip).toBe(false)
   })
 
   it('sends only non-empty Studio options and resets its busy state', async () => {

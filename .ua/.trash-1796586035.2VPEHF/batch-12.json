@@ -1,0 +1,176 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "file",
+      "name": "TokenLedgerCard.vue",
+      "filePath": "frontend/src/components/billing/TokenLedgerCard.vue",
+      "summary": "Menampilkan transaksi token dengan filter kredit atau debit dan kontrol untuk memuat riwayat ulang.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pembayaran"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/billing/TokenLedgerCard.vue:getTxMeta",
+      "type": "function",
+      "name": "getTxMeta",
+      "filePath": "frontend/src/components/billing/TokenLedgerCard.vue",
+      "summary": "Menjalankan logika getTxMeta di TokenLedgerCard.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        66,
+        101
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/billing/TokenLedgerCard.vue:formatDateTime",
+      "type": "function",
+      "name": "formatDateTime",
+      "filePath": "frontend/src/components/billing/TokenLedgerCard.vue",
+      "summary": "Menjalankan logika formatDateTime di TokenLedgerCard.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        111,
+        122
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "file",
+      "name": "TokenPackageSelector.vue",
+      "filePath": "frontend/src/components/billing/TokenPackageSelector.vue",
+      "summary": "Menampilkan pilihan paket token serta kontrol untuk membuka checkout dan memeriksa pesanan tertunda.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pembayaran"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "file",
+      "name": "WalletBalanceCard.vue",
+      "filePath": "frontend/src/components/billing/WalletBalanceCard.vue",
+      "summary": "Menampilkan saldo token, status klaim harian, dan tindakan yang tersedia menurut kondisi akun.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pembayaran"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "file",
+      "name": "billingCardsCoverage.test.mjs",
+      "filePath": "frontend/tests/billingCardsCoverage.test.mjs",
+      "summary": "Menguji tampilan dompet, transaksi, dan pilihan paket token.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian",
+        "pembayaran"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:frontend/tests/tokenPackageSelector.test.mjs",
+      "type": "file",
+      "name": "tokenPackageSelector.test.mjs",
+      "filePath": "frontend/tests/tokenPackageSelector.test.mjs",
+      "summary": "Menguji pemilihan paket dan tindakan checkout Midtrans di UI.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "target": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "target": "function:frontend/src/components/billing/TokenLedgerCard.vue:getTxMeta",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "target": "function:frontend/src/components/billing/TokenLedgerCard.vue:formatDateTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "target": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "target": "file:frontend/tests/tokenPackageSelector.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "target": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "target": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/billingCardsCoverage.test.mjs",
+      "target": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/tests/tokenPackageSelector.test.mjs",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

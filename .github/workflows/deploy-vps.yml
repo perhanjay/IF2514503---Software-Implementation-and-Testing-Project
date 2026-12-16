@@ -1,0 +1,49 @@
+name: Deploy Polaris Audio
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: polaris-vps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' && !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: production
+      url: https://polarisaudio.tech
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_SSH_PORT: ${{ vars.VPS_SSH_PORT || '22' }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+    steps:
+      - name: Deploy commit via SSH
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${VPS_HOST:?Set VPS_HOST in the production environment}"
+          : "${VPS_KNOWN_HOSTS:?Set VPS_KNOWN_HOSTS in the production environment}"
+          : "${VPS_SSH_PRIVATE_KEY:?Set VPS_SSH_PRIVATE_KEY in the production environment}"
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VPS_SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]]
+          (( VPS_SSH_PORT <= 65535 ))
+
+          umask 077
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/polaris-ssh.XXXXXXXX")
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          printf '%s\n' "$VPS_SSH_PRIVATE_KEY" > "$ssh_dir/identity"
+          unset VPS_SSH_PRIVATE_KEY
+
+          ssh -F /dev/null -T -p "$VPS_SSH_PORT" -i "$ssh_dir/identity" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o ConnectTimeout=15 -o ServerAliveInterval=20 -o ServerAliveCountMax=3 \
+            "deploy@$VPS_HOST" "deploy $GITHUB_SHA"

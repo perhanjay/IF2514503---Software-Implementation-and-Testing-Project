@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import AdmZip from 'adm-zip'
+import { GetObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3'
 import prisma from '../src/config/prisma.js'
 import { s3Client } from '../src/config/s3.js'
 import { SessionService } from '../src/services/sessionService.js'
@@ -65,44 +66,40 @@ describe('session service export white-box branches', () => {
     })
   })
 
-  it('downloads repaired ZIPs with generated WAV fallback, duplicate names, and S3 failure recovery', async () => {
+  it('archives actual stored bytes and deduplicates entry names', async () => {
     const session = {
       id: sessionId,
       userId: 'user-1',
       title: 'A/B Mix',
       status: 'REPAIRED',
-      sampleRate: 44100,
       tracks: [
-        { id: 't1', fileName: 'same.wav', durationSec: 0.25 },
-        { id: 't2', fileName: 'same.wav', durationSec: 0.25 },
-        { id: 't3', fileName: 'same.wav', repairedStorageKey: 'repaired/missing.wav', durationSec: 0.5 },
-        { id: 't4', fileName: 'original.wav', originalStorageKey: 'raw/original.wav', durationSec: 0.1 },
+        { id: 't1', fileName: 'same.wav', repairedStorageKey: 'repaired/one.wav' },
+        { id: 't2', fileName: 'same.wav', repairedStorageKey: 'repaired/two.wav' },
+        { id: 't3', fileName: 'same.wav', repairedStorageKey: 'repaired/three.wav' },
       ],
     }
-    const originalSend = s3Client.send
-    let calls = 0
-    try {
-      await withMocks([
-        [prisma.session, 'findUnique', async () => session],
-        [s3Client, 'send', async () => {
-          calls++
-          if (calls === 1) throw new Error('NoSuchKey')
-          return { Body: { transformToByteArray: async () => new Uint8Array([1, 2, 3]) } }
-        }],
-      ], async () => {
-        const result = await SessionService.downloadSessionRepairedZip(sessionId, 'user-1')
-        assert.equal(result.filename, 'Polaris_Session_A_B_Mix_Repaired.zip')
-        assert.equal(calls, 2)
-        const zip = new AdmZip(result.buffer)
-        const entries = zip.getEntries()
-        assert.deepEqual(entries.map((entry) => entry.entryName).sort(), ['FIXED_same.wav', 'original.wav', 'same.wav', 'same_1.wav'])
-        const byName = Object.fromEntries(entries.map((entry) => [entry.entryName, entry.getData()]))
-        assert.equal(byName['same.wav'].subarray(0, 4).toString(), 'RIFF')
-        assert.deepEqual([...byName['original.wav']], [1, 2, 3])
-      })
-    } finally {
-      s3Client.send = originalSend
+    const sources = {
+      'repaired/one.wav': Buffer.from('first WAV'),
+      'repaired/two.wav': Buffer.from('second WAV'),
+      'repaired/three.wav': Buffer.from('repaired WAV'),
     }
+    await withMocks([
+      [prisma.session, 'findUnique', async () => session],
+      [s3Client, 'send', async (command) => {
+        const bytes = sources[command.input.Key]
+        if (command instanceof HeadObjectCommand) return { ContentLength: bytes.length }
+        assert.ok(command instanceof GetObjectCommand)
+        return { Body: bytes }
+      }],
+    ], async () => {
+      const result = await SessionService.downloadSessionRepairedZip(sessionId, 'user-1')
+      assert.equal(result.filename, 'Polaris_Session_A_B_Mix_Repaired.zip')
+      const zip = new AdmZip(result.buffer)
+      assert.deepEqual(zip.getEntries().map((entry) => entry.entryName).sort(), ['FIXED_same.wav', 'FIXED_same_1.wav', 'FIXED_same_2.wav'])
+      assert.deepEqual(zip.readFile('FIXED_same.wav'), sources['repaired/one.wav'])
+      assert.deepEqual(zip.readFile('FIXED_same_1.wav'), sources['repaired/two.wav'])
+      assert.deepEqual(zip.readFile('FIXED_same_2.wav'), sources['repaired/three.wav'])
+    })
   })
 
   it('enforces ZIP download prerequisites before storage access', async () => {
@@ -130,12 +127,12 @@ describe('session service export white-box branches', () => {
       trackPairs: [],
     }
     const debitCalls = []
-    const creditCalls = []
+    const balanceChecks = []
     await assert.rejects(SessionService.generateSessionReportPdf('bad-id', 'user-1'), /Sesi tidak ditemukan/)
     await withMocks([
       [prisma.session, 'findUnique', async () => session],
+      [WalletService, 'ensureSufficientBalance', async (...args) => balanceChecks.push(args)],
       [WalletService, 'debitWithBalanceCheck', async (...args) => debitCalls.push(args)],
-      [WalletService, 'creditToken', async (...args) => creditCalls.push(args)],
     ], async () => {
       await assert.rejects(SessionService.generateSessionReportPdf(sessionId, 'other-user'), /Akses ditolak/)
 
@@ -146,53 +143,38 @@ describe('session service export white-box branches', () => {
       const adminPdf = await SessionService.generateSessionReportPdf(sessionId, 'admin-1', true)
       assert.match(adminPdf.filename, /Audit_Mix/)
       assert.equal(adminPdf.buffer.subarray(0, 4).toString(), '%PDF')
+      assert.equal(balanceChecks.length, 0)
       assert.equal(debitCalls.length, 0)
 
       const memberPdf = await SessionService.generateSessionReportPdf(sessionId, 'user-1')
       assert.match(memberPdf.filename, /Audit_Mix/)
+      assert.deepEqual(balanceChecks, [['user-1', 2, 'mengunduh laporan audit PDF']])
       assert.equal(debitCalls.length, 1)
       assert.deepEqual(debitCalls[0].slice(0, 3), ['user-1', 2, 'DEDUCTION'])
-      assert.equal(creditCalls.length, 0)
     })
   })
 
-  it('refunds a billed report when PDF rendering fails and contains refund failures', async () => {
-    const brokenTrack = new Proxy({ diagnosticResult: { truePeakDbfs: -1 } }, {
-      get(target, key) {
-        if (key === 'fileName') throw new Error('Synthetic PDF rendering failure')
-        return target[key]
-      },
-    })
+  it('rejects insufficient balance before rendering the PDF', async () => {
+    const track = {
+      diagnosticResult: { truePeakDbfs: -1 },
+      get fileName() { assert.fail('PDF rendering began before the balance check') },
+    }
     const session = {
       id: sessionId,
       userId: 'user-1',
-      title: 'Refund Audit',
+      title: 'Report Billing',
       status: 'READY',
       healthScore: 80,
-      tracks: [brokenTrack],
+      tracks: [track],
       trackPairs: [],
     }
-    const credits = []
-    const errors = []
-    const originalError = console.error
-    console.error = (...args) => errors.push(args)
-    try {
-      await withMocks([
-        [prisma.session, 'findUnique', async () => session],
-        [WalletService, 'debitWithBalanceCheck', async () => {}],
-        [WalletService, 'creditToken', async (...args) => { credits.push(args) }],
-      ], async () => {
-        await assert.rejects(SessionService.generateSessionReportPdf(sessionId, 'user-1'), /Synthetic PDF rendering failure/)
-        assert.equal(credits.length, 1)
-        assert.deepEqual(credits[0].slice(0, 3), ['user-1', 2, 'REFUND'])
-
-        WalletService.creditToken = async () => { throw new Error('Synthetic refund failure') }
-        await assert.rejects(SessionService.generateSessionReportPdf(sessionId, 'user-1'), /Synthetic PDF rendering failure/)
-        assert.equal(errors.length, 1)
-        assert.match(errors[0][0], /Report Auto-Refund Failed/)
-      })
-    } finally {
-      console.error = originalError
-    }
+    const insufficient = Object.assign(new Error('Saldo token tidak mencukupi'), { statusCode: 402 })
+    await withMocks([
+      [prisma.session, 'findUnique', async () => session],
+      [WalletService, 'ensureSufficientBalance', async () => { throw insufficient }],
+      [WalletService, 'debitWithBalanceCheck', async () => { assert.fail('Report unexpectedly billed') }],
+    ], async () => {
+      await assert.rejects(SessionService.generateSessionReportPdf(sessionId, 'user-1'), (error) => error === insufficient)
+    })
   })
 })

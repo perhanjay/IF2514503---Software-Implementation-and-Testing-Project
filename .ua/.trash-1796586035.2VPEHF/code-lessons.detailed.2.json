@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T19:37:50.127823+00:00",
+  "files": {
+    "frontend/src/main.js": {
+      "overview": "Berkas ini memulai aplikasi Vue di browser. Di langkah Dari Browser ke Studio, baca berkas ini sebelum router untuk melihat bagaimana aplikasi menyiapkan data bersama dan autentikasi awal.",
+      "sections": [
+        {
+          "title": "Memasang aplikasi Vue",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Kode membuat aplikasi dari komponen akar `App` dan memuat gaya global. `app.use` memasang Pinia dan router agar halaman dapat memakai keadaan bersama dan merespons perubahan alamat.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Memulihkan akses API",
+          "lineRange": [
+            14,
+            19
+          ],
+          "explanation": "Jika browser menyimpan token `polaris_token`, kode memasangnya sebagai header `Authorization` bawaan Axios. Setelah persiapan ini, Vue mulai merender di elemen `#app`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/router/index.js": {
+      "overview": "Router menentukan halaman Vue yang dibuka untuk setiap alamat. Aturannya membantu membedakan jalur pengguna reguler, tamu, dan admin saat mereka menuju Studio atau halaman akun.",
+      "sections": [
+        {
+          "title": "Mendaftarkan alamat halaman",
+          "lineRange": [
+            9,
+            42
+          ],
+          "explanation": "Array `routes` memasangkan alamat dengan komponen dan mendaftarkan alias `/wallet` untuk halaman tagihan. Impor dinamis menunda pemuatan halaman tertentu, termasuk Workbench dan halaman admin, sampai pengguna membuka alamat yang sesuai.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengarahkan akses admin",
+          "lineRange": [
+            44,
+            66
+          ],
+          "explanation": "Penjaga navigasi `beforeEach` membaca token dan peran yang tersimpan di browser. Pengunjung yang tidak memenuhi syarat dialihkan dari halaman admin, sementara admin yang membuka Studio, Workbench, atau dompet dibawa ke halaman pengelolaan pengguna.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menangani halaman masuk",
+          "lineRange": [
+            68,
+            83
+          ],
+          "explanation": "Akun permanen yang sudah memiliki token diarahkan dari halaman masuk atau daftar ke halaman sesuai peran. Jalur pemulihan kata sandi dan tampilan galat OAuth tetap dapat dibuka karena penjaga memeriksa parameter alamatnya.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/views/DashboardView.vue": {
+      "overview": "Halaman Studio menyatukan unggah, klasifikasi, diagnosis, perbaikan, dan hasil sesi. Dari alur masuk Studio, berkas ini menunjukkan kapan browser memanggil API dan bagaimana hasil pekerjaan asinkron muncul kembali pada halaman.",
+      "sections": [
+        {
+          "title": "Menangani kabar pekerjaan",
+          "lineRange": [
+            87,
+            144
+          ],
+          "explanation": "Studio mendengarkan peristiwa progres, berhasil, dan gagal dari Socket.IO. Keberhasilan atau kegagalan mengakhiri penantian untuk ID sesi yang sama serta membersihkan timer terkait.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mencadangkan pemeriksaan status",
+          "lineRange": [
+            158,
+            204
+          ],
+          "explanation": "Studio juga memeriksa status melalui API secara berkala. Saat koneksi Socket.IO tersedia, interval menjadi lebih panjang, dan penantian dihentikan ketika hasil tiba atau waktu tunggunya habis.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Memulai klasifikasi track",
+          "lineRange": [
+            405,
+            431
+          ],
+          "explanation": "Tindakan klasifikasi mengirim permintaan ke API sesi dan menunggu pekerjaan jika API mengembalikan status antrian. Studio lalu membuka tahap klasifikasi dan memuat kembali daftar jika respons belum memuat data sesi yang dapat langsung dipakai.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengonfirmasi lalu mendiagnosis",
+          "lineRange": [
+            494,
+            542
+          ],
+          "explanation": "Konfirmasi klasifikasi menutup tampilan rinci dan mengarahkan pengguna ke tahap diagnosis. Setelah pekerjaan diagnosis selesai, hasilnya disimpan berdasarkan ID sesi agar panel menampilkan data sesinya sendiri.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menerapkan hasil perbaikan",
+          "lineRange": [
+            544,
+            610
+          ],
+          "explanation": "Perbaikan otomatis mengirim permintaan dan menunggu hasil melalui jalur yang sama dengan diagnosis ketika diperlukan. `applyRepairResult` memperbarui sesi, tampilan diagnosis, dan saldo dompet setelah berhasil.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengirim pengaturan per track",
+          "lineRange": [
+            612,
+            663
+          ],
+          "explanation": "Dialog kustom mengisi pilihan awal berdasarkan masalah yang tercatat untuk setiap track. Saat pengguna menyimpan pilihannya, halaman mengirim pengaturan itu ke API perbaikan kustom dan menerapkan hasil yang dikembalikan.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Membuka dan menutup Studio",
+          "lineRange": [
+            953,
+            982
+          ],
+          "explanation": "Sesi yang selesai diunggah langsung ditambahkan atau diperbarui pada daftar. Saat halaman dibuka, Studio mengambil data akun, dompet, dan sesi serta menyiapkan koneksi progres. Saat ditutup, kode membersihkan koneksi, pemutar stem, dan timer notifikasi.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/views/UploadSessionModal.vue": {
+      "overview": "Dialog ini menangani pemilihan berkas, progres per berkas, dan penyelesaian unggah. Langkah Mengunggah Rekaman Track menelusuri jalur berkas terpisah ke penyimpanan objek, sementara kode ini juga menyediakan jalur untuk arsip ZIP.",
+      "sections": [
+        {
+          "title": "Melacak pilihan dan progres",
+          "lineRange": [
+            8,
+            34
+          ],
+          "explanation": "Setiap baris unggah menyimpan keadaan dan jumlah byte yang telah dikirim. Untuk berkas audio terpisah, progres dihitung dari total byte sehingga satu berkas besar memberi bobot yang sesuai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Menyiapkan berkas pilihan",
+          "lineRange": [
+            65,
+            107
+          ],
+          "explanation": "Pilihan baru membuat catatan antrean untuk setiap berkas dan membersihkan sesi unggah lama jika ada. Nomor generasi berubah agar tanggapan dari unggahan sebelumnya tidak diterapkan pada daftar baru.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengunggah satu berkas",
+          "lineRange": [
+            109,
+            147
+          ],
+          "explanation": "Fungsi ini mengirim satu berkas ke URL yang tersedia dan memperbarui progres hanya untuk generasi aktif. Saat URL dianggap kedaluwarsa, aplikasi mengosongkan tautan lama dan menyiapkan daftar untuk percobaan menggunakan sesi baru.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membuka dan menuntaskan sesi",
+          "lineRange": [
+            149,
+            185
+          ],
+          "explanation": "`initDirectSession` meminta ID sesi dan URL unggah dengan mengirim judul serta metadata berkas. `finalizeDirectSession` mengonfirmasi sesi ke API setelah berkas tersedia, lalu meneruskan hasil ke Studio melalui peristiwa `uploaded`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membatasi unggahan bersamaan",
+          "lineRange": [
+            187,
+            224
+          ],
+          "explanation": "Beberapa pekerja berbagi indeks antrean dan masing-masing mengunggah satu berkas setiap putaran. Dialog mengonfirmasi sesi setelah semua berkas berhasil dan memungkinkan percobaan ulang terhadap berkas yang gagal.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memilih jalur unggah",
+          "lineRange": [
+            226,
+            268
+          ],
+          "explanation": "Pilihan satu ZIP dikirim sebagai formulir multipart ke API, sedangkan berkas audio biasa memakai URL unggah per berkas. Jalur audio melewati berkas yang telah berhasil agar percobaan ulang tidak mengulang seluruh pekerjaan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengulang unggahan yang gagal",
+          "lineRange": [
+            270,
+            313
+          ],
+          "explanation": "Tombol ulang dapat mengirim kembali satu berkas jika sesi dan URL masih tersedia atau menjalankan alur awal jika keduanya perlu diperbarui. Tombol mulai terlebih dahulu memeriksa pilihan berkas dan keduanya menampilkan pesan kegagalan dari API bila tersedia.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "frontend/src/utils/presignedUpload.js": {
+      "overview": "Pembantu ini memeriksa pilihan berkas dan mengirim audio langsung ke URL penyimpanan bertanda tangan. Studio dan Workbench berbagi fungsi unggahnya, sehingga cara menampilkan progres dan membaca respons penyimpanan konsisten.",
+      "sections": [
+        {
+          "title": "Menentukan tipe konten",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "Konstanta menetapkan batas ukuran dan ekstensi yang dikenal. `inferAudioContentType` memakai tipe audio dari browser bila tersedia atau memperkirakannya dari ekstensi nama berkas.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memeriksa pilihan berkas",
+          "lineRange": [
+            29,
+            72
+          ],
+          "explanation": "Pemeriksaan mencakup jumlah, ukuran, dan jenis setiap berkas. Hasilnya menentukan jalur untuk satu arsip ZIP atau untuk kumpulan berkas audio terpisah.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengirim berkas langsung",
+          "lineRange": [
+            77,
+            98
+          ],
+          "explanation": "`XMLHttpRequest` mengirim berkas dengan metode PUT dan header `Content-Type` ke URL penyimpanan. Peristiwa `upload.onprogress` memberi jumlah byte yang dapat dipakai antarmuka untuk menampilkan progres.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membedakan hasil unggahan",
+          "lineRange": [
+            100,
+            138
+          ],
+          "explanation": "Respons sukses mengembalikan status dan ETag jika dapat dibaca. Kode menandai respons 403 sebagai kedaluwarsa serta membedakan masalah koneksi dan pembatalan, sehingga dialog dapat memilih tindakan pemulihan yang sesuai.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue": {
+      "overview": "Panel ini menjadi antarmuka pemutar A/B di Studio. Ia mengambil tautan audio dari API, menyerahkannya ke pemutar multitrack, dan menampilkan waveform, meter, serta kontrol yang dipakai untuk membandingkan kedua versi.",
+      "sections": [
+        {
+          "title": "Memantau hasil perbaikan",
+          "lineRange": [
+            11,
+            46
+          ],
+          "explanation": "Panel menjeda pemutaran saat ditutup dan memuat sumber baru ketika sesi yang sudah diperbaiki menerima pembaruan. Watcher memperhatikan status serta waktu pembaruan sesi agar URL sumber mengikuti hasil perbaikan terbaru.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Menyiapkan data waveform",
+          "lineRange": [
+            48,
+            72
+          ],
+          "explanation": "Nilai terhitung menyatukan waveform untuk mixer dan menyesuaikan tampilan dengan track yang di-mute atau di-solo. Waveform track mengikuti mode A atau B dan memakai data yang tersedia sebagai cadangan jika versi yang diminta belum ada.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Mengambil sumber audio",
+          "lineRange": [
+            83,
+            101
+          ],
+          "explanation": "Panel mengambil URL dari `audio-sources` dengan parameter waktu agar permintaan memakai data baru. Setelah memastikan ada track, panel memberi daftar tersebut ke composable pemutar dan menyimpan pesan galat apabila pemuatan gagal.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Mengatur pintasan pemutaran",
+          "lineRange": [
+            103,
+            131
+          ],
+          "explanation": "Tombol spasi mengubah status play atau pause, A dan B mengganti versi, dan M mengaktifkan pemeriksaan mono. Panel melepas pendengar keyboard dan membersihkan pemutar ketika komponen dilepas.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "frontend/src/composables/useMultitrackPlayer.js": {
+      "overview": "Composable ini membangun jaringan Web Audio yang dipakai panel untuk memainkan track dan membandingkan versi A dan B. Ia juga menyiapkan waveform dan data meter serta membersihkan sumber playback saat pemutar selesai digunakan.",
+      "sections": [
+        {
+          "title": "Merangkai jalur keluaran",
+          "lineRange": [
+            48,
+            109
+          ],
+          "explanation": "AudioContext dibuat ketika dibutuhkan dan menyediakan jalur stereo serta jalur penjumlahan mono. Keluaran master terhubung ke speaker dan dua analyser yang membaca sinyal kiri dan kanan.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memuat dan mendekode audio",
+          "lineRange": [
+            114,
+            192
+          ],
+          "explanation": "Kode mengambil data dari URL, mengubahnya menjadi buffer audio, dan membatasi jumlah pekerjaan yang berlangsung sekaligus. Nomor pemuatan diperiksa selama proses agar data lama tidak menggantikan sesi yang lebih baru.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Menyiapkan track dan waveform",
+          "lineRange": [
+            194,
+            249
+          ],
+          "explanation": "Setiap track menyimpan buffer asli serta buffer hasil perbaikan atau cadangan ke sumber asli bila diperlukan. Puncak waveform dibentuk terhadap durasi sesi yang sama agar gambar tiap track sejajar.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memulai track secara sinkron",
+          "lineRange": [
+            254,
+            333
+          ],
+          "explanation": "Untuk setiap track, pemutar membuat sumber A dan B, mengaturnya dengan gain terpisah, lalu menyambungkannya ke volume, pan, dan mute atau solo. Kedua sumber memakai waktu mulai dan posisi awal yang sama.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Beralih versi dan mono",
+          "lineRange": [
+            398,
+            451
+          ],
+          "explanation": "Perpindahan A/B menurunkan gain satu sumber sambil menaikkan gain sumber lainnya selama lima milidetik. Pemeriksaan mono memakai perpindahan gain yang serupa untuk mengalihkan keluaran master ke penjumlahan kanal kiri dan kanan.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memperbarui meter audio",
+          "lineRange": [
+            511,
+            564
+          ],
+          "explanation": "Loop membaca data waktu pada kedua analyser, mengambil amplitudo terbesar, dan mengubahnya menjadi dBFS untuk meter. Pembacaan analyser yang sama tersedia pula untuk goniometer, yang menggambarkan hubungan kedua kanal.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Melepas pemutar audio",
+          "lineRange": [
+            566,
+            586
+          ],
+          "explanation": "`dispose` menghentikan playback, menutup AudioContext ketika masih terbuka, dan mengosongkan referensi pemutar serta daftar track. Vue juga memanggil fungsi ini ketika komponen yang memakai composable dilepas.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "frontend/src/stores/workbench.js": {
+      "overview": "Store Pinia ini menyimpan keadaan alat pemisah stem dan pemotong audio. Langkah Menjelajahi Audio Workbench mengikutinya dari unggah, pemantauan pekerjaan, dan hasil hingga pengiriman stem kembali ke Studio.",
+      "sections": [
+        {
+          "title": "Menyimpan keadaan Workbench",
+          "lineRange": [
+            91,
+            112
+          ],
+          "explanation": "Store menyimpan tab aktif, pekerjaan, progres unggah, serta sumber dan hasil pemotongan. Getter memberi tampilan cara membaca apakah pekerjaan sedang berlangsung dan apakah pemotong memiliki sumber audio.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Menjalankan pemisahan stem",
+          "lineRange": [
+            137,
+            201
+          ],
+          "explanation": "`startSeparation` meminta URL unggah, mengirim berkas, dan memulai pemisahan menggunakan kunci objek yang dikembalikan API. Store menyimpan ID pekerjaan dan memperbarui saldo token ketika API menyertakan saldo baru.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memantau status pemisahan",
+          "lineRange": [
+            203,
+            269
+          ],
+          "explanation": "Store memeriksa pekerjaan segera dan kemudian setiap satu setengah detik. Token polling membantu mengabaikan respons untuk pekerjaan lama, sedangkan pemantauan dihentikan saat selesai, gagal, atau sudah melewati batas galat berturut-turut.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memotong region audio",
+          "lineRange": [
+            312,
+            397
+          ],
+          "explanation": "Store mengubah waktu awal dan akhir setiap region menjadi angka dan mengirimnya bersama durasi fade. Sumber berupa berkas lokal diunggah terlebih dahulu, sedangkan stem yang sudah tersedia dikirim sebagai rujukan pekerjaan dan nama stem.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Mengirim hasil ke Studio",
+          "lineRange": [
+            506,
+            535
+          ],
+          "explanation": "Store meminta API membuat sesi dari pekerjaan pemisahan aktif. Judul dan pilihan stem menjadi parameter opsional sehingga pengguna dapat meneruskan hasil yang diinginkan untuk diperiksa di Studio.",
+          "tourOrder": 8
+        }
+      ]
+    }
+  }
+}

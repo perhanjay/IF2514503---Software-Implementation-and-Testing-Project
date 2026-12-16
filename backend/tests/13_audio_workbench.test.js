@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import AdmZip from 'adm-zip';
@@ -13,6 +14,8 @@ import prisma from '../src/config/prisma.js';
 import redis, { isRedisReady } from '../src/config/redis.js';
 import { s3Client, BUCKET_NAME, ensureBucketExists } from '../src/config/s3.js';
 import { WalletService } from '../src/services/walletService.js';
+import { enqueueSeparationTask } from '../src/services/workbenchService.js';
+import { spawnPythonWorker } from '../src/services/pythonWorkerClient.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 function makeWavBuffer({
@@ -1274,6 +1277,161 @@ describe('Audio Workbench API (Stem Separator, Asset Splitter, & Session Bridge)
         s3Client.send(new HeadObjectCommand({ Bucket: BUCKET_NAME, Key: initSepRes.body.storageKey }))
       );
     });
+  });
+
+  describe('export with an empty transcoder result', () => {
+    const id = randomUUID();
+    let storageKey;
+
+    before(async () => {
+      const userId = userA.user.id;
+      storageKey = `workbench/${userId}/${id}/vocals.flac`;
+      const track = { name: 'vocals', storageKey, fileName: 'vocals.flac' };
+      createdJobIds.push(id);
+      createdSplitIds.push(id);
+
+      await redis.set(`workbench:job:${id}`, JSON.stringify({
+        jobId: id, userId, status: 'COMPLETED', fileName: 'Mix.flac', stems: [track]
+      }), 'EX', 3600);
+      await redis.set(`workbench:split:${id}`, JSON.stringify({
+        splitId: id, userId, sourceFileName: 'Mix.flac', assets: [track]
+      }), 'EX', 3600);
+    });
+
+    for (const [label, endpoint, workerResult] of [
+      ['single file', '/export', {}],
+      ['single stem', `/jobs/${id}/stems/vocals/download`, { items: [] }],
+      ['stem ZIP', `/jobs/${id}/download-zip`, {}],
+      ['asset ZIP', `/splits/${id}/download-zip`, { items: [] }]
+    ]) {
+      it(`returns 502 for ${label} export when the transcoder returns no audio`, async (t) => {
+        const workerUrl = 'http://workbench-empty-export.test';
+        const settings = { PYTHON_WORKER_MODE: 'daemon', PYTHON_WORKER_URL: workerUrl };
+        for (const [name, value] of Object.entries(settings)) {
+          const previous = process.env[name];
+          process.env[name] = value;
+          t.after(() => {
+            if (previous === undefined) delete process.env[name];
+            else process.env[name] = previous;
+          });
+        }
+
+        let outputPath;
+        const worker = t.mock.method(globalThis, 'fetch', async (url, options) => {
+          assert.equal(url, `${workerUrl}/run`);
+          const { mode, payload } = JSON.parse(options.body);
+          assert.equal(mode, '--export-stdin');
+          assert.equal(payload.items.length, 1);
+          assert.equal(payload.items[0].sourceStorageKey, storageKey);
+          outputPath = payload.items[0].outputPath;
+          await fs.writeFile(outputPath, 'partial export');
+          return Response.json(workerResult);
+        });
+
+        const res = await request(app)
+          .get(`/api/v1/workbench${endpoint}`)
+          .set('Authorization', `Bearer ${tokenA}`)
+          .query(endpoint === '/export' ? { format: 'wav24', storageKey } : { format: 'wav24' });
+
+        assert.equal(worker.mock.callCount(), 1);
+        assert.equal(res.status, 502);
+        assert.match(res.headers['content-type'], /^application\/json\b/);
+        assert.equal(res.headers['content-disposition'], undefined);
+        assert.deepEqual(res.body, { error: 'Worker tidak mengembalikan hasil ekspor audio' });
+        assert.ok(outputPath);
+        await assert.rejects(fs.access(path.dirname(outputPath)), { code: 'ENOENT' });
+      });
+    }
+  });
+
+  it('keeps owner polling available when a running Workbench job loses its Redis record', { timeout: 30000 }, async (t) => {
+    const fileName = 'redis-recovery.wav';
+    const audio = makeWavBuffer();
+    const authorized = (req, token = tokenA) => req.set('Authorization', `Bearer ${token}`);
+    const init = await authorized(request(app).post('/api/v1/workbench/upload-init'))
+      .send({ fileName, mimeType: 'audio/wav', fileSize: audio.length })
+      .expect(200);
+    const upload = await fetch(init.body.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'audio/wav' },
+      body: audio
+    });
+    assert.equal(upload.ok, true);
+
+    let announceWorker;
+    const workerStarted = new Promise((resolve) => { announceWorker = resolve; });
+    let releaseWorker;
+    const workerMayFinish = new Promise((resolve) => { releaseWorker = resolve; });
+    const workerUrl = 'http://workbench-recovery.test';
+    const originalEnv = Object.fromEntries(['PYTHON_WORKER_MODE', 'PYTHON_WORKER_URL']
+      .map((key) => [key, process.env[key]]));
+    process.env.PYTHON_WORKER_MODE = 'daemon';
+    process.env.PYTHON_WORKER_URL = workerUrl;
+    t.after(async () => {
+      releaseWorker();
+      await enqueueSeparationTask(async () => {});
+      for (const [key, value] of Object.entries(originalEnv)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    });
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+      assert.equal(url, `${workerUrl}/run`);
+      const { mode, payload } = JSON.parse(options.body);
+      assert.equal(mode, '--separate-stdin');
+      announceWorker(payload);
+      await workerMayFinish;
+      return Response.json(await spawnPythonWorker(payload, mode));
+    });
+
+    const queued = await authorized(request(app).post('/api/v1/workbench/separate'))
+      .send({ sourceStorageKey: init.body.storageKey, fileName })
+      .expect(202);
+    const { jobId, tokensCharged } = queued.body;
+    createdJobIds.push(jobId);
+    const poll = (token = tokenA) => authorized(request(app).get(`/api/v1/workbench/jobs/${jobId}`), token);
+    const { redisKey } = await workerStarted;
+    assert.equal(redisKey, `workbench:job:${jobId}`);
+    const { body: processing } = await poll().expect(200);
+    assert.equal(processing.status, 'PROCESSING');
+
+    assert.equal(await redis.del(redisKey), 1);
+    // A Python progress update can recreate the record before the job finishes.
+    const progressUpdate = { status: 'PROCESSING', progress: 65, stepMessage: 'Memisahkan audio' };
+    await redis.set(redisKey, JSON.stringify(progressUpdate), 'EX', 86400);
+    const { body: partial } = await poll().expect(200);
+    assert.equal(partial.jobId, jobId);
+    assert.equal(partial.fileName, fileName);
+    assert.equal(partial.progress, 65);
+    assert.equal(partial.stepMessage, progressUpdate.stepMessage);
+    assert.deepEqual(partial.sourceFormat, processing.sourceFormat);
+    await poll(tokenB).expect(403);
+
+    await redis.del(redisKey);
+    assert.equal((await poll().expect(200)).body.status, 'PROCESSING');
+    await poll(tokenB).expect(403);
+    // Leave a progress-only record for the worker and terminal update to merge.
+    await redis.set(redisKey, JSON.stringify(progressUpdate), 'EX', 86400);
+    releaseWorker();
+    await enqueueSeparationTask(async () => {});
+
+    const { body: completed } = await poll().expect(200);
+    assert.equal(completed.status, 'COMPLETED', completed.error);
+    assert.equal(completed.progress, 100);
+    assert.equal(completed.fileName, fileName);
+    assert.deepEqual(completed.sourceFormat, processing.sourceFormat);
+    assert.equal(completed.stems.length, 4);
+    assert.equal(JSON.parse(await redis.get(redisKey)).userId, userA.user.id);
+    await poll(tokenB).expect(403);
+    assert.deepEqual(
+      await prisma.tokenTransaction.findMany({
+        where: { referenceId: jobId },
+        select: { type: true, amount: true }
+      }),
+      [{ type: 'DEDUCTION', amount: -tokensCharged }]
+    );
+    await redis.del(redisKey);
+    await poll().expect(404);
   });
 
   describe('6. Workbench Token Deduction, 402 Guards & Auto-Refund', () => {

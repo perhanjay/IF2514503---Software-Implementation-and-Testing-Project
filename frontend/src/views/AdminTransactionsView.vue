@@ -6,13 +6,15 @@ import AppNavbar from '../components/AppNavbar.vue'
 import AdminTransactionsDirectory from '../components/admin/AdminTransactionsDirectory.vue'
 import UserSupportDrawer from '../components/admin/UserSupportDrawer.vue'
 import { formatNumberId } from '../utils/adminFormatters'
+import { ADMIN_DEDUCTION_LABEL } from '../utils/tokenTransactions'
 
 const TYPE_FILTER_OPTIONS = [
   { id: 'ALL', label: 'Semua' },
-  { id: 'TOPUP', label: 'Top-Up' },
-  { id: 'DEDUCTION', label: 'Pemakaian' },
-  { id: 'WELCOME_GRANT', label: 'Bonus & Klaim' },
-  { id: 'REFUND', label: 'Pengembalian' }
+  { id: 'TOPUP', label: 'Top-Up', params: { type: 'TOPUP' } },
+  { id: 'USAGE', label: 'Pemakaian', params: { type: 'DEDUCTION', source: 'usage' } },
+  { id: 'DEDUCTION', label: ADMIN_DEDUCTION_LABEL, params: { type: 'DEDUCTION', source: 'admin' } },
+  { id: 'WELCOME_GRANT', label: 'Bonus & Klaim', params: { type: 'WELCOME_GRANT' } },
+  { id: 'REFUND', label: 'Pengembalian', params: { type: 'REFUND' } }
 ]
 
 const transactions = ref([])
@@ -21,7 +23,7 @@ const pagination = ref({ page: 1, limit: 20, total: 0, totalPages: 1 })
 const loading = ref(false)
 const error = ref('')
 const searchQuery = ref('')
-const selectedType = ref('ALL')
+const selectedFilter = ref(TYPE_FILTER_OPTIONS[0])
 const currentPage = ref(1)
 const selectedUserId = ref(null)
 const isDrawerOpen = ref(false)
@@ -32,7 +34,7 @@ let fetchRequestId = 0
 const kpiCards = computed(() => [
   { key: 'circulation', label: 'Total Beredar', value: metrics.value.totalInCirculation, icon: Coins, iconBg: 'bg-[#87d7ff]' },
   { key: 'purchased', label: 'Total Pembelian', value: metrics.value.totalPurchased, icon: ArrowDownLeft, iconBg: 'bg-[#d8f3dc]' },
-  { key: 'burned', label: 'Total Konsumsi DSP', value: metrics.value.totalBurned, icon: Flame, iconBg: 'bg-[#ffcae6]' },
+  { key: 'burned', label: 'Total Token Keluar', value: metrics.value.totalBurned, icon: Flame, iconBg: 'bg-[#ffcae6]' },
   { key: 'grants', label: 'Hibah & Bonus', value: metrics.value.totalGrants, icon: Gift, iconBg: 'bg-[#fff099]' }
 ])
 
@@ -41,9 +43,8 @@ async function fetchTransactions() {
   loading.value = true
   error.value = ''
   try {
-    const params = { page: currentPage.value, limit: 20 }
+    const params = { page: currentPage.value, limit: 20, ...selectedFilter.value.params }
     if (searchQuery.value.trim()) params.q = searchQuery.value.trim()
-    if (selectedType.value !== 'ALL') params.type = selectedType.value
     const res = await axios.get('/api/v1/admin/transactions', { params })
     if (reqId !== fetchRequestId) return
     transactions.value = res.data.transactions || []
@@ -64,10 +65,10 @@ watch(searchQuery, () => {
   searchTimeout = setTimeout(() => { currentPage.value = 1; fetchTransactions() }, 300)
 })
 
-function selectType(typeId) {
-  if (selectedType.value === typeId) return
+function selectType(filter) {
+  if (selectedFilter.value.id === filter.id) return
   clearTimeout(searchTimeout)
-  selectedType.value = typeId
+  selectedFilter.value = filter
   currentPage.value = 1
   fetchTransactions()
 }
@@ -82,10 +83,10 @@ function goToPage(page) {
 function clearFilters() {
   clearTimeout(searchTimeout)
   const hadSearch = searchQuery.value !== ''
-  if (!hadSearch && selectedType.value === 'ALL' && currentPage.value === 1) return
+  if (!hadSearch && selectedFilter.value.id === 'ALL' && currentPage.value === 1) return
   if (hadSearch) skipNextSearchWatch = true
   searchQuery.value = ''
-  selectedType.value = 'ALL'
+  selectedFilter.value = TYPE_FILTER_OPTIONS[0]
   currentPage.value = 1
   fetchTransactions()
 }
@@ -178,9 +179,9 @@ onBeforeUnmount(() => clearTimeout(searchTimeout))
             v-for="opt in TYPE_FILTER_OPTIONS"
             :key="opt.id"
             type="button"
-            :aria-pressed="selectedType === opt.id"
-            @click="selectType(opt.id)"
-            :class="selectedType === opt.id ? 'bg-[#111111] text-white' : 'bg-white text-[#111111] hover:bg-[#f5f3eb]'"
+            :aria-pressed="selectedFilter.id === opt.id"
+            @click="selectType(opt)"
+            :class="selectedFilter.id === opt.id ? 'bg-[#111111] text-white' : 'bg-white text-[#111111] hover:bg-[#f5f3eb]'"
             class="h-10 px-3.5 rounded-full border-[1.5px] border-[#111111] shadow-[1.5px_2px_0_#111111] text-xs font-bold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#111111] focus-visible:outline-offset-2"
           >{{ opt.label }}</button>
         </div>
@@ -188,7 +189,7 @@ onBeforeUnmount(() => clearTimeout(searchTimeout))
 
       <AdminTransactionsDirectory
         :transactions="transactions" :loading="loading" :error="error" :pagination="pagination" :current-page="currentPage"
-        :has-active-filters="Boolean(searchQuery || selectedType !== 'ALL')"
+        :has-active-filters="Boolean(searchQuery || selectedFilter.id !== 'ALL')"
         @open-user="openUserDrawer" @page-change="goToPage" @retry="fetchTransactions" @clear-filters="clearFilters"
       />
     </main>

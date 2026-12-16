@@ -1,0 +1,23 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/base.css",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/index.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.css",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/readex-pro-license.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

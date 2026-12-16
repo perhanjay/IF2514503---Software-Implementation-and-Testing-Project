@@ -1,0 +1,41 @@
+adminDirectories|paginasi, indikator proses, dan keadaan galat pada direktori admin
+adminFormatters|format angka, tanggal, transaksi, dan lencana untuk panel admin
+adminSecurityConfirmModals|dialog konfirmasi tindakan admin dan navigasi fokus
+adminSupportCards|kartu pengaturan keamanan, rincian akun, dan riwayat token pengguna
+appBootstrap|pemasangan Vue, Pinia, dan router serta pemulihan header autentikasi
+appNavbar|navigasi, menu akun, pengaturan profil, dan perubahan kata sandi
+ audioComponents|kontrol track, transport, dan meter level audio
+ authStore|penyimpanan sesi autentikasi dan pembaruan data pengguna
+ authVerificationFlows|verifikasi email, pendaftaran, dan perpindahan setelah login Google
+ authViews|verifikasi email, pemulihan akun, dan perilaku tampilan login
+ billingCardsCoverage|tampilan dompet, transaksi, dan pilihan paket token
+ criticalViews|alur halaman yang langsung memanggil API, termasuk admin dan tagihan
+ customRepairModal|masukan dan tindakan pada dialog perbaikan audio kustom
+ dashboardView|unggah, diagnosis, perbaikan, dan perubahan status di Studio
+ diagnosticTrackCard|tampilan metrik dan peringatan pada kartu diagnosis track
+ dialogFocus|pengalihan serta pemulihan fokus keyboard saat dialog dibuka dan ditutup
+ forgotPasswordModal|permintaan tautan reset dan penggantian kata sandi melalui dialog pemulihan
+ goniometerVisualizer|perilaku kanvas visualisasi fase dan penghentian pembaruan
+ insufficientTokenModal|perilaku Studio saat saldo tidak cukup dan tindakan pada dialog terkait
+ landingView|halaman utama, pilihan Studio dan Workbench, serta alur tamu
+ legalViews|halaman kebijakan privasi dan ketentuan layanan publik
+ multitrackAuditionPanel|pemuatan sumber audio dan perilaku panel pemutar A/B
+ multitrackMixerControls|perubahan volume, pan, mute, solo, dan kontrol master pada mixer
+ presignedUpload|validasi pilihan berkas, unggahan bertanda tangan, dan pemetaan galat
+ retroSelect|pemilihan opsi dan navigasi keyboard pada daftar tarik-turun
+ routerGuards|akses halaman dan pengalihan untuk tamu, pengguna, dan admin
+ stemAudioPlayerControls|posisi, volume, jeda, dan pembersihan pemutar satu stem
+ tokenPackageSelector|pemilihan paket dan tindakan checkout Midtrans di UI
+ trackClassificationCard|pratinjau audio, perubahan label, dan perubahan pasangan track
+ turnstileWidget|pemasangan widget Turnstile dan penanganan token serta galat
+ uploadSessionControls|pemilihan berkas, progres unggah, dan pemulihan saat unggah gagal
+ useMultitrackPlayer|siklus hidup jaringan Web Audio dan pengendalian playback multitrack
+ userSupportActions|permintaan API untuk status akun, token, dan pencabutan sesi oleh admin
+ userSupportDrawer|interaksi pada panel pengelolaan akun dan tanggapan atas perubahan pengguna
+ waveformPeaks|perhitungan puncak amplitudo yang sejajar dengan durasi sesi
+ waveformPlayerCanvas|gambar waveform dan penentuan posisi playback pada kanvas
+ waveformSplitterCanvas|pemilihan region, penggeseran batas, dan pemotongan melalui kanvas
+ workbenchActions|aksi Workbench untuk pekerjaan pemisahan, ekspor, dan pengiriman ke Studio
+ workbenchComponents|perilaku halaman Workbench dan komponen tiap alat
+ workbenchPolling|pembaruan berkala status pekerjaan dan penghentian siklus polling
+ workspaceDialogControls|kontrol menutup dan mengonfirmasi tindakan pada dialog Studio

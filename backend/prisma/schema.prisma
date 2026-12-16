@@ -34,6 +34,20 @@ enum SessionStatus {
   EXPIRED
 }
 
+enum StudioJobStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+
+  @@map("StudioRepairJobStatus")
+}
+
+enum StudioJobOperation {
+  REPAIR
+  CLASSIFY
+  DIAGNOSE
+}
+
 enum TrackStatus {
   PENDING
   ANALYZED
@@ -128,8 +142,27 @@ model Session {
   tracks             Track[]
   trackPairs         TrackPair[]
   repairConfig       RepairConfig?
+  studioJob          StudioJob?
 
   @@map("sessions")
+}
+
+model StudioJob {
+  sessionId      String                @id @map("session_id")
+  jobId          String                @unique @map("job_id")
+  operation      StudioJobOperation    @default(REPAIR)
+  mode           String?
+  previousStatus SessionStatus         @map("previous_status")
+  status         StudioJobStatus
+  tokensCharged  Int                   @map("tokens_charged")
+  leaseUntil     DateTime?             @map("lease_until")
+  result         Json                  @default("{}")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+
+  session        Session               @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([status, leaseUntil])
+  @@map("studio_repair_jobs")
 }
 
 model Track {

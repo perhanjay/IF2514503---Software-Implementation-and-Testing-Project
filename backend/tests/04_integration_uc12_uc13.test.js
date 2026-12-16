@@ -1,9 +1,17 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { DeleteObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
+import AdmZip from 'adm-zip';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
 import app from '../src/app.js';
 import prisma from '../src/config/prisma.js';
+import redis from '../src/config/redis.js';
+import { getJwtSecret } from '../src/config/jwt.js';
+import { BUCKET_NAME, s3Client } from '../src/config/s3.js';
+import { SessionService } from '../src/services/sessionService.js';
+import { reportText } from './helpers/pdfText.js';
 import { createTestUser, cleanupTestData, TEST_EMAIL_DOMAIN } from './helpers/testDb.js';
 
 function makeWavBufferWithTone(freq = 100, durationSec = 1.0, sampleRate = 48000, numChannels = 1, decay = 0, invert = false) {
@@ -60,6 +68,147 @@ async function pollSessionJobUntilDone(sessionId, token, timeoutMs = 15000) {
   }
   throw new Error(`Timed out waiting for session job ${sessionId}`);
 }
+
+const pdfAudioFormats = [
+  ['pcm_s16le', '16-bit PCM'],
+  ['pcm_s24le', '24-bit PCM'],
+  ['pcm_f32le', '32-bit Float']
+];
+
+for (const [codec, encoding] of pdfAudioFormats) {
+  it(`reports the diagnosed DC offset and source format ${encoding} in the Studio PDF`, { timeout: 30000 }, async (t) => {
+    const { user } = await createTestUser({ balance: 2 });
+    let sessionId;
+    t.after(async () => {
+      try {
+        if (sessionId) {
+          await SessionService.waitForSessionJob(sessionId);
+          await SessionService.deleteSession(sessionId, user.id);
+          await redis.del(`studio:job:${sessionId}`);
+        }
+      } finally {
+        await prisma.user.delete({ where: { id: user.id } });
+      }
+    });
+    const token = jwt.sign({ userId: user.id, role: user.role, authTime: Date.now() }, getJwtSecret());
+    const authorize = (req) => req.set('Authorization', `Bearer ${token}`);
+    const audio = execFileSync('ffmpeg', [
+      '-v', 'error', '-f', 'lavfi', '-i', 'aevalsrc=0.25+0.18*sin(2*PI*440*t):s=48000:d=0.5',
+      '-c:a', codec, '-f', 'wav', 'pipe:1'
+    ]);
+    const zip = new AdmZip();
+    zip.addFile('Offset.wav', audio);
+    const upload = await authorize(request(app).post('/api/v1/sessions/upload-direct'))
+      .field('title', 'Studio PDF source format and diagnosis')
+      .attach('files', zip.toBuffer(), 'stems.zip');
+    assert.equal(upload.status, 201, upload.text);
+    const { id, tracks } = upload.body.session;
+    sessionId = id;
+    assert.equal(tracks.length, 1);
+    const [track] = tracks;
+    const endpoint = `/api/v1/sessions/${id}`;
+    const verify = await authorize(request(app).post(`${endpoint}/verify-integrity`));
+    assert.equal(verify.status, 200, verify.text);
+    assert.equal(verify.body.verificationSummary.status, 'PASSED');
+
+    const classified = await authorize(request(app).post(`${endpoint}/classify`));
+    assert.equal(classified.status, 202, classified.text);
+    const classification = await pollSessionJobUntilDone(id, token);
+    assert.equal(classification.jobId, classified.body.jobId);
+    assert.equal(classification.status, 'COMPLETED', classification.error);
+    const labeled = await authorize(request(app).patch(`${endpoint}/tracks/${track.id}/label`)).send({ label: 'Bass' });
+    assert.equal(labeled.status, 200, labeled.text);
+    const finalized = await authorize(request(app).post(`${endpoint}/finalize-classification`));
+    assert.equal(finalized.status, 200, finalized.text);
+
+    const queued = await authorize(request(app).post(`${endpoint}/diagnose`));
+    assert.equal(queued.status, 202, queued.text);
+    const completed = await pollSessionJobUntilDone(id, token);
+    assert.equal(completed.jobId, queued.body.jobId);
+    assert.equal(completed.status, 'COMPLETED', completed.error);
+    const diagnostics = await authorize(request(app).get(`${endpoint}/diagnostics`));
+    assert.equal(diagnostics.status, 200, diagnostics.text);
+    assert.ok(diagnostics.body.healthScore >= 90, 'offset alone leaves a high aggregate score');
+    const [{ diagnosticResult }] = diagnostics.body.tracks;
+    assert.equal(diagnosticResult.hasDcOffset, true);
+    assert.equal(diagnosticResult.healthStatus, 'Warning');
+
+    const downloaded = await authorize(request(app).get(`${endpoint}/report`)).responseType('blob');
+    assert.equal(downloaded.status, 200, downloaded.text);
+    assert.match(downloaded.headers['content-type'], /^application\/pdf\b/);
+    assert.equal(downloaded.body.subarray(0, 5).toString('ascii'), '%PDF-');
+    const rendered = reportText(downloaded.body);
+    assert.ok(rendered.includes(`FORMAT SUMBER\n48 kHz / ${encoding}\n`), rendered);
+    assert.match(rendered, /STATUS\nOffset\.wav\nBass\n[^\n]+ dBFS\n[^\n]+\nOFFSET\nDC Offset\n/);
+    assert.match(rendered, /Perlu Penyesuaian/);
+    assert.match(rendered, /DC Offset 25\.00%/);
+    assert.doesNotMatch(rendered, /Optimal \(Bersih\)/);
+  });
+}
+
+it('fails Studio diagnosis without publishing a health score when a source disappears', { timeout: 30000 }, async (t) => {
+  const { user } = await createTestUser();
+  let sessionId;
+  t.after(async () => {
+    try {
+      if (sessionId) {
+        await SessionService.waitForSessionJob(sessionId);
+        await SessionService.deleteSession(sessionId, user.id);
+        await redis.del(`studio:job:${sessionId}`);
+      }
+    } finally {
+      await prisma.user.delete({ where: { id: user.id } });
+    }
+  });
+  const token = jwt.sign({ userId: user.id, role: user.role, authTime: Date.now() }, getJwtSecret());
+  const authorize = (req) => req.set('Authorization', `Bearer ${token}`);
+  const missingAudio = makeWavBufferWithTone(880, 0.5);
+  const upload = await authorize(request(app).post('/api/v1/sessions/upload-direct'))
+    .field('title', 'DSP diagnosis with a missing source')
+    .attach('files', makeWavBufferWithTone(440, 0.5), 'Ready.wav')
+    .attach('files', missingAudio, 'Missing.wav');
+  assert.equal(upload.status, 201, upload.text);
+  const { id, tracks } = upload.body.session;
+  sessionId = id;
+  const endpoint = `/api/v1/sessions/${id}`;
+  const verify = await authorize(request(app).post(`${endpoint}/verify-integrity`));
+  assert.equal(verify.status, 200);
+  assert.equal(verify.body.verificationSummary.status, 'PASSED');
+  const { originalStorageKey } = tracks.find(({ fileName }) => fileName === 'Missing.wav');
+  await s3Client.send(new DeleteObjectCommand({ Bucket: BUCKET_NAME, Key: originalStorageKey }));
+
+  const startDiagnosis = async () => {
+    const queued = await authorize(request(app).post(`${endpoint}/diagnose`));
+    assert.equal(queued.status, 202, queued.text);
+    const job = await pollSessionJobUntilDone(id, token);
+    assert.equal(job.jobId, queued.body.jobId);
+    return job;
+  };
+  const failed = await startDiagnosis();
+  assert.equal(failed.status, 'FAILED');
+  assert.match(failed.error, /Missing\.wav.*tidak dapat dibaca/i);
+  assert.equal(failed.tracksDiagnostics, undefined);
+  const diagnostics = await authorize(request(app).get(`${endpoint}/diagnostics`));
+  assert.equal(diagnostics.status, 200);
+  assert.equal(diagnostics.body.session.status, 'READY');
+  assert.equal(diagnostics.body.healthScore, null);
+  assert.equal(diagnostics.body.tracks.length, 2);
+  assert.ok(diagnostics.body.tracks.every((track) => track.diagnosticResult === null));
+
+  await s3Client.send(new PutObjectCommand({
+    Bucket: BUCKET_NAME, Key: originalStorageKey, Body: missingAudio, ContentType: 'audio/wav'
+  }));
+  const completed = await startDiagnosis();
+  assert.equal(completed.status, 'COMPLETED', completed.error);
+  assert.notEqual(completed.jobId, failed.jobId);
+  assert.equal(completed.tracksDiagnostics.length, 2);
+  const saved = await authorize(request(app).get(`${endpoint}/diagnostics`));
+  assert.equal(saved.status, 200);
+  assert.equal(saved.body.session.status, 'READY');
+  assert.ok(Number.isFinite(saved.body.healthScore));
+  assert.deepEqual(saved.body.tracks.map((track) => track.fileName).sort(), ['Missing.wav', 'Ready.wav']);
+  assert.ok(saved.body.tracks.every((track) => Number.isFinite(track.diagnosticResult?.truePeakDbfs)));
+});
 
 describe('Phase T6: End-to-End API Integration (UC-12 & UC-13)', () => {
   let userFixture;

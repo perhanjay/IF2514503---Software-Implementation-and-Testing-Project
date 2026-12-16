@@ -4,6 +4,7 @@ import request from 'supertest';
 import { app } from '../src/server.js';
 import prisma from '../src/config/prisma.js';
 import jwt from 'jsonwebtoken';
+import { createTestUser } from './helpers/testDb.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_polaris_jwt_key_2026_ippl';
 
@@ -108,6 +109,44 @@ describe('Global Token Audit Trail API (GET /api/v1/admin/transactions)', () => 
       assert.equal(tx.type, 'DEDUCTION');
       assert.ok(tx.amount < 0);
     }
+  });
+
+  test('filters an admin balance deduction separately from usage, including legacy usage without a reference', async (t) => {
+    const { user, wallet } = await createTestUser({ balance: 12 });
+    t.after(() => prisma.user.delete({ where: { id: user.id } }));
+    const adminAuthorization = `Bearer ${adminToken}`;
+    await prisma.tokenTransaction.createMany({
+      data: [null, 'SESSION-AUDIT-USAGE'].map((referenceId) => ({
+        userId: user.id, walletId: wallet.id, type: 'DEDUCTION', amount: -1, description: 'Pemakaian DSP', referenceId
+      }))
+    });
+
+    const adjustment = await request(app)
+      .post(`/api/v1/admin/users/${user.id}/tokens`)
+      .set('Authorization', adminAuthorization)
+      .send({ amount: 3, type: 'DEDUCTION', description: 'Koreksi saldo admin' });
+    assert.equal(adjustment.status, 200, adjustment.text);
+    assert.equal(adjustment.body.wallet.balance, 9);
+
+    const getAudit = (query) => request(app)
+      .get('/api/v1/admin/transactions')
+      .query({ type: 'DEDUCTION', q: user.email, ...query })
+      .set('Authorization', adminAuthorization);
+    const admin = await getAudit({ source: 'admin' });
+    assert.equal(admin.status, 200, admin.text);
+    assert.equal(admin.body.pagination.total, 1);
+    assert.equal(admin.body.transactions[0].description, 'Koreksi saldo admin');
+    assert.equal(admin.body.transactions[0].amount, -3);
+    assert.match(admin.body.transactions[0].referenceId, /^ADM:/);
+
+    const usage = await getAudit({ source: 'usage' });
+    assert.equal(usage.status, 200, usage.text);
+    assert.equal(usage.body.pagination.total, 2);
+    assert.deepEqual(new Set(usage.body.transactions.map((tx) => tx.referenceId)), new Set([null, 'SESSION-AUDIT-USAGE']));
+
+    const allDebits = await getAudit({});
+    assert.equal(allDebits.body.pagination.total, 3);
+    assert.equal(admin.body.metrics.totalBurned, allDebits.body.metrics.totalBurned);
   });
 
   test('TX-API-05: Search query q filters by referenceId or user email', async () => {

@@ -1,0 +1,499 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "docs/superpowers/specs/2026-11-11-admin-user-management-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 327,
+      "nonEmptyLines": 277,
+      "sections": [
+        {
+          "heading": "Design Specification: Admin User Management & Support Dashboard",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Intent & Objective",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "2. Goals, Non-Goals, & Anti-Goals",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "Anti-Goals",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "3. Constraints",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "4. Approaches Considered",
+          "level": 2,
+          "line": 55
+        },
+        {
+          "heading": "Approach 1: Integrated Admin Module within Core Stack (Selected)",
+          "level": 3,
+          "line": 57
+        },
+        {
+          "heading": "Approach 2: Lightweight Admin API + In-place Overlays (Rejected)",
+          "level": 3,
+          "line": 62
+        },
+        {
+          "heading": "Approach 3: Independent Standalone Admin Micro-App (Rejected)",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "5. Technical Specification & Implementation Details",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "5.1 Data Model Changes (`prisma/schema.prisma`)",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "5.2 Backend API & Security Architecture",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "Middleware: `requireAdmin`",
+          "level": 4,
+          "line": 104
+        },
+        {
+          "heading": "Middleware Update: `authenticate`",
+          "level": 4,
+          "line": 115
+        },
+        {
+          "heading": "Admin Routes & Endpoints (`backend/src/routes/adminUserRoutes.js`)",
+          "level": 4,
+          "line": 123
+        },
+        {
+          "heading": "5.3 Frontend Architecture (`frontend/src/`)",
+          "level": 3,
+          "line": 220
+        },
+        {
+          "heading": "Router Configuration (`frontend/src/router/index.js`)",
+          "level": 4,
+          "line": 222
+        },
+        {
+          "heading": "Navigation Bar Integration",
+          "level": 4,
+          "line": 242
+        },
+        {
+          "heading": "Component Architecture: `AdminUsersView.vue` & `UserSupportDrawer.vue`",
+          "level": 4,
+          "line": 255
+        },
+        {
+          "heading": "6. Testing Strategy",
+          "level": 2,
+          "line": 279
+        },
+        {
+          "heading": "6.1 Backend Automated Tests (`backend/tests/12_admin_user_management.test.js`)",
+          "level": 3,
+          "line": 281
+        },
+        {
+          "heading": "7. Boundaries & Rules",
+          "level": 2,
+          "line": 311
+        },
+        {
+          "heading": "8. Success Criteria",
+          "level": 2,
+          "line": 321
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 25
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 180,
+      "nonEmptyLines": 150,
+      "sections": [
+        {
+          "heading": "Design Document: Admin Role Segregation & Global Token Audit Trail",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Intent & The Why",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "2. Goals, Non-Goals & Anti-Goals",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Anti-Goals",
+          "level": 3,
+          "line": 36
+        },
+        {
+          "heading": "3. Constraints",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "4. Approaches & Decisions",
+          "level": 2,
+          "line": 54
+        },
+        {
+          "heading": "Selected Approach: Dedicated Admin Portal with Support Inspection",
+          "level": 3,
+          "line": 56
+        },
+        {
+          "heading": "5. Detailed Specifications",
+          "level": 2,
+          "line": 70
+        },
+        {
+          "heading": "A. Backend Architecture & Security Middleware",
+          "level": 3,
+          "line": 72
+        },
+        {
+          "heading": "B. Frontend Architecture & Design",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "6. Verification Plan & Quality Gates",
+          "level": 2,
+          "line": 168
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 141,
+      "nonEmptyLines": 117,
+      "sections": [
+        {
+          "heading": "Design Specification: Perombakan Panel Admin ke Design System v2",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Tujuan & Masalah yang Diselesaikan",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Non-Goals & Anti-Goals",
+          "level": 3,
+          "line": 21
+        },
+        {
+          "heading": "2. Kendala & Kontrak Sistem",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "3. Pendekatan yang Dipertimbangkan & Pilihan Terpilih",
+          "level": 2,
+          "line": 42
+        },
+        {
+          "heading": "4. Spesifikasi Desain per Layar & Komponen",
+          "level": 2,
+          "line": 53
+        },
+        {
+          "heading": "4.1 Manajemen Pengguna (`/admin/users` — [`AdminUsersView.vue`](../../../frontend/src/views/AdminUsersView.vue))",
+          "level": 3,
+          "line": 55
+        },
+        {
+          "heading": "4.2 Audit Transaksi Token (`/admin/transactions` — [`AdminTransactionsView.vue`](../../../frontend/src/views/AdminTransactionsView.vue))",
+          "level": 3,
+          "line": 74
+        },
+        {
+          "heading": "4.3 Drawer Dukungan Pengguna (`UserSupportDrawer`) — Ringkas, Bebas Yapping & Tanpa UUID",
+          "level": 3,
+          "line": 100
+        },
+        {
+          "heading": "5. Urutan Implementasi & Verifikasi",
+          "level": 2,
+          "line": 135
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-23-asset-splitter-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 125,
+      "nonEmptyLines": 100,
+      "sections": [
+        {
+          "heading": "Design Document: Multi-Region Asset Splitter (Pengganti Smart Silence Trimmer di Audio Workbench)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Intent & The Why",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "2. Goals, Non-Goals, & Anti-Goals",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 20
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "Anti-Goals",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "3. Constraints",
+          "level": 2,
+          "line": 45
+        },
+        {
+          "heading": "4. Technical Design",
+          "level": 2,
+          "line": 61
+        },
+        {
+          "heading": "4.1 Deteksi Multi-Region Otomatis & Parietas Klien–Server",
+          "level": 3,
+          "line": 63
+        },
+        {
+          "heading": "4.2 Kanvas Interaktif (`WaveformSplitterCanvas.vue`) & Daftar Region",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "4.3 Backend API (`/api/v1/workbench`)",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "4.4 Python Worker (`worker/src/workbench/silence_trimmer.py` & `worker.py`)",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "5. Testing Strategy (IPPL Standard)",
+          "level": 2,
+          "line": 105
+        },
+        {
+          "heading": "6. What's Left to the Builder",
+          "level": 2,
+          "line": 121
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 14
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-23-audio-workbench-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 187,
+      "nonEmptyLines": 153,
+      "sections": [
+        {
+          "heading": "Design Document: Audio Workbench (AI Stem Separator & Visual Smart Silence Trimmer)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Intent & The Why",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "2. Goals, Non-Goals, & Anti-Goals",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 33
+        },
+        {
+          "heading": "Anti-Goals",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "3. Constraints",
+          "level": 2,
+          "line": 46
+        },
+        {
+          "heading": "4. Approaches Considered",
+          "level": 2,
+          "line": 69
+        },
+        {
+          "heading": "5. Architecture & Technical Design Decisions",
+          "level": 2,
+          "line": 79
+        },
+        {
+          "heading": "5.1 Navigasi & Struktur Halaman Frontend",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "5.2 Tab 1: AI Stem Separator (Source Separation)",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "5.3 Tab 2: Visual Smart Silence Trimmer & De-Clicker",
+          "level": 3,
+          "line": 98
+        },
+        {
+          "heading": "5.4 Desain Backend API (`/api/v1/workbench`)",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "5.5 Desain Python Worker (`worker/src/workbench/`) & Concurrency Guard",
+          "level": 3,
+          "line": 133
+        },
+        {
+          "heading": "5.6 Infrastruktur & Docker Provisioning",
+          "level": 3,
+          "line": 150
+        },
+        {
+          "heading": "5.7 Kebijakan Token & Konsistensi Guest",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "6. Testing Strategy (IPPL Standard)",
+          "level": 2,
+          "line": 162
+        },
+        {
+          "heading": "7. What's Left to the Builder",
+          "level": 2,
+          "line": 181
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 18
+      }
+    }
+  ]
+}

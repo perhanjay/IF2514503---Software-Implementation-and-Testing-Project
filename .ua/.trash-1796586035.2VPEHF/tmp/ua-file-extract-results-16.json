@@ -1,0 +1,135 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "frontend/.dockerignore"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 19,
+      "nonEmptyLines": 17,
+      "services": [
+        {
+          "name": "development",
+          "image": "node:26-alpine",
+          "ports": [
+            5173
+          ],
+          "startLine": 2,
+          "endLine": 10
+        },
+        {
+          "name": "build",
+          "image": "development",
+          "ports": [],
+          "startLine": 11,
+          "endLine": 14
+        },
+        {
+          "name": "production",
+          "image": "nginx:alpine",
+          "ports": [
+            80
+          ],
+          "startLine": 15,
+          "endLine": 20
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM node:26-alpine AS development",
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 3,
+          "endLine": 3
+        },
+        {
+          "name": "COPY package*.json ./",
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "RUN npm install",
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "COPY . .",
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "EXPOSE 5173",
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "CMD [\"npm\", \"run\", \"dev\", \"--\", \"--host\", \"0.0.0.0\", \"--port\", \"",
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "FROM development AS build",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "RUN npm run build",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "FROM nginx:alpine AS production",
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "COPY --from=build /app/dist /usr/share/nginx/html",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "COPY nginx.conf /etc/nginx/conf.d/default.conf",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "EXPOSE 80",
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "CMD [\"nginx\", \"-g\", \"daemon off;\"]",
+          "startLine": 19,
+          "endLine": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 3,
+        "stepCount": 14
+      }
+    }
+  ]
+}

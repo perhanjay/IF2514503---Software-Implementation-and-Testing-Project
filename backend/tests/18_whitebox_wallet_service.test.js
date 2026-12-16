@@ -169,6 +169,17 @@ describe('wallet service white-box branches', () => {
     }
   })
 
+  it('preserves a transaction failure without an error message after the balance check passes', async (t) => {
+    const failure = new Error()
+    t.after(replace(prisma.wallet, 'findUnique', async () => wallet))
+    t.after(replace(prisma, '$transaction', async () => { throw failure }))
+
+    await assert.rejects(
+      WalletService.debitWithBalanceCheck('user-1', 5, 'REPAIR', 'repair'),
+      (error) => error === failure,
+    )
+  })
+
   it('claims a daily grant atomically inside prisma.$transaction with advisory lock and rejects recent claims', async () => {
     let query
     let lockAcquired = false

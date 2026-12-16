@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { uploadFileToPresignedUrl, classifySelectedSessionFiles, inferAudioContentType } from '../src/utils/presignedUpload.js'
 
 function makeFakeXhr({ status = 200, etag = '"abc123"', triggerError = false, triggerAbort = false } = {}) {
@@ -39,6 +39,46 @@ function makeFakeXhr({ status = 200, etag = '"abc123"', triggerError = false, tr
 }
 
 describe('presignedUpload helper', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('falls back to the file size and clamps inconsistent XHR progress', async () => {
+    const file = new File(['audio'], 'take.wav')
+    const onProgress = vi.fn()
+    const xhr = {
+      upload: {},
+      status: 204,
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+    }
+    const XMLHttpRequest = vi.fn(function () { return xhr })
+    vi.stubGlobal('XMLHttpRequest', XMLHttpRequest)
+
+    const result = uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.test/take', onProgress })
+    xhr.upload.onprogress(undefined)
+    xhr.upload.onprogress({ lengthComputable: false, loaded: file.size + 10 })
+    xhr.upload.onprogress({ lengthComputable: true, loaded: 3, total: 0 })
+    xhr.onload()
+
+    expect(XMLHttpRequest).toHaveBeenCalledOnce()
+    expect(xhr.open).toHaveBeenCalledWith('PUT', 'https://r2.example.test/take', true)
+    expect(xhr.send).toHaveBeenCalledWith(file)
+    expect(onProgress.mock.calls).toEqual([
+      [{ loaded: 0, total: file.size }],
+      [{ loaded: file.size, total: file.size }],
+      [{ loaded: 3, total: file.size }],
+    ])
+    await expect(result).resolves.toEqual({ status: 204, etag: null })
+  })
+
+  it('uses the declared audio type or falls back to WAV for unknown extensions', () => {
+    expect(inferAudioContentType({ name: 'recording', type: ' Audio/FLAC ' })).toBe('audio/flac')
+    expect(inferAudioContentType({ name: 'take.MP3', type: 'application/octet-stream' })).toBe('audio/mpeg')
+    expect(inferAudioContentType({ name: 'recording' })).toBe('audio/wav')
+    expect(classifySelectedSessionFiles()).toMatchObject({ mode: 'invalid', error: expect.stringContaining('Pilih minimal satu') })
+    expect(classifySelectedSessionFiles([{}])).toMatchObject({ mode: 'invalid', error: expect.stringContaining('"unknown"') })
+  })
+
   it('uploads via isolated PUT without Authorization header and reports byte progress', async () => {
     const file = new File(['RIFFtest'], '01_Kick.wav', { type: 'audio/wav' })
     const fake = makeFakeXhr({ status: 200, etag: '"etag-1"' })
@@ -92,6 +132,36 @@ describe('presignedUpload helper', () => {
     await expect(
       uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.com/abort', createXhr: () => abortFake.xhr })
     ).rejects.toMatchObject({ statusCode: 0, isAborted: true })
+  })
+
+  it.each([
+    [{ status: 403 }, { statusCode: 403, isExpired: true }],
+    [{ status: 500 }, { statusCode: 500 }],
+    [{ triggerError: true }, { statusCode: 0, isNetworkError: true }],
+    [{ triggerAbort: true }, { statusCode: 0, isAborted: true }],
+  ])('identifies failed uploads of unnamed audio (%j)', async (outcome, errorDetails) => {
+    const file = new File(['audio'], '')
+    const { xhr } = makeFakeXhr(outcome)
+
+    await expect(uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.test/put', createXhr: () => xhr }))
+      .rejects.toMatchObject({ ...errorDetails, message: expect.stringContaining('"berkas"') })
+  })
+
+  it('completes an upload when the XHR implementation has no progress target', async () => {
+    const file = new File(['audio'], 'take.wav')
+    const onProgress = vi.fn()
+    const xhr = {
+      status: 201,
+      open: vi.fn(),
+      setRequestHeader: vi.fn(),
+      send: vi.fn(),
+    }
+
+    const result = uploadFileToPresignedUrl({ file, uploadUrl: 'https://r2.example.test/take', onProgress, createXhr: () => xhr })
+    xhr.onload()
+    await expect(result).resolves.toEqual({ status: 201, etag: null })
+    expect(xhr.send).toHaveBeenCalledWith(file)
+    expect(onProgress).not.toHaveBeenCalled()
   })
 
   it('classifies standalone audio, single zip, and rejects dotfiles, empty, multi-zip, >50 files, >250MB, >500MB, or mixed selections', () => {

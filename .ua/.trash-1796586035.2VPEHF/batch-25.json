@@ -1,0 +1,519 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "type": "document",
+      "name": "backend-coverage-API-COV-008-summary.md",
+      "filePath": "docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk cakupan kode backend dari pelaksanaan uji API-COV-008.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "type": "document",
+      "name": "backend-coverage-run-history-summary.md",
+      "filePath": "docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk riwayat pengukuran cakupan kode backend.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/backend-session-worker-test-development-20261128.md",
+      "type": "document",
+      "name": "backend-session-worker-test-development-20261128.md",
+      "filePath": "docs/verification/evidence/backend-session-worker-test-development-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pengembangan uji komunikasi backend dengan worker pemrosesan sesi.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/backend-workbench-test-development-notes-20261128.md",
+      "type": "document",
+      "name": "backend-workbench-test-development-notes-20261128.md",
+      "filePath": "docs/verification/evidence/backend-workbench-test-development-notes-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pengembangan uji penyimpanan dan komunikasi worker pada Workbench.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "type": "document",
+      "name": "blackbox-payment-webhook-live-postgres-20261129.md",
+      "filePath": "docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pengujian API pembayaran yang dijalankan dengan PostgreSQL.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "type": "document",
+      "name": "e2e-01-registration-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pendaftaran dan verifikasi akun.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "type": "document",
+      "name": "e2e-02-live-session-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk persiapan sesi Studio sampai hasil diagnosis.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "type": "document",
+      "name": "e2e-03-repair-audition-download-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk perbaikan, pembandingan dengar, dan unduhan audio.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "type": "document",
+      "name": "e2e-04-workbench-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pemrosesan di Workbench dan pengiriman hasil ke Studio.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "type": "document",
+      "name": "e2e-04-workbench-preflight-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pemeriksaan lingkungan sebelum menjalankan uji Workbench.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "type": "document",
+      "name": "e2e-05-asset-splitter-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pemotongan audio di Asset Splitter dan ekspor hasilnya.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "type": "document",
+      "name": "e2e-06-admin-boundary-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pemeriksaan batas akses panel admin.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "type": "document",
+      "name": "e2e-06-admin-management-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "summary": "Mencatat bukti atau catatan pelaksanaan untuk pengelolaan akun oleh admin.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-01-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-01 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-02-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-02 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-03-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-03 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-04-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-04 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-05-live-20261128.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-05 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-06-live-20261129.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-06 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "type": "document",
+      "name": "e2e-harness-e2e-07-live-20261129.md",
+      "filePath": "docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "summary": "Mencatat pelaksanaan skenario uji menyeluruh E2E-07 dengan perangkat uji yang dapat digunakan ulang.",
+      "tags": [
+        "verifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/backend-coverage-run-history-summary.md",
+      "target": "document:docs/verification/evidence/backend-coverage-API-COV-008-summary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/backend-session-worker-test-development-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/backend-workbench-test-development-notes-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-01-registration-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-02-live-session-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-03-repair-audition-download-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "target": "file:backend/tests/13_audio_workbench.test.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-04-workbench-preflight-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-04-workbench-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "target": "document:docs/verification/TEST_EXECUTION_REPORT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-06-admin-management-live-20261128.md",
+      "target": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md",
+      "target": "document:docs/verification/E2E_TEST_SCENARIOS.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

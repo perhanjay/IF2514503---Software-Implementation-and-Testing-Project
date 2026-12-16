@@ -1,3 +1,5 @@
+import { ADMIN_DEDUCTION_LABEL, isAdminDeduction } from './tokenTransactions'
+
 const ID_NUMBER_FORMATTER = new Intl.NumberFormat('id-ID')
 
 const ID_DATE_FORMATTER = new Intl.DateTimeFormat('id-ID', {
@@ -38,6 +40,8 @@ const TX_META_MAP = {
     amountPrefix: '+'
   }
 }
+
+const ADMIN_DEDUCTION_META = { ...TX_META_MAP.DEDUCTION, label: ADMIN_DEDUCTION_LABEL }
 
 const ROLE_META_MAP = {
   ADMIN: {
@@ -106,7 +110,8 @@ export function formatDateTimeId(isoStr) {
 /**
  * Map a token transaction enum type to its human-readable Indonesian label, v2 badge classes, and sign prefix.
  */
-export function getAdminTxMeta(type) {
+export function getAdminTxMeta(type, referenceId) {
+  if (isAdminDeduction({ type, referenceId })) return ADMIN_DEDUCTION_META
   if (type && Object.hasOwn(TX_META_MAP, type)) {
     return TX_META_MAP[type]
   }

@@ -1,0 +1,213 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "sections": [
+        {
+          "heading": "schema",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "created",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 47,
+      "nonEmptyLines": 36,
+      "sections": [
+        {
+          "heading": "Design: Security Hardening Wave 2",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Context",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "Goals / Non-Goals",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Goals",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "Non-Goals",
+          "level": 3,
+          "line": 16
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "1. Zero-Migration Guest Isolation (`guest-<uuid>@guest.polaris.audio`)",
+          "level": 3,
+          "line": 22
+        },
+        {
+          "heading": "2. Disk-Backed Multer + Dual `path`/`buffer` Support",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "3. CORS Allowlist + Socket.IO Auth",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "4. Layered Rate Limiting & Anti-Lockout DoS",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "5. Security Headers & Production Error Hygiene",
+          "level": 3,
+          "line": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 37,
+      "nonEmptyLines": 28,
+      "sections": [
+        {
+          "heading": "Proposal",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Why",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "What Changes",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Capabilities",
+          "level": 2,
+          "line": 23
+        },
+        {
+          "heading": "New Capabilities",
+          "level": 3,
+          "line": 25
+        },
+        {
+          "heading": "Modified Capabilities",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "Impact",
+          "level": 2,
+          "line": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 21,
+      "nonEmptyLines": 11,
+      "sections": [
+        {
+          "heading": "Tasks",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Guest Session Isolation",
+          "level": 2,
+          "line": 3
+        },
+        {
+          "heading": "2. Upload DoS & ZIP Bomb Protection",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "3. CORS Allowlist, Socket.IO Authentication, Security Headers, & Error Hygiene",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "4. Rate Limiting & Anti-Lockout DoS",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "5. End-to-End Regression Verification",
+          "level": 2,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    }
+  ]
+}

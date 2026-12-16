@@ -1,0 +1,970 @@
+{
+  "nodes": [
+    {
+      "id": "file:worker/src/ai/huggingface_client.py",
+      "type": "file",
+      "name": "huggingface_client.py",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menyiapkan potongan audio untuk model Hugging Face dan memetakan label model ke kategori instrumen Polaris.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:map_hf_predictions_to_polaris",
+      "type": "function",
+      "name": "map_hf_predictions_to_polaris",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika map_hf_predictions_to_polaris di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        129
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:prepare_audio_signal_for_hf",
+      "type": "function",
+      "name": "prepare_audio_signal_for_hf",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika prepare_audio_signal_for_hf di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        131,
+        178
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:prepare_audio_for_hf",
+      "type": "function",
+      "name": "prepare_audio_for_hf",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika prepare_audio_for_hf di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        180,
+        188
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:get_local_ast_pipeline",
+      "type": "function",
+      "name": "get_local_ast_pipeline",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika get_local_ast_pipeline di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        195,
+        222
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "type": "function",
+      "name": "query_local_huggingface_model",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika query_local_huggingface_model di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        224,
+        246
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "type": "function",
+      "name": "query_huggingface_model",
+      "filePath": "worker/src/ai/huggingface_client.py",
+      "summary": "Menjalankan logika query_huggingface_model di huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        248,
+        294
+      ]
+    },
+    {
+      "id": "file:worker/src/ai/instrument_classifier.py",
+      "type": "file",
+      "name": "instrument_classifier.py",
+      "filePath": "worker/src/ai/instrument_classifier.py",
+      "summary": "Menggabungkan prediksi model, ciri akustik, dan petunjuk nama berkas untuk menentukan kategori instrumen serta kebutuhan tinjauan.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:worker/src/ai/instrument_classifier.py:compute_filename_prior",
+      "type": "function",
+      "name": "compute_filename_prior",
+      "filePath": "worker/src/ai/instrument_classifier.py",
+      "summary": "Menjalankan logika compute_filename_prior di instrument_classifier.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        40,
+        55
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/instrument_classifier.py:compute_acoustic_scores",
+      "type": "function",
+      "name": "compute_acoustic_scores",
+      "filePath": "worker/src/ai/instrument_classifier.py",
+      "summary": "Menjalankan logika compute_acoustic_scores di instrument_classifier.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        57,
+        121
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/instrument_classifier.py:classify_track",
+      "type": "function",
+      "name": "classify_track",
+      "filePath": "worker/src/ai/instrument_classifier.py",
+      "summary": "Menggabungkan petunjuk model, karakter spektrum, dan nama berkas untuk memprediksi instrumen.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        123,
+        221
+      ]
+    },
+    {
+      "id": "file:worker/src/ai/mel_spectrogram.py",
+      "type": "file",
+      "name": "mel_spectrogram.py",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Mengubah gelombang audio menjadi representasi frekuensi skala mel dan ciri spektral untuk pengelompokan instrumen.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/src/ai/mel_spectrogram.py:hz_to_mel",
+      "type": "function",
+      "name": "hz_to_mel",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Menjalankan logika hz_to_mel di mel_spectrogram.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/mel_spectrogram.py:mel_to_hz",
+      "type": "function",
+      "name": "mel_to_hz",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Menjalankan logika mel_to_hz di mel_spectrogram.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "type": "function",
+      "name": "create_mel_filterbank",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Menjalankan logika create_mel_filterbank di mel_spectrogram.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        15,
+        46
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/mel_spectrogram.py:extract_mel_spectrogram",
+      "type": "function",
+      "name": "extract_mel_spectrogram",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Menjalankan logika extract_mel_spectrogram di mel_spectrogram.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        48,
+        80
+      ]
+    },
+    {
+      "id": "function:worker/src/ai/mel_spectrogram.py:extract_spectral_features",
+      "type": "function",
+      "name": "extract_spectral_features",
+      "filePath": "worker/src/ai/mel_spectrogram.py",
+      "summary": "Menjalankan logika extract_spectral_features di mel_spectrogram.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        82,
+        180
+      ]
+    },
+    {
+      "id": "file:worker/tests/test_huggingface_client.py",
+      "type": "file",
+      "name": "test_huggingface_client.py",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji persiapan sinyal dan penggunaan model Hugging Face pada worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_signal_for_hf",
+      "type": "function",
+      "name": "test_prepare_audio_signal_for_hf",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_prepare_audio_signal_for_hf di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_for_hf",
+      "type": "function",
+      "name": "test_prepare_audio_for_hf",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_prepare_audio_for_hf di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        26,
+        42
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_map_hf_predictions_to_polaris",
+      "type": "function",
+      "name": "test_map_hf_predictions_to_polaris",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_map_hf_predictions_to_polaris di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        44,
+        62
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_query_local_huggingface_model_success",
+      "type": "function",
+      "name": "test_query_local_huggingface_model_success",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_query_local_huggingface_model_success di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        64,
+        80
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_prefers_local",
+      "type": "function",
+      "name": "test_query_huggingface_model_prefers_local",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_query_huggingface_model_prefers_local di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        82,
+        99
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_remote_fallback",
+      "type": "function",
+      "name": "test_query_huggingface_model_remote_fallback",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_query_huggingface_model_remote_fallback di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        101,
+        118
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_huggingface_client.py:test_classify_track_with_hf_and_fallback",
+      "type": "function",
+      "name": "test_classify_track_with_hf_and_fallback",
+      "filePath": "worker/tests/test_huggingface_client.py",
+      "summary": "Menguji skenario test_classify_track_with_hf_and_fallback di test_huggingface_client.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        120,
+        143
+      ]
+    },
+    {
+      "id": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "type": "file",
+      "name": "test_mel_spectrogram_whitebox.py",
+      "filePath": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "summary": "Menguji ekstraksi representasi mel pada worker Python.",
+      "tags": [
+        "pemrosesan-audio",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+      "type": "function",
+      "name": "test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+      "filePath": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "summary": "Menguji skenario test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins di test_mel_spectrogram_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+      "type": "function",
+      "name": "test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+      "filePath": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "summary": "Menguji skenario test_spectral_features_keep_silent_mono_and_stereo_inputs_finite di test_mel_spectrogram_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        26
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+      "type": "function",
+      "name": "test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+      "filePath": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "summary": "Menguji skenario test_spectral_features_handle_signal_shorter_than_pitch_lag_window di test_mel_spectrogram_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        33
+      ]
+    },
+    {
+      "id": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_mel_spectrogram_module_demo_executes",
+      "type": "function",
+      "name": "test_mel_spectrogram_module_demo_executes",
+      "filePath": "worker/tests/test_mel_spectrogram_whitebox.py",
+      "summary": "Menguji skenario test_mel_spectrogram_module_demo_executes di test_mel_spectrogram_whitebox.py.",
+      "tags": [
+        "pemrosesan-audio",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        36,
+        41
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:map_hf_predictions_to_polaris",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:map_hf_predictions_to_polaris",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_signal_for_hf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_signal_for_hf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_for_hf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_for_hf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:get_local_ast_pipeline",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:get_local_ast_pipeline",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:prepare_audio_for_hf",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_signal_for_hf",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:get_local_ast_pipeline",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_signal_for_hf",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:map_hf_predictions_to_polaris",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:query_local_huggingface_model",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:prepare_audio_for_hf",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/huggingface_client.py:query_huggingface_model",
+      "target": "function:worker/src/ai/huggingface_client.py:map_hf_predictions_to_polaris",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "file:worker/src/ai/mel_spectrogram.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "file:worker/src/ai/mel_spectrogram.py",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Ciri spektral membantu klasifikasi jika prediksi model perlu dilengkapi."
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_filename_prior",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_filename_prior",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_acoustic_scores",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_acoustic_scores",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:classify_track",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "function:worker/src/ai/instrument_classifier.py:classify_track",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/instrument_classifier.py:classify_track",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_acoustic_scores",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/instrument_classifier.py:classify_track",
+      "target": "function:worker/src/ai/instrument_classifier.py:compute_filename_prior",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:hz_to_mel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:hz_to_mel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:mel_to_hz",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:mel_to_hz",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:extract_mel_spectrogram",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:extract_mel_spectrogram",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:extract_spectral_features",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "function:worker/src/ai/mel_spectrogram.py:extract_spectral_features",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "target": "function:worker/src/ai/mel_spectrogram.py:hz_to_mel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "target": "function:worker/src/ai/mel_spectrogram.py:mel_to_hz",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:worker/src/ai/mel_spectrogram.py:extract_mel_spectrogram",
+      "target": "function:worker/src/ai/mel_spectrogram.py:create_mel_filterbank",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "file:worker/src/ai/huggingface_client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/ai/huggingface_client.py",
+      "target": "file:worker/tests/test_huggingface_client.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "file:worker/src/ai/instrument_classifier.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/ai/instrument_classifier.py",
+      "target": "file:worker/tests/test_huggingface_client.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_signal_for_hf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_signal_for_hf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_for_hf",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_prepare_audio_for_hf",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_map_hf_predictions_to_polaris",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_map_hf_predictions_to_polaris",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_local_huggingface_model_success",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_local_huggingface_model_success",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_prefers_local",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_prefers_local",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_remote_fallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_query_huggingface_model_remote_fallback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_classify_track_with_hf_and_fallback",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_huggingface_client.py",
+      "target": "function:worker/tests/test_huggingface_client.py:test_classify_track_with_hf_and_fallback",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "file:worker/src/ai/mel_spectrogram.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:worker/src/ai/mel_spectrogram.py",
+      "target": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_filterbank_supports_explicit_frequency_bounds_and_repeated_bins",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_keep_silent_mono_and_stereo_inputs_finite",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_spectral_features_handle_signal_shorter_than_pitch_lag_window",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_mel_spectrogram_module_demo_executes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:worker/tests/test_mel_spectrogram_whitebox.py",
+      "target": "function:worker/tests/test_mel_spectrogram_whitebox.py:test_mel_spectrogram_module_demo_executes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

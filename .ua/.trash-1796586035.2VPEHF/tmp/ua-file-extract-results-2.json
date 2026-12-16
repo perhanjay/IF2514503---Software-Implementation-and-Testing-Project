@@ -1,0 +1,5666 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 27,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 27,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 27,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/scripts/verify_redis_auth_live.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 164,
+      "nonEmptyLines": 143,
+      "functions": [
+        {
+          "name": "closeRedis",
+          "startLine": 13,
+          "endLine": 15,
+          "params": []
+        },
+        {
+          "name": "runChildMode",
+          "startLine": 17,
+          "endLine": 55,
+          "params": []
+        },
+        {
+          "name": "runChild",
+          "startLine": 57,
+          "endLine": 65,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "runChildAsync",
+          "startLine": 67,
+          "endLine": 85,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "runIntegration",
+          "startLine": 87,
+          "endLine": 154,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "closeRedis",
+          "callee": "redis.quit",
+          "lineNumber": 14
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 18
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "isRedisReady",
+          "lineNumber": 18
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "PasswordResetService.verifyResetToken",
+          "lineNumber": 23
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 24
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "PasswordResetService.consumeResetToken",
+          "lineNumber": 25
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 26
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 27
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "PasswordResetService.verifyResetToken",
+          "lineNumber": 27
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 33
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "PasswordResetService.verifyResetToken",
+          "lineNumber": 33
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "PasswordResetService.consumeResetToken",
+          "lineNumber": 39
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "process.stdout.write",
+          "lineNumber": 40
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "Number",
+          "lineNumber": 46
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 47
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 47
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "Math.floor",
+          "lineNumber": 47
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 48
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 48
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "Math.floor",
+          "lineNumber": 48
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 49
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 49
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "assert.equal",
+          "lineNumber": 50
+        },
+        {
+          "caller": "runChildMode",
+          "callee": "TokenRevocationService.isTokenRevoked",
+          "lineNumber": 50
+        },
+        {
+          "caller": "runChild",
+          "callee": "spawnSync",
+          "lineNumber": 58
+        },
+        {
+          "caller": "runChild",
+          "callee": "assert.equal",
+          "lineNumber": 63
+        },
+        {
+          "caller": "runChild",
+          "callee": "assert.equal",
+          "lineNumber": 64
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "spawn",
+          "lineNumber": 69
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "setTimeout",
+          "lineNumber": 75
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.kill",
+          "lineNumber": 75
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.stdout.setEncoding('utf8').on",
+          "lineNumber": 76
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.stdout.setEncoding",
+          "lineNumber": 76
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.stderr.setEncoding('utf8').on",
+          "lineNumber": 77
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.stderr.setEncoding",
+          "lineNumber": 77
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.on",
+          "lineNumber": 78
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "clearTimeout",
+          "lineNumber": 78
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "reject",
+          "lineNumber": 78
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "child.on",
+          "lineNumber": 79
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "clearTimeout",
+          "lineNumber": 80
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "reject",
+          "lineNumber": 81
+        },
+        {
+          "caller": "runChildAsync",
+          "callee": "resolve",
+          "lineNumber": 82
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 88
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "isRedisReady",
+          "lineNumber": 88
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "crypto.randomUUID",
+          "lineNumber": 90
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash('sha256').update(token).digest",
+          "lineNumber": 98
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 98
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash",
+          "lineNumber": 98
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "digest",
+          "lineNumber": 99
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "digest",
+          "lineNumber": 100
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.deepEqual",
+          "lineNumber": 104
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.mget",
+          "lineNumber": 104
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "cleanupKeys.map",
+          "lineNumber": 104
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 106
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "LoginRateLimiter.isLocked",
+          "lineNumber": 106
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "LoginRateLimiter.recordFailedAttempt",
+          "lineNumber": 107
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 108
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 108
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 109
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 109
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.ok",
+          "lineNumber": 110
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.ttl",
+          "lineNumber": 110
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.ok",
+          "lineNumber": 111
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.ttl",
+          "lineNumber": 111
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 112
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "LoginRateLimiter.isLocked",
+          "lineNumber": 112
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "LoginRateLimiter.resetAttempts",
+          "lineNumber": 113
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.deepEqual",
+          "lineNumber": 114
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.mget",
+          "lineNumber": 114
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "PasswordResetService.createResetToken",
+          "lineNumber": 116
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "email.toUpperCase",
+          "lineNumber": 116
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "digest",
+          "lineNumber": 117
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "cleanupKeys.push",
+          "lineNumber": 118
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 119
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.ok",
+          "lineNumber": 120
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 121
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "stored.includes",
+          "lineNumber": 121
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.deepEqual",
+          "lineNumber": 122
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "JSON.parse",
+          "lineNumber": 122
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.ok",
+          "lineNumber": 123
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.ttl",
+          "lineNumber": 123
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChild",
+          "lineNumber": 124
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 125
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 125
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "PasswordResetService.createResetToken",
+          "lineNumber": 127
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "digest",
+          "lineNumber": 128
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "cleanupKeys.push",
+          "lineNumber": 129
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "Promise.all",
+          "lineNumber": 130
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChildAsync",
+          "lineNumber": 131
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChildAsync",
+          "lineNumber": 132
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.deepEqual",
+          "lineNumber": 134
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "concurrentClaims.map((value) => value.trim()).sort",
+          "lineNumber": 134
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "concurrentClaims.map",
+          "lineNumber": 134
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "value.trim",
+          "lineNumber": 134
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 135
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 135
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.set",
+          "lineNumber": 137
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChild",
+          "lineNumber": 138
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 139
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.set",
+          "lineNumber": 141
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "JSON.stringify",
+          "lineNumber": 141
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "Date.now",
+          "lineNumber": 141
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChild",
+          "lineNumber": 142
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 143
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "TokenRevocationService.revokeUserTokens",
+          "lineNumber": 145
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "assert.equal",
+          "lineNumber": 146
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.get",
+          "lineNumber": 146
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "String",
+          "lineNumber": 146
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "runChild",
+          "lineNumber": 147
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "String",
+          "lineNumber": 147
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "console.log",
+          "lineNumber": 149
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "redis.del",
+          "lineNumber": 151
+        },
+        {
+          "caller": "runIntegration",
+          "callee": "closeRedis",
+          "lineNumber": 152
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/redis.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 47,
+      "functions": [
+        {
+          "name": "isTestProcess",
+          "startLine": 20,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "isRedisReady",
+          "startLine": 39,
+          "endLine": 52,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "redis",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "isRedisReady",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestProcess",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 24
+        },
+        {
+          "caller": "isTestProcess",
+          "callee": "process.argv.some",
+          "lineNumber": 25
+        },
+        {
+          "caller": "isTestProcess",
+          "callee": "/(?:^|[\\\\/]).*\\.test\\.m?js$/.test",
+          "lineNumber": 25
+        },
+        {
+          "caller": "isRedisReady",
+          "callee": "redis.connect",
+          "lineNumber": 42
+        },
+        {
+          "caller": "isRedisReady",
+          "callee": "isTestProcess",
+          "lineNumber": 43
+        },
+        {
+          "caller": "isRedisReady",
+          "callee": "redis.stream?.unref",
+          "lineNumber": 44
+        },
+        {
+          "caller": "isRedisReady",
+          "callee": "redis.connector?.stream?.unref",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/controllers/authController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 753,
+      "nonEmptyLines": 644,
+      "functions": [
+        {
+          "name": "signAuthToken",
+          "startLine": 23,
+          "endLine": 29,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "isValidPasswordFormat",
+          "startLine": 31,
+          "endLine": 38,
+          "params": [
+            "password"
+          ]
+        },
+        {
+          "name": "hasUnsafeHtml",
+          "startLine": 40,
+          "endLine": 42,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "serializeAuthUser",
+          "startLine": 44,
+          "endLine": 55,
+          "params": [
+            "user"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthController",
+          "startLine": 57,
+          "endLine": 753,
+          "methods": [
+            "register",
+            "verifyEmail",
+            "resendVerification",
+            "login",
+            "updateProfile",
+            "changePassword",
+            "guestSession",
+            "getMe",
+            "forgotPassword",
+            "resetPassword",
+            "getAuthProviders",
+            "googleInit",
+            "googleCallback",
+            "googleExchange"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuthController",
+          "line": 57,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "signAuthToken",
+          "callee": "jwt.sign",
+          "lineNumber": 24
+        },
+        {
+          "caller": "signAuthToken",
+          "callee": "Date.now",
+          "lineNumber": 25
+        },
+        {
+          "caller": "signAuthToken",
+          "callee": "getJwtSecret",
+          "lineNumber": 26
+        },
+        {
+          "caller": "isValidPasswordFormat",
+          "callee": "/(?=.*[a-zA-Z])(?=.*[0-9])/.test",
+          "lineNumber": 36
+        },
+        {
+          "caller": "hasUnsafeHtml",
+          "callee": "/[<>]/.test",
+          "lineNumber": 41
+        },
+        {
+          "caller": "serializeAuthUser",
+          "callee": "Boolean",
+          "lineNumber": 51
+        },
+        {
+          "caller": "serializeAuthUser",
+          "callee": "Boolean",
+          "lineNumber": 52
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 66
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 66
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 70
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 70
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 74
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 74
+        },
+        {
+          "caller": "register",
+          "callee": "name.trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "register",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 78
+        },
+        {
+          "caller": "register",
+          "callee": "email.trim",
+          "lineNumber": 78
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 81
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 81
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 85
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 85
+        },
+        {
+          "caller": "register",
+          "callee": "hasUnsafeHtml",
+          "lineNumber": 88
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 89
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 89
+        },
+        {
+          "caller": "register",
+          "callee": "EMAIL_REGEX.test",
+          "lineNumber": 92
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 93
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 93
+        },
+        {
+          "caller": "register",
+          "callee": "isValidPasswordFormat",
+          "lineNumber": 96
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(400).json",
+          "lineNumber": 97
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 97
+        },
+        {
+          "caller": "register",
+          "callee": "isGuestEmail",
+          "lineNumber": 105
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(409).json",
+          "lineNumber": 106
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 106
+        },
+        {
+          "caller": "register",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 109
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(409).json",
+          "lineNumber": 111
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 111
+        },
+        {
+          "caller": "register",
+          "callee": "getJwtSecret",
+          "lineNumber": 114
+        },
+        {
+          "caller": "register",
+          "callee": "bcrypt.genSalt",
+          "lineNumber": 116
+        },
+        {
+          "caller": "register",
+          "callee": "bcrypt.hash",
+          "lineNumber": 117
+        },
+        {
+          "caller": "register",
+          "callee": "EmailVerificationService.createPendingSignup",
+          "lineNumber": 119
+        },
+        {
+          "caller": "register",
+          "callee": "EmailDeliveryService.sendVerificationEmail",
+          "lineNumber": 126
+        },
+        {
+          "caller": "register",
+          "callee": "EmailVerificationService.rollbackPendingSignup",
+          "lineNumber": 132
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(202).json",
+          "lineNumber": 136
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 136
+        },
+        {
+          "caller": "register",
+          "callee": "res.set",
+          "lineNumber": 144
+        },
+        {
+          "caller": "register",
+          "callee": "String",
+          "lineNumber": 144
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(429).json",
+          "lineNumber": 146
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 146
+        },
+        {
+          "caller": "register",
+          "callee": "console.error",
+          "lineNumber": 151
+        },
+        {
+          "caller": "register",
+          "callee": "res.status(500).json",
+          "lineNumber": 152
+        },
+        {
+          "caller": "register",
+          "callee": "res.status",
+          "lineNumber": 152
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "token.trim",
+          "lineNumber": 162
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(400).json",
+          "lineNumber": 163
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 163
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "EmailVerificationService.consumeVerificationToken",
+          "lineNumber": 166
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "token.trim",
+          "lineNumber": 166
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(400).json",
+          "lineNumber": 168
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 168
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 171
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(409).json",
+          "lineNumber": 173
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 173
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "prisma.$transaction",
+          "lineNumber": 176
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "createVerifiedUserWithWelcomeGrant",
+          "lineNumber": 177
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "signAuthToken",
+          "lineNumber": 185
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(200).json",
+          "lineNumber": 187
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 187
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "serializeAuthUser",
+          "lineNumber": 190
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(409).json",
+          "lineNumber": 197
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 197
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "console.error",
+          "lineNumber": 199
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status(500).json",
+          "lineNumber": 200
+        },
+        {
+          "caller": "verifyEmail",
+          "callee": "res.status",
+          "lineNumber": 200
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(400).json",
+          "lineNumber": 211
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 211
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 214
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "email.trim",
+          "lineNumber": 214
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "EMAIL_REGEX.test",
+          "lineNumber": 215
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(400).json",
+          "lineNumber": 216
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 216
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 219
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "isGuestEmail",
+          "lineNumber": 220
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(200).json",
+          "lineNumber": 221
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 221
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "EmailVerificationService.rotateVerificationToken",
+          "lineNumber": 226
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "EmailDeliveryService.sendVerificationEmail",
+          "lineNumber": 228
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(200).json",
+          "lineNumber": 235
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 235
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.set",
+          "lineNumber": 241
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "String",
+          "lineNumber": 241
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(429).json",
+          "lineNumber": 243
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 243
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "console.error",
+          "lineNumber": 248
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status(500).json",
+          "lineNumber": 249
+        },
+        {
+          "caller": "resendVerification",
+          "callee": "res.status",
+          "lineNumber": 249
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(400).json",
+          "lineNumber": 261
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 261
+        },
+        {
+          "caller": "login",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 264
+        },
+        {
+          "caller": "login",
+          "callee": "email.trim",
+          "lineNumber": 264
+        },
+        {
+          "caller": "login",
+          "callee": "resolveClientIp",
+          "lineNumber": 265
+        },
+        {
+          "caller": "login",
+          "callee": "LoginRateLimiter.isLocked",
+          "lineNumber": 268
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(429).json",
+          "lineNumber": 269
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 269
+        },
+        {
+          "caller": "login",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 274
+        },
+        {
+          "caller": "login",
+          "callee": "isGuestEmail",
+          "lineNumber": 279
+        },
+        {
+          "caller": "login",
+          "callee": "LoginRateLimiter.recordFailedAttempt",
+          "lineNumber": 280
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(401).json",
+          "lineNumber": 281
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 281
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(400).json",
+          "lineNumber": 285
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 285
+        },
+        {
+          "caller": "login",
+          "callee": "bcrypt.compare",
+          "lineNumber": 290
+        },
+        {
+          "caller": "login",
+          "callee": "LoginRateLimiter.recordFailedAttempt",
+          "lineNumber": 292
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(401).json",
+          "lineNumber": 293
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 293
+        },
+        {
+          "caller": "login",
+          "callee": "LoginRateLimiter.resetAttempts",
+          "lineNumber": 297
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(403).json",
+          "lineNumber": 300
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 300
+        },
+        {
+          "caller": "login",
+          "callee": "signAuthToken",
+          "lineNumber": 307
+        },
+        {
+          "caller": "login",
+          "callee": "res.json",
+          "lineNumber": 309
+        },
+        {
+          "caller": "login",
+          "callee": "serializeAuthUser",
+          "lineNumber": 312
+        },
+        {
+          "caller": "login",
+          "callee": "console.error",
+          "lineNumber": 318
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(500).json",
+          "lineNumber": 319
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 319
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(400).json",
+          "lineNumber": 330
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 330
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(400).json",
+          "lineNumber": 334
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 334
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "name.trim",
+          "lineNumber": 337
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(400).json",
+          "lineNumber": 338
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 338
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(400).json",
+          "lineNumber": 342
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 342
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "/[<>]/.test",
+          "lineNumber": 345
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "/<[a-z/][\\s\\S]*>/i.test",
+          "lineNumber": 345
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(400).json",
+          "lineNumber": 346
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 346
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "prisma.user.update",
+          "lineNumber": 349
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "name.trim",
+          "lineNumber": 351
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.json",
+          "lineNumber": 354
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "console.error",
+          "lineNumber": 359
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status(500).json",
+          "lineNumber": 360
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "res.status",
+          "lineNumber": 360
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 379
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 379
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 383
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 383
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 387
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 387
+        },
+        {
+          "caller": "changePassword",
+          "callee": "isValidPasswordFormat",
+          "lineNumber": 390
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 391
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 391
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 400
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 400
+        },
+        {
+          "caller": "changePassword",
+          "callee": "bcrypt.compare",
+          "lineNumber": 405
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 407
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 407
+        },
+        {
+          "caller": "changePassword",
+          "callee": "bcrypt.genSalt",
+          "lineNumber": 410
+        },
+        {
+          "caller": "changePassword",
+          "callee": "bcrypt.hash",
+          "lineNumber": 411
+        },
+        {
+          "caller": "changePassword",
+          "callee": "prisma.user.update",
+          "lineNumber": 413
+        },
+        {
+          "caller": "changePassword",
+          "callee": "TokenRevocationService.revokeUserTokens",
+          "lineNumber": 419
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.json",
+          "lineNumber": 421
+        },
+        {
+          "caller": "changePassword",
+          "callee": "console.error",
+          "lineNumber": 423
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status(500).json",
+          "lineNumber": 424
+        },
+        {
+          "caller": "changePassword",
+          "callee": "res.status",
+          "lineNumber": 424
+        },
+        {
+          "caller": "guestSession",
+          "callee": "getJwtSecret",
+          "lineNumber": 433
+        },
+        {
+          "caller": "guestSession",
+          "callee": "createGuestEmail",
+          "lineNumber": 434
+        },
+        {
+          "caller": "guestSession",
+          "callee": "prisma.$transaction",
+          "lineNumber": 436
+        },
+        {
+          "caller": "guestSession",
+          "callee": "tx.user.create",
+          "lineNumber": 437
+        },
+        {
+          "caller": "guestSession",
+          "callee": "tx.wallet.create",
+          "lineNumber": 446
+        },
+        {
+          "caller": "guestSession",
+          "callee": "tx.tokenTransaction.create",
+          "lineNumber": 453
+        },
+        {
+          "caller": "guestSession",
+          "callee": "signAuthToken",
+          "lineNumber": 466
+        },
+        {
+          "caller": "guestSession",
+          "callee": "res.json",
+          "lineNumber": 468
+        },
+        {
+          "caller": "guestSession",
+          "callee": "console.error",
+          "lineNumber": 483
+        },
+        {
+          "caller": "guestSession",
+          "callee": "res.status(500).json",
+          "lineNumber": 484
+        },
+        {
+          "caller": "guestSession",
+          "callee": "res.status",
+          "lineNumber": 484
+        },
+        {
+          "caller": "getMe",
+          "callee": "prisma.wallet.findUnique",
+          "lineNumber": 492
+        },
+        {
+          "caller": "getMe",
+          "callee": "Boolean",
+          "lineNumber": 493
+        },
+        {
+          "caller": "getMe",
+          "callee": "isGuestEmail",
+          "lineNumber": 493
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.json",
+          "lineNumber": 494
+        },
+        {
+          "caller": "getMe",
+          "callee": "serializeAuthUser",
+          "lineNumber": 495
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 509
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status",
+          "lineNumber": 509
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 512
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "email.trim",
+          "lineNumber": 512
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "EMAIL_REGEX.test",
+          "lineNumber": 513
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 514
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status",
+          "lineNumber": 514
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "isGuestEmail",
+          "lineNumber": 517
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.json",
+          "lineNumber": 518
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 523
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.json",
+          "lineNumber": 529
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "PasswordResetService.claimEmailCooldown",
+          "lineNumber": 534
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.json",
+          "lineNumber": 536
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "PasswordResetService.createResetToken",
+          "lineNumber": 541
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "EmailDeliveryService.sendPasswordResetEmail",
+          "lineNumber": 543
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "PasswordResetService.clearEmailCooldown",
+          "lineNumber": 549
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.json",
+          "lineNumber": 553
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "console.error",
+          "lineNumber": 557
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status(500).json",
+          "lineNumber": 558
+        },
+        {
+          "caller": "forgotPassword",
+          "callee": "res.status",
+          "lineNumber": 558
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "token.trim",
+          "lineNumber": 569
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 570
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 570
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "PasswordResetService.verifyResetToken",
+          "lineNumber": 573
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "token.trim",
+          "lineNumber": 573
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 575
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 575
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 579
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 579
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "/(?=.*[a-zA-Z])(?=.*[0-9])/.test",
+          "lineNumber": 582
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 583
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 583
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 589
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 589
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 595
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 595
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 598
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(404).json",
+          "lineNumber": 603
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 603
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "PasswordResetService.consumeResetToken",
+          "lineNumber": 607
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "token.trim",
+          "lineNumber": 607
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(400).json",
+          "lineNumber": 609
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 609
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "bcrypt.genSalt",
+          "lineNumber": 612
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "bcrypt.hash",
+          "lineNumber": 613
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "prisma.user.update",
+          "lineNumber": 620
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "TokenRevocationService.revokeUserTokens",
+          "lineNumber": 626
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.json",
+          "lineNumber": 628
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "console.error",
+          "lineNumber": 630
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status(500).json",
+          "lineNumber": 631
+        },
+        {
+          "caller": "resetPassword",
+          "callee": "res.status",
+          "lineNumber": 631
+        },
+        {
+          "caller": "getAuthProviders",
+          "callee": "res.json",
+          "lineNumber": 639
+        },
+        {
+          "caller": "getAuthProviders",
+          "callee": "GoogleOAuthService.isConfigured",
+          "lineNumber": 640
+        },
+        {
+          "caller": "getAuthProviders",
+          "callee": "TurnstileService.getPublicConfig",
+          "lineNumber": 641
+        },
+        {
+          "caller": "googleInit",
+          "callee": "GoogleOAuthService.createAuthorizationUrl",
+          "lineNumber": 650
+        },
+        {
+          "caller": "googleInit",
+          "callee": "res.redirect",
+          "lineNumber": 651
+        },
+        {
+          "caller": "googleInit",
+          "callee": "res.status(503).json",
+          "lineNumber": 654
+        },
+        {
+          "caller": "googleInit",
+          "callee": "res.status",
+          "lineNumber": 654
+        },
+        {
+          "caller": "googleInit",
+          "callee": "console.error",
+          "lineNumber": 656
+        },
+        {
+          "caller": "googleInit",
+          "callee": "res.status(500).json",
+          "lineNumber": 657
+        },
+        {
+          "caller": "googleInit",
+          "callee": "res.status",
+          "lineNumber": 657
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "GoogleOAuthService.getAppBaseUrl",
+          "lineNumber": 665
+        },
+        {
+          "caller": "redirectError",
+          "callee": "res.redirect",
+          "lineNumber": 667
+        },
+        {
+          "caller": "redirectError",
+          "callee": "encodeURIComponent",
+          "lineNumber": 667
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "String",
+          "lineNumber": 671
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "redirectError",
+          "lineNumber": 673
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "GoogleOAuthService.verifyCallbackAndExtractProfile",
+          "lineNumber": 676
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "GoogleOAuthService.resolveOrProvisionGoogleUser",
+          "lineNumber": 681
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "redirectError",
+          "lineNumber": 683
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "GoogleOAuthService.createExchangeCode",
+          "lineNumber": 686
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "res.redirect",
+          "lineNumber": 690
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "encodeURIComponent",
+          "lineNumber": 692
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "knownCodes.has",
+          "lineNumber": 701
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "console.error",
+          "lineNumber": 702
+        },
+        {
+          "caller": "googleCallback",
+          "callee": "redirectError",
+          "lineNumber": 703
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "code.trim",
+          "lineNumber": 713
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status(400).json",
+          "lineNumber": 714
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status",
+          "lineNumber": 714
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "GoogleOAuthService.consumeExchangeCode",
+          "lineNumber": 717
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "code.trim",
+          "lineNumber": 717
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status(400).json",
+          "lineNumber": 719
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status",
+          "lineNumber": 719
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 722
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status(404).json",
+          "lineNumber": 728
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status",
+          "lineNumber": 728
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status(403).json",
+          "lineNumber": 732
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status",
+          "lineNumber": 732
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "signAuthToken",
+          "lineNumber": 738
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.json",
+          "lineNumber": 740
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "serializeAuthUser",
+          "lineNumber": 743
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "console.error",
+          "lineNumber": 749
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status(500).json",
+          "lineNumber": 750
+        },
+        {
+          "caller": "googleExchange",
+          "callee": "res.status",
+          "lineNumber": 750
+        }
+      ],
+      "metrics": {
+        "importCount": 13,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/middlewares/rateLimit.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 230,
+      "nonEmptyLines": 204,
+      "functions": [
+        {
+          "name": "isTestRuntime",
+          "startLine": 22,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "clearAllRateLimitStores",
+          "startLine": 132,
+          "endLine": 136,
+          "params": []
+        },
+        {
+          "name": "isStatusPollingRequest",
+          "startLine": 138,
+          "endLine": 145,
+          "params": [
+            "req"
+          ]
+        },
+        {
+          "name": "createRateLimiter",
+          "startLine": 147,
+          "endLine": 173,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "HybridRedisMemoryStore",
+          "startLine": 31,
+          "endLine": 130,
+          "methods": [
+            "constructor",
+            "init",
+            "pruneExpired",
+            "increment",
+            "decrement",
+            "resetKey",
+            "resetAll"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "clearAllRateLimitStores",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "isStatusPollingRequest",
+          "line": 138,
+          "isDefault": false
+        },
+        {
+          "name": "createRateLimiter",
+          "line": 147,
+          "isDefault": false
+        },
+        {
+          "name": "globalApiLimiter",
+          "line": 175,
+          "isDefault": false
+        },
+        {
+          "name": "statusPollingLimiter",
+          "line": 183,
+          "isDefault": false
+        },
+        {
+          "name": "authLoginLimiter",
+          "line": 190,
+          "isDefault": false
+        },
+        {
+          "name": "authRegisterLimiter",
+          "line": 197,
+          "isDefault": false
+        },
+        {
+          "name": "authForgotPasswordLimiter",
+          "line": 204,
+          "isDefault": false
+        },
+        {
+          "name": "authResendVerificationLimiter",
+          "line": 211,
+          "isDefault": false
+        },
+        {
+          "name": "authResetPasswordLimiter",
+          "line": 218,
+          "isDefault": false
+        },
+        {
+          "name": "authGuestSessionLimiter",
+          "line": 225,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestRuntime",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 26
+        },
+        {
+          "caller": "isTestRuntime",
+          "callee": "process.argv.some",
+          "lineNumber": 27
+        },
+        {
+          "caller": "isTestRuntime",
+          "callee": "/(?:^|[\\\\/]).*\\.test\\.m?js$/.test",
+          "lineNumber": 27
+        },
+        {
+          "caller": "constructor",
+          "callee": "registeredStores.add",
+          "lineNumber": 36
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "Date.now",
+          "lineNumber": 43
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "this.memoryHits.entries",
+          "lineNumber": 44
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "this.memoryHits.delete",
+          "lineNumber": 46
+        },
+        {
+          "caller": "increment",
+          "callee": "Date.now",
+          "lineNumber": 53
+        },
+        {
+          "caller": "increment",
+          "callee": "isTestRuntime",
+          "lineNumber": 56
+        },
+        {
+          "caller": "increment",
+          "callee": "isRedisReady",
+          "lineNumber": 56
+        },
+        {
+          "caller": "increment",
+          "callee": "redis.eval",
+          "lineNumber": 58
+        },
+        {
+          "caller": "increment",
+          "callee": "String",
+          "lineNumber": 58
+        },
+        {
+          "caller": "increment",
+          "callee": "Number",
+          "lineNumber": 59
+        },
+        {
+          "caller": "increment",
+          "callee": "Number",
+          "lineNumber": 60
+        },
+        {
+          "caller": "increment",
+          "callee": "redis.incr",
+          "lineNumber": 67
+        },
+        {
+          "caller": "increment",
+          "callee": "redis.pexpire",
+          "lineNumber": 69
+        },
+        {
+          "caller": "increment",
+          "callee": "redis.pttl",
+          "lineNumber": 71
+        },
+        {
+          "caller": "increment",
+          "callee": "redis.pexpire",
+          "lineNumber": 73
+        },
+        {
+          "caller": "increment",
+          "callee": "this.pruneExpired",
+          "lineNumber": 83
+        },
+        {
+          "caller": "increment",
+          "callee": "this.memoryHits.get",
+          "lineNumber": 86
+        },
+        {
+          "caller": "increment",
+          "callee": "this.memoryHits.set",
+          "lineNumber": 89
+        },
+        {
+          "caller": "decrement",
+          "callee": "this.memoryHits.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "decrement",
+          "callee": "isTestRuntime",
+          "lineNumber": 104
+        },
+        {
+          "caller": "decrement",
+          "callee": "isRedisReady",
+          "lineNumber": 104
+        },
+        {
+          "caller": "decrement",
+          "callee": "redis.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "decrement",
+          "callee": "Number",
+          "lineNumber": 106
+        },
+        {
+          "caller": "decrement",
+          "callee": "redis.decr",
+          "lineNumber": 107
+        },
+        {
+          "caller": "resetKey",
+          "callee": "this.memoryHits.delete",
+          "lineNumber": 117
+        },
+        {
+          "caller": "resetKey",
+          "callee": "isTestRuntime",
+          "lineNumber": 119
+        },
+        {
+          "caller": "resetKey",
+          "callee": "isRedisReady",
+          "lineNumber": 119
+        },
+        {
+          "caller": "resetKey",
+          "callee": "redis.del",
+          "lineNumber": 120
+        },
+        {
+          "caller": "resetAll",
+          "callee": "this.memoryHits.clear",
+          "lineNumber": 128
+        },
+        {
+          "caller": "clearAllRateLimitStores",
+          "callee": "store.resetAll",
+          "lineNumber": 134
+        },
+        {
+          "caller": "isStatusPollingRequest",
+          "callee": "/^\\/workbench\\/jobs\\/[^/]+$/.test",
+          "lineNumber": 142
+        },
+        {
+          "caller": "isStatusPollingRequest",
+          "callee": "/^\\/payments\\/orders\\/[^/]+\\/status$/.test",
+          "lineNumber": 143
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "rateLimit",
+          "lineNumber": 149
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "ipKeyGenerator",
+          "lineNumber": 155
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "resolveClientIp",
+          "lineNumber": 155
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "isTestRuntime",
+          "lineNumber": 157
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "Boolean",
+          "lineNumber": 160
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "skipFn",
+          "lineNumber": 160
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "Math.max",
+          "lineNumber": 164
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "Math.ceil",
+          "lineNumber": 164
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "req.rateLimit.resetTime.getTime",
+          "lineNumber": 164
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "Date.now",
+          "lineNumber": 164
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "Math.ceil",
+          "lineNumber": 165
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "res.set",
+          "lineNumber": 166
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "String",
+          "lineNumber": 166
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "res.status(429).json",
+          "lineNumber": 167
+        },
+        {
+          "caller": "createRateLimiter",
+          "callee": "res.status",
+          "lineNumber": 167
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 11,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/middlewares/turnstile.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 33,
+      "functions": [
+        {
+          "name": "requireTurnstile",
+          "startLine": 6,
+          "endLine": 34,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "requireTurnstile",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "requireTurnstile",
+          "callee": "Array.isArray",
+          "lineNumber": 10
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "TurnstileService.verifyToken",
+          "lineNumber": 20
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "TurnstileService.extractClientIp",
+          "lineNumber": 22
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "next",
+          "lineNumber": 25
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "Number.isInteger",
+          "lineNumber": 27
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "res.status(status).json",
+          "lineNumber": 28
+        },
+        {
+          "caller": "requireTurnstile",
+          "callee": "res.status",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/routes/authRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 51,
+      "functions": [
+        {
+          "name": "ensureTestOutboxEnabled",
+          "startLine": 17,
+          "endLine": 23,
+          "params": [
+            "req",
+            "res",
+            "next"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ensureTestOutboxEnabled",
+          "callee": "(process.env.EMAIL_TRANSPORT || '').trim().toLowerCase",
+          "lineNumber": 18
+        },
+        {
+          "caller": "ensureTestOutboxEnabled",
+          "callee": "(process.env.EMAIL_TRANSPORT || '').trim",
+          "lineNumber": 18
+        },
+        {
+          "caller": "ensureTestOutboxEnabled",
+          "callee": "res.status(404).json",
+          "lineNumber": 20
+        },
+        {
+          "caller": "ensureTestOutboxEnabled",
+          "callee": "res.status",
+          "lineNumber": 20
+        },
+        {
+          "caller": "ensureTestOutboxEnabled",
+          "callee": "next",
+          "lineNumber": 22
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/services/emailDeliveryService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 201,
+      "nonEmptyLines": 179,
+      "functions": [
+        {
+          "name": "isTestProcess",
+          "startLine": 9,
+          "endLine": 16,
+          "params": []
+        },
+        {
+          "name": "escapeHtml",
+          "startLine": 18,
+          "endLine": 25,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "getAppBaseUrl",
+          "startLine": 27,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "getFromAddress",
+          "startLine": 32,
+          "endLine": 34,
+          "params": []
+        },
+        {
+          "name": "shouldUseCaptureMode",
+          "startLine": 36,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "resolveResendClient",
+          "startLine": 44,
+          "endLine": 54,
+          "params": []
+        },
+        {
+          "name": "dispatchTransactionalEmail",
+          "startLine": 56,
+          "endLine": 118,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "EmailDeliveryService",
+          "startLine": 120,
+          "endLine": 201,
+          "methods": [
+            "sendVerificationEmail",
+            "sendPasswordResetEmail",
+            "isCaptureEnabled",
+            "getCapturedEmails",
+            "getLastCapturedEmail",
+            "clearCapturedEmails",
+            "_setResendClientForTest"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "EmailDeliveryService",
+          "line": 120,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestProcess",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "isTestProcess",
+          "callee": "process.argv.includes",
+          "lineNumber": 14
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;')\n    .replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String(value || '')\n    .replace(/&/g, '&amp;')\n    .replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String(value || '')\n    .replace",
+          "lineNumber": 19
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "String",
+          "lineNumber": 19
+        },
+        {
+          "caller": "getAppBaseUrl",
+          "callee": "raw.replace",
+          "lineNumber": 29
+        },
+        {
+          "caller": "shouldUseCaptureMode",
+          "callee": "(process.env.EMAIL_TRANSPORT || '').trim().toLowerCase",
+          "lineNumber": 37
+        },
+        {
+          "caller": "shouldUseCaptureMode",
+          "callee": "(process.env.EMAIL_TRANSPORT || '').trim",
+          "lineNumber": 37
+        },
+        {
+          "caller": "shouldUseCaptureMode",
+          "callee": "isTestProcess",
+          "lineNumber": 41
+        },
+        {
+          "caller": "resolveResendClient",
+          "callee": "(process.env.RESEND_API_KEY || '').trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "String(to || '').trim().toLowerCase",
+          "lineNumber": 57
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "String(to || '').trim",
+          "lineNumber": 57
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "String",
+          "lineNumber": 57
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "shouldUseCaptureMode",
+          "lineNumber": 59
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "Date.now",
+          "lineNumber": 61
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "new Date().toISOString",
+          "lineNumber": 70
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "capturedEmails.push",
+          "lineNumber": 72
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "capturedEmails.shift",
+          "lineNumber": 74
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "resolveResendClient",
+          "lineNumber": 79
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "Date.now",
+          "lineNumber": 85
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "new Date().toISOString",
+          "lineNumber": 94
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "console.warn",
+          "lineNumber": 96
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "client.emails.send",
+          "lineNumber": 100
+        },
+        {
+          "caller": "dispatchTransactionalEmail",
+          "callee": "getFromAddress",
+          "lineNumber": 101
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "getAppBaseUrl",
+          "lineNumber": 122
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "encodeURIComponent",
+          "lineNumber": 122
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 123
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "`\n      <div style=\"font-family: sans-serif; color: #111111; line-height: 1.6;\">\n        <h2>Halo ${safeName},</h2>\n        <p>Terima kasih telah mendaftar di <strong>Polaris Audio</strong>.</p>\n        <p>Klik tautan berikut dalam 60 menit untuk mengaktifkan akun dan mengklaim kuota <strong>5 Token Polaris</strong> Anda:</p>\n        <p><a href=\"${escapeHtml(url)}\" style=\"display:inline-block;padding:10px 18px;background:#20afff;color:#111111;font-weight:bold;text-decoration:none;border:2px solid #111111;\">Verifikasi Email &amp; Aktifkan Akun</a></p>\n        <p>Atau salin tautan ini: ${escapeHtml(url)}</p>\n      </div>\n    `.trim",
+          "lineNumber": 125
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 130
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 131
+        },
+        {
+          "caller": "sendVerificationEmail",
+          "callee": "dispatchTransactionalEmail",
+          "lineNumber": 136
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "getAppBaseUrl",
+          "lineNumber": 149
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "encodeURIComponent",
+          "lineNumber": 149
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 150
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "`\n      <div style=\"font-family: sans-serif; color: #111111; line-height: 1.6;\">\n        <h2>Halo ${safeName},</h2>\n        <p>Kami menerima permintaan pengaturan ulang kata sandi akun <strong>Polaris Audio</strong> Anda.</p>\n        <p>Klik tautan berikut dalam 60 menit untuk mengatur kata sandi baru:</p>\n        <p><a href=\"${escapeHtml(url)}\" style=\"display:inline-block;padding:10px 18px;background:#ffda40;color:#111111;font-weight:bold;text-decoration:none;border:2px solid #111111;\">Atur Ulang Kata Sandi</a></p>\n        <p>Atau salin tautan ini: ${escapeHtml(url)}</p>\n        <p>Jika Anda tidak meminta pemulihan kata sandi, abaikan email ini.</p>\n      </div>\n    `.trim",
+          "lineNumber": 152
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 157
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 158
+        },
+        {
+          "caller": "sendPasswordResetEmail",
+          "callee": "dispatchTransactionalEmail",
+          "lineNumber": 164
+        },
+        {
+          "caller": "isCaptureEnabled",
+          "callee": "shouldUseCaptureMode",
+          "lineNumber": 177
+        },
+        {
+          "caller": "getCapturedEmails",
+          "callee": "String(to).trim().toLowerCase",
+          "lineNumber": 181
+        },
+        {
+          "caller": "getCapturedEmails",
+          "callee": "String(to).trim",
+          "lineNumber": 181
+        },
+        {
+          "caller": "getCapturedEmails",
+          "callee": "String",
+          "lineNumber": 181
+        },
+        {
+          "caller": "getCapturedEmails",
+          "callee": "capturedEmails.filter",
+          "lineNumber": 182
+        },
+        {
+          "caller": "getLastCapturedEmail",
+          "callee": "this.getCapturedEmails",
+          "lineNumber": 190
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/services/emailVerificationService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 292,
+      "nonEmptyLines": 252,
+      "functions": [
+        {
+          "name": "nowMs",
+          "startLine": 16,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "isTestEnv",
+          "startLine": 20,
+          "endLine": 27,
+          "params": []
+        },
+        {
+          "name": "hashToken",
+          "startLine": 29,
+          "endLine": 31,
+          "params": [
+            "rawToken"
+          ]
+        },
+        {
+          "name": "normalizeEmail",
+          "startLine": 33,
+          "endLine": 35,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "createCooldownError",
+          "startLine": 37,
+          "endLine": 44,
+          "params": [
+            "remainingSec"
+          ]
+        },
+        {
+          "name": "assertNotInCooldown",
+          "startLine": 46,
+          "endLine": 65,
+          "params": [
+            "normalizedEmail",
+            "currentNow"
+          ]
+        },
+        {
+          "name": "storePendingPayload",
+          "startLine": 67,
+          "endLine": 117,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "EmailVerificationService",
+          "startLine": 119,
+          "endLine": 292,
+          "methods": [
+            "createPendingSignup",
+            "rollbackPendingSignup",
+            "rotateVerificationToken",
+            "consumeVerificationToken",
+            "clearAll",
+            "_setNowForTest"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "EmailVerificationService",
+          "line": 119,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "nowMs",
+          "callee": "nowOverride",
+          "lineNumber": 17
+        },
+        {
+          "caller": "nowMs",
+          "callee": "Date.now",
+          "lineNumber": 17
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 24
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.argv.includes",
+          "lineNumber": 25
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update(String(rawToken)).digest",
+          "lineNumber": 30
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 30
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash",
+          "lineNumber": 30
+        },
+        {
+          "caller": "hashToken",
+          "callee": "String",
+          "lineNumber": 30
+        },
+        {
+          "caller": "normalizeEmail",
+          "callee": "String(email || '').trim().toLowerCase",
+          "lineNumber": 34
+        },
+        {
+          "caller": "normalizeEmail",
+          "callee": "String(email || '').trim",
+          "lineNumber": 34
+        },
+        {
+          "caller": "normalizeEmail",
+          "callee": "String",
+          "lineNumber": 34
+        },
+        {
+          "caller": "createCooldownError",
+          "callee": "Math.max",
+          "lineNumber": 38
+        },
+        {
+          "caller": "createCooldownError",
+          "callee": "Math.ceil",
+          "lineNumber": 38
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "isTestEnv",
+          "lineNumber": 48
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "isRedisReady",
+          "lineNumber": 48
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "redis.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "Number",
+          "lineNumber": 51
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "Number.isFinite",
+          "lineNumber": 52
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "createCooldownError",
+          "lineNumber": 53
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "memoryCooldownUntilByEmail.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "assertNotInCooldown",
+          "callee": "createCooldownError",
+          "lineNumber": 63
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "normalizeEmail",
+          "lineNumber": 68
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "nowMs",
+          "lineNumber": 69
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 70
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 70
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "hashToken",
+          "lineNumber": 71
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "memoryLatestHashByEmail.get",
+          "lineNumber": 74
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "memoryPendingByHash.delete",
+          "lineNumber": 76
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redisBackedHashes.delete",
+          "lineNumber": 77
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "memoryPendingByHash.set",
+          "lineNumber": 88
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "memoryLatestHashByEmail.set",
+          "lineNumber": 89
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "memoryCooldownUntilByEmail.set",
+          "lineNumber": 91
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "isTestEnv",
+          "lineNumber": 95
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "isRedisReady",
+          "lineNumber": 95
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redis.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redis.del",
+          "lineNumber": 98
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redis.set",
+          "lineNumber": 100
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "JSON.stringify",
+          "lineNumber": 100
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redis.set",
+          "lineNumber": 101
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redis.set",
+          "lineNumber": 103
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "String",
+          "lineNumber": 105
+        },
+        {
+          "caller": "storePendingPayload",
+          "callee": "redisBackedHashes.add",
+          "lineNumber": 110
+        },
+        {
+          "caller": "createPendingSignup",
+          "callee": "normalizeEmail",
+          "lineNumber": 121
+        },
+        {
+          "caller": "createPendingSignup",
+          "callee": "assertNotInCooldown",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createPendingSignup",
+          "callee": "nowMs",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createPendingSignup",
+          "callee": "storePendingPayload",
+          "lineNumber": 123
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "normalizeEmail",
+          "lineNumber": 127
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "memoryLatestHashByEmail.get",
+          "lineNumber": 128
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "memoryPendingByHash.delete",
+          "lineNumber": 130
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "redisBackedHashes.delete",
+          "lineNumber": 131
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "memoryLatestHashByEmail.delete",
+          "lineNumber": 133
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "memoryCooldownUntilByEmail.delete",
+          "lineNumber": 134
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "isTestEnv",
+          "lineNumber": 137
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "isRedisReady",
+          "lineNumber": 137
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "redis.get",
+          "lineNumber": 138
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "redis.del",
+          "lineNumber": 140
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "redis.del",
+          "lineNumber": 142
+        },
+        {
+          "caller": "rollbackPendingSignup",
+          "callee": "redis.del",
+          "lineNumber": 143
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "normalizeEmail",
+          "lineNumber": 151
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "nowMs",
+          "lineNumber": 152
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "assertNotInCooldown",
+          "lineNumber": 154
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "memoryLatestHashByEmail.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "memoryPendingByHash.get",
+          "lineNumber": 159
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "memoryPendingByHash.delete",
+          "lineNumber": 163
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "memoryLatestHashByEmail.delete",
+          "lineNumber": 164
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "isTestEnv",
+          "lineNumber": 170
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "isRedisReady",
+          "lineNumber": 170
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "redis.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "redis.get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "JSON.parse",
+          "lineNumber": 175
+        },
+        {
+          "caller": "rotateVerificationToken",
+          "callee": "storePendingPayload",
+          "lineNumber": 191
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "rawToken.trim",
+          "lineNumber": 206
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "nowMs",
+          "lineNumber": 210
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "hashToken",
+          "lineNumber": 211
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "rawToken.trim",
+          "lineNumber": 211
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "memoryPendingByHash.get",
+          "lineNumber": 213
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "memoryPendingByHash.delete",
+          "lineNumber": 214
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redisBackedHashes.delete",
+          "lineNumber": 215
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "memoryLatestHashByEmail.get",
+          "lineNumber": 218
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "memoryLatestHashByEmail.delete",
+          "lineNumber": 220
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "memoryCooldownUntilByEmail.delete",
+          "lineNumber": 221
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "Boolean",
+          "lineNumber": 225
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "isTestEnv",
+          "lineNumber": 227
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "isRedisReady",
+          "lineNumber": 229
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redis.getdel",
+          "lineNumber": 232
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "JSON.parse",
+          "lineNumber": 243
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "normalizeEmail",
+          "lineNumber": 253
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redis.del(`auth:verify-latest:${normalized}`).catch",
+          "lineNumber": 254
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redis.del",
+          "lineNumber": 254
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redis.del(`auth:verify-cooldown:${normalized}`).catch",
+          "lineNumber": 255
+        },
+        {
+          "caller": "consumeVerificationToken",
+          "callee": "redis.del",
+          "lineNumber": 255
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryPendingByHash.clear",
+          "lineNumber": 269
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryLatestHashByEmail.clear",
+          "lineNumber": 270
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryCooldownUntilByEmail.clear",
+          "lineNumber": 271
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redisBackedHashes.clear",
+          "lineNumber": 272
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isTestEnv",
+          "lineNumber": 275
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isRedisReady",
+          "lineNumber": 275
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.keys",
+          "lineNumber": 278
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.del",
+          "lineNumber": 280
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/services/loginRateLimiter.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 200,
+      "nonEmptyLines": 175,
+      "functions": [
+        {
+          "name": "isTestEnv",
+          "startLine": 3,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "LoginRateLimiter",
+          "startLine": 19,
+          "endLine": 198,
+          "methods": [
+            "normalizeEmail",
+            "buildKey",
+            "isLocked",
+            "recordFailedAttempt",
+            "resetAttempts",
+            "clearAll"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginRateLimiter",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestEnv",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 7
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.argv.some",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "/(?:^|[\\\\/]).*\\.test\\.m?js$/.test",
+          "lineNumber": 8
+        },
+        {
+          "caller": "normalizeEmail",
+          "callee": "(email || '').toLowerCase().trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "normalizeEmail",
+          "callee": "(email || '').toLowerCase",
+          "lineNumber": 21
+        },
+        {
+          "caller": "buildKey",
+          "callee": "this.normalizeEmail",
+          "lineNumber": 25
+        },
+        {
+          "caller": "buildKey",
+          "callee": "clientIp.trim",
+          "lineNumber": 27
+        },
+        {
+          "caller": "isLocked",
+          "callee": "this.normalizeEmail",
+          "lineNumber": 36
+        },
+        {
+          "caller": "isLocked",
+          "callee": "this.buildKey",
+          "lineNumber": 39
+        },
+        {
+          "caller": "isLocked",
+          "callee": "clientIp.trim",
+          "lineNumber": 40
+        },
+        {
+          "caller": "isLocked",
+          "callee": "Date.now",
+          "lineNumber": 41
+        },
+        {
+          "caller": "isLocked",
+          "callee": "memoryAttempts.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "isLocked",
+          "callee": "memoryAttempts.delete",
+          "lineNumber": 48
+        },
+        {
+          "caller": "isLocked",
+          "callee": "memoryAttempts.entries",
+          "lineNumber": 53
+        },
+        {
+          "caller": "isLocked",
+          "callee": "entryKey.startsWith",
+          "lineNumber": 54
+        },
+        {
+          "caller": "isLocked",
+          "callee": "memoryAttempts.delete",
+          "lineNumber": 58
+        },
+        {
+          "caller": "isLocked",
+          "callee": "isTestEnv",
+          "lineNumber": 64
+        },
+        {
+          "caller": "isLocked",
+          "callee": "isRedisReady",
+          "lineNumber": 64
+        },
+        {
+          "caller": "isLocked",
+          "callee": "redis.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "isLocked",
+          "callee": "redis.keys",
+          "lineNumber": 69
+        },
+        {
+          "caller": "isLocked",
+          "callee": "Array.isArray",
+          "lineNumber": 70
+        },
+        {
+          "caller": "isLocked",
+          "callee": "matchingKeys.some",
+          "lineNumber": 70
+        },
+        {
+          "caller": "isLocked",
+          "callee": "k.startsWith",
+          "lineNumber": 70
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "this.buildKey",
+          "lineNumber": 87
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "Date.now",
+          "lineNumber": 90
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "memoryAttempts.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "memoryAttempts.set",
+          "lineNumber": 103
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "isTestEnv",
+          "lineNumber": 107
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "isRedisReady",
+          "lineNumber": 107
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "redis.incr",
+          "lineNumber": 109
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "redis.expire",
+          "lineNumber": 111
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "redis.ttl",
+          "lineNumber": 114
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "redis.expire",
+          "lineNumber": 116
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "Math.max",
+          "lineNumber": 122
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "Number",
+          "lineNumber": 122
+        },
+        {
+          "caller": "recordFailedAttempt",
+          "callee": "redis.set",
+          "lineNumber": 124
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "this.normalizeEmail",
+          "lineNumber": 145
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "this.buildKey",
+          "lineNumber": 148
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "clientIp.trim",
+          "lineNumber": 149
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "memoryAttempts.delete",
+          "lineNumber": 151
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "memoryAttempts.keys",
+          "lineNumber": 154
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "entryKey.startsWith",
+          "lineNumber": 155
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "memoryAttempts.delete",
+          "lineNumber": 156
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "isTestEnv",
+          "lineNumber": 162
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "isRedisReady",
+          "lineNumber": 162
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "redis.del",
+          "lineNumber": 163
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "redis.del",
+          "lineNumber": 164
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "[\n            ...(await redis.keys(`${scopedAttemptsPrefix}*`)),\n            ...(await redis.keys(`${scopedLockPrefix}*`))\n          ].filter",
+          "lineNumber": 168
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "redis.keys",
+          "lineNumber": 169
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "redis.keys",
+          "lineNumber": 170
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "k.startsWith",
+          "lineNumber": 171
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "k.startsWith",
+          "lineNumber": 171
+        },
+        {
+          "caller": "resetAttempts",
+          "callee": "redis.del",
+          "lineNumber": 173
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryAttempts.clear",
+          "lineNumber": 186
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isTestEnv",
+          "lineNumber": 188
+        },
+        {
+          "caller": "clearAll",
+          "callee": "isRedisReady",
+          "lineNumber": 188
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.keys",
+          "lineNumber": 189
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redis.del",
+          "lineNumber": 191
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/services/passwordResetService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 207,
+      "nonEmptyLines": 179,
+      "functions": [
+        {
+          "name": "isTestEnv",
+          "startLine": 4,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "hashToken",
+          "startLine": 20,
+          "endLine": 22,
+          "params": [
+            "token"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PasswordResetService",
+          "startLine": 24,
+          "endLine": 205,
+          "methods": [
+            "createResetToken",
+            "verifyResetToken",
+            "consumeResetToken",
+            "claimEmailCooldown",
+            "clearEmailCooldown",
+            "clearAll"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PasswordResetService",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isTestEnv",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.argv.some",
+          "lineNumber": 9
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "/(?:^|[\\\\/]).*\\.test\\.m?js$/.test",
+          "lineNumber": 9
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update(token).digest",
+          "lineNumber": 21
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 21
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash",
+          "lineNumber": 21
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 30
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 30
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "hashToken",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "Date.now",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "(user.email || '').toLowerCase().trim",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "(user.email || '').toLowerCase",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "memoryResetTokens.set",
+          "lineNumber": 40
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "isTestEnv",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "isRedisReady",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "redis.set",
+          "lineNumber": 44
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "JSON.stringify",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createResetToken",
+          "callee": "redisBackedResetTokens.add",
+          "lineNumber": 50
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "token.trim",
+          "lineNumber": 63
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "hashToken",
+          "lineNumber": 65
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "token.trim",
+          "lineNumber": 65
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "memoryResetTokens.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "Date.now",
+          "lineNumber": 69
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "memoryResetTokens.delete",
+          "lineNumber": 70
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "redisBackedResetTokens.delete",
+          "lineNumber": 71
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "isTestEnv",
+          "lineNumber": 78
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "isRedisReady",
+          "lineNumber": 78
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "redis.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "JSON.parse",
+          "lineNumber": 81
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "Date.now",
+          "lineNumber": 82
+        },
+        {
+          "caller": "verifyResetToken",
+          "callee": "redis.del",
+          "lineNumber": 83
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "token.trim",
+          "lineNumber": 100
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "hashToken",
+          "lineNumber": 102
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "token.trim",
+          "lineNumber": 102
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "memoryResetTokens.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "memoryResetTokens.delete",
+          "lineNumber": 106
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "redisBackedResetTokens.delete",
+          "lineNumber": 107
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "Date.now",
+          "lineNumber": 109
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "isTestEnv",
+          "lineNumber": 111
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "isRedisReady",
+          "lineNumber": 113
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "redis.getdel",
+          "lineNumber": 117
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "JSON.parse",
+          "lineNumber": 129
+        },
+        {
+          "caller": "consumeResetToken",
+          "callee": "Date.now",
+          "lineNumber": 134
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 152
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "email.trim",
+          "lineNumber": 152
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "Date.now",
+          "lineNumber": 154
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "hashToken",
+          "lineNumber": 155
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "isTestEnv",
+          "lineNumber": 158
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "isRedisReady",
+          "lineNumber": 158
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "Math.max",
+          "lineNumber": 159
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "Math.ceil",
+          "lineNumber": 159
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "redis.set",
+          "lineNumber": 160
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "memoryForgotCooldowns.entries",
+          "lineNumber": 168
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "memoryForgotCooldowns.delete",
+          "lineNumber": 170
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "memoryForgotCooldowns.get",
+          "lineNumber": 175
+        },
+        {
+          "caller": "claimEmailCooldown",
+          "callee": "memoryForgotCooldowns.set",
+          "lineNumber": 179
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "email.trim().toLowerCase",
+          "lineNumber": 184
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "email.trim",
+          "lineNumber": 184
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "hashToken",
+          "lineNumber": 186
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "memoryForgotCooldowns.delete",
+          "lineNumber": 187
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "isTestEnv",
+          "lineNumber": 189
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "isRedisReady",
+          "lineNumber": 189
+        },
+        {
+          "caller": "clearEmailCooldown",
+          "callee": "redis.del",
+          "lineNumber": 190
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryResetTokens.clear",
+          "lineNumber": 201
+        },
+        {
+          "caller": "clearAll",
+          "callee": "redisBackedResetTokens.clear",
+          "lineNumber": 202
+        },
+        {
+          "caller": "clearAll",
+          "callee": "memoryForgotCooldowns.clear",
+          "lineNumber": 203
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/services/turnstileService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 186,
+      "nonEmptyLines": 162,
+      "functions": [
+        {
+          "name": "readEnv",
+          "startLine": 7,
+          "endLine": 10,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "createTurnstileError",
+          "startLine": 12,
+          "endLine": 18,
+          "params": [
+            "statusCode",
+            "code",
+            "message"
+          ]
+        },
+        {
+          "name": "readHeaderString",
+          "startLine": 20,
+          "endLine": 27,
+          "params": [
+            "headers",
+            "key"
+          ]
+        },
+        {
+          "name": "normalizeIp",
+          "startLine": 29,
+          "endLine": 34,
+          "params": [
+            "raw"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TurnstileService",
+          "startLine": 39,
+          "endLine": 184,
+          "methods": [
+            "_setFetchForTest",
+            "getSiteKey",
+            "getSecretKey",
+            "isConfigured",
+            "isPartiallyConfigured",
+            "getPublicConfig",
+            "extractClientIp",
+            "verifyToken"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TurnstileService",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "readEnv",
+          "callee": "raw.trim",
+          "lineNumber": 9
+        },
+        {
+          "caller": "createTurnstileError",
+          "callee": "Object.assign",
+          "lineNumber": 16
+        },
+        {
+          "caller": "readHeaderString",
+          "callee": "key.toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "readHeaderString",
+          "callee": "Array.isArray",
+          "lineNumber": 23
+        },
+        {
+          "caller": "readHeaderString",
+          "callee": "raw[0].trim",
+          "lineNumber": 24
+        },
+        {
+          "caller": "readHeaderString",
+          "callee": "raw.trim",
+          "lineNumber": 26
+        },
+        {
+          "caller": "normalizeIp",
+          "callee": "raw.trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "normalizeIp",
+          "callee": "trimmed.startsWith",
+          "lineNumber": 33
+        },
+        {
+          "caller": "normalizeIp",
+          "callee": "trimmed.slice",
+          "lineNumber": 33
+        },
+        {
+          "caller": "getSiteKey",
+          "callee": "readEnv",
+          "lineNumber": 45
+        },
+        {
+          "caller": "getSecretKey",
+          "callee": "readEnv",
+          "lineNumber": 49
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "Boolean",
+          "lineNumber": 53
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "this.getSiteKey",
+          "lineNumber": 53
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "this.getSecretKey",
+          "lineNumber": 53
+        },
+        {
+          "caller": "isPartiallyConfigured",
+          "callee": "Boolean",
+          "lineNumber": 57
+        },
+        {
+          "caller": "isPartiallyConfigured",
+          "callee": "this.getSiteKey",
+          "lineNumber": 57
+        },
+        {
+          "caller": "isPartiallyConfigured",
+          "callee": "Boolean",
+          "lineNumber": 57
+        },
+        {
+          "caller": "isPartiallyConfigured",
+          "callee": "this.getSecretKey",
+          "lineNumber": 57
+        },
+        {
+          "caller": "getPublicConfig",
+          "callee": "this.isConfigured",
+          "lineNumber": 61
+        },
+        {
+          "caller": "getPublicConfig",
+          "callee": "this.getSiteKey",
+          "lineNumber": 64
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "readHeaderString",
+          "lineNumber": 70
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "normalizeIp",
+          "lineNumber": 71
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "readHeaderString",
+          "lineNumber": 73
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "forwarded.split",
+          "lineNumber": 75
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "normalizeIp",
+          "lineNumber": 76
+        },
+        {
+          "caller": "extractClientIp",
+          "callee": "normalizeIp",
+          "lineNumber": 80
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "this.isPartiallyConfigured",
+          "lineNumber": 87
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "this.isConfigured",
+          "lineNumber": 95
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "token.trim",
+          "lineNumber": 99
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 100
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "this.getSecretKey",
+          "lineNumber": 107
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "token.trim",
+          "lineNumber": 110
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "normalizeIp",
+          "lineNumber": 112
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "params.set",
+          "lineNumber": 114
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "setTimeout",
+          "lineNumber": 119
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "controller.abort",
+          "lineNumber": 119
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "fetchImpl",
+          "lineNumber": 124
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "params.toString",
+          "lineNumber": 127
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 131
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "response.json",
+          "lineNumber": 137
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 140
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "clearTimeout",
+          "lineNumber": 146
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 150
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "Array.isArray",
+          "lineNumber": 154
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "payload.action.trim",
+          "lineNumber": 158
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 162
+        },
+        {
+          "caller": "verifyToken",
+          "callee": "createTurnstileError",
+          "lineNumber": 169
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/utils/clientIp.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "normalizeValidatedIp",
+          "startLine": 6,
+          "endLine": 14,
+          "params": [
+            "raw"
+          ]
+        },
+        {
+          "name": "resolveClientIp",
+          "startLine": 21,
+          "endLine": 36,
+          "params": [
+            "req"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalizeValidatedIp",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "resolveClientIp",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalizeValidatedIp",
+          "callee": "raw.trim",
+          "lineNumber": 8
+        },
+        {
+          "caller": "normalizeValidatedIp",
+          "callee": "candidate.startsWith",
+          "lineNumber": 10
+        },
+        {
+          "caller": "normalizeValidatedIp",
+          "callee": "candidate.slice",
+          "lineNumber": 11
+        },
+        {
+          "caller": "normalizeValidatedIp",
+          "callee": "net.isIP",
+          "lineNumber": 13
+        },
+        {
+          "caller": "resolveClientIp",
+          "callee": "Array.isArray",
+          "lineNumber": 26
+        },
+        {
+          "caller": "resolveClientIp",
+          "callee": "normalizeValidatedIp",
+          "lineNumber": 27
+        },
+        {
+          "caller": "resolveClientIp",
+          "callee": "normalizeValidatedIp",
+          "lineNumber": 31
+        },
+        {
+          "caller": "resolveClientIp",
+          "callee": "normalizeValidatedIp",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/14_whitebox_security_services.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 109,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/22_whitebox_redis_auth_services.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 497,
+      "nonEmptyLines": 463,
+      "functions": [
+        {
+          "name": "withRedisStubs",
+          "startLine": 10,
+          "endLine": 33,
+          "params": [
+            "stubs",
+            "callback"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withRedisStubs",
+          "callee": "Object.entries(stubs).map",
+          "lineNumber": 11
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "Object.entries",
+          "lineNumber": 11
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "Object.getOwnPropertyDescriptor",
+          "lineNumber": 18
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "originalArgv.filter",
+          "lineNumber": 22
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "arg.toLowerCase().includes",
+          "lineNumber": 22
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "arg.toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "callback",
+          "lineNumber": 25
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "originals.reverse().forEach",
+          "lineNumber": 27
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "originals.reverse",
+          "lineNumber": 27
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "restore",
+          "lineNumber": 27
+        },
+        {
+          "caller": "withRedisStubs",
+          "callee": "Object.defineProperty",
+          "lineNumber": 28
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash('sha256').update(value).digest",
+          "lineNumber": 105
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 105
+        },
+        {
+          "caller": "digest",
+          "callee": "crypto.createHash",
+          "lineNumber": 105
+        },
+        {
+          "caller": "set",
+          "callee": "k.toLowerCase",
+          "lineNumber": 474
+        },
+        {
+          "caller": "setHeader",
+          "callee": "k.toLowerCase",
+          "lineNumber": 475
+        },
+        {
+          "caller": "getHeader",
+          "callee": "k.toLowerCase",
+          "lineNumber": 476
+        },
+        {
+          "caller": "json",
+          "callee": "resolve",
+          "lineNumber": 478
+        },
+        {
+          "caller": "runMw",
+          "callee": "limiter",
+          "lineNumber": 480
+        },
+        {
+          "caller": "runMw",
+          "callee": "resolve",
+          "lineNumber": 480
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/23_whitebox_auth_controller.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 445,
+      "nonEmptyLines": 409,
+      "functions": [
+        {
+          "name": "replace",
+          "startLine": 13,
+          "endLine": 17,
+          "params": [
+            "target",
+            "key",
+            "implementation"
+          ]
+        },
+        {
+          "name": "capture",
+          "startLine": 19,
+          "endLine": 26,
+          "params": []
+        },
+        {
+          "name": "withMocks",
+          "startLine": 28,
+          "endLine": 38,
+          "params": [
+            "entries",
+            "callback"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "withMocks",
+          "callee": "entries.map",
+          "lineNumber": 29
+        },
+        {
+          "caller": "withMocks",
+          "callee": "replace",
+          "lineNumber": 29
+        },
+        {
+          "caller": "withMocks",
+          "callee": "callback",
+          "lineNumber": 33
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restores.reverse().forEach",
+          "lineNumber": 35
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restores.reverse",
+          "lineNumber": 35
+        },
+        {
+          "caller": "withMocks",
+          "callee": "restore",
+          "lineNumber": 35
+        },
+        {
+          "caller": "request",
+          "callee": "capture",
+          "lineNumber": 166
+        },
+        {
+          "caller": "request",
+          "callee": "AuthController.resetPassword({ body: { token: 'one-use-token', newPassword: 'StrongPass1' } }, res).then",
+          "lineNumber": 167
+        },
+        {
+          "caller": "request",
+          "callee": "AuthController.resetPassword",
+          "lineNumber": 167
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/31_auth_transaction_integrity.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 116,
+      "nonEmptyLines": 106,
+      "functions": [
+        {
+          "name": "captureResponse",
+          "startLine": 7,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get",
+          "callee": "delegate.create",
+          "lineNumber": 39
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "get",
+          "callee": "value.bind",
+          "lineNumber": 45
+        },
+        {
+          "caller": "get",
+          "callee": "delegate.create",
+          "lineNumber": 54
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "get",
+          "callee": "value.bind",
+          "lineNumber": 60
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "get",
+          "callee": "value.bind",
+          "lineNumber": 73
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "get",
+          "callee": "value.bind",
+          "lineNumber": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 183,
+      "nonEmptyLines": 165,
+      "functions": [
+        {
+          "name": "applyEnvironment",
+          "startLine": 6,
+          "endLine": 19,
+          "params": [
+            "updates"
+          ]
+        },
+        {
+          "name": "setEnvironment",
+          "startLine": 21,
+          "endLine": 23,
+          "params": [
+            "t",
+            "updates"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "applyEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 8
+        },
+        {
+          "caller": "applyEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 14
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "applyEnvironment",
+          "lineNumber": 22
+        },
+        {
+          "caller": "send",
+          "callee": "EmailDeliveryService.sendVerificationEmail",
+          "lineNumber": 163
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/43_whitebox_email_verification_redis.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 194,
+      "nonEmptyLines": 172,
+      "functions": [
+        {
+          "name": "tokenKey",
+          "startLine": 11,
+          "endLine": 11,
+          "params": [
+            "token"
+          ]
+        },
+        {
+          "name": "clearMemory",
+          "startLine": 13,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "setupRedis",
+          "startLine": 22,
+          "endLine": 48,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "tokenKey",
+          "callee": "createHash('sha256').update(token).digest",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tokenKey",
+          "callee": "createHash('sha256').update",
+          "lineNumber": 11
+        },
+        {
+          "caller": "tokenKey",
+          "callee": "createHash",
+          "lineNumber": 11
+        },
+        {
+          "caller": "clearMemory",
+          "callee": "EmailVerificationService.clearAll",
+          "lineNumber": 16
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "clearMemory",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "EmailVerificationService._setNowForTest",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 31
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 32
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.set",
+          "lineNumber": 32
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 33
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "names.filter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.delete",
+          "lineNumber": 33
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 34
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.delete",
+          "lineNumber": 36
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "[...keys.keys()].filter",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "keys.keys",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "key.startsWith",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "glob.slice",
+          "lineNumber": 39
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "t.after",
+          "lineNumber": 40
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "clearMemory",
+          "lineNumber": 41
+        },
+        {
+          "caller": "setupRedis",
+          "callee": "EmailVerificationService._setNowForTest",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/46_whitebox_google_oauth_remaining.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 265,
+      "nonEmptyLines": 238,
+      "functions": [
+        {
+          "name": "storageKey",
+          "startLine": 12,
+          "endLine": 12,
+          "params": [
+            "prefix",
+            "token"
+          ]
+        },
+        {
+          "name": "installRedis",
+          "startLine": 14,
+          "endLine": 34,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "storageKey",
+          "callee": "createHash('sha256').update(token).digest",
+          "lineNumber": 12
+        },
+        {
+          "caller": "storageKey",
+          "callee": "createHash('sha256').update",
+          "lineNumber": 12
+        },
+        {
+          "caller": "storageKey",
+          "callee": "createHash",
+          "lineNumber": 12
+        },
+        {
+          "caller": "installRedis",
+          "callee": "t.mock.property",
+          "lineNumber": 16
+        },
+        {
+          "caller": "installRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 17
+        },
+        {
+          "caller": "installRedis",
+          "callee": "records.set",
+          "lineNumber": 18
+        },
+        {
+          "caller": "installRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 21
+        },
+        {
+          "caller": "installRedis",
+          "callee": "records.get",
+          "lineNumber": 22
+        },
+        {
+          "caller": "installRedis",
+          "callee": "records.delete",
+          "lineNumber": 23
+        },
+        {
+          "caller": "installRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 26
+        },
+        {
+          "caller": "installRedis",
+          "callee": "[...records.keys()].filter",
+          "lineNumber": 27
+        },
+        {
+          "caller": "installRedis",
+          "callee": "records.keys",
+          "lineNumber": 27
+        },
+        {
+          "caller": "installRedis",
+          "callee": "key.startsWith",
+          "lineNumber": 27
+        },
+        {
+          "caller": "installRedis",
+          "callee": "pattern.slice",
+          "lineNumber": 27
+        },
+        {
+          "caller": "installRedis",
+          "callee": "t.mock.method",
+          "lineNumber": 29
+        },
+        {
+          "caller": "installRedis",
+          "callee": "keysToDelete.filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "installRedis",
+          "callee": "records.delete",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/47_whitebox_auth_controller_remaining.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 221,
+      "nonEmptyLines": 196,
+      "functions": [
+        {
+          "name": "request",
+          "startLine": 14,
+          "endLine": 28,
+          "params": [
+            "action",
+            "body"
+          ]
+        },
+        {
+          "name": "mockPrisma",
+          "startLine": 30,
+          "endLine": 36,
+          "params": [
+            "t",
+            "target",
+            "name",
+            "implementation"
+          ]
+        },
+        {
+          "name": "useDefaultTokenLifetime",
+          "startLine": 38,
+          "endLine": 44,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "request",
+          "callee": "action",
+          "lineNumber": 26
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "t.mock.fn",
+          "lineNumber": 32
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "t.after",
+          "lineNumber": 34
+        },
+        {
+          "caller": "useDefaultTokenLifetime",
+          "callee": "t.after",
+          "lineNumber": 41
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/48_whitebox_rate_limit_remaining.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 205,
+      "nonEmptyLines": 183,
+      "functions": [
+        {
+          "name": "setupLimiter",
+          "startLine": 11,
+          "endLine": 35,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "runRequest",
+          "startLine": 37,
+          "endLine": 58,
+          "params": [
+            "limiter"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setupLimiter",
+          "callee": "t.after",
+          "lineNumber": 18
+        },
+        {
+          "caller": "setupLimiter",
+          "callee": "t.mock.method",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setupLimiter",
+          "callee": "createRateLimiter",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setHeader",
+          "callee": "headers.set",
+          "lineNumber": 41
+        },
+        {
+          "caller": "setHeader",
+          "callee": "name.toLowerCase",
+          "lineNumber": 41
+        },
+        {
+          "caller": "getHeader",
+          "callee": "headers.get",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getHeader",
+          "callee": "name.toLowerCase",
+          "lineNumber": 42
+        },
+        {
+          "caller": "set",
+          "callee": "this.setHeader",
+          "lineNumber": 43
+        },
+        {
+          "caller": "runRequest",
+          "callee": "limiter",
+          "lineNumber": 51
+        },
+        {
+          "caller": "runRequest",
+          "callee": "res.getHeader",
+          "lineNumber": 55
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 129,
+      "nonEmptyLines": 117,
+      "functions": [
+        {
+          "name": "setEnvironment",
+          "startLine": 6,
+          "endLine": 16,
+          "params": [
+            "t",
+            "updates"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 7
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 9
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/60_whitebox_password_reset_edges.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 73,
+      "functions": [
+        {
+          "name": "configureResetStore",
+          "startLine": 6,
+          "endLine": 17,
+          "params": [
+            "t",
+            "nodeEnv"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "configureResetStore",
+          "callee": "PasswordResetService.clearAll",
+          "lineNumber": 9
+        },
+        {
+          "caller": "configureResetStore",
+          "callee": "t.after",
+          "lineNumber": 11
+        },
+        {
+          "caller": "configureResetStore",
+          "callee": "PasswordResetService.clearAll",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/62_whitebox_client_ip.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 53,
+      "nonEmptyLines": 47,
+      "functions": [
+        {
+          "name": "setCloudflareTrust",
+          "startLine": 5,
+          "endLine": 12,
+          "params": [
+            "t",
+            "value"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setCloudflareTrust",
+          "callee": "t.after",
+          "lineNumber": 7
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 108,
+      "nonEmptyLines": 93,
+      "functions": [
+        {
+          "name": "useCaptureMode",
+          "startLine": 12,
+          "endLine": 28,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useCaptureMode",
+          "callee": "EmailDeliveryService.clearCapturedEmails",
+          "lineNumber": 19
+        },
+        {
+          "caller": "useCaptureMode",
+          "callee": "t.after",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useCaptureMode",
+          "callee": "EmailDeliveryService.clearCapturedEmails",
+          "lineNumber": 22
+        },
+        {
+          "caller": "useCaptureMode",
+          "callee": "Object.entries",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/67_whitebox_email_runtime_modes.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 67,
+      "nonEmptyLines": 60,
+      "functions": [
+        {
+          "name": "setEnvironment",
+          "startLine": 10,
+          "endLine": 20,
+          "params": [
+            "t",
+            "updates"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 11
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "configureRuntime",
+          "startLine": 9,
+          "endLine": 26,
+          "params": [
+            "t"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "configureRuntime",
+          "callee": "t.after",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

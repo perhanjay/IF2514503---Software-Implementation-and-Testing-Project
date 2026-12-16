@@ -1,0 +1,899 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [
+    "frontend/src/App.vue",
+    "frontend/src/components/AppNavbar.vue",
+    "frontend/src/components/admin/UserSupportDrawer.vue",
+    "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+    "frontend/src/components/auth/ForgotPasswordModal.vue",
+    "frontend/src/components/workbench/AssetSplitterTab.vue",
+    "frontend/src/components/workbench/StemSeparatorTab.vue",
+    "frontend/src/components/workspace/DeleteSessionModal.vue",
+    "frontend/src/components/workspace/InsufficientTokenModal.vue",
+    "frontend/src/views/AdminTransactionsView.vue",
+    "frontend/src/views/AdminUsersView.vue",
+    "frontend/src/views/AudioWorkbenchView.vue",
+    "frontend/src/views/BillingView.vue",
+    "frontend/src/views/DashboardView.vue",
+    "frontend/src/views/LandingView.vue",
+    "frontend/src/views/LoginView.vue",
+    "frontend/src/views/PrivacyView.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/src/main.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/router/index.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 85,
+      "nonEmptyLines": 77,
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/stores/auth.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 55,
+      "exports": [
+        {
+          "name": "useAuthStore",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setAuth",
+          "callee": "localStorage.setItem",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setAuth",
+          "callee": "JSON.stringify",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setAuth",
+          "callee": "localStorage.setItem",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setAuth",
+          "callee": "localStorage.setItem",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setAuth",
+          "callee": "String",
+          "lineNumber": 27
+        },
+        {
+          "caller": "updateBalance",
+          "callee": "localStorage.setItem",
+          "lineNumber": 32
+        },
+        {
+          "caller": "updateBalance",
+          "callee": "String",
+          "lineNumber": 32
+        },
+        {
+          "caller": "logout",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 38
+        },
+        {
+          "caller": "logout",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 39
+        },
+        {
+          "caller": "logout",
+          "callee": "localStorage.removeItem",
+          "lineNumber": 40
+        },
+        {
+          "caller": "fetchMe",
+          "callee": "axios.get",
+          "lineNumber": 47
+        },
+        {
+          "caller": "fetchMe",
+          "callee": "this.logout",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/stores/workbench.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 552,
+      "nonEmptyLines": 495,
+      "functions": [
+        {
+          "name": "extractBlobError",
+          "startLine": 21,
+          "endLine": 34,
+          "params": [
+            "err",
+            "fallbackMsg"
+          ]
+        },
+        {
+          "name": "fetchAndTriggerBlobDownload",
+          "startLine": 36,
+          "endLine": 48,
+          "params": [
+            "url",
+            "fallbackName"
+          ]
+        },
+        {
+          "name": "createEmptySplitterSource",
+          "startLine": 55,
+          "endLine": 64,
+          "params": []
+        },
+        {
+          "name": "revokeBlobUrl",
+          "startLine": 66,
+          "endLine": 70,
+          "params": [
+            "url"
+          ]
+        },
+        {
+          "name": "extractFilenameFromHeader",
+          "startLine": 72,
+          "endLine": 89,
+          "params": [
+            "disposition",
+            "fallbackName"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "WORKBENCH_TOKEN_COSTS",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "WORKBENCH_EXPORT_FORMATS",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "useWorkbenchStore",
+          "line": 91,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "extractBlobError",
+          "callee": "err.response.data.text",
+          "lineNumber": 24
+        },
+        {
+          "caller": "extractBlobError",
+          "callee": "JSON.parse",
+          "lineNumber": 25
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "axios.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "extractFilenameFromHeader",
+          "lineNumber": 38
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "URL.createObjectURL",
+          "lineNumber": 39
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "document.createElement",
+          "lineNumber": 40
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "document.body.appendChild",
+          "lineNumber": 43
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "link.click",
+          "lineNumber": 44
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "link.remove",
+          "lineNumber": 45
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "setTimeout",
+          "lineNumber": 46
+        },
+        {
+          "caller": "fetchAndTriggerBlobDownload",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 46
+        },
+        {
+          "caller": "revokeBlobUrl",
+          "callee": "url.startsWith",
+          "lineNumber": 67
+        },
+        {
+          "caller": "revokeBlobUrl",
+          "callee": "URL.revokeObjectURL",
+          "lineNumber": 68
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "disposition.match",
+          "lineNumber": 76
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "decodeURIComponent",
+          "lineNumber": 79
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "utf8Match[1].trim",
+          "lineNumber": 79
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "utf8Match[1].trim",
+          "lineNumber": 81
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "disposition.match",
+          "lineNumber": 84
+        },
+        {
+          "caller": "extractFilenameFromHeader",
+          "callee": "asciiMatch[1].trim",
+          "lineNumber": 86
+        },
+        {
+          "caller": "stopPolling",
+          "callee": "clearInterval",
+          "lineNumber": 129
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "this.stopPolling",
+          "lineNumber": 144
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "axios.post",
+          "lineNumber": 151
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "inferAudioContentType",
+          "lineNumber": 154
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "uploadFileToPresignedUrl",
+          "lineNumber": 158
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "Math.min",
+          "lineNumber": 164
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "Math.round",
+          "lineNumber": 164
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "axios.post",
+          "lineNumber": 170
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "useAuthStore().updateBalance",
+          "lineNumber": 177
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "useAuthStore",
+          "lineNumber": 177
+        },
+        {
+          "caller": "startSeparation",
+          "callee": "this.pollJob",
+          "lineNumber": 190
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "axios.get",
+          "lineNumber": 209
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "Array.isArray",
+          "lineNumber": 223
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "this.stopPolling",
+          "lineNumber": 228
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "useAuthStore().fetchMe",
+          "lineNumber": 235
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "useAuthStore",
+          "lineNumber": 235
+        },
+        {
+          "caller": "fetchJobStatus",
+          "callee": "this.stopPolling",
+          "lineNumber": 248
+        },
+        {
+          "caller": "pollJob",
+          "callee": "this.stopPolling",
+          "lineNumber": 260
+        },
+        {
+          "caller": "pollJob",
+          "callee": "this.fetchJobStatus",
+          "lineNumber": 265
+        },
+        {
+          "caller": "pollJob",
+          "callee": "setInterval",
+          "lineNumber": 266
+        },
+        {
+          "caller": "pollJob",
+          "callee": "this.fetchJobStatus",
+          "lineNumber": 267
+        },
+        {
+          "caller": "openStemInSplitter",
+          "callee": "revokeBlobUrl",
+          "lineNumber": 273
+        },
+        {
+          "caller": "openStemInSplitter",
+          "callee": "Number",
+          "lineNumber": 282
+        },
+        {
+          "caller": "loadLocalFileInSplitter",
+          "callee": "revokeBlobUrl",
+          "lineNumber": 289
+        },
+        {
+          "caller": "loadLocalFileInSplitter",
+          "callee": "URL.createObjectURL",
+          "lineNumber": 290
+        },
+        {
+          "caller": "loadLocalFileInSplitter",
+          "callee": "Number",
+          "lineNumber": 300
+        },
+        {
+          "caller": "setSplitterDuration",
+          "callee": "Number",
+          "lineNumber": 306
+        },
+        {
+          "caller": "setSplitterDuration",
+          "callee": "Number.isFinite",
+          "lineNumber": 307
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Array.isArray",
+          "lineNumber": 319
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "regions.map",
+          "lineNumber": 325
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Number",
+          "lineNumber": 327
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Number",
+          "lineNumber": 328
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "axios.post",
+          "lineNumber": 340
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "inferAudioContentType",
+          "lineNumber": 343
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "uploadFileToPresignedUrl",
+          "lineNumber": 347
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Math.min",
+          "lineNumber": 353
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Math.round",
+          "lineNumber": 353
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "axios.post",
+          "lineNumber": 359
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "axios.post",
+          "lineNumber": 366
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "useAuthStore().updateBalance",
+          "lineNumber": 376
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "useAuthStore",
+          "lineNumber": 376
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Array.isArray",
+          "lineNumber": 383
+        },
+        {
+          "caller": "executeSplit",
+          "callee": "Array.isArray",
+          "lineNumber": 384
+        },
+        {
+          "caller": "downloadZip",
+          "callee": "this.job.fileName.replace",
+          "lineNumber": 411
+        },
+        {
+          "caller": "downloadZip",
+          "callee": "fetchAndTriggerBlobDownload",
+          "lineNumber": 413
+        },
+        {
+          "caller": "downloadZip",
+          "callee": "encodeURIComponent",
+          "lineNumber": 414
+        },
+        {
+          "caller": "downloadZip",
+          "callee": "extractBlobError",
+          "lineNumber": 418
+        },
+        {
+          "caller": "downloadStem",
+          "callee": "fetchAndTriggerBlobDownload",
+          "lineNumber": 435
+        },
+        {
+          "caller": "downloadStem",
+          "callee": "encodeURIComponent",
+          "lineNumber": 436
+        },
+        {
+          "caller": "downloadStem",
+          "callee": "encodeURIComponent",
+          "lineNumber": 436
+        },
+        {
+          "caller": "downloadStem",
+          "callee": "extractBlobError",
+          "lineNumber": 440
+        },
+        {
+          "caller": "downloadSplitZip",
+          "callee": "baseSource.replace",
+          "lineNumber": 459
+        },
+        {
+          "caller": "downloadSplitZip",
+          "callee": "fetchAndTriggerBlobDownload",
+          "lineNumber": 461
+        },
+        {
+          "caller": "downloadSplitZip",
+          "callee": "encodeURIComponent",
+          "lineNumber": 462
+        },
+        {
+          "caller": "downloadSplitZip",
+          "callee": "extractBlobError",
+          "lineNumber": 466
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "params.set",
+          "lineNumber": 491
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "params.set",
+          "lineNumber": 494
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "String",
+          "lineNumber": 494
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "fetchAndTriggerBlobDownload",
+          "lineNumber": 496
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "params.toString",
+          "lineNumber": 497
+        },
+        {
+          "caller": "downloadSplitAsset",
+          "callee": "extractBlobError",
+          "lineNumber": 501
+        },
+        {
+          "caller": "sendToStudio",
+          "callee": "title.trim",
+          "lineNumber": 519
+        },
+        {
+          "caller": "sendToStudio",
+          "callee": "title.trim",
+          "lineNumber": 520
+        },
+        {
+          "caller": "sendToStudio",
+          "callee": "Array.isArray",
+          "lineNumber": 522
+        },
+        {
+          "caller": "sendToStudio",
+          "callee": "axios.post",
+          "lineNumber": 526
+        },
+        {
+          "caller": "reset",
+          "callee": "this.stopPolling",
+          "lineNumber": 538
+        },
+        {
+          "caller": "reset",
+          "callee": "revokeBlobUrl",
+          "lineNumber": 539
+        },
+        {
+          "caller": "reset",
+          "callee": "createEmptySplitterSource",
+          "lineNumber": 548
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/utils/guest.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "isGuestUser",
+          "startLine": 1,
+          "endLine": 6,
+          "params": [
+            "user"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "isGuestUser",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isGuestUser",
+          "callee": "user.email.trim().toLowerCase",
+          "lineNumber": 4
+        },
+        {
+          "caller": "isGuestUser",
+          "callee": "user.email.trim",
+          "lineNumber": 4
+        },
+        {
+          "caller": "isGuestUser",
+          "callee": "email.endsWith",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/src/utils/presignedUpload.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 138,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "getExtension",
+          "startLine": 13,
+          "endLine": 18,
+          "params": []
+        },
+        {
+          "name": "inferAudioContentType",
+          "startLine": 20,
+          "endLine": 27,
+          "params": [
+            "file"
+          ]
+        },
+        {
+          "name": "classifySelectedSessionFiles",
+          "startLine": 29,
+          "endLine": 72,
+          "params": [
+            "files"
+          ]
+        },
+        {
+          "name": "uploadFileToPresignedUrl",
+          "startLine": 77,
+          "endLine": 138,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MAX_UPLOAD_FILES",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_SINGLE_FILE_BYTES",
+          "line": 2,
+          "isDefault": false
+        },
+        {
+          "name": "MAX_TOTAL_UPLOAD_BYTES",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "inferAudioContentType",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "classifySelectedSessionFiles",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "uploadFileToPresignedUrl",
+          "line": 77,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getExtension",
+          "callee": "String",
+          "lineNumber": 14
+        },
+        {
+          "caller": "getExtension",
+          "callee": "str.lastIndexOf",
+          "lineNumber": 15
+        },
+        {
+          "caller": "getExtension",
+          "callee": "str.slice(idx).toLowerCase",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getExtension",
+          "callee": "str.slice",
+          "lineNumber": 17
+        },
+        {
+          "caller": "inferAudioContentType",
+          "callee": "file.type.trim().toLowerCase",
+          "lineNumber": 21
+        },
+        {
+          "caller": "inferAudioContentType",
+          "callee": "file.type.trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "inferAudioContentType",
+          "callee": "declared.startsWith",
+          "lineNumber": 22
+        },
+        {
+          "caller": "inferAudioContentType",
+          "callee": "getExtension",
+          "lineNumber": 25
+        },
+        {
+          "caller": "classifySelectedSessionFiles",
+          "callee": "Array.from",
+          "lineNumber": 30
+        },
+        {
+          "caller": "classifySelectedSessionFiles",
+          "callee": "getExtension",
+          "lineNumber": 43
+        },
+        {
+          "caller": "classifySelectedSessionFiles",
+          "callee": "AUDIO_EXTENSIONS.includes",
+          "lineNumber": 46
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "createXhr",
+          "lineNumber": 85
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "inferAudioContentType",
+          "lineNumber": 86
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "xhr.open",
+          "lineNumber": 88
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "xhr.setRequestHeader",
+          "lineNumber": 89
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "onProgress",
+          "lineNumber": 96
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "Math.min",
+          "lineNumber": 96
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "resolve",
+          "lineNumber": 102
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "xhr.getResponseHeader",
+          "lineNumber": 104
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "reject",
+          "lineNumber": 113
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "reject",
+          "lineNumber": 119
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "reject",
+          "lineNumber": 126
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "reject",
+          "lineNumber": 133
+        },
+        {
+          "caller": "uploadFileToPresignedUrl",
+          "callee": "xhr.send",
+          "lineNumber": 136
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    }
+  ]
+}

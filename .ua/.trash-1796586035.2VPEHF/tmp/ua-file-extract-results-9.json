@@ -1,0 +1,1899 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 13,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 13,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/scripts/e2e/backend.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 17,
+      "nonEmptyLines": 15,
+      "functions": [
+        {
+          "name": "backendResult",
+          "startLine": 8,
+          "endLine": 17,
+          "params": [
+            "code",
+            "...args"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "projectRoot",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "backendResult",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "backendResult",
+          "callee": "execFileSync",
+          "lineNumber": 9
+        },
+        {
+          "caller": "backendResult",
+          "callee": "stdout.split(/\\r?\\n/).find",
+          "lineNumber": 14
+        },
+        {
+          "caller": "backendResult",
+          "callee": "stdout.split",
+          "lineNumber": 14
+        },
+        {
+          "caller": "backendResult",
+          "callee": "item.startsWith",
+          "lineNumber": 14
+        },
+        {
+          "caller": "backendResult",
+          "callee": "stdout.slice",
+          "lineNumber": 15
+        },
+        {
+          "caller": "backendResult",
+          "callee": "JSON.parse",
+          "lineNumber": 16
+        },
+        {
+          "caller": "backendResult",
+          "callee": "line.slice",
+          "lineNumber": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/chromium.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 194,
+      "nonEmptyLines": 175,
+      "functions": [
+        {
+          "name": "chromiumPath",
+          "startLine": 9,
+          "endLine": 13,
+          "params": []
+        },
+        {
+          "name": "freePort",
+          "startLine": 15,
+          "endLine": 24,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "ChromiumSession",
+          "startLine": 26,
+          "endLine": 194,
+          "methods": [
+            "launch",
+            "constructor",
+            "command",
+            "on",
+            "evaluate",
+            "waitFor",
+            "navigate",
+            "reload",
+            "setValue",
+            "clickButton",
+            "setFileInput",
+            "close"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ChromiumSession",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "freePort",
+          "callee": "createServer",
+          "lineNumber": 16
+        },
+        {
+          "caller": "freePort",
+          "callee": "server.once",
+          "lineNumber": 18
+        },
+        {
+          "caller": "freePort",
+          "callee": "server.listen",
+          "lineNumber": 19
+        },
+        {
+          "caller": "freePort",
+          "callee": "server.address",
+          "lineNumber": 21
+        },
+        {
+          "caller": "freePort",
+          "callee": "server.close",
+          "lineNumber": 22
+        },
+        {
+          "caller": "freePort",
+          "callee": "reject",
+          "lineNumber": 22
+        },
+        {
+          "caller": "freePort",
+          "callee": "resolve",
+          "lineNumber": 22
+        },
+        {
+          "caller": "launch",
+          "callee": "mkdtemp",
+          "lineNumber": 28
+        },
+        {
+          "caller": "launch",
+          "callee": "path.join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "launch",
+          "callee": "tmpdir",
+          "lineNumber": 28
+        },
+        {
+          "caller": "launch",
+          "callee": "freePort",
+          "lineNumber": 29
+        },
+        {
+          "caller": "launch",
+          "callee": "spawn",
+          "lineNumber": 30
+        },
+        {
+          "caller": "launch",
+          "callee": "chromiumPath",
+          "lineNumber": 30
+        },
+        {
+          "caller": "launch",
+          "callee": "Date.now",
+          "lineNumber": 41
+        },
+        {
+          "caller": "launch",
+          "callee": "Date.now",
+          "lineNumber": 43
+        },
+        {
+          "caller": "launch",
+          "callee": "fetch",
+          "lineNumber": 46
+        },
+        {
+          "caller": "launch",
+          "callee": "response.json",
+          "lineNumber": 47
+        },
+        {
+          "caller": "launch",
+          "callee": "targets.find",
+          "lineNumber": 48
+        },
+        {
+          "caller": "launch",
+          "callee": "delay",
+          "lineNumber": 53
+        },
+        {
+          "caller": "launch",
+          "callee": "child.kill",
+          "lineNumber": 57
+        },
+        {
+          "caller": "launch",
+          "callee": "rm",
+          "lineNumber": 58
+        },
+        {
+          "caller": "launch",
+          "callee": "socket.once",
+          "lineNumber": 64
+        },
+        {
+          "caller": "launch",
+          "callee": "socket.once",
+          "lineNumber": 65
+        },
+        {
+          "caller": "launch",
+          "callee": "session.command",
+          "lineNumber": 69
+        },
+        {
+          "caller": "launch",
+          "callee": "session.command",
+          "lineNumber": 70
+        },
+        {
+          "caller": "launch",
+          "callee": "session.command",
+          "lineNumber": 71
+        },
+        {
+          "caller": "launch",
+          "callee": "session.command",
+          "lineNumber": 72
+        },
+        {
+          "caller": "constructor",
+          "callee": "socket.on",
+          "lineNumber": 84
+        },
+        {
+          "caller": "constructor",
+          "callee": "JSON.parse",
+          "lineNumber": 85
+        },
+        {
+          "caller": "constructor",
+          "callee": "raw.toString",
+          "lineNumber": 85
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.pending.has",
+          "lineNumber": 86
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.pending.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "constructor",
+          "callee": "clearTimeout",
+          "lineNumber": 88
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.pending.delete",
+          "lineNumber": 89
+        },
+        {
+          "caller": "constructor",
+          "callee": "reject",
+          "lineNumber": 90
+        },
+        {
+          "caller": "constructor",
+          "callee": "resolve",
+          "lineNumber": 91
+        },
+        {
+          "caller": "constructor",
+          "callee": "this.listeners.get",
+          "lineNumber": 94
+        },
+        {
+          "caller": "constructor",
+          "callee": "listener",
+          "lineNumber": 94
+        },
+        {
+          "caller": "command",
+          "callee": "this.socket.send",
+          "lineNumber": 101
+        },
+        {
+          "caller": "command",
+          "callee": "JSON.stringify",
+          "lineNumber": 101
+        },
+        {
+          "caller": "command",
+          "callee": "setTimeout",
+          "lineNumber": 103
+        },
+        {
+          "caller": "command",
+          "callee": "this.pending.delete",
+          "lineNumber": 104
+        },
+        {
+          "caller": "command",
+          "callee": "reject",
+          "lineNumber": 105
+        },
+        {
+          "caller": "command",
+          "callee": "this.pending.set",
+          "lineNumber": 107
+        },
+        {
+          "caller": "on",
+          "callee": "this.listeners.get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "on",
+          "callee": "listeners.add",
+          "lineNumber": 113
+        },
+        {
+          "caller": "on",
+          "callee": "this.listeners.set",
+          "lineNumber": 114
+        },
+        {
+          "caller": "on",
+          "callee": "listeners.delete",
+          "lineNumber": 115
+        },
+        {
+          "caller": "evaluate",
+          "callee": "this.command",
+          "lineNumber": 119
+        },
+        {
+          "caller": "waitFor",
+          "callee": "Date.now",
+          "lineNumber": 129
+        },
+        {
+          "caller": "waitFor",
+          "callee": "Date.now",
+          "lineNumber": 130
+        },
+        {
+          "caller": "waitFor",
+          "callee": "this.evaluate",
+          "lineNumber": 132
+        },
+        {
+          "caller": "waitFor",
+          "callee": "delay",
+          "lineNumber": 137
+        },
+        {
+          "caller": "navigate",
+          "callee": "this.command",
+          "lineNumber": 143
+        },
+        {
+          "caller": "reload",
+          "callee": "this.command",
+          "lineNumber": 147
+        },
+        {
+          "caller": "setValue",
+          "callee": "JSON.stringify",
+          "lineNumber": 152
+        },
+        {
+          "caller": "setValue",
+          "callee": "JSON.stringify",
+          "lineNumber": 155
+        },
+        {
+          "caller": "setValue",
+          "callee": "this.evaluate",
+          "lineNumber": 160
+        },
+        {
+          "caller": "clickButton",
+          "callee": "this.evaluate",
+          "lineNumber": 164
+        },
+        {
+          "caller": "clickButton",
+          "callee": "JSON.stringify",
+          "lineNumber": 165
+        },
+        {
+          "caller": "setFileInput",
+          "callee": "this.command",
+          "lineNumber": 173
+        },
+        {
+          "caller": "setFileInput",
+          "callee": "this.command",
+          "lineNumber": 174
+        },
+        {
+          "caller": "setFileInput",
+          "callee": "this.command",
+          "lineNumber": 176
+        },
+        {
+          "caller": "close",
+          "callee": "this.pending.values",
+          "lineNumber": 181
+        },
+        {
+          "caller": "close",
+          "callee": "clearTimeout",
+          "lineNumber": 182
+        },
+        {
+          "caller": "close",
+          "callee": "reject",
+          "lineNumber": 183
+        },
+        {
+          "caller": "close",
+          "callee": "this.pending.clear",
+          "lineNumber": 185
+        },
+        {
+          "caller": "close",
+          "callee": "this.socket.close",
+          "lineNumber": 186
+        },
+        {
+          "caller": "close",
+          "callee": "this.child.kill",
+          "lineNumber": 187
+        },
+        {
+          "caller": "close",
+          "callee": "Promise.race",
+          "lineNumber": 188
+        },
+        {
+          "caller": "close",
+          "callee": "this.child.once",
+          "lineNumber": 189
+        },
+        {
+          "caller": "close",
+          "callee": "delay",
+          "lineNumber": 190
+        },
+        {
+          "caller": "close",
+          "callee": "rm",
+          "lineNumber": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "queryAccount",
+          "startLine": 13,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "queryAccount",
+          "callee": "backendResult",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 116,
+      "functions": [
+        {
+          "name": "inspectSession",
+          "startLine": 17,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "cleanup",
+          "startLine": 27,
+          "endLine": 41,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inspectSession",
+          "callee": "backendResult",
+          "lineNumber": 18
+        },
+        {
+          "caller": "cleanup",
+          "callee": "backendResult",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 205,
+      "nonEmptyLines": 189,
+      "functions": [
+        {
+          "name": "addTopUp",
+          "startLine": 17,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "inspectAccount",
+          "startLine": 31,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "cleanup",
+          "startLine": 41,
+          "endLine": 55,
+          "params": []
+        },
+        {
+          "name": "captureResponse",
+          "startLine": 57,
+          "endLine": 100,
+          "params": [
+            "urlSuffix",
+            "action"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "addTopUp",
+          "callee": "backendResult",
+          "lineNumber": 18
+        },
+        {
+          "caller": "inspectAccount",
+          "callee": "backendResult",
+          "lineNumber": 32
+        },
+        {
+          "caller": "cleanup",
+          "callee": "backendResult",
+          "lineNumber": 42
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "setTimeout",
+          "lineNumber": 63
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "reject",
+          "lineNumber": 63
+        },
+        {
+          "caller": "finish",
+          "callee": "clearTimeout",
+          "lineNumber": 65
+        },
+        {
+          "caller": "finish",
+          "callee": "removeResponseListener",
+          "lineNumber": 66
+        },
+        {
+          "caller": "finish",
+          "callee": "removeFinishedListener",
+          "lineNumber": 67
+        },
+        {
+          "caller": "finish",
+          "callee": "callback",
+          "lineNumber": 68
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 70
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "event.response.url.includes",
+          "lineNumber": 71
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 76
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.command",
+          "lineNumber": 79
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 80
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "Buffer.from",
+          "lineNumber": 84
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 87
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "action",
+          "lineNumber": 93
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeResponseListener",
+          "lineNumber": 96
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeFinishedListener",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 259,
+      "nonEmptyLines": 244,
+      "functions": [
+        {
+          "name": "makeSyntheticWav",
+          "startLine": 20,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "captureResponse",
+          "startLine": 49,
+          "endLine": 90,
+          "params": [
+            "urlSuffix",
+            "action"
+          ]
+        },
+        {
+          "name": "inspectWorkbench",
+          "startLine": 92,
+          "endLine": 103,
+          "params": []
+        },
+        {
+          "name": "seedWallet",
+          "startLine": 105,
+          "endLine": 113,
+          "params": []
+        },
+        {
+          "name": "cleanup",
+          "startLine": 115,
+          "endLine": 135,
+          "params": []
+        },
+        {
+          "name": "zipEntryNames",
+          "startLine": 137,
+          "endLine": 149,
+          "params": [
+            "zip"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.round",
+          "lineNumber": 22
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "components.reduce",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.sin",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "components.reduce",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.sin",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "data.writeInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.round",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.max",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.min",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "data.writeInt16LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.round",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.max",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Math.min",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.write",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.write",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.write",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.write",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeSyntheticWav",
+          "callee": "Buffer.concat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "setTimeout",
+          "lineNumber": 55
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "reject",
+          "lineNumber": 55
+        },
+        {
+          "caller": "finish",
+          "callee": "clearTimeout",
+          "lineNumber": 57
+        },
+        {
+          "caller": "finish",
+          "callee": "removeResponseListener",
+          "lineNumber": 58
+        },
+        {
+          "caller": "finish",
+          "callee": "removeFinishedListener",
+          "lineNumber": 59
+        },
+        {
+          "caller": "finish",
+          "callee": "callback",
+          "lineNumber": 60
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 62
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "event.response.url.includes",
+          "lineNumber": 63
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 68
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.command",
+          "lineNumber": 71
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 72
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "Buffer.from",
+          "lineNumber": 75
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 78
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "action",
+          "lineNumber": 83
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeResponseListener",
+          "lineNumber": 86
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeFinishedListener",
+          "lineNumber": 87
+        },
+        {
+          "caller": "inspectWorkbench",
+          "callee": "backendResult",
+          "lineNumber": 93
+        },
+        {
+          "caller": "seedWallet",
+          "callee": "backendResult",
+          "lineNumber": 106
+        },
+        {
+          "caller": "cleanup",
+          "callee": "backendResult",
+          "lineNumber": 116
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "Buffer.from",
+          "lineNumber": 138
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.indexOf",
+          "lineNumber": 140
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 142
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 143
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 144
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "names.push",
+          "lineNumber": 145
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.toString",
+          "lineNumber": 145
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.indexOf",
+          "lineNumber": 146
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 250,
+      "nonEmptyLines": 235,
+      "functions": [
+        {
+          "name": "makeBurstWav",
+          "startLine": 24,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "register",
+          "startLine": 54,
+          "endLine": 61,
+          "params": [
+            "browser",
+            "name",
+            "email"
+          ]
+        },
+        {
+          "name": "captureResponse",
+          "startLine": 63,
+          "endLine": 104,
+          "params": [
+            "browser",
+            "urlSuffix",
+            "action"
+          ]
+        },
+        {
+          "name": "inspectSplit",
+          "startLine": 106,
+          "endLine": 116,
+          "params": []
+        },
+        {
+          "name": "cleanup",
+          "startLine": 118,
+          "endLine": 139,
+          "params": []
+        },
+        {
+          "name": "zipEntryNames",
+          "startLine": 141,
+          "endLine": 153,
+          "params": [
+            "zip"
+          ]
+        },
+        {
+          "name": "selectExportFormat",
+          "startLine": 155,
+          "endLine": 159,
+          "params": [
+            "browser",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeBurstWav",
+          "callee": "Math.round",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "bursts.find",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Math.sin",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Math.round",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Math.sin",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "data.writeInt16LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "data.writeInt16LE",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Buffer.alloc",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.write",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.write",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.write",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 47
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt16LE",
+          "lineNumber": 48
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.write",
+          "lineNumber": 49
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "header.writeUInt32LE",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeBurstWav",
+          "callee": "Buffer.concat",
+          "lineNumber": 51
+        },
+        {
+          "caller": "register",
+          "callee": "browser.waitFor",
+          "lineNumber": 55
+        },
+        {
+          "caller": "register",
+          "callee": "browser.setValue",
+          "lineNumber": 56
+        },
+        {
+          "caller": "register",
+          "callee": "browser.setValue",
+          "lineNumber": 57
+        },
+        {
+          "caller": "register",
+          "callee": "browser.setValue",
+          "lineNumber": 58
+        },
+        {
+          "caller": "register",
+          "callee": "assert.equal",
+          "lineNumber": 59
+        },
+        {
+          "caller": "register",
+          "callee": "browser.clickButton",
+          "lineNumber": 59
+        },
+        {
+          "caller": "register",
+          "callee": "browser.waitFor",
+          "lineNumber": 60
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "setTimeout",
+          "lineNumber": 69
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "reject",
+          "lineNumber": 69
+        },
+        {
+          "caller": "finish",
+          "callee": "clearTimeout",
+          "lineNumber": 71
+        },
+        {
+          "caller": "finish",
+          "callee": "removeResponseListener",
+          "lineNumber": 72
+        },
+        {
+          "caller": "finish",
+          "callee": "removeFinishedListener",
+          "lineNumber": 73
+        },
+        {
+          "caller": "finish",
+          "callee": "callback",
+          "lineNumber": 74
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 76
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "event.response.url.includes",
+          "lineNumber": 77
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.on",
+          "lineNumber": 82
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "browser.command",
+          "lineNumber": 85
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 86
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "Buffer.from",
+          "lineNumber": 89
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "finish",
+          "lineNumber": 92
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "action",
+          "lineNumber": 97
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeResponseListener",
+          "lineNumber": 100
+        },
+        {
+          "caller": "captureResponse",
+          "callee": "removeFinishedListener",
+          "lineNumber": 101
+        },
+        {
+          "caller": "inspectSplit",
+          "callee": "backendResult",
+          "lineNumber": 107
+        },
+        {
+          "caller": "cleanup",
+          "callee": "backendResult",
+          "lineNumber": 119
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "Buffer.from",
+          "lineNumber": 142
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.indexOf",
+          "lineNumber": 144
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 146
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 147
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.readUInt16LE",
+          "lineNumber": 148
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "names.push",
+          "lineNumber": 149
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.toString",
+          "lineNumber": 149
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "zip.indexOf",
+          "lineNumber": 150
+        },
+        {
+          "caller": "zipEntryNames",
+          "callee": "names.sort",
+          "lineNumber": 152
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "assert.equal",
+          "lineNumber": 156
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "browser.evaluate",
+          "lineNumber": 156
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "assert.equal",
+          "lineNumber": 157
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "browser.evaluate",
+          "lineNumber": 157
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "JSON.stringify",
+          "lineNumber": 157
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "browser.waitFor",
+          "lineNumber": 158
+        },
+        {
+          "caller": "selectExportFormat",
+          "callee": "JSON.stringify",
+          "lineNumber": 158
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 7,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 179,
+      "nonEmptyLines": 163,
+      "functions": [
+        {
+          "name": "inspectTarget",
+          "startLine": 25,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "inspectRevocationKey",
+          "startLine": 35,
+          "endLine": 40,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "cleanupTarget",
+          "startLine": 42,
+          "endLine": 53,
+          "params": []
+        },
+        {
+          "name": "loginAsTarget",
+          "startLine": 55,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "clickLastButton",
+          "startLine": 63,
+          "endLine": 68,
+          "params": [
+            "text"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inspectTarget",
+          "callee": "backendResult",
+          "lineNumber": 26
+        },
+        {
+          "caller": "inspectRevocationKey",
+          "callee": "backendResult",
+          "lineNumber": 36
+        },
+        {
+          "caller": "cleanupTarget",
+          "callee": "backendResult",
+          "lineNumber": 43
+        },
+        {
+          "caller": "loginAsTarget",
+          "callee": "adminBrowser.evaluate",
+          "lineNumber": 56
+        },
+        {
+          "caller": "loginAsTarget",
+          "callee": "JSON.stringify",
+          "lineNumber": 57
+        },
+        {
+          "caller": "loginAsTarget",
+          "callee": "JSON.stringify",
+          "lineNumber": 57
+        },
+        {
+          "caller": "clickLastButton",
+          "callee": "adminBrowser.evaluate",
+          "lineNumber": 64
+        },
+        {
+          "caller": "clickLastButton",
+          "callee": "JSON.stringify",
+          "lineNumber": 65
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 146,
+      "nonEmptyLines": 131,
+      "functions": [
+        {
+          "name": "seedTransaction",
+          "startLine": 23,
+          "endLine": 31,
+          "params": []
+        },
+        {
+          "name": "inspectTarget",
+          "startLine": 33,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "cleanupTarget",
+          "startLine": 41,
+          "endLine": 49,
+          "params": []
+        },
+        {
+          "name": "loginAdmin",
+          "startLine": 51,
+          "endLine": 57,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "seedTransaction",
+          "callee": "backendResult",
+          "lineNumber": 24
+        },
+        {
+          "caller": "inspectTarget",
+          "callee": "backendResult",
+          "lineNumber": 34
+        },
+        {
+          "caller": "cleanupTarget",
+          "callee": "backendResult",
+          "lineNumber": 42
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "adminBrowser.waitFor",
+          "lineNumber": 52
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "adminBrowser.setValue",
+          "lineNumber": 53
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "adminBrowser.setValue",
+          "lineNumber": 54
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "assert.equal",
+          "lineNumber": 55
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "adminBrowser.clickButton",
+          "lineNumber": 55
+        },
+        {
+          "caller": "loginAdmin",
+          "callee": "adminBrowser.waitFor",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 158,
+      "nonEmptyLines": 146,
+      "functions": [
+        {
+          "name": "inspectUser",
+          "startLine": 20,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "cleanupUser",
+          "startLine": 31,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "attemptLogin",
+          "startLine": 44,
+          "endLine": 50,
+          "params": [
+            "password"
+          ]
+        },
+        {
+          "name": "setPasswordInputs",
+          "startLine": 52,
+          "endLine": 66,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inspectUser",
+          "callee": "backendResult",
+          "lineNumber": 21
+        },
+        {
+          "caller": "cleanupUser",
+          "callee": "backendResult",
+          "lineNumber": 32
+        },
+        {
+          "caller": "attemptLogin",
+          "callee": "browser.evaluate",
+          "lineNumber": 45
+        },
+        {
+          "caller": "attemptLogin",
+          "callee": "JSON.stringify",
+          "lineNumber": 46
+        },
+        {
+          "caller": "attemptLogin",
+          "callee": "JSON.stringify",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setPasswordInputs",
+          "callee": "browser.evaluate",
+          "lineNumber": 53
+        },
+        {
+          "caller": "setPasswordInputs",
+          "callee": "JSON.stringify",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 90,
+      "nonEmptyLines": 81,
+      "functions": [
+        {
+          "name": "inspectWallet",
+          "startLine": 14,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "cleanupUser",
+          "startLine": 22,
+          "endLine": 30,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inspectWallet",
+          "callee": "backendResult",
+          "lineNumber": 15
+        },
+        {
+          "caller": "cleanupUser",
+          "callee": "backendResult",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 90,
+      "nonEmptyLines": 82,
+      "functions": [
+        {
+          "name": "inspectOrder",
+          "startLine": 15,
+          "endLine": 22,
+          "params": [
+            "orderId"
+          ]
+        },
+        {
+          "name": "cleanupAccount",
+          "startLine": 24,
+          "endLine": 33,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "inspectOrder",
+          "callee": "backendResult",
+          "lineNumber": 16
+        },
+        {
+          "caller": "cleanupAccount",
+          "callee": "backendResult",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "frontend/scripts/e2e/verifySignup.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "fetchCapturedEmailToken",
+          "startLine": 5,
+          "endLine": 16,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "registerAndVerifyViaCapture",
+          "startLine": 18,
+          "endLine": 36,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "fetchCapturedEmailToken",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "registerAndVerifyViaCapture",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "fetchCapturedEmailToken",
+          "callee": "encodeURIComponent",
+          "lineNumber": 6
+        },
+        {
+          "caller": "fetchCapturedEmailToken",
+          "callee": "encodeURIComponent",
+          "lineNumber": 6
+        },
+        {
+          "caller": "fetchCapturedEmailToken",
+          "callee": "fetch",
+          "lineNumber": 7
+        },
+        {
+          "caller": "fetchCapturedEmailToken",
+          "callee": "res.json",
+          "lineNumber": 11
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.waitFor",
+          "lineNumber": 26
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.setValue",
+          "lineNumber": 27
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.setValue",
+          "lineNumber": 28
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.setValue",
+          "lineNumber": 29
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "assert.equal",
+          "lineNumber": 30
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.clickButton",
+          "lineNumber": 30
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.waitFor",
+          "lineNumber": 32
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "fetchCapturedEmailToken",
+          "lineNumber": 34
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "browser.navigate",
+          "lineNumber": 35
+        },
+        {
+          "caller": "registerAndVerifyViaCapture",
+          "callee": "encodeURIComponent",
+          "lineNumber": 35
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/BLACKBOX_TESTING.md",
+      "type": "document",
+      "name": "BLACKBOX_TESTING.md",
+      "filePath": "docs/BLACKBOX_TESTING.md",
+      "summary": "Menyediakan matriks pengujian fitur berdasarkan tindakan pengguna dan hasil yang diharapkan pada akun, pembayaran, Studio, dan Workbench.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "docs/CONTRIBUTING.md",
+      "summary": "Menjelaskan cara menyiapkan lingkungan pengembangan, membuat perubahan, mengikuti gaya kode, dan menjalankan pengujian sebelum berkontribusi.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/FEATURE_BACKLOG.md",
+      "type": "document",
+      "name": "FEATURE_BACKLOG.md",
+      "filePath": "docs/FEATURE_BACKLOG.md",
+      "summary": "Mencatat gagasan pengembangan lanjutan beserta konteks dan prioritas, termasuk pemecahan rekaman menjadi beberapa aset berdasarkan bagian sunyi.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "type": "document",
+      "name": "SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "filePath": "docs/SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "summary": "Menjelaskan rancangan teknis Polaris Audio, termasuk lingkungan sistem, basis data, aliran data, dan interaksi antarkomponen.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/SRS_11241056_Polaris-Audio_IPPL_B.md",
+      "type": "document",
+      "name": "SRS_11241056_Polaris-Audio_IPPL_B.md",
+      "filePath": "docs/SRS_11241056_Polaris-Audio_IPPL_B.md",
+      "summary": "Menjabarkan kebutuhan perangkat lunak Polaris Audio, termasuk peran pengguna dan kegiatan yang perlu didukung oleh sistem.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "type": "document",
+      "name": "UI_MIGRATION_BACKLOG.md",
+      "filePath": "docs/UI_MIGRATION_BACKLOG.md",
+      "summary": "Mencatat kemajuan perpindahan antarmuka ke sistem desain baru, dengan rujukan ke tampilan dan komponen yang terlibat.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/BLACKBOX_TESTING.md",
+      "target": "file:playwright.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/BLACKBOX_TESTING.md",
+      "target": "document:docs/verification/BLACK_BOX_TEST_CASES.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "target": "schema:backend/prisma/schema.prisma",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "target": "document:docs/diagrams/dfd_workbench_level1.dot",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/SDD_11241056_Polaris-Audio_IPPL_B.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "document:DESIGN.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/style.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/LandingView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/BillingView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/AdminUsersView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/AdminTransactionsView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/SectionBadge.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

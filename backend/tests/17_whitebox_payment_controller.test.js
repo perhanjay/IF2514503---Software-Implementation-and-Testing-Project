@@ -35,6 +35,10 @@ async function withMocks(stubs, callback) {
   }
 }
 
+function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123' }) {
+  return crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest('hex')
+}
+
 describe('payment controller white-box branches', () => {
   it('lists packages and handles invalid, successful, fallback, and failed checkout paths', async () => {
     const packages = responseRecorder()
@@ -90,10 +94,6 @@ describe('payment controller white-box branches', () => {
     assert.match(fallback.body.snapToken, /^DEMO-SNAP-TOKEN-/)
     assert.match(fallback.body.redirectUrl, /sandbox\.midtrans\.com/)
   })
-
-function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-DemoPolarisAudioKey123' }) {
-  return crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest('hex')
-}
 
   it('rejects malformed, missing, unsigned, tampered, mismatched, and already-paid webhooks, plus production placeholder keys', async () => {
     const missingId = responseRecorder()
@@ -510,5 +510,236 @@ function signMidtrans({ orderId, statusCode = '200', grossAmount, serverKey = pr
       if (prevKey === undefined) delete process.env.MIDTRANS_SERVER_KEY
       else process.env.MIDTRANS_SERVER_KEY = prevKey
     }
+  })
+})
+
+describe('payment polling and webhook failure boundaries', () => {
+  const gatewayKey = 'SB-Mid-server-payment-test-fixture'
+  const owner = { id: 'owner', role: 'AUDIO_ENGINEER' }
+  const pending = {
+    id: 'status-order', userId: owner.id, status: 'PENDING', snapToken: 'snap-fixture',
+    tokenAmount: 10, packageId: 'PKG-10', priceIdr: 25000,
+  }
+
+  function setGatewayKey(t, key) {
+    const previous = process.env.MIDTRANS_SERVER_KEY
+    t.after(() => {
+      if (previous === undefined) delete process.env.MIDTRANS_SERVER_KEY
+      else process.env.MIDTRANS_SERVER_KEY = previous
+    })
+    if (key === undefined) delete process.env.MIDTRANS_SERVER_KEY
+    else process.env.MIDTRANS_SERVER_KEY = key
+  }
+
+  async function pollOrder() {
+    const res = responseRecorder()
+    await PaymentController.getOrderStatus({ params: { id: pending.id }, user: owner }, res)
+    return res
+  }
+
+  it('rejects missing checkout bodies and malformed webhook payloads before reading or writing any order', async (t) => {
+    const fail = t.mock.fn(async () => assert.fail('an invalid request reached persistence'))
+    await withMocks([
+      [prisma.tokenOrder, 'create', fail],
+      [prisma.tokenOrder, 'findUnique', fail],
+    ], async () => {
+      const checkout = responseRecorder()
+      await PaymentController.checkout({ user: owner }, checkout)
+      assert.equal(checkout.statusCode, 400)
+      assert.equal(checkout.body.error, 'Paket token tidak valid')
+
+      const fields = {
+        order_id: pending.id, signature_key: 'test-placeholder',
+        status_code: '200', gross_amount: '25000',
+      }
+      for (const body of [undefined, [], { ...fields, status_code: false }, { ...fields, gross_amount: {} }]) {
+        const webhook = responseRecorder()
+        await PaymentController.handleWebhook({ body }, webhook)
+        assert.equal(webhook.statusCode, 400)
+        assert.equal(webhook.body.error, 'Payload webhook tidak valid')
+      }
+    })
+    assert.equal(fail.mock.callCount(), 0)
+  })
+
+  it('rejects non-text webhook signatures and accepts a valid digest with uppercase hex and padding', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const lookup = t.mock.fn(async () => pending)
+    const write = t.mock.fn(async () => assert.fail('a pending notification must not change the order'))
+    const body = {
+      order_id: pending.id, status_code: '200', gross_amount: '25000', transaction_status: 'pending',
+    }
+    const digest = signMidtrans({ orderId: pending.id, grossAmount: body.gross_amount, serverKey: gatewayKey })
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', lookup],
+      [prisma.tokenOrder, 'updateMany', write],
+      [prisma, '$transaction', write],
+    ], async () => {
+      for (const signature_key of [123, [digest], '   ']) {
+        const res = responseRecorder()
+        await PaymentController.handleWebhook({ body: { ...body, signature_key } }, res)
+        assert.equal(res.statusCode, 401)
+        assert.equal(res.body.error, 'Signature key webhook wajib disertakan')
+      }
+      assert.equal(lookup.mock.callCount(), 0)
+
+      const res = responseRecorder()
+      await PaymentController.handleWebhook({ body: { ...body, signature_key: ` ${digest.toUpperCase()} ` } }, res)
+      assert.equal(res.statusCode, 200)
+      assert.equal(res.body.message, 'Status transaksi dicatat')
+      assert.deepEqual(lookup.mock.calls.map(({ arguments: args }) => args), [[{ where: { id: pending.id } }]])
+    })
+    assert.equal(write.mock.callCount(), 0)
+  })
+
+  it('avoids gateway reads for settled orders and pending orders without a configured key', async (t) => {
+    setGatewayKey(t, undefined)
+    const paid = { ...pending, status: 'PAID' }
+    const readOrder = t.mock.fn(async () => pending)
+    const gateway = t.mock.fn(async () => assert.fail('this order should be served from persistence'))
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', readOrder],
+      [coreApi.transaction, 'status', gateway],
+    ], async () => {
+      assert.deepEqual((await pollOrder()).body, pending)
+      process.env.MIDTRANS_SERVER_KEY = gatewayKey
+      readOrder.mock.mockImplementation(async () => paid)
+      assert.deepEqual((await pollOrder()).body, paid)
+    })
+    assert.equal(gateway.mock.callCount(), 0)
+  })
+
+  it('keeps pending orders intact during gateway errors and logs only unexpected failures', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const warns = t.mock.method(console, 'warn', () => {})
+    const gateway = t.mock.fn(async () => {
+      throw Object.assign(new Error('not yet in Midtrans'), { ApiResponse: { status_code: '404' } })
+    })
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => pending],
+      [coreApi.transaction, 'status', gateway],
+    ], async () => {
+      const missing = await pollOrder()
+      assert.equal(missing.statusCode, 200)
+      assert.deepEqual(missing.body, pending)
+      assert.equal(warns.mock.callCount(), 0)
+
+      gateway.mock.mockImplementation(async () => {
+        throw Object.assign(new Error('gateway unavailable'), { httpStatusCode: 503 })
+      })
+      const unavailable = await pollOrder()
+      assert.equal(unavailable.statusCode, 200)
+      assert.deepEqual(unavailable.body, pending)
+      assert.deepEqual(warns.mock.calls.map(({ arguments: args }) => args), [
+        ['[Midtrans Status Sync Notice]:', 'gateway unavailable'],
+      ])
+    })
+    assert.deepEqual(gateway.mock.calls.map(({ arguments: args }) => args), [[pending.id], [pending.id]])
+  })
+
+  it('keeps a pending order without charging for empty replies, invalid amounts, and accepted pending status', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const gateway = t.mock.fn(async () => null)
+    const write = t.mock.fn(async () => assert.fail('non-settled response mutated the order or wallet'))
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => pending],
+      [prisma.tokenOrder, 'updateMany', write],
+      [prisma, '$transaction', write],
+      [coreApi.transaction, 'status', gateway],
+    ], async () => {
+      for (const response of [
+        null,
+        'invalid reply',
+        { transaction_status: 'settlement', gross_amount: 'NaN' },
+        { transaction_status: 'settlement', gross_amount: '25001' },
+        { transaction_status: 'pending', gross_amount: '25000.00' },
+      ]) {
+        gateway.mock.mockImplementation(async () => response)
+        const res = await pollOrder()
+        assert.equal(res.statusCode, 200)
+        assert.deepEqual(res.body, pending)
+      }
+    })
+    assert.equal(gateway.mock.callCount(), 5)
+    assert.equal(write.mock.callCount(), 0)
+  })
+
+  it('tries to expire a pending order and returns the last known snapshot when the order disappears before reload', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const read = t.mock.fn(async () => null)
+    read.mock.mockImplementationOnce(async () => pending)
+    const expire = t.mock.fn(async () => ({ count: 0 }))
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', read],
+      [prisma.tokenOrder, 'updateMany', expire],
+      [coreApi.transaction, 'status', async () => ({ transaction_status: 'expire' })],
+    ], async () => {
+      const res = await pollOrder()
+      assert.equal(res.statusCode, 200)
+      assert.deepEqual(res.body, pending)
+    })
+    assert.equal(read.mock.callCount(), 2)
+    assert.deepEqual(expire.mock.calls[0].arguments, [
+      { where: { id: pending.id, status: 'PENDING' }, data: { status: 'EXPIRED' } },
+    ])
+  })
+
+  it('returns 404 when settlement cannot find its wallet and requests no balance or ledger writes', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const claim = t.mock.fn(async () => ({ count: 1 }))
+    const findWallet = t.mock.fn(async () => null)
+    const credit = t.mock.fn(async () => assert.fail('attempted to credit a missing wallet'))
+    const ledger = t.mock.fn(async () => assert.fail('attempted to log a credit for a missing wallet'))
+    const tx = {
+      tokenOrder: { updateMany: claim },
+      wallet: { findUnique: findWallet, update: credit },
+      tokenTransaction: { create: ledger },
+    }
+    const transaction = t.mock.fn(async (callback) => callback(tx))
+    const receipt = responseRecorder()
+    await withMocks([
+      [prisma.tokenOrder, 'findUnique', async () => pending],
+      [prisma, '$transaction', transaction],
+    ], async () => {
+      await PaymentController.handleWebhook({
+        body: {
+          order_id: pending.id, status_code: 200, gross_amount: pending.priceIdr,
+          signature_key: signMidtrans({ orderId: pending.id, grossAmount: pending.priceIdr }),
+          transaction_status: 'settlement',
+        },
+      }, receipt)
+    })
+    assert.equal(receipt.statusCode, 404)
+    assert.equal(receipt.body.error, 'Dompet tidak ditemukan')
+    assert.equal(transaction.mock.callCount(), 1)
+    assert.deepEqual(claim.mock.calls[0].arguments[0].where, { id: pending.id, status: 'PENDING' })
+    assert.deepEqual(findWallet.mock.calls[0].arguments, [{ where: { userId: owner.id } }])
+    assert.equal(credit.mock.callCount(), 0)
+    assert.equal(ledger.mock.callCount(), 0)
+  })
+
+  it('returns the production gateway error even when persisting the failed order also fails', async (t) => {
+    setGatewayKey(t, gatewayKey)
+    const previousMode = process.env.NODE_ENV
+    process.env.NODE_ENV = 'production'
+    t.after(() => {
+      if (previousMode === undefined) delete process.env.NODE_ENV
+      else process.env.NODE_ENV = previousMode
+    })
+    t.mock.method(console, 'warn', () => {})
+    const markFailed = t.mock.fn(async () => { throw new Error('database unavailable') })
+    const res = responseRecorder()
+    await withMocks([
+      [prisma.tokenOrder, 'create', async () => pending],
+      [prisma.tokenOrder, 'update', markFailed],
+      [snap, 'createTransaction', async () => { throw new Error('gateway timeout') }],
+    ], async () => {
+      await PaymentController.checkout({ body: { packageId: 'PKG-10' }, user: owner }, res)
+    })
+    assert.equal(res.statusCode, 502)
+    assert.match(res.body.error, /Gagal menginisialisasi transaksi Midtrans/)
+    assert.deepEqual(markFailed.mock.calls[0].arguments, [
+      { where: { id: pending.id }, data: { status: 'FAILED' } },
+    ])
   })
 })

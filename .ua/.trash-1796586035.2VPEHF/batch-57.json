@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/.openspec.yaml",
+      "type": "config",
+      "name": ".openspec.yaml",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/.openspec.yaml",
+      "summary": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "tags": [
+        "spesifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/design.md",
+      "type": "document",
+      "name": "design.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/design.md",
+      "summary": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md",
+      "type": "document",
+      "name": "proposal.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md",
+      "summary": "Mengarsipkan alasan dan cakupan usulan untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/tasks.md",
+      "type": "document",
+      "name": "tasks.md",
+      "filePath": "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/tasks.md",
+      "summary": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/.openspec.yaml",
+      "target": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/design.md",
+      "target": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/tasks.md",
+      "target": "document:openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

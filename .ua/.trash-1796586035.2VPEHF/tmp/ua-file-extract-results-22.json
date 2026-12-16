@@ -1,0 +1,314 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "docs/superpowers/plans/2026-11-11-admin-user-management.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 438,
+      "nonEmptyLines": 359,
+      "sections": [
+        {
+          "heading": "Admin User Management & Support Dashboard Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 26
+        },
+        {
+          "heading": "Tasks",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Task 1: Database Schema Migration for User Status & Reason",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "Task 2: Security Middlewares & Suspended Account Enforcement",
+          "level": 3,
+          "line": 86
+        },
+        {
+          "heading": "Task 3: Admin User Directory & Search API",
+          "level": 3,
+          "line": 155
+        },
+        {
+          "heading": "Task 4: Account Actions & Token Adjustment API",
+          "level": 3,
+          "line": 223
+        },
+        {
+          "heading": "Task 5: Frontend Route & Admin Users Management View",
+          "level": 3,
+          "line": 294
+        },
+        {
+          "heading": "Task 6: Frontend User Support Drawer & Action Modals",
+          "level": 3,
+          "line": 363
+        },
+        {
+          "heading": "Task 7: Full Stack Integration & Quality Gate",
+          "level": 3,
+          "line": 414
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 709,
+      "nonEmptyLines": 583,
+      "sections": [
+        {
+          "heading": "Admin Role Segregation & Global Token Audit Trail Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Task 1: Backend Role Segregation Middleware & Session Mutation Lockout",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "Task 2: Single Admin Policy, Zero-Token Wallet & Checkout Lockout",
+          "level": 3,
+          "line": 202
+        },
+        {
+          "heading": "Task 3: Global Token Audit Trail REST API Endpoint & Macro Metrics",
+          "level": 3,
+          "line": 292
+        },
+        {
+          "heading": "Task 4: Frontend AppNavbar & Route Guards for Admin Segregation",
+          "level": 3,
+          "line": 542
+        },
+        {
+          "heading": "Task 5: Frontend Admin Token Audit Trail View (`AdminTransactionsView.vue`)",
+          "level": 3,
+          "line": 619
+        },
+        {
+          "heading": "Task 6: Full System Integration, Quality Gate & Verification",
+          "level": 3,
+          "line": 669
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-22-admin-ui-v2.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 266,
+      "nonEmptyLines": 205,
+      "sections": [
+        {
+          "heading": "Panel Admin Design System v2 Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 25
+        },
+        {
+          "heading": "Task 1: Shared Admin Formatters & Unit Tests",
+          "level": 3,
+          "line": 35
+        },
+        {
+          "heading": "Task 2: Create 5 Sub-Components of `UserSupportDrawer`",
+          "level": 3,
+          "line": 112
+        },
+        {
+          "heading": "Task 3: Refactor `UserSupportDrawer.vue` Shell",
+          "level": 3,
+          "line": 164
+        },
+        {
+          "heading": "Task 4: Migrate `AdminUsersView.vue` & Extract `AdminUsersDirectory.vue`",
+          "level": 3,
+          "line": 187
+        },
+        {
+          "heading": "Task 5: Migrate `AdminTransactionsView.vue` & Extract `AdminTransactionsDirectory.vue`",
+          "level": 3,
+          "line": 216
+        },
+        {
+          "heading": "Task 6: Backlog Sync & Full End-to-End Verification",
+          "level": 3,
+          "line": 245
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-23-asset-splitter.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 228,
+      "nonEmptyLines": 163,
+      "sections": [
+        {
+          "heading": "Multi-Region Asset Splitter Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Task 1: Python Worker Multi-Region Auto-Detector & Slicing Engine",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Task 2: Backend `/split` & `/splits/:splitId/download-zip` API Replacement",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "Task 3: Frontend Pinia Store (`useWorkbenchStore`) & `WaveformSplitterCanvas.vue`",
+          "level": 3,
+          "line": 132
+        },
+        {
+          "heading": "Task 4: `AssetSplitterTab.vue`, Tab 1 Bridge, `AudioWorkbenchView.vue`, & Blackbox Docs",
+          "level": 3,
+          "line": 173
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-23-audio-workbench.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 386,
+      "nonEmptyLines": 290,
+      "sections": [
+        {
+          "heading": "Audio Workbench Implementation Plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Global Constraints",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Review Focus",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Task 1: Python Workbench DSP & AI Modules + Docker Packaging",
+          "level": 3,
+          "line": 31
+        },
+        {
+          "heading": "Task 2: Backend Workbench API, Redis Concurrency Gate, & Integration Tests",
+          "level": 3,
+          "line": 215
+        },
+        {
+          "heading": "Task 3: Frontend Store, Router, Navbar, & Retro Monitor Waveform Canvas",
+          "level": 3,
+          "line": 286
+        },
+        {
+          "heading": "Task 4: Audio Workbench Dual-Tab View, Web Audio A/B Auditioning, & Blackbox Docs",
+          "level": 3,
+          "line": 337
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    }
+  ]
+}

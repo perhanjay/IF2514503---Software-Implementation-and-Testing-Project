@@ -1,0 +1,28 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 0,
+  "filesSkipped": [
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminAccountSecurityCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminSecurityConfirmModals.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTokenAdjustmentForm.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTransactionsDirectory.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserLedgerSection.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserOverviewCard.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUsersDirectory.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/UserSupportDrawer.vue.html",
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/index.html"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 0,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": []
+}

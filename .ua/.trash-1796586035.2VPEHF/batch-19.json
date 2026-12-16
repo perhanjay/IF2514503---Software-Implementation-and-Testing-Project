@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "document:design/DESIGN.md",
+      "type": "document",
+      "name": "DESIGN.md",
+      "filePath": "design/DESIGN.md",
+      "summary": "Mencatat referensi visual Epidemic Sound, mulai dari warna dan tipografi hingga tata letak dan pola komponen.",
+      "tags": [
+        "desain",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:design/theme.css",
+      "type": "file",
+      "name": "theme.css",
+      "filePath": "design/theme.css",
+      "summary": "Memetakan warna, tipografi, jarak, dan aturan visual ke token tema Tailwind.",
+      "tags": [
+        "desain",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:design/tokens.json",
+      "type": "config",
+      "name": "tokens.json",
+      "filePath": "design/tokens.json",
+      "summary": "Menyimpan token desain dalam JSON agar nilai warna, tipografi, dan jarak dapat dibaca sebagai data.",
+      "tags": [
+        "desain",
+        "konfigurasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:design/variables.css",
+      "type": "file",
+      "name": "variables.css",
+      "filePath": "design/variables.css",
+      "summary": "Mendefinisikan variabel CSS untuk warna, jenis huruf, ukuran teks, dan pengaturan visual lain.",
+      "tags": [
+        "desain",
+        "kode"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

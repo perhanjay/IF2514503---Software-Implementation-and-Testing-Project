@@ -1,0 +1,3682 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T19:38:26.031410+00:00",
+  "files": {
+    ".dockerignore": {
+      "overview": "Menentukan berkas lokal dan artefak yang tidak dikirim sebagai konteks saat Docker membangun image.",
+      "sections": []
+    },
+    ".env.example": {
+      "overview": "Contoh konfigurasi lingkungan untuk API, database, Redis, penyimpanan objek, pembayaran, dan integrasi opsional.",
+      "sections": []
+    },
+    ".github/workflows/playwright.yml": {
+      "overview": "Menjalankan skenario Playwright di GitHub Actions dan menyimpan laporan pengujian sebagai artefak.",
+      "sections": []
+    },
+    "AGENTS.md": {
+      "overview": "Merangkum panduan kerja repositori, perintah pengembangan, pembagian tugas antar komponen, serta aturan DSP, penyimpanan, dan antarmuka.",
+      "sections": []
+    },
+    "DESIGN.md": {
+      "overview": "Menetapkan tampilan antarmuka Polaris Audio, termasuk warna, tipografi, bentuk komponen, dan pola interaksi untuk Studio dan Workbench.",
+      "sections": []
+    },
+    "README.md": {
+      "overview": "README memperkenalkan tujuan Polaris Audio dan gambaran alur persiapan mixing. Pada awal tur, gunakan dokumen ini untuk mengenali istilah seperti stem, diagnosis, dan perbandingan A/B. Rujuk kode dan Docker Compose untuk memeriksa detail implementasi yang telah berkembang.",
+      "sections": [
+        {
+          "title": "Tujuan sebelum mixing",
+          "lineRange": [
+            30,
+            42
+          ],
+          "explanation": "Stem adalah rekaman terpisah, misalnya vokal, bass, atau trek drum. Polaris Audio mengelompokkan trek tersebut, memeriksa masalah teknis, lalu menyiapkan perbaikan dan pemutaran A/B. A/B berarti mendengarkan versi asli dan versi perbaikan pada bagian rekaman yang sama.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pemeriksaan dan perbaikan",
+          "lineRange": [
+            46,
+            78
+          ],
+          "explanation": "Daftar fitur membedakan pengukuran masalah, perubahan sinyal, dan pemutaran hasil. Untuk frekuensi rendah, kode saat ini memakai batas 35 Hz pada pengukuran dan filter perbaikan. Mesin perbaikan mengurangi offset DC dengan menggeser rata-rata sampel setiap kanal ke nol.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pembagian peran layanan",
+          "lineRange": [
+            82,
+            115
+          ],
+          "explanation": "Diagram memperkenalkan browser, API, basis data, penyimpanan audio, dan worker. Pada implementasi saat ini, pekerjaan Studio dijadwalkan di proses Node.js, statusnya dicatat di Redis saat tersedia, dan pengolahan diteruskan ke daemon Python atau proses Python terpisah. Ikuti langkah keempat tur untuk melihat alur itu di kode.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Audio contoh dan tes",
+          "lineRange": [
+            241,
+            306
+          ],
+          "explanation": "Generator membuat rekaman uji dengan masalah yang sengaja ditanam, seperti polaritas terbalik dan offset DC. Kelompok pengujian backend dan worker membantu memeriksa perilaku API dan hasil pengolahan sinyal secara terpisah. Jalankan perintah yang sesuai dengan lapisan yang sedang dipelajari.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Rujukan proyek",
+          "lineRange": [
+            310,
+            318
+          ],
+          "explanation": "Spesifikasi kebutuhan menjelaskan perilaku yang diharapkan pengguna, sedangkan spesifikasi rancangan membahas pembagian sistem. Gunakan diagram dan matriks pengujian untuk mengikuti alur tertentu dari kebutuhan hingga pembuktian.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "anti-slop/audit-001-2026-10-18.md": {
+      "overview": "Mencatat audit tampilan frontend, temuan menurut prioritas, serta perbaikan komponen antarmuka yang dilakukan saat audit.",
+      "sections": []
+    },
+    "anti-slop/audit-002-2026-10-18.md": {
+      "overview": "Mendalami tampilan Workspace, menilai kejelasan kontrol dan hierarki visual, lalu merangkum perbaikan dan hasil verifikasi.",
+      "sections": []
+    },
+    "backend/Dockerfile": {
+      "overview": "Membangun kontainer backend yang memuat aplikasi Node.js, Prisma, dan lingkungan Python untuk memproses audio.",
+      "sections": []
+    },
+    "backend/package.json": {
+      "overview": "Menentukan perintah menjalankan Express, pengujian Node.js, dan dependensi backend.",
+      "sections": []
+    },
+    "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql": {
+      "overview": "Membuat tabel awal untuk akun, dompet, transaksi token, sesi, track, diagnostik, dan konfigurasi perbaikan.",
+      "sections": []
+    },
+    "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql": {
+      "overview": "Menambahkan tabel pesanan isi ulang token beserta status pembayaran dan hubungannya dengan pengguna.",
+      "sections": []
+    },
+    "backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql": {
+      "overview": "Menambahkan status aktif atau ditangguhkan dan tempat menyimpan alasan penangguhan akun.",
+      "sections": []
+    },
+    "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql": {
+      "overview": "Menambahkan tanggal verifikasi email, memungkinkan akun tanpa kata sandi lokal, dan membuat tabel penghubung akun OAuth.",
+      "sections": []
+    },
+    "backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql": {
+      "overview": "Menambahkan kunci penyimpanan pratinjau audio mentah dan hasil perbaikan ke tabel track.",
+      "sections": []
+    },
+    "backend/prisma/migrations/migration_lock.toml": {
+      "overview": "Menyimpan PostgreSQL sebagai penyedia basis data yang digunakan oleh riwayat migrasi Prisma.",
+      "sections": []
+    },
+    "backend/prisma/schema.prisma": {
+      "overview": "Skema ini memberi tahu Prisma bagaimana data Polaris Audio disimpan di PostgreSQL. Ikuti hubungan dari akun ke sesi dan track untuk melihat tempat aplikasi mencatat status pengolahan, hasil diagnosis, dan berkas keluaran. Tabel dompet, transaksi, dan pesanan mencatat bagian penagihan.",
+      "sections": [
+        {
+          "title": "Koneksi dan Nilai Status",
+          "lineRange": [
+            1,
+            49
+          ],
+          "explanation": "Bagian `datasource` memilih PostgreSQL dan membaca alamat koneksi dari lingkungan, sedangkan `generator` menghasilkan klien Prisma untuk JavaScript. Enum membatasi kolom seperti status sesi ke pilihan yang dikenal, misalnya `UPLOADING`, `PROCESSING`, dan `REPAIRED`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Akun dan Identitas Google",
+          "lineRange": [
+            51,
+            84
+          ],
+          "explanation": "`User` menyimpan alamat email unik, peran, status, dan waktu verifikasi. `AuthAccount` mengaitkan pengguna dengan identitas dari penyedia seperti Google. Gabungan penyedia dan ID akun dijadikan unik agar identitas eksternal yang sama hanya tertaut sekali.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Saldo dan Buku Transaksi",
+          "lineRange": [
+            86,
+            112
+          ],
+          "explanation": "`Wallet` menyimpan saldo sekarang dan membatasi satu dompet per pengguna. `TokenTransaction` menyimpan perubahan saldo sebagai angka bertanda beserta jenisnya. Kolom `referenceId` dapat dipakai untuk menelusuri perubahan saldo ke sesi atau pesanan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Sesi dan Berkas Track",
+          "lineRange": [
+            114,
+            158
+          ],
+          "explanation": "`Session` mengumpulkan track, pasangan, dan pilihan perbaikan di bawah satu judul dan status. `Track` menyimpan nama, label, durasi, dan kunci objek audio di penyimpanan. Kunci sumber, hasil perbaikan, dan pratinjau punya kolom masing-masing sehingga aplikasi dapat mengambil versi yang tepat.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pasangan dan Hasil Diagnosis",
+          "lineRange": [
+            160,
+            209
+          ],
+          "explanation": "`TrackPair` menghubungkan dua track dalam satu sesi dan menyimpan apakah pilihannya sudah dikonfirmasi. `DiagnosticResult` mencatat hasil pengukuran per track, seperti true peak serta tanda offset DC dan clipping. `RepairConfig` menyimpan pilihan perbaikan dalam bentuk JSON dan mencatat apakah pengaturannya sudah diterapkan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Pesanan Isi Ulang",
+          "lineRange": [
+            211,
+            235
+          ],
+          "explanation": "`TokenOrder` menyimpan paket, jumlah token, harga, dan rincian pembayaran per pesanan. Pesanan baru berstatus `PENDING`, lalu aplikasi dapat menandainya sebagai dibayar, kedaluwarsa, atau gagal. Hubungan ke `User` menunjukkan pemilik pesanan.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "backend/prisma/seed.js": {
+      "overview": "Mengisi basis data dengan data awal untuk pengembangan melalui Prisma.",
+      "sections": []
+    },
+    "backend/scripts/verify_redis_auth_live.mjs": {
+      "overview": "Memverifikasi alur autentikasi yang memakai Redis pada lingkungan yang sedang berjalan.",
+      "sections": []
+    },
+    "backend/src/app.js": {
+      "overview": "Menyiapkan aplikasi Express, memasang rute API, dan menyediakan pemeriksaan kesehatan serta penanganan kesalahan terpusat.",
+      "sections": []
+    },
+    "backend/src/config/cors.js": {
+      "overview": "Menyusun daftar origin yang diizinkan agar situs studio dapat mengakses API dan Socket.IO dari browser.",
+      "sections": []
+    },
+    "backend/src/config/guest.js": {
+      "overview": "Membuat dan mengenali alamat email internal untuk akun tamu.",
+      "sections": []
+    },
+    "backend/src/config/jwt.js": {
+      "overview": "Membaca kunci penandatanganan JWT yang dipakai saat membuat atau memeriksa token masuk.",
+      "sections": []
+    },
+    "backend/src/config/midtrans.js": {
+      "overview": "Mengonfigurasi klien Snap dan Core API Midtrans, serta daftar paket token yang dijual.",
+      "sections": []
+    },
+    "backend/src/config/pricing.js": {
+      "overview": "Mendefinisikan biaya token untuk tindakan berbayar seperti perbaikan audio dan pemisahan stem.",
+      "sections": []
+    },
+    "backend/src/config/prisma.js": {
+      "overview": "Menyediakan satu klien Prisma yang dipakai layanan untuk membaca dan menulis data PostgreSQL.",
+      "sections": []
+    },
+    "backend/src/config/redis.js": {
+      "overview": "Membuat koneksi Redis dan menyediakan pemeriksaan kesiapan koneksi untuk layanan backend.",
+      "sections": []
+    },
+    "backend/src/config/s3.js": {
+      "overview": "Menyiapkan akses ke bucket S3 yang kompatibel dengan MinIO untuk menyimpan berkas dan menandatangani tautan yang dapat diakses browser.",
+      "sections": []
+    },
+    "backend/src/controllers/adminTransactionController.js": {
+      "overview": "Menyajikan riwayat transaksi token lintas pengguna kepada admin, termasuk pencarian, filter, dan paginasi.",
+      "sections": []
+    },
+    "backend/src/controllers/adminUserController.js": {
+      "overview": "Menangani daftar akun, perubahan peran dan status, penyesuaian token, serta pencabutan sesi pengguna oleh admin.",
+      "sections": []
+    },
+    "backend/src/controllers/authController.js": {
+      "overview": "Menerima permintaan pendaftaran, masuk, sesi tamu, verifikasi email, pemulihan kata sandi, dan autentikasi Google.",
+      "sections": []
+    },
+    "backend/src/controllers/paymentController.js": {
+      "overview": "Membuat pesanan isi ulang melalui Midtrans dan menyelaraskan status pembayaran dengan saldo token.",
+      "sections": []
+    },
+    "backend/src/controllers/sessionController.js": {
+      "overview": "Menerjemahkan permintaan Studio menjadi panggilan SessionService untuk unggahan, analisis, perbaikan, pemutaran A/B, unduhan, dan laporan.",
+      "sections": []
+    },
+    "backend/src/controllers/walletController.js": {
+      "overview": "Mengembalikan saldo dan riwayat token, serta menangani permintaan klaim token harian.",
+      "sections": []
+    },
+    "backend/src/controllers/workbenchController.js": {
+      "overview": "Mengubah permintaan pemisahan atau pemotongan audio menjadi pekerjaan WorkbenchService dan menyajikan hasilnya untuk diunduh.",
+      "sections": []
+    },
+    "backend/src/middlewares/auth.js": {
+      "overview": "Memvalidasi JWT dan status akun, lalu menerapkan batas akses berdasarkan peran.",
+      "sections": []
+    },
+    "backend/src/middlewares/rateLimit.js": {
+      "overview": "Membatasi frekuensi permintaan API dengan penyimpanan Redis dan cadangan dalam memori untuk kondisi tertentu.",
+      "sections": []
+    },
+    "backend/src/middlewares/turnstile.js": {
+      "overview": "Memeriksa bukti Turnstile untuk tindakan autentikasi yang dipasangi verifikasi antispam.",
+      "sections": []
+    },
+    "backend/src/middlewares/upload.js": {
+      "overview": "Menerima unggahan multipart ke disk sementara, menerapkan batas ukuran dan jumlah, serta membersihkan berkas sementara.",
+      "sections": []
+    },
+    "backend/src/routes/adminTransactionRoutes.js": {
+      "overview": "Mengarahkan permintaan riwayat transaksi ke controller admin dan mewajibkan peran admin.",
+      "sections": []
+    },
+    "backend/src/routes/adminUserRoutes.js": {
+      "overview": "Memasang rute admin untuk mencari, meninjau, dan mengelola akun pengguna.",
+      "sections": []
+    },
+    "backend/src/routes/authRoutes.js": {
+      "overview": "Memasang rute autentikasi dan memadukan validasi bot serta batas permintaan sesuai jenis tindakan.",
+      "sections": []
+    },
+    "backend/src/routes/paymentRoutes.js": {
+      "overview": "Memasang rute paket token, checkout, status pesanan, dan notifikasi pembayaran dari Midtrans.",
+      "sections": []
+    },
+    "backend/src/routes/sessionRoutes.js": {
+      "overview": "Router ini menghubungkan URL Studio ke fungsi penangan pada SessionController. Mulai dari rute unggah untuk melihat dua cara audio masuk. Rute berikutnya membawa sesi melalui klasifikasi, diagnosis, perbaikan, dan pengunduhan.",
+      "sections": [
+        {
+          "title": "Batas Unggah Lewat Server",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Router membuat middleware untuk menerima beberapa file dari kolom multipart `files`. Jalur ini membatasi jumlah hingga 50 berkas, ukuran per berkas hingga 250 MB, dan total hingga 500 MB. Rute unggah melalui server memasang middleware tersebut sebelum memanggil controller.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mulai dan Selesaikan Unggah",
+          "lineRange": [
+            18,
+            28
+          ],
+          "explanation": "`router.use(authenticate)` membuat permintaan melewati pemeriksaan identitas sebelum sampai ke rute. Untuk unggah langsung ke penyimpanan objek, browser memakai `upload-init` untuk meminta tautan lalu memanggil `complete-upload` setelah pengiriman selesai. Rute `upload-direct` menerima berkas melalui server, sedangkan `verify-integrity` memicu pemeriksaan sesi.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Klasifikasi dan Diagnosis",
+          "lineRange": [
+            30,
+            40
+          ],
+          "explanation": "Rute `classify` dan `pairs/ai` terhubung ke fungsi controller yang sama. Rute berikutnya memberi pengguna cara mengubah label instrumen, mengelola pasangan, dan menyelesaikan klasifikasi. Untuk diagnosis, permintaan POST memulai pekerjaan dan permintaan GET membaca hasil yang tersedia."
+        },
+        {
+          "title": "Perbaikan dan Hasil Sesi",
+          "lineRange": [
+            42,
+            55
+          ],
+          "explanation": "Dua rute POST membedakan perbaikan otomatis dan perbaikan dengan pilihan kustom. Rute GET menyediakan sumber pemutaran A/B, unduhan audio, dan laporan PDF melalui fungsi controller yang berbeda. Router diekspor agar aplikasi Express dapat memasangnya di awalan URL sesi."
+        }
+      ]
+    },
+    "backend/src/routes/walletRoutes.js": {
+      "overview": "Memasang rute dompet untuk membaca saldo dan riwayat serta mengklaim token harian.",
+      "sections": []
+    },
+    "backend/src/routes/workbenchRoutes.js": {
+      "overview": "Memasang rute pemisah stem, pemotong audio, ekspor, dan pemindahan hasil ke sesi Studio.",
+      "sections": []
+    },
+    "backend/src/server.js": {
+      "overview": "Menjalankan server HTTP dan Socket.IO, memeriksa identitas koneksi, serta menjadwalkan pembersihan unggahan yang ditinggalkan.",
+      "sections": []
+    },
+    "backend/src/services/emailDeliveryService.js": {
+      "overview": "Menyusun dan mengirim email verifikasi serta pemulihan kata sandi melalui Resend. Mode penangkapan email tersedia untuk pengujian.",
+      "sections": []
+    },
+    "backend/src/services/emailVerificationService.js": {
+      "overview": "Menyimpan pendaftaran yang menunggu verifikasi dan mengatur penerbitan, penggantian, serta pemakaian token verifikasi.",
+      "sections": []
+    },
+    "backend/src/services/googleOAuthService.js": {
+      "overview": "Menyiapkan alur masuk dengan Google, memvalidasi hasilnya, dan menghubungkan profil Google dengan akun lokal.",
+      "sections": []
+    },
+    "backend/src/services/loginRateLimiter.js": {
+      "overview": "Menghitung kegagalan masuk dan membatasi percobaan ulang berdasarkan identitas yang digunakan dalam pemeriksaan.",
+      "sections": []
+    },
+    "backend/src/services/passwordResetService.js": {
+      "overview": "Membuat token pemulihan sekali pakai dan mengatur jeda pengiriman email pemulihan.",
+      "sections": []
+    },
+    "backend/src/services/pdfReportBuilder.js": {
+      "overview": "Menggambar laporan audit sesi dalam format PDF, mencakup skor kesehatan, diagnostik per track, dan rekomendasi.",
+      "sections": []
+    },
+    "backend/src/services/pythonWorkerClient.js": {
+      "overview": "Klien ini menghubungkan layanan Node.js ke worker Python yang menjalankan pekerjaan audio. Satu pemanggilan membawa mode kerja, data JSON, dan batas waktu. Klien dapat memakai daemon HTTP yang menunggu permintaan atau memulai proses Python baru untuk satu pekerjaan.",
+      "sections": [
+        {
+          "title": "Cara Memilih Mode Worker",
+          "lineRange": [
+            19,
+            41
+          ],
+          "explanation": "`shouldUseDaemon` mendahulukan mode yang dipilih melalui konfigurasi. Alamat worker yang sudah disediakan juga mengarahkan klien ke daemon. Dalam pengujian tanpa pilihan eksplisit, klien memilih proses Python yang dijalankan untuk setiap tugas.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Penutupan dan Kategori Kesalahan",
+          "lineRange": [
+            43,
+            78
+          ],
+          "explanation": "Kait penutupan menghentikan daemon lokal yang dikelola ketika proses Node.js berhenti. Untuk mode proses terpisah, klien membaca pesan terakhir dari keluaran kesalahan Python. Pesan yang dikenali sebagai masalah masukan diubah menjadi `WorkerExecutionError` agar panggilan dapat mempertahankan statusnya.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menjalankan Satu Proses Python",
+          "lineRange": [
+            80,
+            134
+          ],
+          "explanation": "Mode proses terpisah meneruskan data JSON lewat masukan standar dan mengumpulkan dua aliran keluaran. Setelah proses selesai dengan sukses, klien mengubah keluaran menjadi objek JavaScript. Jika waktu habis, proses dihentikan dan janji hasil diselesaikan sebagai kegagalan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menyiapkan Daemon yang Sama",
+          "lineRange": [
+            136,
+            231
+          ],
+          "explanation": "Klien bisa memakai alamat daemon yang dikonfigurasi atau menyalakan daemon lokal. Untuk daemon lokal, satu janji startup dibagikan ke permintaan yang datang bersamaan. Proses baru dianggap siap setelah mengumumkan port yang bisa dihubungi, dan rujukan lokal dibersihkan ketika proses berhenti.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Mengirim Tugas Lewat HTTP",
+          "lineRange": [
+            233,
+            267
+          ],
+          "explanation": "Panggilan POST ke `/run` membawa mode dan data pekerjaan sebagai JSON. Timer membatalkan permintaan yang melampaui batas waktunya. Respons kelas 4xx dikemas sebagai kesalahan pekerjaan agar pemanggil dapat membedakannya dari gangguan sistem.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menangani Gangguan Daemon",
+          "lineRange": [
+            269,
+            290
+          ],
+          "explanation": "`runPythonWorker` mencoba daemon sesuai konfigurasi dan segera meneruskan kesalahan pekerjaan yang sudah dikenali. Untuk kegagalan lain dari jalur daemon, klien mencoba menjalankan Python sebagai proses terpisah. Jika sambungan daemon lokal ditolak, rujukan proses lama dibersihkan agar panggilan berikutnya dapat menyiapkan proses baru.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "backend/src/services/sessionService.js": {
+      "overview": "SessionService mengelola alur Studio dari penyiapan unggahan sampai hasil perbaikan dan pemutaran. Di tahap pekerjaan audio, layanan ini mengatur kapan Python dipanggil, bagaimana backend menyimpan hasilnya, dan apa yang diterima browser saat pekerjaan berlangsung. Prisma menyimpan data jangka panjang dan Redis membantu menyediakan informasi pekerjaan terkini.",
+      "sections": [
+        {
+          "title": "Antrean dan Pembaruan Status",
+          "lineRange": [
+            45,
+            110
+          ],
+          "explanation": "`enqueueStudioBackgroundJob` menyambung pekerjaan ke rantai Promise sehingga tugas berjalan bergiliran dalam satu proses Node.js. Pekerjaan aktif ditandai sampai selesai atau gagal. Pembaruan progres ditulis ke Redis saat tersedia dan dikirim ke ruang Socket.IO pengguna sebagai peristiwa progres, selesai, atau gagal.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pemeriksaan Sebelum Menjadwalkan",
+          "lineRange": [
+            112,
+            160
+          ],
+          "explanation": "Sebelum mulai, layanan memuat sesi beserta track dan pasangan, lalu memeriksa kepemilikan dan kelayakan pemrosesan. Sesi tanpa track atau yang sudah kedaluwarsa ditolak. Status `PROCESSING` atau catatan pekerjaan aktif menghasilkan status HTTP 409 agar pekerjaan sesi yang sama tidak dimulai bersamaan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Membuat Tautan Unggah Track",
+          "lineRange": [
+            266,
+            377
+          ],
+          "explanation": "`initSession` memeriksa nama, format, jumlah, dan ukuran berkas yang dilaporkan browser. Sesi dan daftar track dibuat dalam satu transaksi Prisma dengan status unggahan yang masih berjalan. Backend membuat URL PUT sementara untuk tiap kunci unik di area unggahan sementara."
+        },
+        {
+          "title": "Memeriksa dan Menyimpan Unggahan",
+          "lineRange": [
+            428,
+            561
+          ],
+          "explanation": "Layanan memeriksa objek di penyimpanan dan membaca metadata audio tiap track. Setelah semua hasil pemeriksaan dikumpulkan dan batas total ukuran diperiksa, berkas yang masih sementara disalin ke lokasi `raw` dan kuncinya dicatat. Sesi kemudian diberi status `READY` dan pembuatan pratinjau dijadwalkan."
+        },
+        {
+          "title": "Membaca Status Pekerjaan",
+          "lineRange": [
+            1040,
+            1086
+          ],
+          "explanation": "Endpoint status membaca kembali data sesi setelah memeriksa hak akses. Saat catatan Redis tersedia, catatan itu dikembalikan ke browser dan dapat dilengkapi dengan sesi dari basis data. Jika catatan tidak tersedia, status sesi dari Prisma masih memberi browser gambaran keadaan pemrosesan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menyimpan Klasifikasi Instrumen",
+          "lineRange": [
+            1091,
+            1212
+          ],
+          "explanation": "Layanan menandai sesi sedang diproses dan mengirim daftar track serta kunci sumber ke Python. Hasilnya mengisi label instrumen, tingkat keyakinan, dan usulan pasangan mikrofon. Sebelum memasukkan usulan baru, layanan menghapus pasangan lama yang belum dikonfirmasi agar pasangan yang sudah dikonfirmasi dapat tetap digunakan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menyimpan Hasil Diagnosis",
+          "lineRange": [
+            1391,
+            1531
+          ],
+          "explanation": "Pekerjaan diagnosis mengirim label, informasi stereo, dan pasangan track ke mode `--diagnose-stdin`. Tiap hasil di-`upsert` berdasarkan ID track, sehingga Prisma memperbarui hasil terdahulu atau membuat catatan baru. Skor kesehatan dan perkiraan biaya disimpan pada sesi sebelum pembaruan akhir dikirim ke browser.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Prasyarat dan Biaya Perbaikan",
+          "lineRange": [
+            1586,
+            1693
+          ],
+          "explanation": "Mode kustom memerlukan pengaturan yang diisi pengguna. Pada perbaikan pertama, sesi harus memiliki diagnosis dan saldo yang cukup sebelum debit token dijalankan. Perbaikan otomatis yang diulang pada sesi berstatus `REPAIRED` mengembalikan hasil sebelumnya, sedangkan kegagalan menyiapkan pekerjaan pertama memicu usaha pengembalian token.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menjalankan dan Menyimpan Perbaikan",
+          "lineRange": [
+            1695,
+            1828
+          ],
+          "explanation": "Worker menerima pengaturan, kunci audio asli, dan diagnosis melalui mode `--repair-stdin`. Setelah berhasil, backend mencatat kunci audio hasil dan pratinjau serta menandai sesi `REPAIRED`. Jika terjadi kegagalan, layanan mencoba mengembalikan saldo yang terpotong dan memulihkan status sesi, lalu mengirim status `FAILED`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Sumber Audio Pembanding",
+          "lineRange": [
+            1875,
+            1940
+          ],
+          "explanation": "Setelah memeriksa pemilik sesi, layanan menandatangani tautan GET untuk versi asli, hasil perbaikan, dan pratinjau masing-masing. Jika pratinjau belum tersedia, respons memakai tautan audio penuh pada kolom pratinjau. Browser kemudian dapat mengambil audio dari penyimpanan objek."
+        }
+      ]
+    },
+    "backend/src/services/tokenRevocationService.js": {
+      "overview": "Mencatat kapan token pengguna dicabut agar token yang diterbitkan sebelumnya tidak bisa dipakai lagi.",
+      "sections": []
+    },
+    "backend/src/services/turnstileService.js": {
+      "overview": "Menyediakan konfigurasi publik Turnstile dan memvalidasi token melalui layanan Cloudflare.",
+      "sections": []
+    },
+    "backend/src/services/verifiedUserService.js": {
+      "overview": "Membuat akun terverifikasi, dompet, dan kredit awal dalam satu transaksi basis data.",
+      "sections": []
+    },
+    "backend/src/services/walletService.js": {
+      "overview": "Menjaga saldo dan buku transaksi token tetap sinkron saat saldo ditambah, dikurangi, atau diklaim.",
+      "sections": []
+    },
+    "backend/src/services/workbenchService.js": {
+      "overview": "WorkbenchService menyiapkan pekerjaan pemisahan stem dan pemotongan audio yang berasal dari satu rekaman. Layanan ini menghubungkan berkas pengguna, biaya token, worker Python, dan hasil yang dapat didengar atau diunduh. Hasil pemisahan terpilih juga dapat dibuat menjadi sesi Studio.",
+      "sections": [
+        {
+          "title": "Menjadwalkan dan Mengembalikan Token",
+          "lineRange": [
+            43,
+            74
+          ],
+          "explanation": "`enqueueSeparationTask` menyambung pekerjaan Demucs satu per satu dalam proses backend. Saat sebuah pekerjaan gagal, layanan mencari catatan pengembalian sebelumnya berdasarkan referensi pekerjaan. Jika catatan belum ada, layanan dompet diminta menambahkan kembali token.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Menyimpan Kemajuan Pekerjaan",
+          "lineRange": [
+            84,
+            122
+          ],
+          "explanation": "Redis menyimpan data pekerjaan dengan masa berlaku, sedangkan peta dalam memori menyimpan data pekerjaan yang masih aktif. Pembacaan menggabungkan dua sumber itu supaya pembaruan progres di Redis dapat dilengkapi metadata pekerjaan aktif. Setelah pembaruan digabungkan, hasilnya dicatat kembali.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memvalidasi Audio yang Diunggah",
+          "lineRange": [
+            240,
+            305
+          ],
+          "explanation": "Layanan memastikan kunci berkas berada di area penyimpanan pengguna yang meminta. Ukuran objek, format, dan durasi diperiksa sebelum audio diproses. Jenis sumber yang terdeteksi dipakai kembali ketika memilih format hasil ekspor.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memilih Format dan ZIP",
+          "lineRange": [
+            307,
+            425
+          ],
+          "explanation": "Pilihan format eksplisit seperti WAV atau MP3 diterjemahkan ke parameter ekspor, sedangkan mode `auto` mempertimbangkan format sumber. Penyusun ZIP dapat membaca berkas yang sudah sesuai dari penyimpanan atau memanggil worker untuk mengonversinya ke direktori sementara. Berkas sementara dibersihkan setelah dibaca atau jika pembuatan ekspor gagal.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memeriksa Batas Waktu Potongan",
+          "lineRange": [
+            521,
+            571
+          ],
+          "explanation": "Setiap potongan perlu batas waktu awal dan akhir yang valid, serta durasi minimal 0,01 detik. Efek fade memiliki bawaan 15 milidetik dan batas hingga 100 milidetik. Pemeriksaan ini membuat worker menerima daftar potongan dengan bentuk dan rentang angka yang konsisten.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Meminta Tautan Unggah",
+          "lineRange": [
+            574,
+            614
+          ],
+          "explanation": "Nama, jenis, dan ukuran berkas diperiksa sebelum Workbench membuat kunci sementara. URL PUT yang dikembalikan memungkinkan browser mengirim audio langsung ke penyimpanan objek. Pekerjaan audio dimulai kemudian menggunakan kunci berkas tersebut.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Menjalankan Pemisah Stem",
+          "lineRange": [
+            616,
+            778
+          ],
+          "explanation": "Layanan memeriksa audio dan saldo, menyimpan catatan pekerjaan, lalu memotong token sebelum pemisahan diantrekan. Worker mengembalikan stem dan pratinjau, lalu Workbench melengkapi hasil dengan tautan saat pengguna membaca status. Jika pemisahan gagal, layanan mencoba mengembalikan token dan mencatat pesan kesalahan.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memotong Audio Menjadi Bagian",
+          "lineRange": [
+            780,
+            929
+          ],
+          "explanation": "Pemotong dapat memakai berkas baru, unggahan sementara, atau satu stem dari pekerjaan yang sudah selesai. Setelah biaya dipotong, worker menerima daftar rentang dan lama fade. Layanan menyimpan daftar hasil dan menandatangani tautan agar tiap bagian bisa diputar atau diunduh.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Meneruskan Stem ke Studio",
+          "lineRange": [
+            1045,
+            1159
+          ],
+          "explanation": "Layanan memeriksa siapa pemilik pekerjaan, pilihan stem, dan selisih durasi antartrek sebelum menyalin audio. Stem terpilih disalin ke area sesi dan diberi label instrumen, termasuk kunci pratinjau bila penyalinannya berhasil. Prisma membuat sesi dan track baru dengan status sesi `READY`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "backend/src/utils/clientIp.js": {
+      "overview": "Menormalkan alamat jaringan dan menentukan alamat klien yang dipakai untuk pembatasan permintaan dan Turnstile.",
+      "sections": []
+    },
+    "backend/src/utils/concurrency.js": {
+      "overview": "Menjalankan beberapa operasi asinkron sekaligus dengan batas jumlah pekerjaan yang aktif.",
+      "sections": []
+    },
+    "backend/src/utils/s3AudioMeta.js": {
+      "overview": "Membaca bagian awal berkas dari penyimpanan S3 untuk memeriksa format dan metadata audio.",
+      "sections": []
+    },
+    "backend/src/utils/socketEmitter.js": {
+      "overview": "Meneruskan peristiwa backend ke ruang Socket.IO milik pengguna yang bersangkutan.",
+      "sections": []
+    },
+    "backend/src/utils/zipStream.js": {
+      "overview": "Merakit arsip ZIP dari sumber audio yang dapat dialirkan dan meneruskannya ke respons unduhan.",
+      "sections": []
+    },
+    "backend/tests/01_auth.test.js": {
+      "overview": "Menguji pendaftaran, masuk, profil akun, dan sesi tamu.",
+      "sections": []
+    },
+    "backend/tests/02_wallet.test.js": {
+      "overview": "Menguji saldo virtual, klaim harian, dan pembayaran Midtrans.",
+      "sections": []
+    },
+    "backend/tests/03_ingestion.test.js": {
+      "overview": "Menguji unggahan multitrack dan pemeriksaan keselarasan audio.",
+      "sections": []
+    },
+    "backend/tests/04_integration_uc12_uc13.test.js": {
+      "overview": "Menguji alur klasifikasi instrumen dan diagnostik DSP melalui API.",
+      "sections": []
+    },
+    "backend/tests/05_repair_uc14_uc15.test.js": {
+      "overview": "Berkas ini menguji API perbaikan otomatis dan kustom dari penyiapan sesi hingga hasil audio. Tes memeriksa apakah status sesi, saldo, dan buku transaksi ikut berubah sesuai hasil pekerjaan. Kasus tambahan menunjukkan apa yang harus terjadi ketika hubungan ke worker Python putus.",
+      "sections": [
+        {
+          "title": "Sinyal Uji dan Status",
+          "lineRange": [
+            20,
+            66
+          ],
+          "explanation": "`makeWavBuffer` membuat rekaman sinus PCM 16-bit dengan parameter yang dapat diulang. Opsi `invert` membalik tanda sampel sehingga dua rekaman dapat dipakai sebagai pasangan uji polaritas. Fungsi lainnya memeriksa status berulang kali hingga pekerjaan selesai, gagal, atau melampaui batas waktu.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Menyiapkan Pengguna Uji",
+          "lineRange": [
+            68,
+            105
+          ],
+          "explanation": "Pengujian menyiapkan dua pengguna dan token masuk untuk membedakan pemilik sesi dari pengguna lain. Data uji dibersihkan sebelum dan setelah rangkaian tes. Dengan begitu, hasil pengujian dapat dihubungkan ke akun yang dibuat untuk skenario ini.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Memastikan Permintaan Ditolak",
+          "lineRange": [
+            107,
+            179
+          ],
+          "explanation": "Kasus negatif mencoba memperbaiki sesi yang tidak ada, sesi milik pengguna lain, dan sesi pengguna dengan saldo nol. Pemeriksaan terakhir mengharapkan HTTP 402. Kasus tersebut memastikan API memeriksa keberadaan sesi, kepemilikan, dan saldo sebelum memulai pekerjaan audio.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Menyiapkan Sesi Siap Diperbaiki",
+          "lineRange": [
+            181,
+            217
+          ],
+          "explanation": "Tes mengunggah dua WAV sinus dengan polaritas berlawanan, lalu meminta klasifikasi dan diagnosis. Keduanya dijadwalkan sebagai pekerjaan dengan respons HTTP 202. Tes menunggu sampai diagnosis selesai dan memeriksa bahwa kedua track menghasilkan data.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Memeriksa Perbaikan Otomatis",
+          "lineRange": [
+            219,
+            268
+          ],
+          "explanation": "Permintaan otomatis pertama harus diterima dan percobaan kedua selagi proses berjalan menghasilkan HTTP 409. Setelah selesai, tes memeriksa status sesi, skor, nama berkas FLAC perbaikan, dan kunci pratinjau. Saldo dan catatan debit diperiksa bersama untuk memastikan biaya tercatat sebesar estimasi sesi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Memeriksa Pilihan Perbaikan",
+          "lineRange": [
+            270,
+            299
+          ],
+          "explanation": "Tes memilih pengaturan perbaikan untuk salah satu track dan mengirimkannya melalui rute kustom. Setelah pekerjaan selesai, sesi harus berstatus `REPAIRED`. Konfigurasi harus tercatat dalam mode `CUSTOM` dan ditandai telah diterapkan.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Meniru Putusnya Koneksi",
+          "lineRange": [
+            301,
+            407
+          ],
+          "explanation": "Tes membuat sesi dengan audio asli dan data diagnosis, lalu mengarahkan klien ke daemon pengganti di localhost. Setelah daemon menerima permintaan perbaikan, tes memastikan pekerjaan sedang diproses dan hanya satu debit yang tercatat, kemudian menutup sambungannya. Ini memungkinkan tes mengamati jalur pemulihan yang nyata.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Memastikan Percobaan Ulang Aman",
+          "lineRange": [
+            409,
+            476
+          ],
+          "explanation": "Pada pemulihan yang berhasil, tes memeriksa bahwa berkas asli byte demi byte masih sama dan hasilnya adalah FLAC 24-bit. Pada kegagalan total, tes memeriksa pengembalian token, status sesi yang pulih, dan ketiadaan berkas hasil. Percobaan berikutnya harus berhasil, sehingga total biaya bersih tetap setara dengan satu perbaikan.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "backend/tests/06_audition_player_uc16.test.js": {
+      "overview": "Menguji pengambilan sumber audio asli dan hasil perbaikan untuk pemutar A/B.",
+      "sections": []
+    },
+    "backend/tests/07_security_idor_paket1.test.js": {
+      "overview": "Menguji pembatasan akses ke sumber daya milik akun lain.",
+      "sections": []
+    },
+    "backend/tests/08_input_validation_anti500_paket2.test.js": {
+      "overview": "Menguji penolakan masukan yang tidak valid dengan status HTTP yang sesuai.",
+      "sections": []
+    },
+    "backend/tests/09_business_logic_lifecycle_paket3.test.js": {
+      "overview": "Menguji prasyarat tindakan, transisi status, dan penanganan pengulangan permintaan.",
+      "sections": []
+    },
+    "backend/tests/10_admin_role_segregation.test.js": {
+      "overview": "Menguji pemisahan peran admin dan hak baca sesi.",
+      "sections": []
+    },
+    "backend/tests/10_features_paket4.test.js": {
+      "overview": "Menguji perilaku fitur tambahan dan respons API terkait.",
+      "sections": []
+    },
+    "backend/tests/11_admin_transactions_api.test.js": {
+      "overview": "Menguji daftar transaksi token global untuk admin.",
+      "sections": []
+    },
+    "backend/tests/11_ui_reactivity_paket5.test.js": {
+      "overview": "Menguji data dan respons API yang mendukung pembaruan status antarmuka.",
+      "sections": []
+    },
+    "backend/tests/12_admin_user_management.test.js": {
+      "overview": "Menguji manajemen akun oleh admin dan pembatasan aksesnya.",
+      "sections": []
+    },
+    "backend/tests/13_audio_workbench.test.js": {
+      "overview": "Menguji pemisahan stem, pemotongan audio, ekspor, dan pemindahan hasil ke sesi.",
+      "sections": []
+    },
+    "backend/tests/14_email_delivery_and_verification.test.js": {
+      "overview": "Menguji pengiriman email dan verifikasi pendaftaran.",
+      "sections": []
+    },
+    "backend/tests/14_whitebox_security_services.test.js": {
+      "overview": "Menguji cabang layanan pembatasan masuk, pemulihan, dan pencabutan token.",
+      "sections": []
+    },
+    "backend/tests/15_whitebox_auth_middleware.test.js": {
+      "overview": "Menguji pemeriksaan JWT, peran, dan status akun.",
+      "sections": []
+    },
+    "backend/tests/16_whitebox_wallet_controller.test.js": {
+      "overview": "Menguji validasi serta respons controller dompet.",
+      "sections": []
+    },
+    "backend/tests/17_whitebox_payment_controller.test.js": {
+      "overview": "Menguji checkout, notifikasi pembayaran, dan pemeriksaan status pesanan.",
+      "sections": []
+    },
+    "backend/tests/18_whitebox_wallet_service.test.js": {
+      "overview": "Menguji operasi saldo token dan penanganan kegagalannya.",
+      "sections": []
+    },
+    "backend/tests/19_whitebox_admin_transaction_controller.test.js": {
+      "overview": "Menguji filter, paginasi, dan respons daftar transaksi admin.",
+      "sections": []
+    },
+    "backend/tests/20_whitebox_admin_user_controller.test.js": {
+      "overview": "Menguji perubahan akun serta penyesuaian token oleh admin.",
+      "sections": []
+    },
+    "backend/tests/21_whitebox_session_controller.test.js": {
+      "overview": "Menguji validasi input dan respons controller sesi.",
+      "sections": []
+    },
+    "backend/tests/22_whitebox_redis_auth_services.test.js": {
+      "overview": "Menguji operasi Redis untuk pembatasan percobaan masuk, pemulihan, dan pencabutan token.",
+      "sections": []
+    },
+    "backend/tests/23_whitebox_auth_controller.test.js": {
+      "overview": "Menguji cabang alur controller autentikasi dan akun.",
+      "sections": []
+    },
+    "backend/tests/24_whitebox_session_service_exports.test.js": {
+      "overview": "Menguji sumber audio, laporan, dan unduhan hasil dari layanan sesi.",
+      "sections": []
+    },
+    "backend/tests/25_whitebox_session_service_mutations.test.js": {
+      "overview": "Menguji perubahan judul, label track, pasangan track, dan status sesi.",
+      "sections": []
+    },
+    "backend/tests/26_whitebox_session_upload_direct.test.js": {
+      "overview": "Menguji jalur unggahan sesi melalui server.",
+      "sections": []
+    },
+    "backend/tests/27_whitebox_session_service_lifecycle.test.js": {
+      "overview": "Menguji siklus sesi, pekerjaan pengolahan, dan perbaikan.",
+      "sections": []
+    },
+    "backend/tests/28_wallet_transaction_integrity.test.js": {
+      "overview": "Menguji rollback transaksi dan perubahan saldo saat permintaan berjalan bersamaan.",
+      "sections": []
+    },
+    "backend/tests/29_whitebox_pdf_report_builder.test.js": {
+      "overview": "Menguji penyusunan dan tata letak laporan diagnostik PDF.",
+      "sections": []
+    },
+    "backend/tests/30_whitebox_workbench_validation.test.js": {
+      "overview": "Menguji validasi unggahan audio dan parameter Workbench.",
+      "sections": []
+    },
+    "backend/tests/31_auth_transaction_integrity.test.js": {
+      "overview": "Menguji keutuhan transaksi pendaftaran dan token awal di PostgreSQL.",
+      "sections": []
+    },
+    "backend/tests/32_google_oauth.test.js": {
+      "overview": "Menguji verifikasi alur Google OAuth dan pertukaran kode masuk sekali pakai.",
+      "sections": []
+    },
+    "backend/tests/33_cloudflare_turnstile.test.js": {
+      "overview": "Menguji konfigurasi Turnstile, pemeriksaan tindakan, dan respons saat layanan terganggu.",
+      "sections": []
+    },
+    "backend/tests/34_security_wave2_perimeter.test.js": {
+      "overview": "Menguji CORS, autentikasi Socket.IO, header HTTP, dan penanganan kesalahan produksi.",
+      "sections": []
+    },
+    "backend/tests/35_perf_worker_daemon_and_zip_stream.test.js": {
+      "overview": "Menguji pembatasan konkurensi, aliran ZIP, dan klien daemon Python.",
+      "sections": []
+    },
+    "backend/tests/36_whitebox_python_worker_client.test.js": {
+      "overview": "Menguji peluncuran, komunikasi, dan kegagalan worker Python.",
+      "sections": []
+    },
+    "backend/tests/37_whitebox_session_staging.test.js": {
+      "overview": "Menguji unggahan langsung ke penyimpanan sementara dan percobaan ulang.",
+      "sections": []
+    },
+    "backend/tests/38_whitebox_workbench_recovery.test.js": {
+      "overview": "Menguji pemulihan catatan Workbench ketika status pekerjaan berubah atau hilang.",
+      "sections": []
+    },
+    "backend/tests/39_whitebox_session_job_recovery.test.js": {
+      "overview": "Menguji pengambilan berkala dan pemulihan status pekerjaan Studio.",
+      "sections": []
+    },
+    "backend/tests/40_whitebox_session_io_edges.test.js": {
+      "overview": "Menguji kasus batas unggahan sesi dan akses berkas masukan maupun keluaran.",
+      "sections": []
+    },
+    "backend/tests/41_whitebox_workbench_lifecycle_edges.test.js": {
+      "overview": "Menguji kasus batas siklus pekerjaan Workbench, ekspor, dan akses hasil.",
+      "sections": []
+    },
+    "backend/tests/42_whitebox_storage_and_email_delivery.test.js": {
+      "overview": "Menguji konfigurasi bucket penyimpanan serta pengiriman email.",
+      "sections": []
+    },
+    "backend/tests/43_whitebox_email_verification_redis.test.js": {
+      "overview": "Menguji penyimpanan verifikasi email pada Redis.",
+      "sections": []
+    },
+    "backend/tests/44_whitebox_workbench_remaining.test.js": {
+      "overview": "Menguji cabang lain layanan Workbench pada operasi audio dan penyimpanan.",
+      "sections": []
+    },
+    "backend/tests/45_whitebox_session_remaining.test.js": {
+      "overview": "Menguji cabang lain layanan sesi, termasuk masukan arsip dan penanganan status.",
+      "sections": []
+    },
+    "backend/tests/46_whitebox_google_oauth_remaining.test.js": {
+      "overview": "Menguji validasi dan penyimpanan akun di kasus batas Google OAuth.",
+      "sections": []
+    },
+    "backend/tests/47_whitebox_auth_controller_remaining.test.js": {
+      "overview": "Menguji validasi, pemulihan, dan aturan bawaan pada controller autentikasi.",
+      "sections": []
+    },
+    "backend/tests/48_whitebox_rate_limit_remaining.test.js": {
+      "overview": "Menguji penyimpanan dan pemulihan pembatas permintaan berbasis Redis dan memori.",
+      "sections": []
+    },
+    "backend/tests/50_whitebox_app_health.test.js": {
+      "overview": "Menguji endpoint kesehatan Express dan status layanan pendukung.",
+      "sections": []
+    },
+    "backend/tests/51_whitebox_workbench_controller.test.js": {
+      "overview": "Menguji nilai bawaan, validasi, dan ekspor dari controller Workbench.",
+      "sections": []
+    },
+    "backend/tests/52_whitebox_workbench_edge_branches.test.js": {
+      "overview": "Menguji cabang kasus batas pada pemrosesan audio Workbench.",
+      "sections": []
+    },
+    "backend/tests/53_whitebox_session_edge_branches.test.js": {
+      "overview": "Menguji cabang kasus batas saat membaca dan mengolah audio sesi.",
+      "sections": []
+    },
+    "backend/tests/54_whitebox_upload_edges.test.js": {
+      "overview": "Menguji batas jumlah dan ukuran berkas pada middleware unggahan ke disk.",
+      "sections": []
+    },
+    "backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js": {
+      "overview": "Menguji perilaku Midtrans dan Turnstile ketika konfigurasinya belum lengkap.",
+      "sections": []
+    },
+    "backend/tests/57_whitebox_session_metadata_bounds.test.js": {
+      "overview": "Menguji validasi metadata track dan finalisasi ulang setelah berkas diganti.",
+      "sections": []
+    },
+    "backend/tests/59_whitebox_server_startup.test.js": {
+      "overview": "Menguji server saat dinyalakan dan pemeriksaan koneksi Socket.IO.",
+      "sections": []
+    },
+    "backend/tests/60_whitebox_password_reset_edges.test.js": {
+      "overview": "Menguji kesiapan Redis dan jeda permintaan pada pemulihan kata sandi.",
+      "sections": []
+    },
+    "backend/tests/61_whitebox_server_test_mode.test.js": {
+      "overview": "Menguji pencegahan startup HTTP saat kode berjalan di dalam pengujian.",
+      "sections": []
+    },
+    "backend/tests/62_whitebox_client_ip.test.js": {
+      "overview": "Menguji normalisasi dan validasi alamat IPv4 serta IPv6.",
+      "sections": []
+    },
+    "backend/tests/63_whitebox_cors_configuration.test.js": {
+      "overview": "Menguji normalisasi dan deduplikasi origin yang diizinkan.",
+      "sections": []
+    },
+    "backend/tests/64_whitebox_redis_configuration.test.js": {
+      "overview": "Menguji konfigurasi koneksi Redis dan pembukaan koneksi sesuai kebutuhan.",
+      "sections": []
+    },
+    "backend/tests/65_whitebox_zip_stream.test.js": {
+      "overview": "Menguji pengarsipan sumber biner, penanganan sumber kosong, dan aliran ZIP.",
+      "sections": []
+    },
+    "backend/tests/66_whitebox_auth_routes_boundaries.test.js": {
+      "overview": "Menguji pembatasan akses ke kotak keluar email untuk pengujian.",
+      "sections": []
+    },
+    "backend/tests/67_whitebox_email_runtime_modes.test.js": {
+      "overview": "Menguji pemilihan mode pengiriman email dan verifikasi saat pengujian.",
+      "sections": []
+    },
+    "backend/tests/68_whitebox_login_rate_limiter_runtime.test.js": {
+      "overview": "Menguji isolasi pencatat percobaan masuk pada lingkungan pengujian.",
+      "sections": []
+    },
+    "backend/tests/70_whitebox_token_revocation_runtime.test.js": {
+      "overview": "Menguji isolasi pencabutan token pada lingkungan pengujian.",
+      "sections": []
+    },
+    "backend/tests/71_whitebox_concurrency_defaults.test.js": {
+      "overview": "Menguji nilai bawaan dan perilaku kasus kosong untuk eksekusi paralel.",
+      "sections": []
+    },
+    "backend/tests/72_whitebox_guest_email_boundaries.test.js": {
+      "overview": "Menguji normalisasi dan pengenalan email yang dikhususkan bagi tamu.",
+      "sections": []
+    },
+    "backend/tests/73_whitebox_socket_emitter.test.js": {
+      "overview": "Menguji pengiriman peristiwa ke ruang pengguna dan penanganan gangguan Socket.IO.",
+      "sections": []
+    },
+    "backend/tests/74_whitebox_server_storage_ready.test.js": {
+      "overview": "Menguji penjadwalan pembersihan unggahan setelah penyimpanan siap.",
+      "sections": []
+    },
+    "backend/tests/75_whitebox_workbench_audio_metadata.test.js": {
+      "overview": "Menguji pemeriksaan metadata audio tahap unggahan dari respons parsial S3.",
+      "sections": []
+    },
+    "backend/tests/76_blackbox_auth_boundaries.test.js": {
+      "overview": "Menguji status HTTP untuk input, sesi, dan kasus batas autentikasi dari sudut pandang klien.",
+      "sections": []
+    },
+    "backend/tests/77_blackbox_session_boundaries.test.js": {
+      "overview": "Menguji kasus batas unggahan serta akses dan tindakan sesi melalui API.",
+      "sections": []
+    },
+    "backend/tests/78_blackbox_workbench_boundaries.test.js": {
+      "overview": "Menguji kasus batas unggahan, pekerjaan, dan pemrosesan Workbench melalui API.",
+      "sections": []
+    },
+    "backend/tests/79_blackbox_billing_admin_boundaries.test.js": {
+      "overview": "Menguji otorisasi dan validasi pada API penagihan serta administrasi.",
+      "sections": []
+    },
+    "backend/tests/helpers/testDb.js": {
+      "overview": "Menyediakan bantuan basis data untuk menyiapkan atau membersihkan keadaan pengujian backend.",
+      "sections": []
+    },
+    "design/DESIGN.md": {
+      "overview": "Mencatat referensi visual Epidemic Sound, mulai dari warna dan tipografi hingga tata letak dan pola komponen.",
+      "sections": []
+    },
+    "design/theme.css": {
+      "overview": "Memetakan warna, tipografi, jarak, dan aturan visual ke token tema Tailwind.",
+      "sections": []
+    },
+    "design/tokens.json": {
+      "overview": "Menyimpan token desain dalam JSON agar nilai warna, tipografi, dan jarak dapat dibaca sebagai data.",
+      "sections": []
+    },
+    "design/variables.css": {
+      "overview": "Mendefinisikan variabel CSS untuk warna, jenis huruf, ukuran teks, dan pengaturan visual lain.",
+      "sections": []
+    },
+    "docker-compose.yml": {
+      "overview": "Compose merangkai PostgreSQL, Redis, MinIO, backend, dan frontend untuk satu lingkungan pengembangan. Lihat berkas ini setelah README untuk memahami alamat, penyimpanan, dan urutan kesiapan layanan.",
+      "sections": [
+        {
+          "title": "Basis data PostgreSQL",
+          "lineRange": [
+            2,
+            18
+          ],
+          "explanation": "PostgreSQL menyimpan data aplikasi, misalnya sesi dan transaksi token. Data disimpan di volume agar tetap tersedia ketika kontainer dibuat ulang. Pengecekan kesehatan memakai pg_isready untuk menguji apakah basis data menerima sambungan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Redis dan penyimpanan audio",
+          "lineRange": [
+            20,
+            46
+          ],
+          "explanation": "Redis menyediakan penyimpanan cepat untuk keadaan sementara seperti status pekerjaan. MinIO menyimpan berkas audio melalui API yang kompatibel dengan S3 dan menyediakan konsol terpisah. Masing-masing menulis ke volume sendiri.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Menyiapkan backend",
+          "lineRange": [
+            48,
+            100
+          ],
+          "explanation": "Kontainer backend menyiapkan Prisma dan menjalankan migrasi sebelum server pengembangan dimulai. Backend mengakses layanan lain melalui nama layanan Compose, seperti postgres dan redis. Folder kode JavaScript dan Python dipasang ke kontainer agar perubahan lokal dapat dibaca di lingkungan pengembangan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Menyiapkan frontend",
+          "lineRange": [
+            102,
+            118
+          ],
+          "explanation": "Compose memakai tahap pengembangan Dockerfile frontend dan meneruskan port Vite dalam kontainer ke port 5174 di host. Vite diarahkan ke layanan backend melalui alamat internal. Frontend menunggu pemeriksaan kesehatan backend berhasil sebelum dinyalakan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Volume yang bertahan",
+          "lineRange": [
+            120,
+            126
+          ],
+          "explanation": "Volume bernama menyimpan data PostgreSQL, Redis, dan MinIO pada penyimpanan yang dikelola Docker. Volume tersebut dapat dipakai kembali saat kontainer dibuat ulang.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "docs/BLACKBOX_TESTING.md": {
+      "overview": "Menyediakan matriks pengujian fitur berdasarkan tindakan pengguna dan hasil yang diharapkan pada akun, pembayaran, Studio, dan Workbench.",
+      "sections": []
+    },
+    "docs/CONTRIBUTING.md": {
+      "overview": "Menjelaskan cara menyiapkan lingkungan pengembangan, membuat perubahan, mengikuti gaya kode, dan menjalankan pengujian sebelum berkontribusi.",
+      "sections": []
+    },
+    "docs/FEATURE_BACKLOG.md": {
+      "overview": "Mencatat gagasan pengembangan lanjutan beserta konteks dan prioritas, termasuk pemecahan rekaman menjadi beberapa aset berdasarkan bagian sunyi.",
+      "sections": []
+    },
+    "docs/SDD_11241056_Polaris-Audio_IPPL_B.md": {
+      "overview": "Menjelaskan rancangan teknis Polaris Audio, termasuk lingkungan sistem, basis data, aliran data, dan interaksi antarkomponen.",
+      "sections": []
+    },
+    "docs/SRS_11241056_Polaris-Audio_IPPL_B.md": {
+      "overview": "Menjabarkan kebutuhan perangkat lunak Polaris Audio, termasuk peran pengguna dan kegiatan yang perlu didukung oleh sistem.",
+      "sections": []
+    },
+    "docs/UI_MIGRATION_BACKLOG.md": {
+      "overview": "Mencatat kemajuan perpindahan antarmuka ke sistem desain baru, dengan rujukan ke tampilan dan komponen yang terlibat.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc01.mmd": {
+      "overview": "Menggambarkan langkah pendaftaran akun lewat email atau Google, termasuk titik keputusan dan tanggapan aplikasi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc01.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pendaftaran akun dan verifikasi email.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc02.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk masuk ke aplikasi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc03.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengaturan ulang kata sandi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc04.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk perubahan profil pengguna.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc05.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk perubahan kata sandi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc06.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemeriksaan saldo token.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc07.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pembelian paket token.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc08.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemeriksaan riwayat transaksi token.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc09.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengambilan jatah token gratis.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc10.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk unggahan audio untuk sesi mixing.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc11.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk verifikasi integritas dan sinkronisasi sesi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc12.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk peninjauan klasifikasi trek serta koreksi label dan pasangan.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc13.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk peninjauan skor kesehatan sesi dan ringkasan masalah audio.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc14.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk perbaikan sesi otomatis.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc15.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk penyesuaian parameter perbaikan audio.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc16.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk perbandingan dengar audio asli dan hasil perbaikan.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc17.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengunduhan stem hasil perbaikan.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc18.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengunduhan laporan diagnosis sesi.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc24.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemisahan satu rekaman menjadi empat stem berbantuan AI.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc25.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengiriman stem ke Studio atau Asset Splitter.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc26.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemecahan audio menjadi beberapa aset melalui editor visual.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc27.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk ekspor dan unduhan hasil Workbench dalam beberapa format.",
+      "sections": []
+    },
+    "docs/diagrams/activity/activity_uc28.puml": {
+      "overview": "Menggambarkan langkah pengguna dan keputusan sistem untuk akses aplikasi melalui sesi tamu yang terisolasi.",
+      "sections": []
+    },
+    "docs/diagrams/dfd_workbench_level1.dot": {
+      "overview": "Menggambarkan aliran data Workbench antara pengguna, pengolahan audio, dan penyimpanan aset.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc01.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pendaftaran akun dan verifikasi email.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc02.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi masuk ke aplikasi.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc03.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengaturan ulang kata sandi.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc04.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perubahan profil pengguna.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc05.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perubahan kata sandi.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc06.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemeriksaan saldo token.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc07.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pembelian paket token.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc08.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemeriksaan riwayat transaksi token.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc09.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengambilan jatah token gratis.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc10.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi unggahan audio untuk sesi mixing.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc11.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi verifikasi integritas dan sinkronisasi sesi.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc12.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi peninjauan klasifikasi trek serta koreksi label dan pasangan.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc13.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi peninjauan skor kesehatan sesi dan ringkasan masalah audio.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc14.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perbaikan sesi otomatis.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc15.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi penyesuaian parameter perbaikan audio.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc16.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi perbandingan dengar audio asli dan hasil perbaikan.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc17.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengunduhan stem hasil perbaikan.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc18.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengunduhan laporan diagnosis sesi.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc24.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemisahan satu rekaman menjadi empat stem berbantuan AI.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc25.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pengiriman stem ke Studio atau Asset Splitter.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc26.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi pemecahan audio menjadi beberapa aset melalui editor visual.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc27.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi ekspor dan unduhan hasil Workbench dalam beberapa format.",
+      "sections": []
+    },
+    "docs/diagrams/sequence/sequence_uc28.puml": {
+      "overview": "Menunjukkan urutan interaksi antarkomponen ketika terjadi akses aplikasi melalui sesi tamu yang terisolasi.",
+      "sections": []
+    },
+    "docs/diagrams/usecase_workbench.puml": {
+      "overview": "Memetakan tindakan pengguna di Workbench, dari pemisahan stem dan pemecahan audio hingga pengiriman dan ekspor hasil.",
+      "sections": []
+    },
+    "docs/ideas/polaris-audio-mix-assistant-refinement.md": {
+      "overview": "Mengusulkan arah pengembangan asisten mixing berdasarkan kemampuan aplikasi saat ini dan masalah yang dihadapi pengguna.",
+      "sections": []
+    },
+    "docs/knowledge/architecture.md": {
+      "overview": "Merangkum batas antara antarmuka Vue, API Express, worker Python, basis data, antrean, dan penyimpanan objek berdasarkan kode yang telah ditinjau.",
+      "sections": []
+    },
+    "docs/knowledge/audio-processing.md": {
+      "overview": "Merangkum kemampuan diagnosis dan perbaikan audio yang diamati di kode serta pertanyaan yang masih perlu dikonfirmasi.",
+      "sections": []
+    },
+    "docs/knowledge/documentation-inventory.md": {
+      "overview": "Mendaftar sumber dokumentasi dan membahas bagaimana mencocokkan isinya ketika ada perbedaan.",
+      "sections": []
+    },
+    "docs/knowledge/index.md": {
+      "overview": "Menjadi daftar isi pengetahuan proyek dengan rujukan ke catatan arsitektur, alur pengguna, pemrosesan audio, dan inventaris dokumentasi.",
+      "sections": []
+    },
+    "docs/knowledge/workflows.md": {
+      "overview": "Merangkum alur pengguna yang telah diamati di kode dan bagian yang masih perlu diperiksa.",
+      "sections": []
+    },
+    "docs/superpowers/plans/2026-11-11-admin-user-management.md": {
+      "overview": "Merinci langkah implementasi dan pengujian untuk pengelolaan akun pengguna dan layanan bantuan dari panel admin.",
+      "sections": []
+    },
+    "docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md": {
+      "overview": "Merinci langkah implementasi dan pengujian untuk pemisahan peran admin dan jejak audit transaksi token.",
+      "sections": []
+    },
+    "docs/superpowers/plans/2026-11-22-admin-ui-v2.md": {
+      "overview": "Merinci langkah implementasi dan pengujian untuk penerapan sistem desain baru pada tampilan admin.",
+      "sections": []
+    },
+    "docs/superpowers/plans/2026-11-23-asset-splitter.md": {
+      "overview": "Merinci langkah implementasi dan pengujian untuk pemecahan satu rekaman menjadi beberapa aset yang dapat dipratinjau dan diekspor.",
+      "sections": []
+    },
+    "docs/superpowers/plans/2026-11-23-audio-workbench.md": {
+      "overview": "Merinci langkah implementasi dan pengujian untuk ruang kerja pemisahan stem, pemotongan audio, dan ekspor hasil.",
+      "sections": []
+    },
+    "docs/superpowers/specs/2026-11-11-admin-user-management-design.md": {
+      "overview": "Menjelaskan tujuan, rancangan, dan batasan untuk pengelolaan akun pengguna dan layanan bantuan dari panel admin.",
+      "sections": []
+    },
+    "docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md": {
+      "overview": "Menjelaskan tujuan, rancangan, dan batasan untuk pemisahan peran admin dan jejak audit transaksi token.",
+      "sections": []
+    },
+    "docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md": {
+      "overview": "Menjelaskan tujuan, rancangan, dan batasan untuk penerapan sistem desain baru pada tampilan admin.",
+      "sections": []
+    },
+    "docs/superpowers/specs/2026-11-23-asset-splitter-design.md": {
+      "overview": "Menjelaskan tujuan, rancangan, dan batasan untuk pemecahan satu rekaman menjadi beberapa aset yang dapat dipratinjau dan diekspor.",
+      "sections": []
+    },
+    "docs/superpowers/specs/2026-11-23-audio-workbench-design.md": {
+      "overview": "Menjelaskan tujuan, rancangan, dan batasan untuk ruang kerja pemisahan stem, pemotongan audio, dan ekspor hasil.",
+      "sections": []
+    },
+    "docs/verification/BLACK_BOX_TEST_CASES.md": {
+      "overview": "Mendaftar kasus uji dari sudut pandang pengguna atau pemanggil API dan hasil yang diharapkan.",
+      "sections": []
+    },
+    "docs/verification/BLACK_BOX_WHITE_BOX_TEST_REPORT.md": {
+      "overview": "Merangkum pendekatan, pelaksanaan, dan temuan pengujian dari sisi perilaku aplikasi maupun jalur internal kode.",
+      "sections": []
+    },
+    "docs/verification/CODE_COVERAGE_REPORT.md": {
+      "overview": "Mencatat hasil cakupan kode untuk frontend, backend, dan worker serta bukti dari pelaksanaan uji.",
+      "sections": []
+    },
+    "docs/verification/COVERAGE_MATRIX.md": {
+      "overview": "Mengaitkan komponen dan fitur dengan jenis verifikasi, bukti yang tersedia, dan ukuran cakupan.",
+      "sections": []
+    },
+    "docs/verification/DEFECT_REPORT.md": {
+      "overview": "Mencatat temuan yang dikonfirmasi pada produk dan infrastruktur pengujian serta tindak lanjutnya.",
+      "sections": []
+    },
+    "docs/verification/E2E_TEST_SCENARIOS.md": {
+      "overview": "Mendaftar skenario uji menyeluruh yang mengikuti alur nyata di akun, Studio, Workbench, dan panel admin.",
+      "sections": []
+    },
+    "docs/verification/FINAL_QUALITY_ASSESSMENT.md": {
+      "overview": "Menilai kualitas berdasarkan bukti pengujian, mencatat batas cakupan, dan merangkum risiko yang masih perlu dipantau.",
+      "sections": []
+    },
+    "docs/verification/PROGRESS.md": {
+      "overview": "Mencatat kemajuan verifikasi, pekerjaan yang selesai, dan bukti yang tersedia pada saat laporan ditulis.",
+      "sections": []
+    },
+    "docs/verification/REGRESSION_REPORT.md": {
+      "overview": "Mendokumentasikan hasil uji regresi, cara mengulangnya, dan kebijakan pemilihan uji setelah perubahan.",
+      "sections": []
+    },
+    "docs/verification/SMOKE_AND_E2E_TEST_POLARISAUDIO_TECH.csv": {
+      "overview": "Menyimpan matriks uji cepat dan uji menyeluruh dalam format tabel yang dapat dibuka di aplikasi spreadsheet.",
+      "sections": []
+    },
+    "docs/verification/SYSTEM_UNDERSTANDING.md": {
+      "overview": "Memetakan titik masuk, modul, layanan eksternal, dan model data sebagai dasar menyusun uji sistem.",
+      "sections": []
+    },
+    "docs/verification/TEST_EXECUTION_REPORT.md": {
+      "overview": "Mencatat hasil pelaksanaan uji serta kondisi lingkungan yang memengaruhi jalannya rangkaian pengujian.",
+      "sections": []
+    },
+    "docs/verification/TEST_STRATEGY.md": {
+      "overview": "Menjelaskan tujuan, tingkat pengujian, cakupan, dan cara menyimpan bukti verifikasi Polaris Audio.",
+      "sections": []
+    },
+    "docs/verification/VALIDATED_BEHAVIOR_INVENTORY.md": {
+      "overview": "Merangkum perilaku yang didukung oleh bukti dan mencatat temuan produk yang terkonfirmasi saat verifikasi.",
+      "sections": []
+    },
+    "docs/verification/WHITE_BOX_TEST_CASES.md": {
+      "overview": "Mendaftar kasus uji yang diturunkan dari jalur dan percabangan di dalam kode aplikasi.",
+      "sections": []
+    },
+    "docs/verification/evidence/backend-coverage-API-COV-008-summary.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk cakupan kode backend dari pelaksanaan uji API-COV-008.",
+      "sections": []
+    },
+    "docs/verification/evidence/backend-coverage-run-history-summary.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk riwayat pengukuran cakupan kode backend.",
+      "sections": []
+    },
+    "docs/verification/evidence/backend-session-worker-test-development-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pengembangan uji komunikasi backend dengan worker pemrosesan sesi.",
+      "sections": []
+    },
+    "docs/verification/evidence/backend-workbench-test-development-notes-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pengembangan uji penyimpanan dan komunikasi worker pada Workbench.",
+      "sections": []
+    },
+    "docs/verification/evidence/blackbox-payment-webhook-live-postgres-20261129.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pengujian API pembayaran yang dijalankan dengan PostgreSQL.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-01-registration-live-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pendaftaran dan verifikasi akun.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-02-live-session-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk persiapan sesi Studio sampai hasil diagnosis.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-03-repair-audition-download-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk perbaikan, pembandingan dengar, dan unduhan audio.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-04-workbench-live-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pemrosesan di Workbench dan pengiriman hasil ke Studio.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-04-workbench-preflight-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pemeriksaan lingkungan sebelum menjalankan uji Workbench.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-05-asset-splitter-live-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pemotongan audio di Asset Splitter dan ekspor hasilnya.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-06-admin-boundary-live-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pemeriksaan batas akses panel admin.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-06-admin-management-live-20261128.md": {
+      "overview": "Mencatat bukti atau catatan pelaksanaan untuk pengelolaan akun oleh admin.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-01-live-20261128.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-01 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-02-live-20261128.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-02 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-03-live-20261128.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-03 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-04-live-20261128.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-04 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-05-live-20261128.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-05 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-06-live-20261129.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-06 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-07-live-20261129.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-07 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-08-live-20261129.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-08 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-09-live-20261129.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-09 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/e2e-harness-e2e-10-live-20261129.md": {
+      "overview": "Mencatat pelaksanaan skenario uji menyeluruh E2E-10 dengan perangkat uji yang dapat digunakan ulang.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-audit.json": {
+      "overview": "Menyimpan keluaran audit dependensi frontend dalam format JSON sebagai bukti verifikasi.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/base.css": {
+      "overview": "Mengatur tampilan dasar halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/block-navigation.js": {
+      "overview": "Menangani pintasan navigasi di antara bagian kode yang ditandai pada laporan cakupan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend dan tautan ke laporan tiap bagian kode.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/base.css": {
+      "overview": "Mengatur tampilan dasar halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/block-navigation.js": {
+      "overview": "Menangani pintasan navigasi di antara bagian kode yang ditandai pada laporan cakupan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend dan tautan ke laporan tiap bagian kode.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.css": {
+      "overview": "Mengatur gaya tampilan kode yang ditampilkan dalam laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/prettify.js": {
+      "overview": "Menyorot sintaks kode di halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/readex-pro-license.txt": {
+      "overview": "Memuat lisensi untuk huruf Readex Pro yang ikut disertakan dalam aset laporan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/sorter.js": {
+      "overview": "Menangani pengurutan kolom di halaman ringkasan laporan cakupan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/App.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk App.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/AppNavbar.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AppNavbar.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/DiagnosticTrackCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DiagnosticTrackCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/HealthScoreGauge.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk HealthScoreGauge.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/SectionBadge.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk SectionBadge.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/TrackClassificationCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TrackClassificationCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminAccountSecurityCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminAccountSecurityCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminSecurityConfirmModals.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminSecurityConfirmModals.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTokenAdjustmentForm.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTokenAdjustmentForm.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminTransactionsDirectory.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsDirectory.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserLedgerSection.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserLedgerSection.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUserOverviewCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserOverviewCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/AdminUsersDirectory.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersDirectory.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/UserSupportDrawer.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk UserSupportDrawer.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/admin/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/admin.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/GoniometerVisualizer.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk GoniometerVisualizer.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/LedPeakMeter.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LedPeakMeter.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/MultitrackAuditionPanel.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk MultitrackAuditionPanel.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/SessionTransportBar.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk SessionTransportBar.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/TrackTallyButtons.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TrackTallyButtons.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/WaveformPlayerCanvas.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WaveformPlayerCanvas.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/WaveformSplitterCanvas.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WaveformSplitterCanvas.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/audio/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/audio.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/ForgotPasswordModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk ForgotPasswordModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/auth/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/auth.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/TokenLedgerCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TokenLedgerCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/TokenPackageSelector.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TokenPackageSelector.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/WalletBalanceCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WalletBalanceCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/billing/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/billing.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/RetroSelect.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk RetroSelect.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/ui/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/ui.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/AssetSplitterTab.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AssetSplitterTab.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/StemSeparatorTab.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk StemSeparatorTab.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workbench/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/workbench.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/CustomRepairModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk CustomRepairModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/DeleteSessionModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DeleteSessionModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/components/workspace/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/workspace.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/composables.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useDialogFocus.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useDialogFocus.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useMultitrackPlayer.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useMultitrackPlayer.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useStemAudioPlayer.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useStemAudioPlayer.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/composables/useUserSupportActions.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useUserSupportActions.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/main.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk main.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/router.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/router/index.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk index.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/auth.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk auth.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/stores.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/stores/workbench.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk workbench.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/adminFormatters.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk adminFormatters.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/utils.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/utils/waveformPeaks.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk waveformPeaks.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminTransactionsView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AdminUsersView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/AudioWorkbenchView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AudioWorkbenchView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/BillingView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk BillingView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/DashboardView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DashboardView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LandingView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LandingView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/LoginView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LoginView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/RegisterView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk RegisterView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/UploadSessionModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk UploadSessionModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/VerifyEmailView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk VerifyEmailView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/src/views/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/views.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov-report/theme.js": {
+      "overview": "Mengatur tema tampilan halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/lcov.info": {
+      "overview": "Menyimpan data cakupan frontend dalam format LCOV agar dapat dibaca oleh alat pelaporan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/prettify.css": {
+      "overview": "Mengatur gaya tampilan kode yang ditampilkan dalam laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/prettify.js": {
+      "overview": "Menyorot sintaks kode di halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/readex-pro-license.txt": {
+      "overview": "Memuat lisensi untuk huruf Readex Pro yang ikut disertakan dalam aset laporan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/sorter.js": {
+      "overview": "Menangani pengurutan kolom di halaman ringkasan laporan cakupan.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/App.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk App.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/AppNavbar.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AppNavbar.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/DiagnosticTrackCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DiagnosticTrackCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/HealthScoreGauge.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk HealthScoreGauge.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/SectionBadge.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk SectionBadge.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/TrackClassificationCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TrackClassificationCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminAccountSecurityCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminAccountSecurityCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminSecurityConfirmModals.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminSecurityConfirmModals.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTokenAdjustmentForm.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTokenAdjustmentForm.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminTransactionsDirectory.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsDirectory.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserLedgerSection.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserLedgerSection.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUserOverviewCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUserOverviewCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/AdminUsersDirectory.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersDirectory.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/UserSupportDrawer.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk UserSupportDrawer.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/admin/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/admin.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/GoniometerVisualizer.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk GoniometerVisualizer.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/LedPeakMeter.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LedPeakMeter.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/MultitrackAuditionPanel.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk MultitrackAuditionPanel.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/SessionTransportBar.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk SessionTransportBar.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/TrackTallyButtons.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TrackTallyButtons.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformPlayerCanvas.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WaveformPlayerCanvas.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/WaveformSplitterCanvas.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WaveformSplitterCanvas.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/audio/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/audio.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/auth/ForgotPasswordModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk ForgotPasswordModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/auth/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/auth.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenLedgerCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TokenLedgerCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/TokenPackageSelector.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk TokenPackageSelector.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/WalletBalanceCard.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk WalletBalanceCard.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/billing/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/billing.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/ui/RetroSelect.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk RetroSelect.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/ui/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/ui.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/AssetSplitterTab.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AssetSplitterTab.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/StemSeparatorTab.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk StemSeparatorTab.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workbench/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/workbench.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/CustomRepairModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk CustomRepairModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/DeleteSessionModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DeleteSessionModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/components/workspace/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/components/workspace.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/composables/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/composables.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useDialogFocus.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useDialogFocus.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useMultitrackPlayer.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useMultitrackPlayer.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useStemAudioPlayer.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useStemAudioPlayer.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/composables/useUserSupportActions.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk useUserSupportActions.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/main.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk main.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/router/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/router.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/router/index.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk index.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/stores/auth.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk auth.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/stores/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/stores.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/stores/workbench.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk workbench.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/utils/adminFormatters.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk adminFormatters.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/utils/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/utils.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/utils/waveformPeaks.js.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk waveformPeaks.js.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/AdminTransactionsView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminTransactionsView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/AdminUsersView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AdminUsersView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/AudioWorkbenchView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk AudioWorkbenchView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/BillingView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk BillingView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/DashboardView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk DashboardView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/LandingView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LandingView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/LoginView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk LoginView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/RegisterView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk RegisterView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/UploadSessionModal.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk UploadSessionModal.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/VerifyEmailView.vue.html": {
+      "overview": "Menampilkan rincian cakupan uji dan penanda per baris untuk VerifyEmailView.vue.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/src/views/index.html": {
+      "overview": "Menyajikan ringkasan cakupan uji frontend untuk folder src/views.",
+      "sections": []
+    },
+    "docs/verification/evidence/frontend-coverage-html/theme.js": {
+      "overview": "Mengatur tema tampilan halaman laporan cakupan frontend.",
+      "sections": []
+    },
+    "docs/verification/evidence/worker-coverage.json": {
+      "overview": "Menyimpan cakupan pengujian Python per berkas dan ringkasan keseluruhan dalam format JSON.",
+      "sections": []
+    },
+    "frontend/.dockerignore": {
+      "overview": "Mengecualikan berkas pengembangan dan hasil build tertentu dari konteks build Docker frontend.",
+      "sections": []
+    },
+    "frontend/Dockerfile": {
+      "overview": "Menyiapkan tahap pengembangan Vite, membangun frontend, lalu menyajikan hasil build dengan Nginx.",
+      "sections": []
+    },
+    "frontend/README.md": {
+      "overview": "Memperkenalkan cara mengembangkan frontend Vue dengan Vite dan pengaturan editor yang terkait.",
+      "sections": []
+    },
+    "frontend/index.html": {
+      "overview": "Menyediakan elemen tempat aplikasi Vue dipasang dan memuat titik masuk JavaScript.",
+      "sections": []
+    },
+    "frontend/nginx.conf": {
+      "overview": "Menyajikan hasil build frontend, mendukung navigasi Vue Router, dan meneruskan permintaan API serta Socket.IO ke backend.",
+      "sections": []
+    },
+    "frontend/package.json": {
+      "overview": "Mendaftar dependensi Vue, Pinia, dan Vite serta perintah pengembangan, build, pengujian, dan skenario browser.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/README.md": {
+      "overview": "Menjelaskan cara menjalankan skenario pengujian ujung ke ujung dengan Chromium dan layanan Polaris Audio lokal.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/backend.mjs": {
+      "overview": "Menjalankan pemeriksaan atau persiapan data backend yang dibutuhkan skenario E2E.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/chromium.mjs": {
+      "overview": "Menjalankan Chromium dengan profil sementara dan menghubungkannya ke skrip E2E melalui Chrome DevTools Protocol.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/run.mjs": {
+      "overview": "Memilih dan menjalankan skenario browser untuk memeriksa alur aplikasi secara menyeluruh.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-01-registration.mjs": {
+      "overview": "Menguji pendaftaran dan verifikasi akun melalui browser.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs": {
+      "overview": "Menguji penyiapan sesi Studio dan alur pengolahan awal berkas audio.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs": {
+      "overview": "Menguji perbaikan audio, perbandingan playback, dan unduhan hasil melalui browser.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs": {
+      "overview": "Menguji pemisahan stem dan penanganan hasil di Audio Workbench melalui browser.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs": {
+      "overview": "Menguji pemotongan audio menjadi region dan ekspor hasil di Workbench melalui browser.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs": {
+      "overview": "Menguji pengelolaan akun pengguna dari antarmuka admin.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs": {
+      "overview": "Menguji direktori transaksi admin dan akses ke informasi pengguna terkait.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs": {
+      "overview": "Menguji perubahan profil atau kata sandi dari menu pengaturan akun.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs": {
+      "overview": "Menguji alur klaim token harian dan pembaruan saldo di halaman dompet.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs": {
+      "overview": "Menguji proses checkout token dengan pesanan yang masih menunggu pembayaran.",
+      "sections": []
+    },
+    "frontend/scripts/e2e/verifySignup.mjs": {
+      "overview": "Mendaftarkan akun uji dan mengambil token dari kotak tangkapan email lingkungan pengujian untuk menyelesaikan verifikasi.",
+      "sections": []
+    },
+    "frontend/src/App.vue": {
+      "overview": "Menjadi komponen akar Vue yang menampilkan halaman sesuai rute aktif.",
+      "sections": []
+    },
+    "frontend/src/components/AppNavbar.vue": {
+      "overview": "Menyediakan navigasi aplikasi, menu akun, serta formulir untuk memperbarui profil atau mengganti kata sandi.",
+      "sections": []
+    },
+    "frontend/src/components/DiagnosticTrackCard.vue": {
+      "overview": "Menyajikan anomali dan metrik per track, termasuk true peak, korelasi fase, serta peringatan teknis.",
+      "sections": []
+    },
+    "frontend/src/components/HealthScoreGauge.vue": {
+      "overview": "Menampilkan skor kesehatan audio, ringkasan masalah, dan kontrol untuk meminta diagnosis ulang.",
+      "sections": []
+    },
+    "frontend/src/components/LegalDocumentLayout.vue": {
+      "overview": "Menyediakan tata letak yang dipakai bersama oleh halaman kebijakan privasi dan ketentuan layanan.",
+      "sections": []
+    },
+    "frontend/src/components/SectionBadge.vue": {
+      "overview": "Menampilkan label kecil yang menandai kategori atau bagian pada antarmuka.",
+      "sections": []
+    },
+    "frontend/src/components/TrackClassificationCard.vue": {
+      "overview": "Memperlihatkan label instrumen dan pasangan mikrofon per track, serta menyediakan pratinjau audio dan kontrol koreksi.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminAccountSecurityCard.vue": {
+      "overview": "Menampilkan status keamanan akun dan menawarkan tindakan penangguhan, pengaktifan kembali, serta pencabutan sesi.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminSecurityConfirmModals.vue": {
+      "overview": "Meminta konfirmasi sebelum tindakan keamanan admin dan menjaga fokus keyboard di dalam dialog.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminTokenAdjustmentForm.vue": {
+      "overview": "Mengumpulkan penyesuaian jumlah token dan memeriksa masukan sebelum diteruskan ke panel admin.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminTransactionsDirectory.vue": {
+      "overview": "Menyajikan daftar transaksi dengan paginasi dan akses ke detail pengguna terkait.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminUserLedgerSection.vue": {
+      "overview": "Menampilkan catatan perubahan token dari akun yang sedang dikelola admin.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminUserOverviewCard.vue": {
+      "overview": "Meringkas profil, peran, status akun, dan saldo pengguna dalam panel admin.",
+      "sections": []
+    },
+    "frontend/src/components/admin/AdminUsersDirectory.vue": {
+      "overview": "Menyajikan daftar pengguna dengan paginasi dan tombol untuk membuka informasi pengelolaan akun.",
+      "sections": []
+    },
+    "frontend/src/components/admin/UserSupportDrawer.vue": {
+      "overview": "Menggabungkan informasi pengguna, riwayat token, dan tindakan admin dalam panel samping.",
+      "sections": []
+    },
+    "frontend/src/components/audio/GoniometerVisualizer.vue": {
+      "overview": "Menggambar bentuk Lissajous pada kanvas untuk memperlihatkan hubungan fase kanal kiri dan kanan selama pemutaran.",
+      "sections": []
+    },
+    "frontend/src/components/audio/LedPeakMeter.vue": {
+      "overview": "Mengubah tingkat puncak dalam dBFS menjadi segmen warna agar level sinyal dan clipping mudah dilihat.",
+      "sections": []
+    },
+    "frontend/src/components/audio/MultitrackAuditionPanel.vue": {
+      "overview": "Panel ini menjadi antarmuka pemutar A/B di Studio. Ia mengambil tautan audio dari API, menyerahkannya ke pemutar multitrack, dan menampilkan waveform, meter, serta kontrol yang dipakai untuk membandingkan kedua versi.",
+      "sections": [
+        {
+          "title": "Memantau hasil perbaikan",
+          "lineRange": [
+            11,
+            46
+          ],
+          "explanation": "Panel menjeda pemutaran saat ditutup dan memuat sumber baru ketika sesi yang sudah diperbaiki menerima pembaruan. Watcher memperhatikan status serta waktu pembaruan sesi agar URL sumber mengikuti hasil perbaikan terbaru.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Menyiapkan data waveform",
+          "lineRange": [
+            48,
+            72
+          ],
+          "explanation": "Nilai terhitung menyatukan waveform untuk mixer dan menyesuaikan tampilan dengan track yang di-mute atau di-solo. Waveform track mengikuti mode A atau B dan memakai data yang tersedia sebagai cadangan jika versi yang diminta belum ada.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Mengambil sumber audio",
+          "lineRange": [
+            83,
+            101
+          ],
+          "explanation": "Panel mengambil URL dari `audio-sources` dengan parameter waktu agar permintaan memakai data baru. Setelah memastikan ada track, panel memberi daftar tersebut ke composable pemutar dan menyimpan pesan galat apabila pemuatan gagal.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Mengatur pintasan pemutaran",
+          "lineRange": [
+            103,
+            131
+          ],
+          "explanation": "Tombol spasi mengubah status play atau pause, A dan B mengganti versi, dan M mengaktifkan pemeriksaan mono. Panel melepas pendengar keyboard dan membersihkan pemutar ketika komponen dilepas.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "frontend/src/components/audio/SessionTransportBar.vue": {
+      "overview": "Menampilkan ringkasan metadata sesi seperti sample rate, kedalaman bit, serta jumlah track mono dan stereo.",
+      "sections": []
+    },
+    "frontend/src/components/audio/TrackTallyButtons.vue": {
+      "overview": "Mengirim tindakan mute dan solo dari kontrol di setiap track.",
+      "sections": []
+    },
+    "frontend/src/components/audio/WaveformPlayerCanvas.vue": {
+      "overview": "Menggambar waveform, posisi playback, serta panduan waktu, dan mengirim posisi baru saat pengguna menggeser playback.",
+      "sections": []
+    },
+    "frontend/src/components/audio/WaveformSplitterCanvas.vue": {
+      "overview": "Menggambar waveform yang bisa diedit dan menangani pemilihan, penggeseran batas, serta pemotongan region.",
+      "sections": []
+    },
+    "frontend/src/components/auth/ForgotPasswordModal.vue": {
+      "overview": "Meminta tautan pemulihan dan menerima kata sandi baru ketika pengguna memiliki token reset.",
+      "sections": []
+    },
+    "frontend/src/components/auth/GoogleOAuthButton.vue": {
+      "overview": "Menampilkan opsi login Google sesuai konfigurasi penyedia autentikasi dan mengarahkan pengguna ke alur OAuth.",
+      "sections": []
+    },
+    "frontend/src/components/auth/TurnstileWidget.vue": {
+      "overview": "Memasang widget Cloudflare Turnstile dan meneruskan token, kedaluwarsa, atau kegagalan verifikasi ke formulir induk.",
+      "sections": []
+    },
+    "frontend/src/components/billing/TokenLedgerCard.vue": {
+      "overview": "Menampilkan transaksi token dengan filter kredit atau debit dan kontrol untuk memuat riwayat ulang.",
+      "sections": []
+    },
+    "frontend/src/components/billing/TokenPackageSelector.vue": {
+      "overview": "Menampilkan pilihan paket token serta kontrol untuk membuka checkout dan memeriksa pesanan tertunda.",
+      "sections": []
+    },
+    "frontend/src/components/billing/WalletBalanceCard.vue": {
+      "overview": "Menampilkan saldo token, status klaim harian, dan tindakan yang tersedia menurut kondisi akun.",
+      "sections": []
+    },
+    "frontend/src/components/ui/RetroSelect.vue": {
+      "overview": "Menyediakan pilihan berbentuk daftar tarik-turun dengan dukungan keyboard dan indikator opsi aktif.",
+      "sections": []
+    },
+    "frontend/src/components/workbench/AssetSplitterTab.vue": {
+      "overview": "Memuat audio, mendeteksi area aktif, dan menyediakan penyunting region dengan waveform sebelum mengekspor potongan.",
+      "sections": []
+    },
+    "frontend/src/components/workbench/StemSeparatorTab.vue": {
+      "overview": "Mengirim audio untuk pemisahan stem, menyajikan hasil dalam pemutar sinkron, serta menyediakan ekspor dan pengiriman ke Studio.",
+      "sections": []
+    },
+    "frontend/src/components/workspace/CustomRepairModal.vue": {
+      "overview": "Menampilkan pilihan perbaikan audio untuk track yang dipilih sebelum meneruskan konfigurasi ke Studio.",
+      "sections": []
+    },
+    "frontend/src/components/workspace/DeleteSessionModal.vue": {
+      "overview": "Meminta konfirmasi pengguna sebelum Studio menghapus sesi.",
+      "sections": []
+    },
+    "frontend/src/components/workspace/InsufficientTokenModal.vue": {
+      "overview": "Menjelaskan saat saldo tidak cukup dan mengarahkan pengguna ke halaman pembelian token atau pendaftaran.",
+      "sections": []
+    },
+    "frontend/src/composables/useAuthProviders.js": {
+      "overview": "Memuat konfigurasi publik penyedia login dan Turnstile dari API serta membagikan hasilnya ke formulir autentikasi.",
+      "sections": []
+    },
+    "frontend/src/composables/useDialogFocus.js": {
+      "overview": "Memindahkan fokus ke dialog, membatasi navigasi Tab di dalamnya, lalu mengembalikan fokus setelah dialog ditutup.",
+      "sections": []
+    },
+    "frontend/src/composables/useMultitrackPlayer.js": {
+      "overview": "Composable ini membangun jaringan Web Audio yang dipakai panel untuk memainkan track dan membandingkan versi A dan B. Ia juga menyiapkan waveform dan data meter serta membersihkan sumber playback saat pemutar selesai digunakan.",
+      "sections": [
+        {
+          "title": "Merangkai jalur keluaran",
+          "lineRange": [
+            48,
+            109
+          ],
+          "explanation": "AudioContext dibuat ketika dibutuhkan dan menyediakan jalur stereo serta jalur penjumlahan mono. Keluaran master terhubung ke speaker dan dua analyser yang membaca sinyal kiri dan kanan.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memuat dan mendekode audio",
+          "lineRange": [
+            114,
+            192
+          ],
+          "explanation": "Kode mengambil data dari URL, mengubahnya menjadi buffer audio, dan membatasi jumlah pekerjaan yang berlangsung sekaligus. Nomor pemuatan diperiksa selama proses agar data lama tidak menggantikan sesi yang lebih baru.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Menyiapkan track dan waveform",
+          "lineRange": [
+            194,
+            249
+          ],
+          "explanation": "Setiap track menyimpan buffer asli serta buffer hasil perbaikan atau cadangan ke sumber asli bila diperlukan. Puncak waveform dibentuk terhadap durasi sesi yang sama agar gambar tiap track sejajar.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memulai track secara sinkron",
+          "lineRange": [
+            254,
+            333
+          ],
+          "explanation": "Untuk setiap track, pemutar membuat sumber A dan B, mengaturnya dengan gain terpisah, lalu menyambungkannya ke volume, pan, dan mute atau solo. Kedua sumber memakai waktu mulai dan posisi awal yang sama.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Beralih versi dan mono",
+          "lineRange": [
+            398,
+            451
+          ],
+          "explanation": "Perpindahan A/B menurunkan gain satu sumber sambil menaikkan gain sumber lainnya selama lima milidetik. Pemeriksaan mono memakai perpindahan gain yang serupa untuk mengalihkan keluaran master ke penjumlahan kanal kiri dan kanan.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Memperbarui meter audio",
+          "lineRange": [
+            511,
+            564
+          ],
+          "explanation": "Loop membaca data waktu pada kedua analyser, mengambil amplitudo terbesar, dan mengubahnya menjadi dBFS untuk meter. Pembacaan analyser yang sama tersedia pula untuk goniometer, yang menggambarkan hubungan kedua kanal.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Melepas pemutar audio",
+          "lineRange": [
+            566,
+            586
+          ],
+          "explanation": "`dispose` menghentikan playback, menutup AudioContext ketika masih terbuka, dan mengosongkan referensi pemutar serta daftar track. Vue juga memanggil fungsi ini ketika komponen yang memakai composable dilepas.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "frontend/src/composables/useStemAudioPlayer.js": {
+      "overview": "Mengelola pratinjau satu stem melalui elemen Audio bersama, termasuk posisi, volume, dan cache tautan audio per sesi.",
+      "sections": []
+    },
+    "frontend/src/composables/useUserSupportActions.js": {
+      "overview": "Memuat rincian pengguna dan menjalankan tindakan admin untuk status akun, token, atau pencabutan sesi dengan status proses yang bisa ditampilkan UI.",
+      "sections": []
+    },
+    "frontend/src/main.js": {
+      "overview": "Berkas ini memulai aplikasi Vue di browser. Di langkah Dari Browser ke Studio, baca berkas ini sebelum router untuk melihat bagaimana aplikasi menyiapkan data bersama dan autentikasi awal.",
+      "sections": [
+        {
+          "title": "Memasang aplikasi Vue",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Kode membuat aplikasi dari komponen akar `App` dan memuat gaya global. `app.use` memasang Pinia dan router agar halaman dapat memakai keadaan bersama dan merespons perubahan alamat.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Memulihkan akses API",
+          "lineRange": [
+            14,
+            19
+          ],
+          "explanation": "Jika browser menyimpan token `polaris_token`, kode memasangnya sebagai header `Authorization` bawaan Axios. Setelah persiapan ini, Vue mulai merender di elemen `#app`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/router/index.js": {
+      "overview": "Router menentukan halaman Vue yang dibuka untuk setiap alamat. Aturannya membantu membedakan jalur pengguna reguler, tamu, dan admin saat mereka menuju Studio atau halaman akun.",
+      "sections": [
+        {
+          "title": "Mendaftarkan alamat halaman",
+          "lineRange": [
+            9,
+            42
+          ],
+          "explanation": "Array `routes` memasangkan alamat dengan komponen dan mendaftarkan alias `/wallet` untuk halaman tagihan. Impor dinamis menunda pemuatan halaman tertentu, termasuk Workbench dan halaman admin, sampai pengguna membuka alamat yang sesuai.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengarahkan akses admin",
+          "lineRange": [
+            44,
+            66
+          ],
+          "explanation": "Penjaga navigasi `beforeEach` membaca token dan peran yang tersimpan di browser. Pengunjung yang tidak memenuhi syarat dialihkan dari halaman admin, sementara admin yang membuka Studio, Workbench, atau dompet dibawa ke halaman pengelolaan pengguna.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menangani halaman masuk",
+          "lineRange": [
+            68,
+            83
+          ],
+          "explanation": "Akun permanen yang sudah memiliki token diarahkan dari halaman masuk atau daftar ke halaman sesuai peran. Jalur pemulihan kata sandi dan tampilan galat OAuth tetap dapat dibuka karena penjaga memeriksa parameter alamatnya.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/stores/auth.js": {
+      "overview": "Menyimpan identitas dan token sesi di Pinia, menyelaraskan header Axios, dan menyegarkan informasi akun dari API.",
+      "sections": []
+    },
+    "frontend/src/stores/workbench.js": {
+      "overview": "Store Pinia ini menyimpan keadaan alat pemisah stem dan pemotong audio. Langkah Menjelajahi Audio Workbench mengikutinya dari unggah, pemantauan pekerjaan, dan hasil hingga pengiriman stem kembali ke Studio.",
+      "sections": [
+        {
+          "title": "Menyimpan keadaan Workbench",
+          "lineRange": [
+            91,
+            112
+          ],
+          "explanation": "Store menyimpan tab aktif, pekerjaan, progres unggah, serta sumber dan hasil pemotongan. Getter memberi tampilan cara membaca apakah pekerjaan sedang berlangsung dan apakah pemotong memiliki sumber audio.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Menjalankan pemisahan stem",
+          "lineRange": [
+            137,
+            201
+          ],
+          "explanation": "`startSeparation` meminta URL unggah, mengirim berkas, dan memulai pemisahan menggunakan kunci objek yang dikembalikan API. Store menyimpan ID pekerjaan dan memperbarui saldo token ketika API menyertakan saldo baru.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memantau status pemisahan",
+          "lineRange": [
+            203,
+            269
+          ],
+          "explanation": "Store memeriksa pekerjaan segera dan kemudian setiap satu setengah detik. Token polling membantu mengabaikan respons untuk pekerjaan lama, sedangkan pemantauan dihentikan saat selesai, gagal, atau sudah melewati batas galat berturut-turut.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Memotong region audio",
+          "lineRange": [
+            312,
+            397
+          ],
+          "explanation": "Store mengubah waktu awal dan akhir setiap region menjadi angka dan mengirimnya bersama durasi fade. Sumber berupa berkas lokal diunggah terlebih dahulu, sedangkan stem yang sudah tersedia dikirim sebagai rujukan pekerjaan dan nama stem.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Mengirim hasil ke Studio",
+          "lineRange": [
+            506,
+            535
+          ],
+          "explanation": "Store meminta API membuat sesi dari pekerjaan pemisahan aktif. Judul dan pilihan stem menjadi parameter opsional sehingga pengguna dapat meneruskan hasil yang diinginkan untuk diperiksa di Studio.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "frontend/src/style.css": {
+      "overview": "Menetapkan gaya global, tipografi, dan kelas visual yang dipakai UI Polaris Audio.",
+      "sections": []
+    },
+    "frontend/src/utils/adminFormatters.js": {
+      "overview": "Menyeragamkan tampilan angka, tanggal, status, peran, dan transaksi untuk panel admin.",
+      "sections": []
+    },
+    "frontend/src/utils/guest.js": {
+      "overview": "Menentukan apakah data akun yang diterima mewakili pengguna tamu.",
+      "sections": []
+    },
+    "frontend/src/utils/presignedUpload.js": {
+      "overview": "Pembantu ini memeriksa pilihan berkas dan mengirim audio langsung ke URL penyimpanan bertanda tangan. Studio dan Workbench berbagi fungsi unggahnya, sehingga cara menampilkan progres dan membaca respons penyimpanan konsisten.",
+      "sections": [
+        {
+          "title": "Menentukan tipe konten",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "Konstanta menetapkan batas ukuran dan ekstensi yang dikenal. `inferAudioContentType` memakai tipe audio dari browser bila tersedia atau memperkirakannya dari ekstensi nama berkas.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memeriksa pilihan berkas",
+          "lineRange": [
+            29,
+            72
+          ],
+          "explanation": "Pemeriksaan mencakup jumlah, ukuran, dan jenis setiap berkas. Hasilnya menentukan jalur untuk satu arsip ZIP atau untuk kumpulan berkas audio terpisah.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengirim berkas langsung",
+          "lineRange": [
+            77,
+            98
+          ],
+          "explanation": "`XMLHttpRequest` mengirim berkas dengan metode PUT dan header `Content-Type` ke URL penyimpanan. Peristiwa `upload.onprogress` memberi jumlah byte yang dapat dipakai antarmuka untuk menampilkan progres.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membedakan hasil unggahan",
+          "lineRange": [
+            100,
+            138
+          ],
+          "explanation": "Respons sukses mengembalikan status dan ETag jika dapat dibaca. Kode menandai respons 403 sebagai kedaluwarsa serta membedakan masalah koneksi dan pembatalan, sehingga dialog dapat memilih tindakan pemulihan yang sesuai.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "frontend/src/utils/waveformPeaks.js": {
+      "overview": "Mengambil puncak amplitudo per interval, menyelaraskannya ke durasi sesi, dan membentuk tampilan waveform gabungan yang mengikuti mixer.",
+      "sections": []
+    },
+    "frontend/src/views/AdminTransactionsView.vue": {
+      "overview": "Memuat transaksi admin dari API berdasarkan filter dan halaman, lalu membuka rincian akun dari transaksi yang dipilih.",
+      "sections": []
+    },
+    "frontend/src/views/AdminUsersView.vue": {
+      "overview": "Memuat daftar pengguna dari API admin serta membuka panel pengelolaan akun untuk baris yang dipilih.",
+      "sections": []
+    },
+    "frontend/src/views/AudioWorkbenchView.vue": {
+      "overview": "Menampilkan dua alat Workbench, yaitu pemisah stem dan pemotong audio, serta membuka akses awal bagi pengguna tamu.",
+      "sections": []
+    },
+    "frontend/src/views/BillingView.vue": {
+      "overview": "Mengambil saldo, riwayat, dan paket token, menjalankan klaim harian, dan mengelola proses checkout Midtrans.",
+      "sections": []
+    },
+    "frontend/src/views/DashboardView.vue": {
+      "overview": "Halaman Studio menyatukan unggah, klasifikasi, diagnosis, perbaikan, dan hasil sesi. Dari alur masuk Studio, berkas ini menunjukkan kapan browser memanggil API dan bagaimana hasil pekerjaan asinkron muncul kembali pada halaman.",
+      "sections": [
+        {
+          "title": "Menangani kabar pekerjaan",
+          "lineRange": [
+            87,
+            144
+          ],
+          "explanation": "Studio mendengarkan peristiwa progres, berhasil, dan gagal dari Socket.IO. Keberhasilan atau kegagalan mengakhiri penantian untuk ID sesi yang sama serta membersihkan timer terkait.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mencadangkan pemeriksaan status",
+          "lineRange": [
+            158,
+            204
+          ],
+          "explanation": "Studio juga memeriksa status melalui API secara berkala. Saat koneksi Socket.IO tersedia, interval menjadi lebih panjang, dan penantian dihentikan ketika hasil tiba atau waktu tunggunya habis.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Memulai klasifikasi track",
+          "lineRange": [
+            405,
+            431
+          ],
+          "explanation": "Tindakan klasifikasi mengirim permintaan ke API sesi dan menunggu pekerjaan jika API mengembalikan status antrian. Studio lalu membuka tahap klasifikasi dan memuat kembali daftar jika respons belum memuat data sesi yang dapat langsung dipakai.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengonfirmasi lalu mendiagnosis",
+          "lineRange": [
+            494,
+            542
+          ],
+          "explanation": "Konfirmasi klasifikasi menutup tampilan rinci dan mengarahkan pengguna ke tahap diagnosis. Setelah pekerjaan diagnosis selesai, hasilnya disimpan berdasarkan ID sesi agar panel menampilkan data sesinya sendiri.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menerapkan hasil perbaikan",
+          "lineRange": [
+            544,
+            610
+          ],
+          "explanation": "Perbaikan otomatis mengirim permintaan dan menunggu hasil melalui jalur yang sama dengan diagnosis ketika diperlukan. `applyRepairResult` memperbarui sesi, tampilan diagnosis, dan saldo dompet setelah berhasil.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Mengirim pengaturan per track",
+          "lineRange": [
+            612,
+            663
+          ],
+          "explanation": "Dialog kustom mengisi pilihan awal berdasarkan masalah yang tercatat untuk setiap track. Saat pengguna menyimpan pilihannya, halaman mengirim pengaturan itu ke API perbaikan kustom dan menerapkan hasil yang dikembalikan.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Membuka dan menutup Studio",
+          "lineRange": [
+            953,
+            982
+          ],
+          "explanation": "Sesi yang selesai diunggah langsung ditambahkan atau diperbarui pada daftar. Saat halaman dibuka, Studio mengambil data akun, dompet, dan sesi serta menyiapkan koneksi progres. Saat ditutup, kode membersihkan koneksi, pemutar stem, dan timer notifikasi.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "frontend/src/views/GoogleCallbackView.vue": {
+      "overview": "Menerima kode dari alur login Google, menukarnya melalui API, lalu menyimpan sesi dan mengarahkan pengguna sesuai peran.",
+      "sections": []
+    },
+    "frontend/src/views/LandingView.vue": {
+      "overview": "Memperkenalkan Studio dan Workbench serta menyediakan akses cepat untuk pengguna tamu.",
+      "sections": []
+    },
+    "frontend/src/views/LoginView.vue": {
+      "overview": "Memproses login dengan email dan kata sandi, menyiapkan verifikasi Turnstile bila aktif, dan menampilkan pilihan pemulihan akun.",
+      "sections": []
+    },
+    "frontend/src/views/PrivacyView.vue": {
+      "overview": "Menampilkan kebijakan privasi Polaris Audio dalam tata letak dokumen publik.",
+      "sections": []
+    },
+    "frontend/src/views/RegisterView.vue": {
+      "overview": "Mengirim formulir pendaftaran serta menyediakan langkah untuk meminta ulang email verifikasi.",
+      "sections": []
+    },
+    "frontend/src/views/TermsView.vue": {
+      "overview": "Menampilkan ketentuan layanan Polaris Audio dalam tata letak dokumen publik.",
+      "sections": []
+    },
+    "frontend/src/views/UploadSessionModal.vue": {
+      "overview": "Dialog ini menangani pemilihan berkas, progres per berkas, dan penyelesaian unggah. Langkah Mengunggah Rekaman Track menelusuri jalur berkas terpisah ke penyimpanan objek, sementara kode ini juga menyediakan jalur untuk arsip ZIP.",
+      "sections": [
+        {
+          "title": "Melacak pilihan dan progres",
+          "lineRange": [
+            8,
+            34
+          ],
+          "explanation": "Setiap baris unggah menyimpan keadaan dan jumlah byte yang telah dikirim. Untuk berkas audio terpisah, progres dihitung dari total byte sehingga satu berkas besar memberi bobot yang sesuai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Menyiapkan berkas pilihan",
+          "lineRange": [
+            65,
+            107
+          ],
+          "explanation": "Pilihan baru membuat catatan antrean untuk setiap berkas dan membersihkan sesi unggah lama jika ada. Nomor generasi berubah agar tanggapan dari unggahan sebelumnya tidak diterapkan pada daftar baru.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengunggah satu berkas",
+          "lineRange": [
+            109,
+            147
+          ],
+          "explanation": "Fungsi ini mengirim satu berkas ke URL yang tersedia dan memperbarui progres hanya untuk generasi aktif. Saat URL dianggap kedaluwarsa, aplikasi mengosongkan tautan lama dan menyiapkan daftar untuk percobaan menggunakan sesi baru.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membuka dan menuntaskan sesi",
+          "lineRange": [
+            149,
+            185
+          ],
+          "explanation": "`initDirectSession` meminta ID sesi dan URL unggah dengan mengirim judul serta metadata berkas. `finalizeDirectSession` mengonfirmasi sesi ke API setelah berkas tersedia, lalu meneruskan hasil ke Studio melalui peristiwa `uploaded`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Membatasi unggahan bersamaan",
+          "lineRange": [
+            187,
+            224
+          ],
+          "explanation": "Beberapa pekerja berbagi indeks antrean dan masing-masing mengunggah satu berkas setiap putaran. Dialog mengonfirmasi sesi setelah semua berkas berhasil dan memungkinkan percobaan ulang terhadap berkas yang gagal.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memilih jalur unggah",
+          "lineRange": [
+            226,
+            268
+          ],
+          "explanation": "Pilihan satu ZIP dikirim sebagai formulir multipart ke API, sedangkan berkas audio biasa memakai URL unggah per berkas. Jalur audio melewati berkas yang telah berhasil agar percobaan ulang tidak mengulang seluruh pekerjaan.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Mengulang unggahan yang gagal",
+          "lineRange": [
+            270,
+            313
+          ],
+          "explanation": "Tombol ulang dapat mengirim kembali satu berkas jika sesi dan URL masih tersedia atau menjalankan alur awal jika keduanya perlu diperbarui. Tombol mulai terlebih dahulu memeriksa pilihan berkas dan keduanya menampilkan pesan kegagalan dari API bila tersedia.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "frontend/src/views/VerifyEmailView.vue": {
+      "overview": "Menukarkan token verifikasi email melalui API, menyimpan sesi jika berhasil, dan menampilkan hasilnya kepada pengguna.",
+      "sections": []
+    },
+    "frontend/tests/adminDirectories.test.mjs": {
+      "overview": "Menguji paginasi, indikator proses, dan keadaan galat pada direktori admin.",
+      "sections": []
+    },
+    "frontend/tests/adminFormatters.test.mjs": {
+      "overview": "Menguji format angka, tanggal, transaksi, dan lencana untuk panel admin.",
+      "sections": []
+    },
+    "frontend/tests/adminSecurityConfirmModals.test.mjs": {
+      "overview": "Menguji dialog konfirmasi tindakan admin dan navigasi fokus.",
+      "sections": []
+    },
+    "frontend/tests/adminSupportCards.test.mjs": {
+      "overview": "Menguji kartu pengaturan keamanan, rincian akun, dan riwayat token pengguna.",
+      "sections": []
+    },
+    "frontend/tests/appBootstrap.test.mjs": {
+      "overview": "Menguji pemasangan Vue, Pinia, dan router serta pemulihan header autentikasi.",
+      "sections": []
+    },
+    "frontend/tests/appNavbar.test.mjs": {
+      "overview": "Menguji navigasi, menu akun, pengaturan profil, dan perubahan kata sandi.",
+      "sections": []
+    },
+    "frontend/tests/audioComponents.test.mjs": {
+      "overview": "Menguji kontrol track, transport, dan meter level audio.",
+      "sections": []
+    },
+    "frontend/tests/authStore.test.mjs": {
+      "overview": "Menguji penyimpanan sesi autentikasi dan pembaruan data pengguna.",
+      "sections": []
+    },
+    "frontend/tests/authVerificationFlows.test.mjs": {
+      "overview": "Menguji verifikasi email, pendaftaran, dan perpindahan setelah login Google.",
+      "sections": []
+    },
+    "frontend/tests/authViews.test.mjs": {
+      "overview": "Menguji verifikasi email, pemulihan akun, dan perilaku tampilan login.",
+      "sections": []
+    },
+    "frontend/tests/billingCardsCoverage.test.mjs": {
+      "overview": "Menguji tampilan dompet, transaksi, dan pilihan paket token.",
+      "sections": []
+    },
+    "frontend/tests/criticalViews.test.mjs": {
+      "overview": "Menguji alur halaman yang langsung memanggil API, termasuk admin dan tagihan.",
+      "sections": []
+    },
+    "frontend/tests/customRepairModal.test.mjs": {
+      "overview": "Menguji masukan dan tindakan pada dialog perbaikan audio kustom.",
+      "sections": []
+    },
+    "frontend/tests/dashboardView.test.mjs": {
+      "overview": "Menguji unggah, diagnosis, perbaikan, dan perubahan status di Studio.",
+      "sections": []
+    },
+    "frontend/tests/diagnosticTrackCard.test.mjs": {
+      "overview": "Menguji tampilan metrik dan peringatan pada kartu diagnosis track.",
+      "sections": []
+    },
+    "frontend/tests/dialogFocus.test.mjs": {
+      "overview": "Menguji pengalihan serta pemulihan fokus keyboard saat dialog dibuka dan ditutup.",
+      "sections": []
+    },
+    "frontend/tests/forgotPasswordModal.test.mjs": {
+      "overview": "Menguji permintaan tautan reset dan penggantian kata sandi melalui dialog pemulihan.",
+      "sections": []
+    },
+    "frontend/tests/goniometerVisualizer.test.mjs": {
+      "overview": "Menguji perilaku kanvas visualisasi fase dan penghentian pembaruan.",
+      "sections": []
+    },
+    "frontend/tests/insufficientTokenModal.test.mjs": {
+      "overview": "Menguji perilaku Studio saat saldo tidak cukup dan tindakan pada dialog terkait.",
+      "sections": []
+    },
+    "frontend/tests/landingView.test.mjs": {
+      "overview": "Menguji halaman utama, pilihan Studio dan Workbench, serta alur tamu.",
+      "sections": []
+    },
+    "frontend/tests/legalViews.test.mjs": {
+      "overview": "Menguji halaman kebijakan privasi dan ketentuan layanan publik.",
+      "sections": []
+    },
+    "frontend/tests/multitrackAuditionPanel.test.mjs": {
+      "overview": "Menguji pemuatan sumber audio dan perilaku panel pemutar A/B.",
+      "sections": []
+    },
+    "frontend/tests/multitrackMixerControls.test.mjs": {
+      "overview": "Menguji perubahan volume, pan, mute, solo, dan kontrol master pada mixer.",
+      "sections": []
+    },
+    "frontend/tests/presignedUpload.test.mjs": {
+      "overview": "Menguji validasi pilihan berkas, unggahan bertanda tangan, dan pemetaan galat.",
+      "sections": []
+    },
+    "frontend/tests/retroSelect.test.mjs": {
+      "overview": "Menguji pemilihan opsi dan navigasi keyboard pada daftar tarik-turun.",
+      "sections": []
+    },
+    "frontend/tests/routerGuards.test.mjs": {
+      "overview": "Menguji akses halaman dan pengalihan untuk tamu, pengguna, dan admin.",
+      "sections": []
+    },
+    "frontend/tests/stemAudioPlayerControls.test.mjs": {
+      "overview": "Menguji posisi, volume, jeda, dan pembersihan pemutar satu stem.",
+      "sections": []
+    },
+    "frontend/tests/tokenPackageSelector.test.mjs": {
+      "overview": "Menguji pemilihan paket dan tindakan checkout Midtrans di UI.",
+      "sections": []
+    },
+    "frontend/tests/trackClassificationCard.test.mjs": {
+      "overview": "Menguji pratinjau audio, perubahan label, dan perubahan pasangan track.",
+      "sections": []
+    },
+    "frontend/tests/turnstileWidget.test.mjs": {
+      "overview": "Menguji pemasangan widget Turnstile dan penanganan token serta galat.",
+      "sections": []
+    },
+    "frontend/tests/uploadSessionControls.test.mjs": {
+      "overview": "Menguji pemilihan berkas, progres unggah, dan pemulihan saat unggah gagal.",
+      "sections": []
+    },
+    "frontend/tests/useMultitrackPlayer.test.mjs": {
+      "overview": "Menguji siklus hidup jaringan Web Audio dan pengendalian playback multitrack.",
+      "sections": []
+    },
+    "frontend/tests/userSupportActions.test.mjs": {
+      "overview": "Menguji permintaan API untuk status akun, token, dan pencabutan sesi oleh admin.",
+      "sections": []
+    },
+    "frontend/tests/userSupportDrawer.test.mjs": {
+      "overview": "Menguji interaksi pada panel pengelolaan akun dan tanggapan atas perubahan pengguna.",
+      "sections": []
+    },
+    "frontend/tests/waveformPeaks.test.mjs": {
+      "overview": "Menguji perhitungan puncak amplitudo yang sejajar dengan durasi sesi.",
+      "sections": []
+    },
+    "frontend/tests/waveformPlayerCanvas.test.mjs": {
+      "overview": "Menguji gambar waveform dan penentuan posisi playback pada kanvas.",
+      "sections": []
+    },
+    "frontend/tests/waveformSplitterCanvas.test.mjs": {
+      "overview": "Menguji pemilihan region, penggeseran batas, dan pemotongan melalui kanvas.",
+      "sections": []
+    },
+    "frontend/tests/workbenchActions.test.mjs": {
+      "overview": "Menguji aksi Workbench untuk pekerjaan pemisahan, ekspor, dan pengiriman ke Studio.",
+      "sections": []
+    },
+    "frontend/tests/workbenchComponents.test.mjs": {
+      "overview": "Menguji perilaku halaman Workbench dan komponen tiap alat.",
+      "sections": []
+    },
+    "frontend/tests/workbenchPolling.test.mjs": {
+      "overview": "Menguji pembaruan berkala status pekerjaan dan penghentian siklus polling.",
+      "sections": []
+    },
+    "frontend/tests/workspaceDialogControls.test.mjs": {
+      "overview": "Menguji kontrol menutup dan mengonfirmasi tindakan pada dialog Studio.",
+      "sections": []
+    },
+    "frontend/vite.config.js": {
+      "overview": "Mengatur plugin Vue dan Tailwind, alias impor, proxy pengembangan ke backend, serta cakupan tes Vitest.",
+      "sections": []
+    },
+    "openspec/changes/archive/.gitkeep": {
+      "overview": "Berkas penanda agar direktori arsip perubahan OpenSpec tercatat di Git.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/specs/cloudflare-turnstile-auth/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-cloudflare-turnstile-auth/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/specs/google-oauth-auth/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-google-oauth-auth/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/account-verification-and-recovery/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk verifikasi akun lewat email dan pemulihan kata sandi.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/email-delivery/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pengiriman email transaksional melalui penyedia email.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/specs/oauth-identity-foundation/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk model identitas akun untuk penyedia OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-resend-email-verification-oauth-prep/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pengiriman email melalui Resend, verifikasi akun, dan persiapan identitas OAuth.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait penguatan build kontainer dan transaksi token.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk penguatan build kontainer dan transaksi token.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk penguatan build kontainer dan transaksi token.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/container-build-hygiene/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk aturan kebersihan build kontainer dan pengelolaan konfigurasi.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/specs/payment-and-ledger-security/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemeriksaan pembayaran dan integritas catatan transaksi token.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-29-security-hardening-wave1/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk penguatan build kontainer dan transaksi token.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/specs/direct-r2-session-upload/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/async-studio-processing/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemrosesan audio Studio yang berlangsung di latar belakang.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/direct-r2-workbench-upload/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk unggahan audio Workbench langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/specs/lossless-audio-storage-and-preview/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk penyimpanan hasil audio tanpa kehilangan kualitas dan mekanisme pratinjau.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-optimize-audio-pipeline-and-r2-ux/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk pengolahan Studio di latar belakang, unggahan langsung, serta penyimpanan dan pratinjau audio.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/.openspec.yaml": {
+      "overview": "Menyimpan metadata skema OpenSpec untuk perubahan terkait penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/design.md": {
+      "overview": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/proposal.md": {
+      "overview": "Mengarsipkan alasan dan cakupan usulan untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/api-perimeter-and-rate-limiting/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pengaturan akses API dan pembatasan permintaan.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/guest-session-isolation/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk pemisahan sesi dan data antarpengguna tamu.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/specs/upload-dos-and-zip-protection/spec.md": {
+      "overview": "Menyimpan persyaratan perubahan yang diarsipkan untuk batas ukuran unggahan dan pemeriksaan arsip ZIP sebelum diproses.",
+      "sections": []
+    },
+    "openspec/changes/archive/2026-11-30-security-hardening-wave2/tasks.md": {
+      "overview": "Mengarsipkan daftar pekerjaan dan verifikasi untuk penguatan akses API, sesi tamu, serta batas unggahan dan arsip ZIP.",
+      "sections": []
+    },
+    "openspec/config.yaml": {
+      "overview": "Menetapkan konfigurasi dan konteks proyek yang dipakai oleh OpenSpec.",
+      "sections": []
+    },
+    "openspec/specs/.gitkeep": {
+      "overview": "Berkas penanda agar direktori spesifikasi utama OpenSpec tercatat di Git.",
+      "sections": []
+    },
+    "openspec/specs/account-verification-and-recovery/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk verifikasi akun lewat email dan pemulihan kata sandi.",
+      "sections": []
+    },
+    "openspec/specs/api-perimeter-and-rate-limiting/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pengaturan akses API dan pembatasan permintaan.",
+      "sections": []
+    },
+    "openspec/specs/async-studio-processing/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pemrosesan audio Studio yang berlangsung di latar belakang.",
+      "sections": []
+    },
+    "openspec/specs/cloudflare-turnstile-auth/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pemeriksaan Turnstile dalam alur masuk dan pendaftaran.",
+      "sections": []
+    },
+    "openspec/specs/container-build-hygiene/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk aturan kebersihan build kontainer dan pengelolaan konfigurasi.",
+      "sections": []
+    },
+    "openspec/specs/direct-r2-session-upload/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/specs/direct-r2-workbench-upload/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk unggahan audio Workbench langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "sections": []
+    },
+    "openspec/specs/email-delivery/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pengiriman email transaksional melalui penyedia email.",
+      "sections": []
+    },
+    "openspec/specs/google-oauth-auth/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pendaftaran dan masuk melalui Google OAuth.",
+      "sections": []
+    },
+    "openspec/specs/guest-session-isolation/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pemisahan sesi dan data antarpengguna tamu.",
+      "sections": []
+    },
+    "openspec/specs/lossless-audio-storage-and-preview/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk penyimpanan hasil audio tanpa kehilangan kualitas dan mekanisme pratinjau.",
+      "sections": []
+    },
+    "openspec/specs/oauth-identity-foundation/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk model identitas akun untuk penyedia OAuth.",
+      "sections": []
+    },
+    "openspec/specs/payment-and-ledger-security/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk pemeriksaan pembayaran dan integritas catatan transaksi token.",
+      "sections": []
+    },
+    "openspec/specs/upload-dos-and-zip-protection/spec.md": {
+      "overview": "Menjabarkan persyaratan dan skenario yang diharapkan untuk batas ukuran unggahan dan pemeriksaan arsip ZIP sebelum diproses.",
+      "sections": []
+    },
+    "package.json": {
+      "overview": "Menyatukan perintah pengujian tingkat repositori dan dependensi Playwright.",
+      "sections": []
+    },
+    "playwright.config.ts": {
+      "overview": "Mengatur lokasi skenario, proyek browser, dan laporan Playwright.",
+      "sections": []
+    },
+    "sample-stems/01_Kick_In.wav": {
+      "overview": "Trek WAV contoh Kick In untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/02_Kick_Sub.wav": {
+      "overview": "Trek WAV contoh Kick Sub untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/03_Snare_Top.wav": {
+      "overview": "Trek WAV contoh Snare Top untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/04_Snare_Btm.wav": {
+      "overview": "Trek WAV contoh Snare Btm untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/05_Bass_DI.wav": {
+      "overview": "Trek WAV contoh Bass DI untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/06_Bass_Amp.wav": {
+      "overview": "Trek WAV contoh Bass Amp untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/07_Vocal_Lead.wav": {
+      "overview": "Trek WAV contoh Vocal Lead untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/08_Guitar_Elec.wav": {
+      "overview": "Trek WAV contoh Guitar Elec untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "sample-stems/09_Desync_Synth.wav": {
+      "overview": "Trek WAV contoh Desync Synth untuk mencoba unggah sesi dan diagnosis audio.",
+      "sections": []
+    },
+    "scripts/deploy-vps.sh": {
+      "overview": "Menjalankan langkah penerapan layanan Polaris Audio di VPS.",
+      "sections": []
+    },
+    "scripts/generate_sample_stems.py": {
+      "overview": "Membuat trek WAV sintetis dan arsip sesi dengan masalah audio terukur untuk demonstrasi dan pengujian.",
+      "sections": []
+    },
+    "tests/example.spec.ts": {
+      "overview": "Memuat skenario contoh Playwright untuk memeriksa cara kerja pengujian browser.",
+      "sections": []
+    },
+    "worker/pytest.ini": {
+      "overview": "Mengatur cara Pytest menemukan dan menjalankan pengujian worker Python.",
+      "sections": []
+    },
+    "worker/requirements-dev.txt": {
+      "overview": "Mendaftar paket Python tambahan untuk pengembangan dan pengujian worker.",
+      "sections": []
+    },
+    "worker/requirements.txt": {
+      "overview": "Mendaftar kebutuhan runtime worker untuk pemrosesan sinyal, pembacaan audio, penyimpanan, dan model AI.",
+      "sections": []
+    },
+    "worker/src/ai/huggingface_client.py": {
+      "overview": "Menyiapkan potongan audio untuk model Hugging Face dan memetakan label model ke kategori instrumen Polaris.",
+      "sections": []
+    },
+    "worker/src/ai/instrument_classifier.py": {
+      "overview": "Menggabungkan prediksi model, ciri akustik, dan petunjuk nama berkas untuk menentukan kategori instrumen serta kebutuhan tinjauan.",
+      "sections": []
+    },
+    "worker/src/ai/mel_spectrogram.py": {
+      "overview": "Mengubah gelombang audio menjadi representasi frekuensi skala mel dan ciri spektral untuk pengelompokan instrumen.",
+      "sections": []
+    },
+    "worker/src/ai/pairing_detector.py": {
+      "overview": "Detektor mencari pasangan trek yang mungkin merekam sumber yang sama, misalnya dua mikrofon pada satu drum. Setelah klasifikasi memberi perkiraan instrumen, fungsi ini memakai label dan nama berkas untuk membentuk pasangan yang bisa diperiksa lebih lanjut oleh analisis fase.",
+      "sections": [
+        {
+          "title": "Menyiapkan calon pasangan",
+          "lineRange": [
+            3,
+            32
+          ],
+          "explanation": "Fungsi membandingkan trek berpasangan menurut urutan masukan. Nama berkas diubah menjadi huruf kecil dan tanda baca diganti spasi agar kata seperti top dan left mudah dicari. ID yang sudah dipasangkan dilewati, sehingga hasil awal memengaruhi pilihan berikutnya.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali mikrofon drum",
+          "lineRange": [
+            34,
+            74
+          ],
+          "explanation": "Untuk snare, fungsi mencari petunjuk posisi atas dan bawah pada nama berkas. Kick dikenali dari label atau nama, dengan petunjuk posisi bagian dalam untuk mengatur urutan hasil. Pada cabang Kick, dua trek yang sudah cocok sebagai Kick dapat dipasangkan meski petunjuk posisi luar atau dalam tidak lengkap.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali pasangan bass",
+          "lineRange": [
+            76,
+            95
+          ],
+          "explanation": "Bagian ini mencari dua trek bass dan memeriksa petunjuk seperti DI, amp, dan mic. DI adalah rekaman sinyal langsung dari instrumen, sedangkan trek amp biasanya merekam suara dari penguat. Dua trek bass dapat dipasangkan berdasarkan label meski posisi perekamannya belum jelas.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Memasangkan kanal stereo",
+          "lineRange": [
+            97,
+            115
+          ],
+          "explanation": "Kata L atau left dipasangkan dengan R atau right saat masing-masing muncul sebagai kata tersendiri. Hasil menempatkan kanal kiri sebagai trek A dan menyimpan jenis pasangan, nilai keyakinan tetap, serta alasan pemilihan.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/src/daemon.py": {
+      "overview": "Daemon adalah proses Python yang terus berjalan sehingga dapat menerima beberapa pekerjaan dari backend dan mempertahankan model yang sudah dimuat. Berkas ini menangani komunikasi HTTP dan menyerahkan pemrosesan audio ke fungsi yang diberikan oleh worker.",
+      "sections": [
+        {
+          "title": "Konfigurasi proses worker",
+          "lineRange": [
+            9,
+            22
+          ],
+          "explanation": "Fungsi menerima alamat, port, token, dan fungsi pemrosesan. Alamat bawaan adalah localhost, sedangkan port dan token dapat dibaca dari konfigurasi lingkungan. Pemisahan ini membuat server transport dapat dipakai dengan fungsi pemrosesan atau pengecekan yang berbeda.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pemeriksaan dan respons JSON",
+          "lineRange": [
+            24,
+            54
+          ],
+          "explanation": "Handler menyiapkan jawaban JSON dan memeriksa token ketika token dikonfigurasi. Rute kesehatan memberi tahu backend bahwa proses menerima permintaan serta dapat menambahkan status yang dilaporkan oleh worker.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Menerima pekerjaan audio",
+          "lineRange": [
+            56,
+            91
+          ],
+          "explanation": "Rute kerja membaca JSON yang berisi nama mode dan data pekerjaan, kemudian memanggil dispatcher. Handler memberi balasan 400 untuk masukan yang ditolak dan 500 untuk kegagalan pemrosesan yang tidak ditangani. Pemisahan respons ini membantu backend membedakan kesalahan permintaan dari kegagalan layanan.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kesiapan dan penutupan",
+          "lineRange": [
+            93,
+            111
+          ],
+          "explanation": "Server melayani permintaan dengan beberapa thread dalam proses yang sama. Pada mode yang diminta backend, proses mencetak tanda kesiapan dan port yang benar-benar terikat. Penanganan akhir menutup server sebelum proses berhenti.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "worker/src/dsp/__init__.py": {
+      "overview": "Menandai paket Python yang berisi pengukuran dan perbaikan sinyal audio.",
+      "sections": []
+    },
+    "worker/src/dsp/health_score.py": {
+      "overview": "Menerjemahkan hasil pengukuran menjadi rekomendasi, status setiap trek, dan skor kesehatan sesi.",
+      "sections": []
+    },
+    "worker/src/dsp/phase_analyzer.py": {
+      "overview": "Mengukur hubungan fase antar kanal atau antartrek untuk menemukan pembatalan mono, stereo semu, polaritas terbalik, dan selisih waktu.",
+      "sections": []
+    },
+    "worker/src/dsp/repair_engine.py": {
+      "overview": "Mesin ini menerapkan perubahan sinyal yang dipilih untuk satu trek. Sinyal hasil dan catatan tindakan dikembalikan kepada worker, yang menangani penyimpanan berkasnya. Ikuti urutan operasi di akhir berkas untuk memahami apa yang dilakukan sebelum volume disesuaikan.",
+      "sections": [
+        {
+          "title": "Polaritas, offset, dan mono",
+          "lineRange": [
+            4,
+            42
+          ],
+          "explanation": "Pembalikan polaritas mengubah tanda setiap sampel, sedangkan penghilangan offset DC mengurangi nilai rata-rata kanal. Pengubahan ke mono mengambil rata-rata kanal kiri dan kanan lalu menyalin hasil yang sama ke keduanya. Ketiganya mengatasi masalah sinyal yang berbeda.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menyaring frekuensi rendah",
+          "lineRange": [
+            44,
+            66
+          ],
+          "explanation": "Filter high-pass Butterworth orde dua meredam bagian sinyal di bawah sekitar 35 Hz. Batas filter dihitung dari laju sampel agar fungsi bekerja pada rekaman dengan laju yang berbeda. Pada audio dengan beberapa kanal, filter berjalan sepanjang waktu untuk masing-masing kanal.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menyelaraskan dua mikrofon",
+          "lineRange": [
+            68,
+            119
+          ],
+          "explanation": "Korelasi silang membandingkan dua rekaman pada berbagai pergeseran waktu untuk mencari kecocokan tertinggi. Pencarian memakai bagian awal audio dan dibatasi pada selisih beberapa milidetik. Trek B digeser dan ruang kosong diisi nol sehingga panjangnya tetap sama.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menata ruang puncak",
+          "lineRange": [
+            121,
+            147
+          ],
+          "explanation": "Fungsi menghitung pengali volume untuk mendekati puncak sampel -3 dBFS. Penguatan dibatasi agar trek yang sangat pelan tidak dinaikkan berlebihan, sementara rekaman hening langsung dikembalikan.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Menjalankan opsi yang dipilih",
+          "lineRange": [
+            149,
+            223
+          ],
+          "explanation": "Fungsi menyalin sinyal lalu menjalankan opsi dalam urutan tetap, dari offset DC sampai penataan volume. Filter frekuensi rendah dilewati bagi label bass, kick, sub, dan 808 agar bagian rendah yang diinginkan tetap ada. Daftar tindakan yang berhasil diterapkan disertakan bersama hasil audio.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "worker/src/dsp/signal_metrics.py": {
+      "overview": "Modul ini mengukur kondisi sinyal untuk tiap trek asli. Hasilnya dipakai worker untuk menampilkan diagnosis dan menentukan tindakan perbaikan yang relevan.",
+      "sections": [
+        {
+          "title": "Puncak di antara sampel",
+          "lineRange": [
+            4,
+            41
+          ],
+          "explanation": "True peak memperkirakan puncak yang bisa muncul di antara titik sampel rekaman. Secara bawaan, fungsi melakukan oversampling empat kali lalu mengambil puncak terbesar dari semua kanal. Audio panjang diolah per potongan sekitar sepuluh detik untuk membatasi penggunaan memori.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mengenali sinyal clipping",
+          "lineRange": [
+            43,
+            85
+          ],
+          "explanation": "Fungsi memeriksa puncak sebenarnya dan rangkaian sampel berturut-turut yang hampir menyentuh batas digital. Satu kondisi yang terpenuhi sudah cukup untuk menandai clipping. Jumlah rangkaian dicatat bersama hasil agar diagnosis bisa menunjukkan lebih dari status ya atau tidak.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Level dan offset DC",
+          "lineRange": [
+            87,
+            129
+          ],
+          "explanation": "Crest factor membandingkan puncak dengan level RMS, yaitu ukuran kekuatan rata-rata sinyal. Offset DC diperiksa lewat rata-rata sampel untuk melihat apakah gelombang bergeser dari titik nol. Nilai yang kecil tidak langsung ditandai karena rekaman alami bisa sedikit tidak simetris.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Energi di bawah 35 Hz",
+          "lineRange": [
+            131,
+            170
+          ],
+          "explanation": "Filter low-pass memisahkan bagian frekuensi rendah agar energinya bisa dibandingkan dengan energi total. Trek ditandai jika perbandingan dan kekuatan sinyal rendah tersebut cukup besar. Label yang memuat BASS, KICK, atau DRUMS dikecualikan dari penandaan ini.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Menyatukan hasil pengukuran",
+          "lineRange": [
+            172,
+            195
+          ],
+          "explanation": "Fungsi ini mengumpulkan hasil clipping, dinamika, offset DC, dan frekuensi rendah dalam satu objek. Worker memakai kumpulan data itu ketika menyusun diagnosis yang dikirim kembali ke API.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/src/workbench/__init__.py": {
+      "overview": "Menandai paket alat untuk memisahkan, memotong, dan mengekspor audio.",
+      "sections": []
+    },
+    "worker/src/workbench/audio_exporter.py": {
+      "overview": "Mengubah format audio dan menghasilkan pratinjau MP3, dengan pilihan untuk mempertahankan jumlah kanal.",
+      "sections": []
+    },
+    "worker/src/workbench/silence_trimmer.py": {
+      "overview": "Mendekode audio, mencari bagian bersuara, lalu memotongnya menjadi klip terpisah dengan peredam singkat di tepi potongan.",
+      "sections": []
+    },
+    "worker/src/workbench/stem_separator.py": {
+      "overview": "Memisahkan satu rekaman menjadi kelompok vokal, drum, bass, dan instrumen lain serta melaporkan kemajuan pemrosesan.",
+      "sections": []
+    },
+    "worker/src/worker.py": {
+      "overview": "Worker menghubungkan berkas audio di penyimpanan objek dengan analisis dan perbaikan Python. Tur diagnosis mengikuti bagaimana audio didekode, diberi label, dan dinilai. Berkas ini juga mengarahkan mode Workbench serta menyiapkan hasil perbaikan dan pratinjau.",
+      "sections": [
+        {
+          "title": "Klien dan unduhan audio",
+          "lineRange": [
+            75,
+            140
+          ],
+          "explanation": "Dalam mode daemon, klien S3 dan kumpulan sambungan Redis dapat digunakan kembali lintas permintaan. Unduhan membuang kunci yang berulang dan memakai beberapa thread saat diperlukan. Hasil setiap kunci menyimpan data atau kesalahannya agar pemanggil dapat menanganinya per berkas.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Klasifikasi dan pasangan",
+          "lineRange": [
+            188,
+            245
+          ],
+          "explanation": "Audio dibaca sebagai sampel float, lalu classifier memperkirakan instrumen dan tingkat keyakinannya. Penguncian pemanggilan classifier membuat inferensi dijalankan bergantian di antara thread daemon. Kegagalan pada satu trek menghasilkan label Other yang perlu ditinjau, lalu detektor pasangan menilai seluruh daftar hasil.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pengukuran per trek",
+          "lineRange": [
+            247,
+            350
+          ],
+          "explanation": "Worker menghitung metrik dasar pada setiap trek dan memeriksa korelasi stereo ketika audio memiliki dua kanal. Salinan audio yang berhasil dibaca disimpan menurut ID untuk pemeriksaan pasangan berikutnya. Hasil kegagalan mencantumkan pesan kesalahan beserta nilai pengganti.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Diagnosis pasangan mikrofon",
+          "lineRange": [
+            352,
+            405
+          ],
+          "explanation": "Pasangan diperiksa jika kedua rekamannya berhasil dibaca. Hasil mencatat korelasi, kemungkinan polaritas terbalik, dan selisih waktu yang dapat memunculkan penyaringan sisir. Tanda selisih waktu dibuat berlawanan saat sudut pandangnya berganti dari trek A ke trek B.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Skor dan rekomendasi",
+          "lineRange": [
+            407,
+            463
+          ],
+          "explanation": "Gabungan pengukuran sinyal dan hasil pasangan dipakai untuk menentukan kondisi dan rekomendasi tiap trek. Worker kemudian menyusun skor sesi dan mengembalikannya bersama diagnosis per trek serta per pasangan.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pilihan perbaikan sesi",
+          "lineRange": [
+            465,
+            557
+          ],
+          "explanation": "Worker membaca ulang audio asli dan menghitung selisih waktu pasangan mikrofon. Pada mode otomatis, hasil diagnosis menentukan tindakan yang dipilih. Mode kustom mengambil opsi menurut ID trek sebelum meneruskannya ke mesin DSP.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Audio master dan pratinjau",
+          "lineRange": [
+            559,
+            599
+          ],
+          "explanation": "Master hasil perbaikan disimpan sebagai FLAC 24-bit dengan awalan FIXED pada kunci terpisah. Worker juga mencoba membuat MP3 pratinjau dan mengembalikan kunci serta daftar tindakan yang diterapkan. Angka kesehatan setelah perbaikan di bagian ini diisi dengan nilai tetap.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Memilih operasi worker",
+          "lineRange": [
+            870,
+            943
+          ],
+          "explanation": "Dispatcher memilih fungsi berdasarkan nama mode, misalnya klasifikasi, diagnosis, perbaikan, atau pemecahan aset. Hasil dibersihkan agar bilangan dari NumPy dan nilai non-finit dapat ditulis sebagai JSON. Mode server memakai dispatcher yang sama melalui daemon, sedangkan mode sekali jalan menerimanya melalui input standar.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "worker/tests/test_ai_engine.py": {
+      "overview": "Menguji klasifikasi instrumen dan pencocokan trek menggunakan masukan normal, batas, dan ekstrem.",
+      "sections": []
+    },
+    "worker/tests/test_audio_exporter_whitebox.py": {
+      "overview": "Menguji konversi format dan pembuatan pratinjau pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_daemon_and_parallel.py": {
+      "overview": "Menguji penerimaan tugas oleh daemon, pelaksanaan paralel, perbaikan mono, dan pembuatan pratinjau.",
+      "sections": []
+    },
+    "worker/tests/test_dsp_engine.py": {
+      "overview": "Memeriksa kalibrasi dan perilaku pengukuran sinyal dengan audio sintetis.",
+      "sections": []
+    },
+    "worker/tests/test_health_score_whitebox.py": {
+      "overview": "Menguji skor dan rekomendasi kesehatan sesi pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_huggingface_client.py": {
+      "overview": "Menguji persiapan sinyal dan penggunaan model Hugging Face pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_huggingface_client_whitebox.py": {
+      "overview": "Menguji persiapan sinyal dan penggunaan model Hugging Face pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_instrument_classifier_whitebox.py": {
+      "overview": "Menguji keputusan klasifikasi instrumen pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_mel_spectrogram_whitebox.py": {
+      "overview": "Menguji ekstraksi representasi mel pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_pairing_detector_whitebox.py": {
+      "overview": "Menguji usulan pasangan rekaman pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_phase_analyzer_whitebox.py": {
+      "overview": "Menguji korelasi fase, stereo semu, dan pembatalan mono pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_repair_engine.py": {
+      "overview": "Pengujian Python ini memakai sinyal buatan untuk memeriksa dampak perbaikan langsung pada sampel audio. Pada akhir tur, bandingkan pengujian ini dengan tes API untuk melihat perbedaan antara perubahan sinyal dan perilaku aplikasi.",
+      "sections": [
+        {
+          "title": "Masukan kosong dan hening",
+          "lineRange": [
+            28,
+            46
+          ],
+          "explanation": "Tes mengirim array kosong ke beberapa transformasi dan memeriksa bahwa hasilnya tetap kosong. Tes lainnya memastikan penataan level tidak menambah suara pada sinyal yang seluruh sampelnya nol.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Polaritas dan offset DC",
+          "lineRange": [
+            51,
+            78
+          ],
+          "explanation": "Tes polaritas menjumlahkan gelombang asli dengan hasil pembalikan dan mengharapkan keduanya saling meniadakan. Tes offset DC menambahkan bias yang diketahui lalu memeriksa bahwa rata-rata sampel kembali mendekati nol setelah dibersihkan.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Stereo dan keselarasan waktu",
+          "lineRange": [
+            80,
+            116
+          ],
+          "explanation": "Sinyal stereo uji dibuat dengan menunda kanal kanan sehingga tes dapat memeriksa pengubahan kedua kanal menjadi mono identik. Pada pengujian pasangan, tes mengetahui selisih awalnya dan memeriksa apakah fungsi mengembalikan jumlah sampel yang benar sambil memperbaiki korelasi.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Uji filter dan level",
+          "lineRange": [
+            118,
+            145
+          ],
+          "explanation": "Tes filter mencampurkan gelombang 15 Hz dengan sinyal 1.000 Hz dan memeriksa apakah variasi sinyal menurun setelah filter 35 Hz diterapkan. Tes level mengubah gelombang yang hampir mencapai batas digital lalu mengukur apakah puncaknya mendekati -3 dBFS.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Uji perbaikan lengkap",
+          "lineRange": [
+            147,
+            188
+          ],
+          "explanation": "Sinyal contoh vokal menggabungkan offset DC dan dengung rendah untuk memeriksa tindakan yang tercatat setelah rangkaian perbaikan. Tes kick memastikan tindakan filter frekuensi rendah dilewati meskipun opsi filter dipilih.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "worker/tests/test_repair_engine_whitebox.py": {
+      "overview": "Menguji aksi perbaikan audio pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_signal_metrics_whitebox.py": {
+      "overview": "Menguji true peak, clipping, DC offset, dan sub-rumble pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_silence_trimmer_whitebox.py": {
+      "overview": "Menguji deteksi serta pemotongan bagian bersuara pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_stem_separator_whitebox.py": {
+      "overview": "Menguji pemisahan stem dan kemajuan pemrosesan pada worker Python.",
+      "sections": []
+    },
+    "worker/tests/test_workbench.py": {
+      "overview": "Menguji pemotongan bagian hening, pemisahan stem, perubahan format, serta penyimpanan hasil Audio Workbench.",
+      "sections": []
+    },
+    "worker/tests/test_worker_orchestration.py": {
+      "overview": "Menguji alur ujung-ke-ujung fungsi worker dengan pengganti penyimpanan objek, termasuk jalur kegagalan dan keluaran CLI.",
+      "sections": []
+    }
+  }
+}

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { ChromiumSession } from '../chromium.mjs';
 import { backendResult, projectRoot } from '../backend.mjs';
+import { registerAndVerifyViaCapture } from '../verifySignup.mjs';
 
 const frontendUrl = process.env.POLARIS_FRONTEND_URL || 'http://localhost:5174';
 const scenarioId = randomUUID().slice(0, 8);
@@ -11,6 +13,7 @@ const email = `e2e-harness-${Date.now()}-${scenarioId}@polaris-test.local`;
 const title = `E2E-03 Repair Journey ${scenarioId}`;
 const password = 'E2EtestPass123';
 const fixturePath = path.resolve(projectRoot, 'sample-stems/polaris_multitrack_session_passed.zip');
+const AdmZip = createRequire(path.join(projectRoot, 'backend/package.json'))('adm-zip');
 const results = [];
 let browser;
 
@@ -33,7 +36,7 @@ function inspectAccount() {
 const email=process.argv[1], title=process.argv[2];
 const user=await prisma.user.findUnique({where:{email},include:{wallet:true,transactions:true,sessions:{where:{title},include:{tracks:{include:{diagnosticResult:true}},trackPairs:true}}}});
 const session=user?.sessions[0];
-const output=user&&{balance:user.wallet?.balance,transactions:user.transactions.map(({amount,type})=>({amount,type})),session:session&&{id:session.id,status:session.status,healthScore:session.healthScore,tracks:session.tracks.map(({fileName,instrumentLabel,detectedLabel,repairedStorageKey,status,diagnosticResult})=>({fileName,instrumentLabel,detectedLabel,repairedStorageKey,status,hasDiagnostic:Boolean(diagnosticResult)})),pairCount:session.trackPairs.length}};
+const output=user&&{balance:user.wallet?.balance,transactions:user.transactions.map(({amount,type,referenceId})=>({amount,type,referenceId})),session:session&&{id:session.id,status:session.status,healthScore:session.healthScore,tracks:session.tracks.map(({fileName,instrumentLabel,detectedLabel,repairedStorageKey,status,diagnosticResult})=>({fileName,instrumentLabel,detectedLabel,repairedStorageKey,status,hasDiagnostic:Boolean(diagnosticResult)})),pairCount:session.trackPairs.length}};
 await prisma.$disconnect();
 console.log('RESULT '+JSON.stringify(output));`, email, title);
 }
@@ -44,7 +47,7 @@ import prisma from './src/config/prisma.js';
 import { s3Client, BUCKET_NAME } from './src/config/s3.js';
 const email=process.argv[1];
 const user=await prisma.user.findUnique({where:{email},include:{sessions:{include:{tracks:true}}}});
-const keys=[...new Set((user?.sessions||[]).flatMap((session)=>session.tracks.flatMap((track)=>[track.originalStorageKey,track.repairedStorageKey].filter(Boolean))))];
+const keys=[...new Set((user?.sessions||[]).flatMap((session)=>session.tracks.flatMap((track)=>[track.originalStorageKey,track.repairedStorageKey,track.rawPreviewKey,track.repairedPreviewKey].filter(Boolean))))];
 for(const Key of keys) await s3Client.send(new DeleteObjectCommand({Bucket:BUCKET_NAME,Key}));
 if(user) await prisma.user.delete({where:{id:user.id}});
 const remaining=await prisma.user.findUnique({where:{email}});
@@ -68,7 +71,7 @@ async function captureResponse(urlSuffix, action) {
       callback(value);
     };
     removeResponseListener = browser.on('Network.responseReceived', (event) => {
-      if (event.response.url.includes(urlSuffix)) {
+      if (new URL(event.response.url).pathname.endsWith(urlSuffix)) {
         targetRequestId = event.requestId;
         response = event.response;
       }
@@ -101,12 +104,8 @@ async function captureResponse(urlSuffix, action) {
 
 try {
   browser = await ChromiumSession.launch(`${frontendUrl}/register`);
-  await browser.waitFor("Boolean(document.querySelector('#register-name'))", 'registration form');
-  await browser.setValue('#register-name', 'E2E Repair Journey');
-  await browser.setValue('#register-email', email);
-  await browser.setValue('#register-password', password);
-  assert.equal(await browser.clickButton('Daftar & Klaim 5 Token'), true);
-  await browser.waitFor("location.pathname==='/dashboard'&&document.body.innerText.includes('Studio Workspace')", 'dashboard after registration');
+  await registerAndVerifyViaCapture({ browser, frontendUrl, name: 'E2E Repair Journey', email, password });
+  await browser.waitFor("location.pathname==='/dashboard'&&document.body.innerText.includes('Studio Workspace')", 'dashboard after verification');
 
   const topUp = addTopUp();
   assert.deepEqual(topUp, { balance: 7, transactionType: 'TOPUP', amount: 2 });
@@ -139,8 +138,15 @@ try {
   assert.equal(inspected.session.tracks.filter((track) => track.hasDiagnostic).length, 8);
   results.push({ case: 'diagnose_before_repair', passed: true, score: inspected.session.healthScore, diagnosticRows: inspected.session.tracks.filter((track) => track.hasDiagnostic).length });
 
-  const repairButton = await browser.evaluate(`(()=>{const button=[...document.querySelectorAll('button')].find((item)=>item.innerText.trim().startsWith('Terapkan Perbaikan ('));if(!button||button.disabled)return false;button.click();return true;})()`);
-  assert.equal(repairButton, true, 'auto-repair action available');
+  const sessionId = inspected.session.id;
+  const accepted = await captureResponse(`/sessions/${sessionId}/repair-auto`, async () => {
+    assert.equal(await browser.clickButton('Terapkan Perbaikan (5 Token)'), true, 'auto-repair action available');
+  });
+  assert.equal(accepted.status, 202);
+  const reloaded = await captureResponse('/api/v1/sessions', () => browser.reload());
+  assert.equal(reloaded.status, 200);
+  const processing = JSON.parse(reloaded.bytes).sessions.find((session) => session.id === sessionId);
+  assert.equal(processing?.status, 'PROCESSING', 'the reloaded page opened while the first repair was still active');
   const repairDeadline = Date.now() + 120_000;
   while (Date.now() < repairDeadline) {
     inspected = inspectAccount();
@@ -153,6 +159,7 @@ try {
   assert.equal(inspected.transactions.filter(({ type }) => type === 'REFUND').length, 0);
   assert.equal(inspected.balance, 2);
   await browser.waitFor("document.body.innerText.includes('Perbaikan DSP Selesai Diterapkan')", 'repair completion in UI', 30_000);
+  results.push({ case: 'dashboard_resumes_repair_after_reload', passed: true, statusAtReload: processing.status, statusAfterRepair: inspected.session.status });
   results.push({ case: 'auto_repair_and_wallet_ledger', passed: true, status: inspected.session.status, repairedTracks: inspected.session.tracks.filter((track) => track.repairedStorageKey).length, deduction: -5, refunds: 0, balance: inspected.balance });
 
   assert.equal(await browser.clickButton('Dengar Perbandingan A/B'), true, 'audition action available');
@@ -169,12 +176,20 @@ try {
   results.push({ case: 'ab_source_switching_and_mono_toggle', passed: true, modes: ['A', 'B'], mono: 'on then off' });
 
   const zip = await captureResponse('/download', async () => {
-    assert.equal(await browser.clickButton('Unduh Paket ZIP (Lossless)'), true, 'repaired ZIP download available');
+    assert.equal(await browser.clickButton('Unduh Paket ZIP'), true, 'repaired ZIP download available without clicking Segarkan');
   });
   assert.equal(zip.status, 200);
   assert.match(zip.mimeType, /application\/zip/);
   assert.equal(zip.bytes.subarray(0, 2).toString(), 'PK');
-  results.push({ case: 'repaired_zip_download', passed: true, bytes: zip.bytes.length, status: zip.status, contentType: zip.mimeType, signature: 'PK' });
+  const entries = new AdmZip(zip.bytes).getEntries();
+  assert.equal(entries.length, 8);
+  assert.ok(entries.every((entry) => entry.entryName.startsWith('FIXED_') && entry.getData().subarray(0, 4).toString() === 'fLaC'));
+  inspected = inspectAccount();
+  assert.equal(inspected.balance, 2);
+  assert.deepEqual(inspected.transactions.filter(({ type }) => type === 'DEDUCTION'), [
+    { type: 'DEDUCTION', amount: -5, referenceId: sessionId }
+  ]);
+  results.push({ case: 'repaired_zip_download_without_refresh_or_new_charge', passed: true, bytes: zip.bytes.length, status: zip.status, flacStems: entries.length, balance: inspected.balance });
 
   const pdf = await captureResponse('/report', async () => {
     assert.equal(await browser.clickButton('Unduh Laporan PDF (2 Token)'), true, 'PDF report download available');

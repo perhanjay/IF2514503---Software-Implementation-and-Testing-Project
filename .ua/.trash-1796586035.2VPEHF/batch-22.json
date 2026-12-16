@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/superpowers/plans/2026-11-11-admin-user-management.md",
+      "type": "document",
+      "name": "2026-11-11-admin-user-management.md",
+      "filePath": "docs/superpowers/plans/2026-11-11-admin-user-management.md",
+      "summary": "Merinci langkah implementasi dan pengujian untuk pengelolaan akun pengguna dan layanan bantuan dari panel admin.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md",
+      "type": "document",
+      "name": "2026-11-13-admin-role-separation-and-token-audit-trail.md",
+      "filePath": "docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md",
+      "summary": "Merinci langkah implementasi dan pengujian untuk pemisahan peran admin dan jejak audit transaksi token.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-11-22-admin-ui-v2.md",
+      "type": "document",
+      "name": "2026-11-22-admin-ui-v2.md",
+      "filePath": "docs/superpowers/plans/2026-11-22-admin-ui-v2.md",
+      "summary": "Merinci langkah implementasi dan pengujian untuk penerapan sistem desain baru pada tampilan admin.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-11-23-asset-splitter.md",
+      "type": "document",
+      "name": "2026-11-23-asset-splitter.md",
+      "filePath": "docs/superpowers/plans/2026-11-23-asset-splitter.md",
+      "summary": "Merinci langkah implementasi dan pengujian untuk pemecahan satu rekaman menjadi beberapa aset yang dapat dipratinjau dan diekspor.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-11-23-audio-workbench.md",
+      "type": "document",
+      "name": "2026-11-23-audio-workbench.md",
+      "filePath": "docs/superpowers/plans/2026-11-23-audio-workbench.md",
+      "summary": "Merinci langkah implementasi dan pengujian untuk ruang kerja pemisahan stem, pemotongan audio, dan ekspor hasil.",
+      "tags": [
+        "panduan",
+        "dokumentasi"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/superpowers/plans/2026-11-11-admin-user-management.md",
+      "target": "document:docs/superpowers/specs/2026-11-11-admin-user-management-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-11-13-admin-role-separation-and-token-audit-trail.md",
+      "target": "document:docs/superpowers/specs/2026-11-13-admin-role-separation-and-token-audit-trail-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-11-22-admin-ui-v2.md",
+      "target": "document:docs/superpowers/specs/2026-11-22-admin-ui-v2-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-11-22-admin-ui-v2.md",
+      "target": "document:docs/UI_MIGRATION_BACKLOG.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-11-23-asset-splitter.md",
+      "target": "document:docs/superpowers/specs/2026-11-23-asset-splitter-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-11-23-audio-workbench.md",
+      "target": "document:docs/superpowers/specs/2026-11-23-audio-workbench-design.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

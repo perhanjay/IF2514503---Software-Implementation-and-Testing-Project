@@ -1,0 +1,499 @@
+[
+  {
+    "layerId": "layer:antarmuka",
+    "containers": [
+      {
+        "id": "container:cluster-0",
+        "name": "Kerangka Aplikasi",
+        "nodeIds": [
+          "file:frontend/src/App.vue",
+          "file:frontend/src/main.js",
+          "file:frontend/index.html",
+          "file:frontend/src/style.css"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-1",
+        "name": "Workbench dan Akun",
+        "nodeIds": [
+          "file:frontend/src/components/AppNavbar.vue",
+          "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+          "file:frontend/src/stores/auth.js",
+          "file:frontend/src/stores/workbench.js",
+          "file:frontend/src/utils/guest.js",
+          "file:frontend/src/views/AudioWorkbenchView.vue",
+          "file:frontend/src/views/BillingView.vue",
+          "file:frontend/src/views/LandingView.vue",
+          "file:frontend/src/views/VerifyEmailView.vue",
+          "file:frontend/src/components/billing/TokenLedgerCard.vue",
+          "file:frontend/src/components/billing/TokenPackageSelector.vue",
+          "file:frontend/src/components/billing/WalletBalanceCard.vue",
+          "file:frontend/src/views/GoogleCallbackView.vue"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-2",
+        "name": "Panel Admin",
+        "nodeIds": [
+          "file:frontend/src/components/admin/UserSupportDrawer.vue",
+          "file:frontend/src/views/AdminTransactionsView.vue",
+          "file:frontend/src/views/AdminUsersView.vue",
+          "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+          "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+          "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+          "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+          "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+          "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+          "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+          "file:frontend/src/composables/useDialogFocus.js",
+          "file:frontend/src/composables/useUserSupportActions.js",
+          "file:frontend/src/utils/adminFormatters.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-3",
+        "name": "Studio dan Pemotongan",
+        "nodeIds": [
+          "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+          "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+          "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+          "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+          "file:frontend/src/utils/presignedUpload.js",
+          "file:frontend/src/views/DashboardView.vue",
+          "file:frontend/src/components/HealthScoreGauge.vue",
+          "file:frontend/src/components/TrackClassificationCard.vue",
+          "file:frontend/src/components/ui/RetroSelect.vue",
+          "file:frontend/src/composables/useStemAudioPlayer.js",
+          "file:frontend/src/views/UploadSessionModal.vue",
+          "file:frontend/src/components/workspace/CustomRepairModal.vue"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-4",
+        "name": "Masuk dan Daftar",
+        "nodeIds": [
+          "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+          "file:frontend/src/router/index.js",
+          "file:frontend/src/views/LoginView.vue",
+          "file:frontend/src/views/RegisterView.vue",
+          "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+          "file:frontend/src/components/auth/TurnstileWidget.vue",
+          "file:frontend/src/composables/useAuthProviders.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-5",
+        "name": "Ketentuan dan Privasi",
+        "nodeIds": [
+          "file:frontend/src/views/PrivacyView.vue",
+          "file:frontend/src/views/TermsView.vue",
+          "file:frontend/src/components/LegalDocumentLayout.vue"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-6",
+        "name": "Pemutar dan Meter Audio",
+        "nodeIds": [
+          "file:frontend/src/components/DiagnosticTrackCard.vue",
+          "file:frontend/src/components/audio/LedPeakMeter.vue",
+          "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+          "file:frontend/src/components/audio/TrackTallyButtons.vue",
+          "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+          "file:frontend/src/composables/useMultitrackPlayer.js",
+          "file:frontend/src/utils/waveformPeaks.js",
+          "file:frontend/src/components/audio/GoniometerVisualizer.vue"
+        ],
+        "strategy": "community"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:api",
+    "containers": [
+      {
+        "id": "container:cluster-0",
+        "name": "Server dan Akun Admin",
+        "nodeIds": [
+          "file:backend/src/app.js",
+          "file:backend/src/config/cors.js",
+          "file:backend/src/controllers/adminUserController.js",
+          "file:backend/src/routes/adminUserRoutes.js",
+          "file:backend/src/server.js",
+          "file:backend/src/utils/socketEmitter.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-1",
+        "name": "Riwayat Transaksi Admin",
+        "nodeIds": [
+          "file:backend/src/controllers/adminTransactionController.js",
+          "file:backend/src/routes/adminTransactionRoutes.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-2",
+        "name": "Autentikasi Akun",
+        "nodeIds": [
+          "file:backend/src/controllers/authController.js",
+          "file:backend/src/middlewares/rateLimit.js",
+          "file:backend/src/middlewares/turnstile.js",
+          "file:backend/src/routes/authRoutes.js",
+          "file:backend/src/utils/clientIp.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-3",
+        "name": "API Studio dan Workbench",
+        "nodeIds": [
+          "file:backend/src/config/jwt.js",
+          "file:backend/src/middlewares/auth.js",
+          "file:backend/src/controllers/sessionController.js",
+          "file:backend/src/controllers/workbenchController.js",
+          "file:backend/src/middlewares/upload.js",
+          "file:backend/src/routes/sessionRoutes.js",
+          "file:backend/src/routes/workbenchRoutes.js"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-4",
+        "name": "Pembayaran dan Dompet",
+        "nodeIds": [
+          "file:backend/src/controllers/paymentController.js",
+          "file:backend/src/routes/paymentRoutes.js",
+          "file:backend/src/routes/walletRoutes.js",
+          "file:backend/src/controllers/walletController.js"
+        ],
+        "strategy": "community"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:layanan",
+    "containers": [
+      {
+        "id": "container:services",
+        "name": "services",
+        "nodeIds": [
+          "file:backend/src/services/googleOAuthService.js",
+          "file:backend/src/services/verifiedUserService.js",
+          "file:backend/src/services/emailDeliveryService.js",
+          "file:backend/src/services/emailVerificationService.js",
+          "file:backend/src/services/loginRateLimiter.js",
+          "file:backend/src/services/passwordResetService.js",
+          "file:backend/src/services/turnstileService.js",
+          "file:backend/src/services/tokenRevocationService.js",
+          "file:backend/src/services/pdfReportBuilder.js",
+          "file:backend/src/services/pythonWorkerClient.js",
+          "file:backend/src/services/sessionService.js",
+          "file:backend/src/services/walletService.js",
+          "file:backend/src/services/workbenchService.js"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:config",
+        "name": "config",
+        "nodeIds": [
+          "file:backend/src/config/guest.js",
+          "file:backend/src/config/midtrans.js",
+          "file:backend/src/config/pricing.js"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:utils",
+        "name": "utils",
+        "nodeIds": [
+          "file:backend/src/utils/concurrency.js",
+          "file:backend/src/utils/s3AudioMeta.js",
+          "file:backend/src/utils/zipStream.js"
+        ],
+        "strategy": "folder"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:pengolahan-audio",
+    "containers": [
+      {
+        "id": "container:cluster-0",
+        "name": "Pemisahan dan Pemotongan",
+        "nodeIds": [
+          "file:worker/src/workbench/__init__.py",
+          "file:worker/src/workbench/silence_trimmer.py",
+          "file:worker/src/workbench/stem_separator.py"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-3",
+        "name": "Klasifikasi Instrumen",
+        "nodeIds": [
+          "file:worker/src/ai/instrument_classifier.py",
+          "file:worker/src/ai/mel_spectrogram.py"
+        ],
+        "strategy": "community"
+      },
+      {
+        "id": "container:cluster-4",
+        "name": "Diagnostik dan Perbaikan",
+        "nodeIds": [
+          "file:worker/src/ai/pairing_detector.py",
+          "file:worker/src/daemon.py",
+          "file:worker/src/dsp/health_score.py",
+          "file:worker/src/dsp/repair_engine.py",
+          "file:worker/src/worker.py"
+        ],
+        "strategy": "community"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:penyimpanan",
+    "containers": []
+  },
+  {
+    "layerId": "layer:infrastruktur",
+    "containers": [
+      {
+        "id": "container:frontend",
+        "name": "frontend",
+        "nodeIds": [
+          "file:frontend/nginx.conf",
+          "file:frontend/vite.config.js"
+        ],
+        "strategy": "folder"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:pengujian",
+    "containers": [
+      {
+        "id": "container:backend",
+        "name": "backend",
+        "nodeIds": [
+          "file:backend/tests/01_auth.test.js",
+          "file:backend/tests/02_wallet.test.js",
+          "file:backend/tests/03_ingestion.test.js",
+          "file:backend/tests/04_integration_uc12_uc13.test.js",
+          "file:backend/tests/05_repair_uc14_uc15.test.js",
+          "file:backend/tests/06_audition_player_uc16.test.js",
+          "file:backend/tests/07_security_idor_paket1.test.js",
+          "file:backend/tests/08_input_validation_anti500_paket2.test.js",
+          "file:backend/tests/09_business_logic_lifecycle_paket3.test.js",
+          "file:backend/tests/10_features_paket4.test.js",
+          "file:backend/tests/11_ui_reactivity_paket5.test.js",
+          "file:backend/tests/12_admin_user_management.test.js",
+          "file:backend/tests/13_audio_workbench.test.js",
+          "file:backend/tests/14_email_delivery_and_verification.test.js",
+          "file:backend/tests/19_whitebox_admin_transaction_controller.test.js",
+          "file:backend/tests/28_wallet_transaction_integrity.test.js",
+          "file:backend/tests/32_google_oauth.test.js",
+          "file:backend/tests/33_cloudflare_turnstile.test.js",
+          "file:backend/tests/50_whitebox_app_health.test.js",
+          "file:backend/tests/76_blackbox_auth_boundaries.test.js",
+          "file:backend/tests/77_blackbox_session_boundaries.test.js",
+          "file:backend/tests/78_blackbox_workbench_boundaries.test.js",
+          "file:backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+          "file:backend/tests/helpers/testDb.js",
+          "file:backend/scripts/verify_redis_auth_live.mjs",
+          "file:backend/tests/14_whitebox_security_services.test.js",
+          "file:backend/tests/22_whitebox_redis_auth_services.test.js",
+          "file:backend/tests/23_whitebox_auth_controller.test.js",
+          "file:backend/tests/31_auth_transaction_integrity.test.js",
+          "file:backend/tests/42_whitebox_storage_and_email_delivery.test.js",
+          "file:backend/tests/43_whitebox_email_verification_redis.test.js",
+          "file:backend/tests/46_whitebox_google_oauth_remaining.test.js",
+          "file:backend/tests/47_whitebox_auth_controller_remaining.test.js",
+          "file:backend/tests/48_whitebox_rate_limit_remaining.test.js",
+          "file:backend/tests/55_whitebox_midtrans_turnstile_configuration.test.js",
+          "file:backend/tests/60_whitebox_password_reset_edges.test.js",
+          "file:backend/tests/62_whitebox_client_ip.test.js",
+          "file:backend/tests/66_whitebox_auth_routes_boundaries.test.js",
+          "file:backend/tests/67_whitebox_email_runtime_modes.test.js",
+          "file:backend/tests/68_whitebox_login_rate_limiter_runtime.test.js",
+          "file:backend/tests/10_admin_role_segregation.test.js",
+          "file:backend/tests/11_admin_transactions_api.test.js",
+          "file:backend/tests/15_whitebox_auth_middleware.test.js",
+          "file:backend/tests/17_whitebox_payment_controller.test.js",
+          "file:backend/tests/20_whitebox_admin_user_controller.test.js",
+          "file:backend/tests/34_security_wave2_perimeter.test.js",
+          "file:backend/tests/63_whitebox_cors_configuration.test.js",
+          "file:backend/tests/70_whitebox_token_revocation_runtime.test.js",
+          "file:backend/tests/72_whitebox_guest_email_boundaries.test.js",
+          "file:backend/tests/73_whitebox_socket_emitter.test.js",
+          "file:backend/tests/16_whitebox_wallet_controller.test.js",
+          "file:backend/tests/18_whitebox_wallet_service.test.js",
+          "file:backend/tests/21_whitebox_session_controller.test.js",
+          "file:backend/tests/24_whitebox_session_service_exports.test.js",
+          "file:backend/tests/25_whitebox_session_service_mutations.test.js",
+          "file:backend/tests/26_whitebox_session_upload_direct.test.js",
+          "file:backend/tests/27_whitebox_session_service_lifecycle.test.js",
+          "file:backend/tests/29_whitebox_pdf_report_builder.test.js",
+          "file:backend/tests/30_whitebox_workbench_validation.test.js",
+          "file:backend/tests/35_perf_worker_daemon_and_zip_stream.test.js",
+          "file:backend/tests/36_whitebox_python_worker_client.test.js",
+          "file:backend/tests/37_whitebox_session_staging.test.js",
+          "file:backend/tests/38_whitebox_workbench_recovery.test.js",
+          "file:backend/tests/39_whitebox_session_job_recovery.test.js",
+          "file:backend/tests/40_whitebox_session_io_edges.test.js",
+          "file:backend/tests/41_whitebox_workbench_lifecycle_edges.test.js",
+          "file:backend/tests/44_whitebox_workbench_remaining.test.js",
+          "file:backend/tests/45_whitebox_session_remaining.test.js",
+          "file:backend/tests/51_whitebox_workbench_controller.test.js",
+          "file:backend/tests/52_whitebox_workbench_edge_branches.test.js",
+          "file:backend/tests/53_whitebox_session_edge_branches.test.js",
+          "file:backend/tests/54_whitebox_upload_edges.test.js",
+          "file:backend/tests/57_whitebox_session_metadata_bounds.test.js",
+          "file:backend/tests/59_whitebox_server_startup.test.js",
+          "file:backend/tests/65_whitebox_zip_stream.test.js",
+          "file:backend/tests/71_whitebox_concurrency_defaults.test.js",
+          "file:backend/tests/74_whitebox_server_storage_ready.test.js",
+          "file:backend/tests/75_whitebox_workbench_audio_metadata.test.js",
+          "file:backend/tests/61_whitebox_server_test_mode.test.js",
+          "file:backend/tests/64_whitebox_redis_configuration.test.js"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:frontend",
+        "name": "frontend",
+        "nodeIds": [
+          "file:frontend/tests/audioComponents.test.mjs",
+          "file:frontend/tests/dashboardView.test.mjs",
+          "file:frontend/tests/diagnosticTrackCard.test.mjs",
+          "file:frontend/tests/multitrackAuditionPanel.test.mjs",
+          "file:frontend/tests/multitrackMixerControls.test.mjs",
+          "file:frontend/tests/retroSelect.test.mjs",
+          "file:frontend/tests/trackClassificationCard.test.mjs",
+          "file:frontend/tests/useMultitrackPlayer.test.mjs",
+          "file:frontend/tests/waveformPeaks.test.mjs",
+          "file:frontend/tests/waveformPlayerCanvas.test.mjs",
+          "file:frontend/tests/appNavbar.test.mjs",
+          "file:frontend/tests/authStore.test.mjs",
+          "file:frontend/tests/authVerificationFlows.test.mjs",
+          "file:frontend/tests/authViews.test.mjs",
+          "file:frontend/tests/criticalViews.test.mjs",
+          "file:frontend/tests/forgotPasswordModal.test.mjs",
+          "file:frontend/tests/insufficientTokenModal.test.mjs",
+          "file:frontend/tests/landingView.test.mjs",
+          "file:frontend/tests/legalViews.test.mjs",
+          "file:frontend/tests/presignedUpload.test.mjs",
+          "file:frontend/tests/routerGuards.test.mjs",
+          "file:frontend/tests/uploadSessionControls.test.mjs",
+          "file:frontend/tests/userSupportDrawer.test.mjs",
+          "file:frontend/tests/waveformSplitterCanvas.test.mjs",
+          "file:frontend/tests/workbenchActions.test.mjs",
+          "file:frontend/tests/workbenchComponents.test.mjs",
+          "file:frontend/tests/workbenchPolling.test.mjs",
+          "file:frontend/tests/workspaceDialogControls.test.mjs",
+          "file:frontend/scripts/e2e/backend.mjs",
+          "file:frontend/scripts/e2e/chromium.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-01-registration.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-02-studio-preparation.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-03-repair-audition-download.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-04-workbench-separation.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-05-asset-splitter.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-06-admin-management.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-07-admin-transactions.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-08-account-settings.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-09-wallet-daily-claim.mjs",
+          "file:frontend/scripts/e2e/scenarios/e2e-10-payment-checkout-pending.mjs",
+          "file:frontend/scripts/e2e/verifySignup.mjs",
+          "file:frontend/tests/adminSupportCards.test.mjs",
+          "file:frontend/tests/billingCardsCoverage.test.mjs",
+          "file:frontend/tests/tokenPackageSelector.test.mjs",
+          "file:frontend/tests/adminDirectories.test.mjs",
+          "file:frontend/scripts/e2e/run.mjs",
+          "file:frontend/tests/adminFormatters.test.mjs",
+          "file:frontend/tests/adminSecurityConfirmModals.test.mjs",
+          "file:frontend/tests/appBootstrap.test.mjs",
+          "file:frontend/tests/customRepairModal.test.mjs",
+          "file:frontend/tests/dialogFocus.test.mjs",
+          "file:frontend/tests/goniometerVisualizer.test.mjs",
+          "file:frontend/tests/stemAudioPlayerControls.test.mjs",
+          "file:frontend/tests/turnstileWidget.test.mjs",
+          "file:frontend/tests/userSupportActions.test.mjs"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:worker",
+        "name": "worker",
+        "nodeIds": [
+          "file:worker/tests/test_audio_exporter_whitebox.py",
+          "file:worker/tests/test_silence_trimmer_whitebox.py",
+          "file:worker/tests/test_stem_separator_whitebox.py",
+          "file:worker/tests/test_huggingface_client.py",
+          "file:worker/tests/test_mel_spectrogram_whitebox.py",
+          "file:worker/tests/test_ai_engine.py",
+          "file:worker/tests/test_daemon_and_parallel.py",
+          "file:worker/tests/test_dsp_engine.py",
+          "file:worker/tests/test_health_score_whitebox.py",
+          "file:worker/tests/test_huggingface_client_whitebox.py",
+          "file:worker/tests/test_instrument_classifier_whitebox.py",
+          "file:worker/tests/test_pairing_detector_whitebox.py",
+          "file:worker/tests/test_phase_analyzer_whitebox.py",
+          "file:worker/tests/test_repair_engine.py",
+          "file:worker/tests/test_repair_engine_whitebox.py",
+          "file:worker/tests/test_signal_metrics_whitebox.py",
+          "file:worker/tests/test_workbench.py",
+          "file:worker/tests/test_worker_orchestration.py"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:sample-stems",
+        "name": "sample-stems",
+        "nodeIds": [
+          "file:sample-stems/01_Kick_In.wav",
+          "file:sample-stems/02_Kick_Sub.wav",
+          "file:sample-stems/03_Snare_Top.wav",
+          "file:sample-stems/04_Snare_Btm.wav",
+          "file:sample-stems/05_Bass_DI.wav",
+          "file:sample-stems/06_Bass_Amp.wav",
+          "file:sample-stems/07_Vocal_Lead.wav",
+          "file:sample-stems/08_Guitar_Elec.wav",
+          "file:sample-stems/09_Desync_Synth.wav"
+        ],
+        "strategy": "folder"
+      }
+    ]
+  },
+  {
+    "layerId": "layer:bukti-verifikasi",
+    "containers": []
+  },
+  {
+    "layerId": "layer:dokumentasi",
+    "containers": [
+      {
+        "id": "container:changes",
+        "name": "changes",
+        "nodeIds": [
+          "file:openspec/changes/archive/.gitkeep"
+        ],
+        "strategy": "folder"
+      },
+      {
+        "id": "container:specs",
+        "name": "specs",
+        "nodeIds": [
+          "file:openspec/specs/.gitkeep"
+        ],
+        "strategy": "folder"
+      }
+    ]
+  }
+]

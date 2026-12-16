@@ -65,7 +65,9 @@ def filter_sub_rumble(audio_data, sample_rate, cutoff_hz=35.0):
         return scipy.signal.sosfilt(sos, audio_data, axis=0).astype(np.float32)
     return audio_data
 
-def align_pair_microdelay(track_a_audio, track_b_audio, sample_rate, max_delay_ms=25.0):
+def align_pair_microdelay(
+    track_a_audio, track_b_audio, sample_rate, max_delay_ms=25.0, *, invert_for_correlation=False
+):
     """
     FR-5.2: Detects and aligns inter-mic micro-delay between dual microphone pairs
     (e.g., Snare Top vs Bottom, Kick In vs Out) via normalized cross-correlation.
@@ -96,7 +98,9 @@ def align_pair_microdelay(track_a_audio, track_b_audio, sample_rate, max_delay_m
         return track_b_audio, 0, 0.0
 
     valid_corr = corr[valid_idx]
-    best_idx = valid_idx[np.argmax(valid_corr)]
+    # When one microphone will be flipped, a negative peak becomes positive.
+    peak_idx = np.argmin(valid_corr) if invert_for_correlation else np.argmax(valid_corr)
+    best_idx = valid_idx[peak_idx]
     # In scipy correlate(a, b), if b is delayed by D, peak is at lag = -D
     # We define delay_samples as positive when Track B is delayed relative to Track A
     delay_samples = int(-lags[best_idx])

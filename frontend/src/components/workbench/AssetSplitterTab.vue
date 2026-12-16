@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onUnmounted } from 'vue'
+import { ref, shallowRef, computed, watch, onUnmounted } from 'vue'
 import {
   Upload,
   Play,
@@ -59,6 +59,7 @@ const hasManualOverrides = ref(false)
 const batchPrefix = ref('')
 
 // Waveform & playback state
+const rawBuffer = shallowRef(null)
 const rawPeaks = ref([])
 const rawDurationSec = ref(0)
 const isPlaying = ref(false)
@@ -72,7 +73,6 @@ const playingResultKey = ref(null)
 let audioCtx = null
 let activeSource = null
 let activeGain = null
-let rawBuffer = null
 let rafId = null
 let playbackStartedAtCtx = 0
 let clipEndSec = null
@@ -115,7 +115,7 @@ const splitPlayheadTarget = computed(() => {
 
 const canSplitAtPlayhead = computed(() => Boolean(splitPlayheadTarget.value) && !isDecodingRaw.value)
 const canAddManualRegion = computed(() => {
-  if (!rawBuffer || rawDurationSec.value < MIN_REGION_DURATION_SEC || isDecodingRaw.value) return false
+  if (!rawBuffer.value || rawDurationSec.value < MIN_REGION_DURATION_SEC || isDecodingRaw.value) return false
   if (sortedRegions.value.length >= MAX_REGIONS) return false
   return Boolean(findLargestAvailableGap())
 })
@@ -345,13 +345,13 @@ function detectRegionsFromBuffer(
 }
 
 function runAutoDetection() {
-  if (!rawBuffer) {
+  if (!rawBuffer.value) {
     regions.value = []
     selectedRegionId.value = null
     return
   }
 
-  const detected = detectRegionsFromBuffer(rawBuffer, {
+  const detected = detectRegionsFromBuffer(rawBuffer.value, {
     thresholdDb: thresholdDb.value,
     minSilenceGapMs: minSilenceGapMs.value,
     minAssetMs: minAssetMs.value,
@@ -491,7 +491,7 @@ function stopPlayback(resetPosition = false) {
 function disposeAudio() {
   sourceLoadToken += 1
   stopPlayback(true)
-  rawBuffer = null
+  rawBuffer.value = null
   if (audioCtx) {
     try {
       if (audioCtx.state !== 'closed') {
@@ -565,13 +565,13 @@ function startBufferAt(buffer, offsetSec, { endSec = null, regionId = null, fade
 }
 
 function togglePlayPause() {
-  if (!rawBuffer || isDecodingRaw.value) return
+  if (!rawBuffer.value || isDecodingRaw.value) return
   if (isPlaying.value && !playingRegionId.value) {
     stopMainPlayback(false)
   } else {
-    const dur = rawBuffer.duration || 0
+    const dur = rawBuffer.value.duration || 0
     const startAt = currentTimeSec.value >= dur ? 0 : currentTimeSec.value
-    startBufferAt(rawBuffer, startAt, { regionId: null, fadeInSec: 0.005 })
+    startBufferAt(rawBuffer.value, startAt, { regionId: null, fadeInSec: 0.005 })
   }
 }
 
@@ -583,19 +583,19 @@ function handleSeek(targetSec) {
   const dur = rawDurationSec.value || 0
   const clamped = Math.max(0, Math.min(Number(targetSec) || 0, dur))
   currentTimeSec.value = clamped
-  if (isPlaying.value && rawBuffer) {
-    startBufferAt(rawBuffer, clamped, { regionId: null, fadeInSec: 0.005 })
+  if (isPlaying.value && rawBuffer.value) {
+    startBufferAt(rawBuffer.value, clamped, { regionId: null, fadeInSec: 0.005 })
   }
 }
 
 function toggleRegionClipPlay(region) {
-  if (!rawBuffer || !region || isDecodingRaw.value) return
+  if (!rawBuffer.value || !region || isDecodingRaw.value) return
   if (isPlaying.value && playingRegionId.value === region.id) {
     stopMainPlayback(false)
     return
   }
   selectedRegionId.value = region.id
-  startBufferAt(rawBuffer, region.startSec, {
+  startBufferAt(rawBuffer.value, region.startSec, {
     endSec: region.endSec,
     regionId: region.id,
     fadeInSec: 0.005
@@ -648,7 +648,7 @@ function toggleResultAssetPreview(asset) {
 async function loadRawSourceBuffer() {
   const token = ++sourceLoadToken
   stopPlayback(true)
-  rawBuffer = null
+  rawBuffer.value = null
   rawPeaks.value = []
   regions.value = []
   selectedRegionId.value = null
@@ -681,7 +681,7 @@ async function loadRawSourceBuffer() {
     const decoded = await ctx.decodeAudioData(arrayBuffer)
     if (token !== sourceLoadToken) return
 
-    rawBuffer = decoded
+    rawBuffer.value = decoded
     rawDurationSec.value = decoded.duration
     rawPeaks.value = extractPeaks(decoded, PEAK_BIN_COUNT)
     workbenchStore.setSplitterDuration(decoded.duration)
@@ -712,7 +712,7 @@ watch(
 watch(
   () => [thresholdDb.value, minSilenceGapMs.value, minAssetMs.value, padMs.value],
   () => {
-    if (rawBuffer && !isDecodingRaw.value) {
+    if (rawBuffer.value && !isDecodingRaw.value) {
       if (playingRegionId.value) {
         stopMainPlayback(false)
       }

@@ -189,6 +189,6 @@ export class ChromiumSession {
       new Promise((resolve) => this.child.once('exit', resolve)),
       delay(5_000)
     ]);
-    await rm(this.profileDir, { recursive: true, force: true });
+    await rm(this.profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }

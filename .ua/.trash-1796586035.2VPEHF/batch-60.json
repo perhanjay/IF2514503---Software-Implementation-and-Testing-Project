@@ -1,0 +1,1055 @@
+{
+  "nodes": [
+    {
+      "id": "document:anti-slop/audit-001-2026-10-18.md",
+      "type": "document",
+      "name": "audit-001-2026-10-18.md",
+      "filePath": "anti-slop/audit-001-2026-10-18.md",
+      "summary": "Mencatat audit tampilan frontend, temuan menurut prioritas, serta perbaikan komponen antarmuka yang dilakukan saat audit.",
+      "tags": [
+        "proyek",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:anti-slop/audit-002-2026-10-18.md",
+      "type": "document",
+      "name": "audit-002-2026-10-18.md",
+      "filePath": "anti-slop/audit-002-2026-10-18.md",
+      "summary": "Mendalami tampilan Workspace, menilai kejelasan kontrol dan hierarki visual, lalu merangkum perbaikan dan hasil verifikasi.",
+      "tags": [
+        "proyek",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:backend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "backend/package.json",
+      "summary": "Menentukan perintah menjalankan Express, pengujian Node.js, dan dependensi backend.",
+      "tags": [
+        "api",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "type": "table",
+      "name": "migration.sql",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Membuat tabel awal untuk akun, dompet, transaksi token, sesi, track, diagnostik, dan konfigurasi perbaikan.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:users",
+      "type": "table",
+      "name": "users",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL users dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        27
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:wallets",
+      "type": "table",
+      "name": "wallets",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL wallets dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        30,
+        37
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:token_transactions",
+      "type": "table",
+      "name": "token_transactions",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL token_transactions dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        40,
+        51
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:sessions",
+      "type": "table",
+      "name": "sessions",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL sessions dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        54,
+        68
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:tracks",
+      "type": "table",
+      "name": "tracks",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL tracks dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        71,
+        86
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:track_pairs",
+      "type": "table",
+      "name": "track_pairs",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL track_pairs dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        89,
+        99
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:diagnostic_results",
+      "type": "table",
+      "name": "diagnostic_results",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL diagnostic_results dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        102,
+        120
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:repair_configs",
+      "type": "table",
+      "name": "repair_configs",
+      "filePath": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "summary": "Definisi tabel PostgreSQL repair_configs dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        123,
+        132
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013105428_add_token_orders/migration.sql",
+      "type": "table",
+      "name": "migration.sql",
+      "filePath": "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql",
+      "summary": "Menambahkan tabel pesanan isi ulang token beserta status pembayaran dan hubungannya dengan pengguna.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261013105428_add_token_orders/migration.sql:token_orders",
+      "type": "table",
+      "name": "token_orders",
+      "filePath": "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql",
+      "summary": "Definisi tabel PostgreSQL token_orders dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql",
+      "type": "table",
+      "name": "migration.sql",
+      "filePath": "backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql",
+      "summary": "Menambahkan status aktif atau ditangguhkan dan tempat menyimpan alasan penangguhan akun.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql",
+      "type": "table",
+      "name": "migration.sql",
+      "filePath": "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql",
+      "summary": "Menambahkan tanggal verifikasi email, memungkinkan akun tanpa kata sandi lokal, dan membuat tabel penghubung akun OAuth.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql:auth_accounts",
+      "type": "table",
+      "name": "auth_accounts",
+      "filePath": "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql",
+      "summary": "Definisi tabel PostgreSQL auth_accounts dalam migrasi ini.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "table:backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql",
+      "type": "table",
+      "name": "migration.sql",
+      "filePath": "backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql",
+      "summary": "Menambahkan kunci penyimpanan pratinjau audio mentah dan hasil perbaikan ke tabel track.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:backend/prisma/migrations/migration_lock.toml",
+      "type": "config",
+      "name": "migration_lock.toml",
+      "filePath": "backend/prisma/migrations/migration_lock.toml",
+      "summary": "Menyimpan PostgreSQL sebagai penyedia basis data yang digunakan oleh riwayat migrasi Prisma.",
+      "tags": [
+        "api",
+        "konfigurasi",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:backend/prisma/schema.prisma",
+      "type": "schema",
+      "name": "schema.prisma",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Mendefinisikan struktur PostgreSQL untuk pengguna, akun OAuth, dompet dan riwayat token, sesi audio, track, pasangan mikrofon, diagnostik, serta perbaikan.",
+      "tags": [
+        "api",
+        "skema",
+        "postgresql"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:User",
+      "type": "table",
+      "name": "User",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan profil, peran, status, dan waktu verifikasi akun.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        51,
+        70
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:AuthAccount",
+      "type": "table",
+      "name": "AuthAccount",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menghubungkan akun pengguna dengan identitas dari penyedia OAuth.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        72,
+        84
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:Wallet",
+      "type": "table",
+      "name": "Wallet",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan saldo token saat ini milik satu pengguna.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        86,
+        96
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:TokenTransaction",
+      "type": "table",
+      "name": "TokenTransaction",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Mencatat setiap perpindahan saldo beserta jenis, keterangan, dan referensinya.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        98,
+        112
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:Session",
+      "type": "table",
+      "name": "Session",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan proyek kerja Studio, status pemrosesan, dan skor kesehatan campuran.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        114,
+        133
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:Track",
+      "type": "table",
+      "name": "Track",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan metadata stem dan kunci berkas asli, perbaikan, serta pratinjau di penyimpanan objek.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        135,
+        158
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:TrackPair",
+      "type": "table",
+      "name": "TrackPair",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Mewakili hubungan dua track dalam sesi, misalnya dua rekaman mikrofon dari sumber yang sama.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        160,
+        174
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:DiagnosticResult",
+      "type": "table",
+      "name": "DiagnosticResult",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan hasil pengukuran DSP dan temuan untuk satu track.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        176,
+        196
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:RepairConfig",
+      "type": "table",
+      "name": "RepairConfig",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Mencatat mode serta pengaturan perbaikan yang telah dipilih pada satu sesi.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        198,
+        209
+      ]
+    },
+    {
+      "id": "table:backend/prisma/schema.prisma:TokenOrder",
+      "type": "table",
+      "name": "TokenOrder",
+      "filePath": "backend/prisma/schema.prisma",
+      "summary": "Menyimpan pesanan paket token dan status pembayarannya.",
+      "tags": [
+        "api",
+        "basis-data",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        218,
+        235
+      ]
+    },
+    {
+      "id": "file:backend/prisma/seed.js",
+      "type": "file",
+      "name": "seed.js",
+      "filePath": "backend/prisma/seed.js",
+      "summary": "Mengisi basis data dengan data awal untuk pengembangan melalui Prisma.",
+      "tags": [
+        "api",
+        "kode",
+        "postgresql"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:backend/prisma/seed.js:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "backend/prisma/seed.js",
+      "summary": "Menjalankan logika main di seed.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "postgresql"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        43
+      ]
+    },
+    {
+      "id": "file:backend/tests/61_whitebox_server_test_mode.test.js",
+      "type": "file",
+      "name": "61_whitebox_server_test_mode.test.js",
+      "filePath": "backend/tests/61_whitebox_server_test_mode.test.js",
+      "summary": "Menguji pencegahan startup HTTP saat kode berjalan di dalam pengujian.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend/tests/64_whitebox_redis_configuration.test.js",
+      "type": "file",
+      "name": "64_whitebox_redis_configuration.test.js",
+      "filePath": "backend/tests/64_whitebox_redis_configuration.test.js",
+      "summary": "Menguji konfigurasi koneksi Redis dan pembukaan koneksi sesuai kebutuhan.",
+      "tags": [
+        "api",
+        "kode",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:backend/tests/64_whitebox_redis_configuration.test.js:setEnvironment",
+      "type": "function",
+      "name": "setEnvironment",
+      "filePath": "backend/tests/64_whitebox_redis_configuration.test.js",
+      "summary": "Menjalankan logika setEnvironment di 64_whitebox_redis_configuration.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        14
+      ]
+    },
+    {
+      "id": "function:backend/tests/64_whitebox_redis_configuration.test.js:observeStreams",
+      "type": "function",
+      "name": "observeStreams",
+      "filePath": "backend/tests/64_whitebox_redis_configuration.test.js",
+      "summary": "Menjalankan logika observeStreams di 64_whitebox_redis_configuration.test.js.",
+      "tags": [
+        "api",
+        "fungsi",
+        "pengujian"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        29
+      ]
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc01.mmd",
+      "type": "document",
+      "name": "activity_uc01.mmd",
+      "filePath": "docs/diagrams/activity/activity_uc01.mmd",
+      "summary": "Menggambarkan langkah pendaftaran akun lewat email atau Google, termasuk titik keputusan dan tanggapan aplikasi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc01.puml",
+      "type": "document",
+      "name": "activity_uc01.puml",
+      "filePath": "docs/diagrams/activity/activity_uc01.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pendaftaran akun dan verifikasi email.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc02.puml",
+      "type": "document",
+      "name": "activity_uc02.puml",
+      "filePath": "docs/diagrams/activity/activity_uc02.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk masuk ke aplikasi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc03.puml",
+      "type": "document",
+      "name": "activity_uc03.puml",
+      "filePath": "docs/diagrams/activity/activity_uc03.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengaturan ulang kata sandi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc04.puml",
+      "type": "document",
+      "name": "activity_uc04.puml",
+      "filePath": "docs/diagrams/activity/activity_uc04.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk perubahan profil pengguna.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc05.puml",
+      "type": "document",
+      "name": "activity_uc05.puml",
+      "filePath": "docs/diagrams/activity/activity_uc05.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk perubahan kata sandi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc06.puml",
+      "type": "document",
+      "name": "activity_uc06.puml",
+      "filePath": "docs/diagrams/activity/activity_uc06.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemeriksaan saldo token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc07.puml",
+      "type": "document",
+      "name": "activity_uc07.puml",
+      "filePath": "docs/diagrams/activity/activity_uc07.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pembelian paket token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc08.puml",
+      "type": "document",
+      "name": "activity_uc08.puml",
+      "filePath": "docs/diagrams/activity/activity_uc08.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pemeriksaan riwayat transaksi token.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc09.puml",
+      "type": "document",
+      "name": "activity_uc09.puml",
+      "filePath": "docs/diagrams/activity/activity_uc09.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk pengambilan jatah token gratis.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc10.puml",
+      "type": "document",
+      "name": "activity_uc10.puml",
+      "filePath": "docs/diagrams/activity/activity_uc10.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk unggahan audio untuk sesi mixing.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/diagrams/activity/activity_uc11.puml",
+      "type": "document",
+      "name": "activity_uc11.puml",
+      "filePath": "docs/diagrams/activity/activity_uc11.puml",
+      "summary": "Menggambarkan langkah pengguna dan keputusan sistem untuk verifikasi integritas dan sinkronisasi sesi.",
+      "tags": [
+        "diagram",
+        "dokumentasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:backend/package.json",
+      "target": "file:backend/src/server.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Skrip backend menentukan titik masuk server."
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:wallets",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:token_transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:sessions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:tracks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:track_pairs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:diagnostic_results",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql:repair_configs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261013105428_add_token_orders/migration.sql",
+      "target": "table:backend/prisma/migrations/20261013105428_add_token_orders/migration.sql:token_orders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql",
+      "target": "table:backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql:auth_accounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Model sesi, track, pasangan, diagnostik, dan konfigurasi menjadi penyimpanan hasil Studio."
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Model dompet dan transaksi menjaga riwayat perubahan saldo pengguna."
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Pesanan Midtrans disimpan sebagai TokenOrder."
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "file:backend/src/services/googleOAuthService.js",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Model AuthAccount menghubungkan identitas Google dan akun pengguna lokal."
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:User",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:AuthAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:Wallet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:TokenTransaction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:Session",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:Track",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:TrackPair",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:DiagnosticResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:RepairConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "schema:backend/prisma/schema.prisma",
+      "target": "table:backend/prisma/schema.prisma:TokenOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/prisma/seed.js",
+      "target": "function:backend/prisma/seed.js:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/64_whitebox_redis_configuration.test.js",
+      "target": "function:backend/tests/64_whitebox_redis_configuration.test.js:setEnvironment",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:backend/tests/64_whitebox_redis_configuration.test.js",
+      "target": "function:backend/tests/64_whitebox_redis_configuration.test.js:observeStreams",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc01.mmd",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc01.mmd",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc01.puml",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc01.puml",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc02.puml",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc02.puml",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc03.puml",
+      "target": "file:backend/src/services/passwordResetService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc03.puml",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc04.puml",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc05.puml",
+      "target": "file:backend/src/controllers/authController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc06.puml",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc06.puml",
+      "target": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc07.puml",
+      "target": "file:backend/src/controllers/paymentController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc07.puml",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc08.puml",
+      "target": "file:backend/src/services/walletService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc08.puml",
+      "target": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc09.puml",
+      "target": "file:backend/src/controllers/walletController.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc10.puml",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc10.puml",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc11.puml",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/diagrams/activity/activity_uc11.puml",
+      "target": "file:worker/src/worker.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

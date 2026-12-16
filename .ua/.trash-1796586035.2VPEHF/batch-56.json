@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "id": "config:openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml",
+      "type": "config",
+      "name": ".openspec.yaml",
+      "filePath": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml",
+      "summary": "Menyimpan metadata skema OpenSpec untuk perubahan terkait unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md",
+      "type": "document",
+      "name": "design.md",
+      "filePath": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md",
+      "summary": "Mengarsipkan keputusan rancangan dan pilihan implementasi untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "type": "document",
+      "name": "proposal.md",
+      "filePath": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "summary": "Mengarsipkan alasan dan cakupan usulan untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md",
+      "type": "document",
+      "name": "tasks.md",
+      "filePath": "openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md",
+      "summary": "Mengarsipkan daftar pekerjaan dan verifikasi untuk unggahan audio Studio langsung ke penyimpanan objek melalui URL bertanda tangan.",
+      "tags": [
+        "spesifikasi",
+        "dokumentasi"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:openspec/changes/archive/2026-11-30-direct-r2-session-upload/.openspec.yaml",
+      "target": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/design.md",
+      "target": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/tasks.md",
+      "target": "document:openspec/changes/archive/2026-11-30-direct-r2-session-upload/proposal.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+[
+  {
+    "layerId": "layer:antarmuka",
+    "labels": [
+      {
+        "name": "Kerangka Aplikasi",
+        "nodeIds": [
+          "file:frontend/src/App.vue",
+          "file:frontend/src/main.js",
+          "file:frontend/index.html",
+          "file:frontend/src/style.css"
+        ]
+      },
+      {
+        "name": "Workbench dan Akun",
+        "nodeIds": [
+          "file:frontend/src/components/AppNavbar.vue",
+          "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+          "file:frontend/src/stores/auth.js",
+          "file:frontend/src/stores/workbench.js",
+          "file:frontend/src/utils/guest.js",
+          "file:frontend/src/views/AudioWorkbenchView.vue",
+          "file:frontend/src/views/BillingView.vue",
+          "file:frontend/src/views/LandingView.vue",
+          "file:frontend/src/views/VerifyEmailView.vue",
+          "file:frontend/src/components/billing/TokenLedgerCard.vue",
+          "file:frontend/src/components/billing/TokenPackageSelector.vue",
+          "file:frontend/src/components/billing/WalletBalanceCard.vue",
+          "file:frontend/src/views/GoogleCallbackView.vue"
+        ]
+      },
+      {
+        "name": "Panel Admin",
+        "nodeIds": [
+          "file:frontend/src/components/admin/UserSupportDrawer.vue",
+          "file:frontend/src/views/AdminTransactionsView.vue",
+          "file:frontend/src/views/AdminUsersView.vue",
+          "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+          "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+          "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+          "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+          "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+          "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+          "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+          "file:frontend/src/composables/useDialogFocus.js",
+          "file:frontend/src/composables/useUserSupportActions.js",
+          "file:frontend/src/utils/adminFormatters.js"
+        ]
+      },
+      {
+        "name": "Studio dan Pemotongan",
+        "nodeIds": [
+          "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+          "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+          "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+          "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+          "file:frontend/src/utils/presignedUpload.js",
+          "file:frontend/src/views/DashboardView.vue",
+          "file:frontend/src/components/HealthScoreGauge.vue",
+          "file:frontend/src/components/TrackClassificationCard.vue",
+          "file:frontend/src/components/ui/RetroSelect.vue",
+          "file:frontend/src/composables/useStemAudioPlayer.js",
+          "file:frontend/src/views/UploadSessionModal.vue",
+          "file:frontend/src/components/workspace/CustomRepairModal.vue"
+        ]
+      },
+      {
+        "name": "Masuk dan Daftar",
+        "nodeIds": [
+          "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+          "file:frontend/src/router/index.js",
+          "file:frontend/src/views/LoginView.vue",
+          "file:frontend/src/views/RegisterView.vue",
+          "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+          "file:frontend/src/components/auth/TurnstileWidget.vue",
+          "file:frontend/src/composables/useAuthProviders.js"
+        ]
+      },
+      {
+        "name": "Ketentuan dan Privasi",
+        "nodeIds": [
+          "file:frontend/src/views/PrivacyView.vue",
+          "file:frontend/src/views/TermsView.vue",
+          "file:frontend/src/components/LegalDocumentLayout.vue"
+        ]
+      },
+      {
+        "name": "Pemutar dan Meter Audio",
+        "nodeIds": [
+          "file:frontend/src/components/DiagnosticTrackCard.vue",
+          "file:frontend/src/components/audio/LedPeakMeter.vue",
+          "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+          "file:frontend/src/components/audio/TrackTallyButtons.vue",
+          "file:frontend/src/components/audio/WaveformPlayerCanvas.vue",
+          "file:frontend/src/composables/useMultitrackPlayer.js",
+          "file:frontend/src/utils/waveformPeaks.js",
+          "file:frontend/src/components/audio/GoniometerVisualizer.vue"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:api",
+    "labels": [
+      {
+        "name": "Server dan Akun Admin",
+        "nodeIds": [
+          "file:backend/src/app.js",
+          "file:backend/src/config/cors.js",
+          "file:backend/src/controllers/adminUserController.js",
+          "file:backend/src/routes/adminUserRoutes.js",
+          "file:backend/src/server.js",
+          "file:backend/src/utils/socketEmitter.js"
+        ]
+      },
+      {
+        "name": "Riwayat Transaksi Admin",
+        "nodeIds": [
+          "file:backend/src/controllers/adminTransactionController.js",
+          "file:backend/src/routes/adminTransactionRoutes.js"
+        ]
+      },
+      {
+        "name": "Autentikasi Akun",
+        "nodeIds": [
+          "file:backend/src/controllers/authController.js",
+          "file:backend/src/middlewares/rateLimit.js",
+          "file:backend/src/middlewares/turnstile.js",
+          "file:backend/src/routes/authRoutes.js",
+          "file:backend/src/utils/clientIp.js"
+        ]
+      },
+      {
+        "name": "API Studio dan Workbench",
+        "nodeIds": [
+          "file:backend/src/config/jwt.js",
+          "file:backend/src/middlewares/auth.js",
+          "file:backend/src/controllers/sessionController.js",
+          "file:backend/src/controllers/workbenchController.js",
+          "file:backend/src/middlewares/upload.js",
+          "file:backend/src/routes/sessionRoutes.js",
+          "file:backend/src/routes/workbenchRoutes.js"
+        ]
+      },
+      {
+        "name": "Pembayaran dan Dompet",
+        "nodeIds": [
+          "file:backend/src/controllers/paymentController.js",
+          "file:backend/src/routes/paymentRoutes.js",
+          "file:backend/src/routes/walletRoutes.js",
+          "file:backend/src/controllers/walletController.js"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:layanan",
+    "labels": []
+  },
+  {
+    "layerId": "layer:pengolahan-audio",
+    "labels": [
+      {
+        "name": "Pemisahan dan Pemotongan",
+        "nodeIds": [
+          "file:worker/src/workbench/__init__.py",
+          "file:worker/src/workbench/silence_trimmer.py",
+          "file:worker/src/workbench/stem_separator.py"
+        ]
+      },
+      {
+        "name": "Klasifikasi Instrumen",
+        "nodeIds": [
+          "file:worker/src/ai/instrument_classifier.py",
+          "file:worker/src/ai/mel_spectrogram.py"
+        ]
+      },
+      {
+        "name": "Diagnostik dan Perbaikan",
+        "nodeIds": [
+          "file:worker/src/ai/pairing_detector.py",
+          "file:worker/src/daemon.py",
+          "file:worker/src/dsp/health_score.py",
+          "file:worker/src/dsp/repair_engine.py",
+          "file:worker/src/worker.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:penyimpanan",
+    "labels": []
+  },
+  {
+    "layerId": "layer:infrastruktur",
+    "labels": []
+  },
+  {
+    "layerId": "layer:pengujian",
+    "labels": []
+  },
+  {
+    "layerId": "layer:bukti-verifikasi",
+    "labels": []
+  },
+  {
+    "layerId": "layer:dokumentasi",
+    "labels": []
+  }
+]

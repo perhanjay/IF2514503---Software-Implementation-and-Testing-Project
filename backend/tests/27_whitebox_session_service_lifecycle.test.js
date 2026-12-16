@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
+import { HeadObjectCommand } from '@aws-sdk/client-s3'
 import prisma from '../src/config/prisma.js'
 import { s3Client, s3PublicClient } from '../src/config/s3.js'
 import { SessionService } from '../src/services/sessionService.js'
@@ -81,6 +82,10 @@ describe('session service lifecycle and repair white-box branches', () => {
 
       await withMocks([
         [prisma.session, 'findUnique', async () => session],
+        [prisma, '$transaction', async (run) => run(prisma)],
+        [prisma.studioJob, 'upsert', async () => {}],
+        [prisma.studioJob, 'updateMany', async () => ({ count: 1 })],
+        [prisma.session, 'updateMany', async ({ data }) => { statusWrites.push(data.status); return { count: 1 } }],
         [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
       ], async () => {
         const queued = await SessionService.classifySession(sessionId, 'user-1')
@@ -113,6 +118,10 @@ describe('session service lifecycle and repair white-box branches', () => {
 
       await withMocks([
         [prisma.session, 'findUnique', async () => session],
+        [prisma, '$transaction', async (run) => run(prisma)],
+        [prisma.studioJob, 'upsert', async () => {}],
+        [prisma.studioJob, 'updateMany', async () => ({ count: 1 })],
+        [prisma.session, 'updateMany', async ({ data }) => { statusWrites.push(data.status); return { count: 1 } }],
         [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
       ], async () => {
         const queued = await SessionService.diagnoseSession(sessionId, 'user-1')
@@ -189,49 +198,44 @@ describe('session service lifecycle and repair white-box branches', () => {
     let walletCalls = 0
     await withMocks([
       [prisma.session, 'findUnique', async () => session],
+      [s3Client, 'send', async (command) => {
+        assert.ok(command instanceof HeadObjectCommand)
+        assert.equal(command.input.Key, 'fixed/kick.wav')
+        return { ContentLength: 24 }
+      }],
       [WalletService, 'getWalletDetails', async () => { walletCalls++ }],
       [WalletService, 'debitToken', async () => { walletCalls++ }],
     ], async () => {
       const result = await SessionService.repairSession(sessionId, 'user-1', 'AUTO')
       assert.equal(result.isIdempotent, true)
-      assert.equal(result.sessionHealth.health_score, 98)
+      assert.equal(result.sessionHealth.health_score, 0)
       assert.equal(result.tracksRepaired[0].repairedStorageKey, 'fixed/kick.wav')
       assert.equal(walletCalls, 0)
     })
   })
 
-  it('refunds a repair when setup fails and contains refund errors while restoring READY', async () => {
+  it('keeps a repair claim and debit in the same transaction as setup', async () => {
     const session = readySession()
-    const statusWrites = []
-    const credits = []
-    const errors = []
-    const originalError = console.error
-    console.error = (...args) => errors.push(args)
-    try {
-      await withMocks([
-        [prisma.session, 'findUnique', async () => session],
-        [prisma.session, 'update', async (args) => { statusWrites.push(args.data.status); return args }],
-        [prisma.repairConfig, 'upsert', async () => { throw new Error('synthetic repair setup failure') }],
-        [WalletService, 'getWalletDetails', async () => ({ balance: 10 })],
-        [WalletService, 'debitToken', async () => {}],
-        [WalletService, 'creditToken', async (...args) => { credits.push(args) }],
-      ], async () => {
-        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /synthetic repair setup failure/)
-        assert.deepEqual(statusWrites, ['READY'])
-        assert.equal(credits.length, 1)
-        assert.deepEqual(credits[0].slice(0, 3), ['user-1', 2, 'REFUND'])
-
-        statusWrites.length = 0
-        credits.length = 0
-        WalletService.creditToken = async () => { throw new Error('synthetic refund failure') }
-        await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /synthetic repair setup failure/)
-        assert.deepEqual(statusWrites, ['READY'])
-        assert.equal(errors.length, 1)
-        assert.match(errors[0][0], /Auto-Refund Failed/)
-      })
-    } finally {
-      console.error = originalError
+    const transaction = {
+      session: { updateMany: async () => ({ count: 1 }) },
+      repairConfig: { upsert: async () => { throw new Error('synthetic repair setup failure') } },
     }
+    const debits = []
+    await withMocks([
+      [prisma, '$transaction', async (run) => run(transaction)],
+      [prisma.session, 'findUnique', async () => session],
+      [WalletService, 'getWalletDetails', async () => ({ balance: 10 })],
+      [WalletService, 'debitToken', async (...args) => { debits.push(args) }],
+      [WalletService, 'creditToken', async () => assert.fail('an uncommitted debit was refunded')],
+    ], async () => {
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), /synthetic repair setup failure/)
+      assert.deepEqual(debits[0].slice(0, 3), ['user-1', 2, 'DEDUCTION'])
+      assert.equal(debits[0][5], transaction)
+
+      const debitFailure = Object.assign(new Error('Saldo token tidak mencukupi'), { statusCode: 402 })
+      WalletService.debitToken = async () => { throw debitFailure }
+      await assert.rejects(SessionService.repairSession(sessionId, 'user-1'), { statusCode: 402 })
+    })
   })
 
   it('refunds exactly once and restores READY when the worker fails after repair config upsert', async () => {
@@ -249,7 +253,11 @@ describe('session service lifecycle and repair white-box branches', () => {
       process.env.PATH = fakeBin
 
       await withMocks([
+        [prisma, '$transaction', async (run) => run(prisma)],
+        [prisma.studioJob, 'upsert', async () => {}],
+        [prisma.studioJob, 'updateMany', async () => ({ count: 1 })],
         [prisma.session, 'findUnique', async () => session],
+        [prisma.session, 'updateMany', async ({ data }) => { statusWrites.push(data.status); return { count: 1 } }],
         [prisma.session, 'update', async ({ data }) => { statusWrites.push(data.status); return { ...session, ...data } }],
         [prisma.repairConfig, 'upsert', async (args) => { upserts.push(args); return args }],
         [prisma.track, 'update', async (args) => { trackWrites.push(args); return args }],
@@ -321,14 +329,29 @@ describe('session service lifecycle and repair white-box branches', () => {
     })
   })
 
-  it('rejects spoofed containers in completeUpload and allows verifySession on READY sessions with PENDING tracks (Workbench handoff)', async () => {
+  it('rejects spoofed containers in completeUpload and allows verifySession on READY sessions with PENDING tracks (Workbench handoff)', async (t) => {
     const handoff = readySession({
       status: 'READY',
+      sampleRate: 48000,
+      bitDepth: 16,
       tracks: [{ id: 't1', fileName: 'vocals.wav', originalStorageKey: `sessions/${sessionId}/raw/vocals.wav`, durationSec: 1.0, status: 'PENDING' }],
     })
+    const workerEnvironment = { PYTHON_WORKER_MODE: 'daemon', PYTHON_WORKER_URL: 'http://worker.test' }
+    for (const [name, value] of Object.entries(workerEnvironment)) {
+      const previous = process.env[name]
+      process.env[name] = value
+      t.after(() => {
+        if (previous === undefined) delete process.env[name]
+        else process.env[name] = previous
+      })
+    }
     await withMocks([
       [prisma.session, 'findUnique', async () => handoff],
       [s3Client, 'send', async () => ({ ContentLength: 1024 })],
+      [globalThis, 'fetch', async (_url, { body }) => {
+        assert.equal(JSON.parse(body).mode, '--verify-integrity-stdin')
+        return Response.json({ tracks: [{ sampleRate: 48000, bitDepth: 16, frames: 48000, audible: true }] })
+      }],
     ], async () => {
       const res = await SessionService.verifySession(sessionId, 'user-1')
       assert.equal(res.verificationSummary.status, 'PASSED')

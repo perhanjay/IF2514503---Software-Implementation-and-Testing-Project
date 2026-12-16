@@ -6,6 +6,7 @@ import { io } from 'socket.io-client'
 import {
   Plus,
   RefreshCw,
+  Loader2,
   Pencil,
   Check,
   X,
@@ -74,6 +75,7 @@ const sessionDownloadFormat = ref({})
 const sessionJobProgress = ref({})
 
 let studioSocket = null
+let dashboardUnmounted = false
 const pendingJobWaiters = new Map()
 
 function getSessionDownloadFormat(sessionId) {
@@ -155,7 +157,7 @@ function cleanupStudioSocket() {
   }
 }
 
-function waitForSessionCompletion(sessionId) {
+function waitForSessionCompletion(sessionId, { pollImmediately = false } = {}) {
   ensureStudioSocket()
   return new Promise((resolve, reject) => {
     const existing = pendingJobWaiters.get(sessionId)
@@ -167,12 +169,13 @@ function waitForSessionCompletion(sessionId) {
 
     let isPollingStatus = false
     const pollJobStatus = async () => {
-      if (isPollingStatus || !pendingJobWaiters.has(sessionId)) return
+      const waiter = pendingJobWaiters.get(sessionId)
+      if (isPollingStatus || !waiter) return
       isPollingStatus = true
       try {
         const res = await axios.get(`/api/v1/sessions/${sessionId}/job-status`)
         const data = res.data
-        if (!data) return
+        if (!data || pendingJobWaiters.get(sessionId) !== waiter) return
         if (data.status === 'COMPLETED') {
           resolvePendingJob(sessionId, data)
         } else if (data.status === 'FAILED') {
@@ -200,7 +203,24 @@ function waitForSessionCompletion(sessionId) {
     }, 300000)
 
     pendingJobWaiters.set(sessionId, { resolve, reject, pollTimer, timeoutTimer })
+    if (pollImmediately) void pollJobStatus()
   })
+}
+
+async function resumeSessionJob(sessionId) {
+  let result
+  try {
+    result = await waitForSessionCompletion(sessionId, { pollImmediately: true })
+  } catch (err) {
+    notify(err.message, 'error')
+    await Promise.all([loadSessions(), loadWallet()])
+    return
+  } finally {
+    delete sessionJobProgress.value[sessionId]
+  }
+
+  if (!upsertSessionInList(result.session)) await loadSessions()
+  if (result.operation === 'REPAIR') await loadWallet()
 }
 
 const diagnosingSessionId = ref(null)
@@ -221,6 +241,9 @@ const customRepairSettings = ref({})
 const auditionDetailsOpen = ref({})
 
 const sessions = ref([])
+const sessionsLoading = ref(true)
+const sessionsLoadFailed = ref(false)
+let sessionsRequestId = 0
 const showUploadModal = ref(false)
 const verifyingSessionId = ref(null)
 const verificationResult = ref(null)
@@ -263,10 +286,13 @@ async function extractApiError(err, fallbackMsg) {
 async function handleActionError(err, fallbackMsg) {
   const { status, errorMsg } = await extractApiError(err, fallbackMsg)
   if (status === 402) {
+    const message = String(errorMsg).split(/\s*Saldo Anda:/i, 1)[0].trim() || 'Saldo token tidak mencukupi.'
     showCustomRepairModal.value = false
-    insufficientTokenMessage.value = errorMsg
+    insufficientTokenMessage.value = message
     insufficientTokenOpen.value = true
     loadWallet()
+    notify(message, 'error')
+    return
   }
   notify(errorMsg, 'error')
 }
@@ -292,11 +318,18 @@ async function loadWallet() {
 }
 
 async function loadSessions() {
+  const requestId = ++sessionsRequestId
+  sessionsLoading.value = true
+  sessionsLoadFailed.value = false
   try {
     const res = await axios.get('/api/v1/sessions')
-    sessions.value = res.data.sessions
+    if (requestId === sessionsRequestId) sessions.value = res.data.sessions
   } catch (err) {
+    if (requestId !== sessionsRequestId) return
+    sessionsLoadFailed.value = true
     console.warn('Sessions not loaded', err)
+  } finally {
+    if (requestId === sessionsRequestId) sessionsLoading.value = false
   }
 }
 
@@ -371,6 +404,15 @@ function isSessionClassified(session) {
   return Boolean(session?.tracks?.some(t => t.detectedLabel))
 }
 
+function isClassifying(session) {
+  return classifyingSessionId.value === session.id ||
+    (session.status === 'PROCESSING' && sessionJobProgress.value[session.id]?.operation === 'CLASSIFY')
+}
+
+function isClassificationBlocked(session) {
+  return session.status === 'PROCESSING' || isClassifying(session)
+}
+
 function isSessionAudited(session) {
   return !(session?.healthScore === null && !session?.tracks?.some(t => t.diagnosticResult))
 }
@@ -403,6 +445,7 @@ function setActiveStepTab(sessionId, step) {
 }
 
 async function handleClassify(session) {
+  if (isClassificationBlocked(session)) return
   classifyingSessionId.value = session.id
   sessionJobProgress.value[session.id] = {
     operation: 'CLASSIFY',
@@ -541,34 +584,12 @@ async function handleDiagnose(session) {
   }
 }
 
-async function applyRepairResult(sessionId, result, trackCount, defaultMessage) {
+async function applyRepairResult(sessionId, result, defaultMessage) {
   notify(result?.message || defaultMessage, 'success')
-  if (result?.session) {
-    const idx = sessions.value.findIndex(s => s.id === sessionId)
-    if (idx !== -1) sessions.value[idx] = result.session
-  }
-  if (diagnosticResults.value[sessionId]) {
-    diagnosticResults.value[sessionId].sessionHealth = {
-      health_score: result?.session?.healthScore || result?.sessionHealth?.health_score || 98,
-      session_rating: 'EXCELLENT',
-      rating_label: 'Optimal & Siap Mix',
-      total_tracks: trackCount || 0,
-      clean_tracks: trackCount || 0,
-      warning_tracks: 0,
-      critical_tracks: 0,
-      estimated_tokens: 0
-    }
-    if (diagnosticResults.value[sessionId].tracksDiagnostics) {
-      for (const diag of diagnosticResults.value[sessionId].tracksDiagnostics) {
-        diag.healthStatus = 'Clean'
-        diag.hasClipping = false
-        diag.hasDcOffset = false
-        diag.hasSubRumble = false
-        diag.hasPolarityInvert = false
-        diag.hasCombFiltering = false
-        diag.hasFakeStereo = false
-      }
-    }
+  if (result?.sessionHealth?.session_rating) {
+    diagnosticResults.value[sessionId] = result
+  } else {
+    delete diagnosticResults.value[sessionId]
   }
 
   const updated = upsertSessionInList(result?.session)
@@ -597,7 +618,6 @@ async function handleRepairAuto(session) {
     await applyRepairResult(
       session.id,
       result,
-      session.tracks?.length || 0,
       'Perbaikan otomatis DSP audio berhasil diterapkan!'
     )
   } catch (err) {
@@ -611,16 +631,20 @@ async function handleRepairAuto(session) {
 
 function openCustomRepairModal(session) {
   activeRepairSession.value = session
+  const appliedConfig = session.repairConfig?.isApplied && session.repairConfig.settings
   const settings = {}
   for (const t of (session.tracks || [])) {
     const diag = getTrackDiagnostic(session, t) || {}
+    const pair = getTrackPairInfo(session, t.id)
+    const isReferenceMic = pair?.trackAId === t.id
     settings[t.id] = {
-      flipPolarity: Boolean(diag.hasPolarityInvert),
-      alignDelay: Boolean(diag.hasCombFiltering),
+      flipPolarity: !isReferenceMic && Boolean(diag.hasPolarityInvert),
+      alignDelay: !isReferenceMic && Boolean(diag.hasCombFiltering),
       fixFakeStereo: Boolean(diag.hasFakeStereo),
       removeDcOffset: Boolean(diag.hasDcOffset),
       filterSubRumble: Boolean(diag.hasSubRumble),
-      gainStaging: Boolean(diag.hasClipping || (diag.truePeakDbfs && diag.truePeakDbfs > -1.0))
+      gainStaging: Boolean(diag.hasClipping || (diag.truePeakDbfs && diag.truePeakDbfs > -1.0)),
+      ...appliedConfig?.customSettings?.[t.id]
     }
   }
   customRepairSettings.value = settings
@@ -630,7 +654,6 @@ function openCustomRepairModal(session) {
 async function handleRepairCustom() {
   if (!activeRepairSession.value) return
   const sessionId = activeRepairSession.value.id
-  const trackCount = activeRepairSession.value.tracks?.length || 0
   repairingSessionId.value = sessionId
   sessionJobProgress.value[sessionId] = {
     operation: 'REPAIR',
@@ -650,7 +673,6 @@ async function handleRepairCustom() {
     await applyRepairResult(
       sessionId,
       result,
-      trackCount,
       'Perbaikan kustom DSP audio berhasil diterapkan!'
     )
   } catch (err) {
@@ -814,31 +836,6 @@ async function handleDeleteSession() {
 }
 
 function getSessionHealthData(session) {
-  if (session.status === 'REPAIRED') {
-    const score = session.healthScore ?? 98
-    let rating = 'EXCELLENT'
-    let label = 'Optimal & Siap Mix'
-    if (score < 65) {
-      rating = 'CRITICAL'
-      label = 'Kritis & Butuh Perbaikan Fasa'
-    } else if (score < 90) {
-      rating = 'WARNING'
-      label = 'Perlu Penyesuaian'
-    }
-
-    const tracks = session.tracks || []
-    return {
-      health_score: score,
-      session_rating: rating,
-      rating_label: label,
-      total_tracks: tracks.length,
-      clean_tracks: tracks.length,
-      warning_tracks: 0,
-      critical_tracks: 0,
-      estimated_tokens: 0
-    }
-  }
-
   const cached = diagnosticResults.value[session.id]?.sessionHealth
   if (cached) return cached
 
@@ -846,11 +843,14 @@ function getSessionHealthData(session) {
   const cleanCount = tracks.filter(t => t.diagnosticResult?.healthStatus === 'Clean').length
   const warningCount = tracks.filter(t => t.diagnosticResult?.healthStatus === 'Warning').length
   const criticalCount = tracks.filter(t => t.diagnosticResult?.healthStatus === 'Critical').length
-  const score = session.healthScore ?? 100
+  const score = session.healthScore ?? null
 
   let rating = 'EXCELLENT'
   let label = 'Optimal & Siap Mix'
-  if (score < 65) {
+  if (score === null) {
+    rating = 'UNKNOWN'
+    label = 'Skor belum tersedia'
+  } else if (score < 65) {
     rating = 'CRITICAL'
     label = 'Kritis & Butuh Perbaikan Fasa'
   } else if (score < 90) {
@@ -866,7 +866,7 @@ function getSessionHealthData(session) {
     clean_tracks: cleanCount,
     warning_tracks: warningCount,
     critical_tracks: criticalCount,
-    estimated_tokens: session.estimatedTokens || 5
+    estimated_tokens: session.status === 'REPAIRED' ? 0 : (session.estimatedTokens || 5)
   }
 }
 
@@ -921,6 +921,12 @@ function getSessionStatusPill(session) {
       classes: 'bg-[#f1f0eb] text-[#60605e] border-[#111111] shadow-[1px_1.5px_0_#111111]'
     }
   }
+  if (session.status === 'PROCESSING') {
+    return {
+      label: 'Sedang Diproses',
+      classes: 'bg-[#ffda40] text-[#111111] border-[#111111] shadow-[1px_1.5px_0_#111111]'
+    }
+  }
   if (session.status === 'REPAIRED') {
     return {
       label: 'Siap Mixing',
@@ -929,6 +935,12 @@ function getSessionStatusPill(session) {
   }
   if (isSessionAudited(session)) {
     const score = getSessionHealthData(session).health_score
+    if (score === null) {
+      return {
+        label: 'Skor belum tersedia',
+        classes: 'bg-[#f1f0eb] text-[#60605e] border-[#111111] shadow-[1px_1.5px_0_#111111]'
+      }
+    }
     return {
       label: `Audit ${Math.round(score)}/100`,
       classes: score >= 90
@@ -972,10 +984,15 @@ onMounted(async () => {
   }
   await loadWallet()
   await loadSessions()
+  if (dashboardUnmounted) return
   ensureStudioSocket()
+  for (const session of sessions.value) {
+    if (session.status === 'PROCESSING') void resumeSessionJob(session.id)
+  }
 })
 
 onUnmounted(() => {
+  dashboardUnmounted = true
   cleanupStudioSocket()
   stemPlayer.cleanup()
   if (notificationTimeout) clearTimeout(notificationTimeout)
@@ -1087,23 +1104,42 @@ onUnmounted(() => {
           <h2 class="font-editorial font-bold text-lg sm:text-xl text-[#111111] tracking-tight">
             Sesi Multitrack
           </h2>
-          <span class="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#111111] shadow-[1px_1.5px_0_#111111] text-[11px] font-bold text-[#111111] leading-none tabular-nums">
+          <span
+            v-if="sessions.length || (!sessionsLoading && !sessionsLoadFailed)"
+            class="px-2.5 py-1 rounded-full bg-white border-[1.5px] border-[#111111] shadow-[1px_1.5px_0_#111111] text-[11px] font-bold text-[#111111] leading-none tabular-nums"
+          >
             {{ sessions.length }} Sesi
           </span>
         </div>
         <button
           type="button"
           @click="loadSessions"
+          :disabled="sessionsLoading"
           class="btn-keycap btn-keycap-mini btn-keycap-white px-3 py-1.5 text-xs"
         >
-          <RefreshCw class="w-3.5 h-3.5 text-[#111111]" :stroke-width="2" />
-          <span>Segarkan</span>
+          <RefreshCw class="w-3.5 h-3.5 text-[#111111]" :class="{ 'motion-safe:animate-spin': sessionsLoading && sessions.length }" :stroke-width="2" aria-hidden="true" />
+          <span>{{ sessionsLoading ? 'Memuat...' : 'Segarkan' }}</span>
         </button>
+      </div>
+
+      <p v-if="sessionsLoadFailed" role="alert" class="border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-950">
+        Gagal memuat sesi multitrack. Tekan Segarkan untuk mencoba lagi.
+      </p>
+
+      <div
+        v-if="sessionsLoading && !sessions.length"
+        role="status"
+        class="flex min-h-56 flex-col items-center justify-center gap-4 border-2 border-[#111111] bg-white/95 p-6 text-center shadow-[3px_4px_0_#111111]"
+      >
+        <span class="grid size-11 place-items-center border-2 border-[#111111] bg-[#87d7ff] shadow-[2px_2px_0_#111111]" aria-hidden="true">
+          <Loader2 class="size-5 text-[#111111] motion-safe:animate-spin" :stroke-width="2.2" />
+        </span>
+        <span class="font-editorial text-sm font-bold text-[#111111]">Memuat sesi multitrack...</span>
       </div>
 
       <!-- Empty State (Notebook Dropzone Card) -->
       <div
-        v-if="!sessions.length"
+        v-else-if="!sessions.length && !sessionsLoadFailed"
         class="rounded-[18px] border-2 border-dashed border-[#111111]/45 bg-white/92 backdrop-blur-md shadow-[3px_4px_0_#111111] p-10 sm:p-16 text-center flex flex-col items-center justify-center space-y-5"
       >
         <div class="w-14 h-14 rounded-[16px] bg-[#18181b] text-[#20afff] border-2 border-[#111111] shadow-[3px_4px_0_#111111] flex items-center justify-center">
@@ -1128,7 +1164,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Active Sessions List (Uniform Ink-Outlined Session Cards + Folder Tabs) -->
-      <div v-else class="space-y-6">
+      <div v-else-if="sessions.length" class="space-y-6" :aria-busy="sessionsLoading">
         <article
           v-for="s in sessions"
           :key="s.id"
@@ -1221,6 +1257,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 @click.stop="confirmDeleteSession(s)"
+                :disabled="s.status === 'PROCESSING' || (sessionJobProgress[s.id]?.operation === 'REPAIR' && ['QUEUED', 'PROCESSING'].includes(sessionJobProgress[s.id].status))"
                 class="btn-keycap btn-keycap-mini btn-keycap-white px-3 py-1.5 text-xs text-rose-700 hover:text-rose-800"
                 title="Hapus Sesi Multitrack"
               >
@@ -1329,7 +1366,9 @@ onUnmounted(() => {
                         <Music2 class="w-5 h-5" :stroke-width="2" />
                       </div>
                       <div class="space-y-1 max-w-md">
-                        <p class="text-sm font-bold text-[#111111]">Klasifikasi Stem &amp; Pasangan Belum Dijalankan</p>
+                        <p class="text-sm font-bold text-[#111111]">
+                          {{ isClassificationBlocked(s) ? 'Klasifikasi Stem & Pasangan' : 'Klasifikasi Stem & Pasangan Belum Dijalankan' }}
+                        </p>
                         <p class="text-xs text-[#60605e] font-normal leading-relaxed">
                           Sistem akan memprediksi kategori instrumen untuk tiap stem dan otomatis memasangkan mikrofon yang berpotensi mengalami pembatalan fasa.
                         </p>
@@ -1337,20 +1376,20 @@ onUnmounted(() => {
                       <button
                         type="button"
                         @click="handleClassify(s)"
-                        :disabled="classifyingSessionId === s.id"
+                        :disabled="isClassificationBlocked(s)"
                         class="btn-keycap btn-keycap-sm btn-keycap-blue px-5 py-2.5 text-xs"
                       >
-                        <svg v-if="classifyingSessionId === s.id" class="animate-spin w-3.5 h-3.5 text-[#111111]" viewBox="0 0 24 24" fill="none">
+                        <svg v-if="isClassificationBlocked(s)" class="animate-spin w-3.5 h-3.5 text-[#111111]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                         </svg>
-                        <span>{{ classifyingSessionId === s.id
+                        <span>{{ isClassifying(s)
                           ? (sessionJobProgress[s.id]?.progress
                             ? `Menganalisis Audio (${sessionJobProgress[s.id].progress}%)...`
                             : 'Menganalisis Audio...')
-                          : 'Mulai Deteksi AI Sekarang' }}</span>
+                          : s.status === 'PROCESSING' ? 'Sesi Sedang Diproses...' : 'Mulai Deteksi AI Sekarang' }}</span>
                       </button>
-                      <p v-if="classifyingSessionId === s.id && sessionJobProgress[s.id]?.message" class="text-[11px] font-telemetry text-[#60605e]">
+                      <p v-if="isClassifying(s) && sessionJobProgress[s.id]?.message" aria-live="polite" class="text-[11px] font-telemetry text-[#60605e]">
                         {{ sessionJobProgress[s.id].message }}
                       </p>
                     </div>
@@ -1534,7 +1573,7 @@ onUnmounted(() => {
                         <button
                           type="button"
                           @click="openCustomRepairModal(s)"
-                          :disabled="repairingSessionId === s.id"
+                          :disabled="s.status === 'PROCESSING' || repairingSessionId === s.id"
                           class="btn-keycap btn-keycap-sm btn-keycap-white px-4 py-2 text-xs"
                         >
                           <SlidersHorizontal class="w-3.5 h-3.5" :stroke-width="2" />
@@ -1544,7 +1583,7 @@ onUnmounted(() => {
                         <button
                           type="button"
                           @click="handleRepairAuto(s)"
-                          :disabled="repairingSessionId === s.id"
+                          :disabled="s.status === 'PROCESSING' || repairingSessionId === s.id"
                           class="btn-keycap btn-keycap-sm btn-keycap-blue px-5 py-2 text-xs"
                         >
                           <svg v-if="repairingSessionId === s.id" class="animate-spin w-3.5 h-3.5 text-[#111111]" viewBox="0 0 24 24" fill="none">
@@ -1596,6 +1635,15 @@ onUnmounted(() => {
                 </button>
 
                 <div v-if="s.status === 'REPAIRED'" class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    @click="handleRepairAuto(s)"
+                    :disabled="repairingSessionId === s.id || downloadingZipId === s.id"
+                    class="btn-keycap btn-keycap-sm btn-keycap-white px-4 py-2 text-xs"
+                    title="Pulihkan file hasil repair yang hilang tanpa memakai token"
+                  >
+                    {{ repairingSessionId === s.id ? 'Memulihkan hasil repair...' : 'Pulihkan Hasil Repair' }}
+                  </button>
                   <div class="w-44">
                     <RetroSelect
                       :model-value="getSessionDownloadFormat(s.id)"
@@ -1607,7 +1655,7 @@ onUnmounted(() => {
                   <button
                     type="button"
                     @click="handleDownloadZip(s)"
-                    :disabled="downloadingZipId === s.id"
+                    :disabled="downloadingZipId === s.id || repairingSessionId === s.id"
                     class="btn-keycap btn-keycap-sm btn-keycap-dark px-4 py-2 text-xs"
                     title="Unduh seluruh audio stem perbaikan dalam arsip ZIP"
                   >

@@ -5,6 +5,11 @@ import { s3Client, BUCKET_NAME } from '../config/s3.js';
 export const HEADER_INSPECTION_BYTES = 512 * 1024;
 export const ALLOWED_AUDIO_CONTAINERS = new Set(['WAVE', 'FLAC', 'MPEG', 'AIFF']);
 
+const WAVE_SUBFORMAT_CODECS = new Map([
+  ['0100000000001000800000aa00389b71', 'PCM'],
+  ['0300000000001000800000aa00389b71', 'IEEE_FLOAT']
+]);
+
 function createBadAudioError(message) {
   const err = new Error(message);
   err.statusCode = 400;
@@ -37,6 +42,30 @@ export async function readMetadataFromS3Command(params, knownSize) {
       body.destroy();
     }
   }
+}
+
+export async function readS3AudioHeaderFormat(storageKey) {
+  const { Body } = await s3Client.send(new GetObjectCommand({
+    Bucket: BUCKET_NAME,
+    Key: storageKey,
+    Range: `bytes=0-${HEADER_INSPECTION_BYTES - 1}`
+  }));
+  const header = Buffer.from(await Body.transformToByteArray());
+  const { format } = await parseBuffer(header);
+  if (format.container !== 'WAVE' || format.codec !== 'non-PCM (65534)') return format;
+
+  // music-metadata reports the outer WAVE_FORMAT_EXTENSIBLE tag. The fmt chunk holds the actual codec GUID.
+  for (let offset = 12; offset + 8 <= header.length;) {
+    const chunkSize = header.readUInt32LE(offset + 4);
+    const dataStart = offset + 8;
+    if (header.toString('ascii', offset, offset + 4) === 'fmt ') {
+      if (chunkSize < 40 || dataStart + 40 > header.length) break;
+      const guid = header.toString('hex', dataStart + 24, dataStart + 40);
+      return { ...format, codec: WAVE_SUBFORMAT_CODECS.get(guid) ?? format.codec };
+    }
+    offset = dataStart + chunkSize + (chunkSize % 2);
+  }
+  return format;
 }
 
 export async function parseS3AudioMetadata(storageKey, knownSize, allowedContainers = ALLOWED_AUDIO_CONTAINERS) {

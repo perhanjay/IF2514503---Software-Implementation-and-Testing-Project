@@ -1,0 +1,651 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [
+    "backend/prisma/schema.prisma",
+    "docs/diagrams/activity/activity_uc01.mmd",
+    "docs/diagrams/activity/activity_uc01.puml",
+    "docs/diagrams/activity/activity_uc02.puml",
+    "docs/diagrams/activity/activity_uc03.puml",
+    "docs/diagrams/activity/activity_uc04.puml",
+    "docs/diagrams/activity/activity_uc05.puml",
+    "docs/diagrams/activity/activity_uc06.puml",
+    "docs/diagrams/activity/activity_uc07.puml",
+    "docs/diagrams/activity/activity_uc08.puml",
+    "docs/diagrams/activity/activity_uc09.puml",
+    "docs/diagrams/activity/activity_uc10.puml",
+    "docs/diagrams/activity/activity_uc11.puml"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 9
+    }
+  },
+  "results": [
+    {
+      "path": "anti-slop/audit-001-2026-10-18.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 208,
+      "nonEmptyLines": 161,
+      "sections": [
+        {
+          "heading": "Anti-Slop UI Audit Report: Polaris Audio Frontend",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Executive Summary",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Numbered Findings List",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "Tier 1: Hard Gate (Priority: HIGH)",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "Tier 2: Purpose-Gate (Priority: MEDIUM)",
+          "level": 3,
+          "line": 62
+        },
+        {
+          "heading": "Tier 3: Quality Locks (Priority: LOW)",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "Remediation & Delivery Gate Verification",
+          "level": 2,
+          "line": 124
+        },
+        {
+          "heading": "Resolution Summary (21 of 21 Fixed)",
+          "level": 3,
+          "line": 130
+        },
+        {
+          "heading": "Delivery Gate: PASS",
+          "level": 2,
+          "line": 158
+        },
+        {
+          "heading": "Block 1: Hard Gate (Absolute)",
+          "level": 3,
+          "line": 160
+        },
+        {
+          "heading": "Block 2: Purpose-Gate (Technique + Reason)",
+          "level": 3,
+          "line": 178
+        },
+        {
+          "heading": "Block 3: Liveliness",
+          "level": 3,
+          "line": 191
+        },
+        {
+          "heading": "Block 4: Craftsmanship & Quality Locks",
+          "level": 3,
+          "line": 198
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "anti-slop/audit-002-2026-10-18.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 107,
+      "nonEmptyLines": 82,
+      "sections": [
+        {
+          "heading": "Anti-Slop UI Deep Audit Report: Polaris Audio Workspace",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Executive Diagnosis: What Makes It Still Look Like Slop?",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Numbered Findings List",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Tier 1: Hard Gate (Priority: HIGH)",
+          "level": 3,
+          "line": 29
+        },
+        {
+          "heading": "Tier 2: Purpose-Gate (Priority: MEDIUM)",
+          "level": 3,
+          "line": 51
+        },
+        {
+          "heading": "Tier 3: Quality Locks (Priority: LOW)",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "Remediation & Delivery Gate Verification",
+          "level": 2,
+          "line": 89
+        },
+        {
+          "heading": "Build Gate Verification",
+          "level": 3,
+          "line": 104
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "backend/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 47,
+      "nonEmptyLines": 47,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "main",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "prisma",
+          "level": 1,
+          "line": 16
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 19
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/20261013094257_init_polaris_schema/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 174,
+      "nonEmptyLines": 140,
+      "definitions": [
+        {
+          "name": "users",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "email",
+            "password_hash",
+            "role",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 17,
+          "endLine": 27
+        },
+        {
+          "name": "wallets",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "balance",
+            "updated_at"
+          ],
+          "startLine": 30,
+          "endLine": 37
+        },
+        {
+          "name": "token_transactions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "wallet_id",
+            "amount",
+            "type",
+            "description",
+            "reference_id",
+            "created_at"
+          ],
+          "startLine": 40,
+          "endLine": 51
+        },
+        {
+          "name": "sessions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "title",
+            "sample_rate",
+            "bit_depth",
+            "status",
+            "health_score",
+            "estimated_tokens",
+            "retention_expires_at",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 54,
+          "endLine": 68
+        },
+        {
+          "name": "tracks",
+          "kind": "table",
+          "fields": [
+            "id",
+            "session_id",
+            "file_name",
+            "original_storage_key",
+            "repaired_storage_key",
+            "instrument_label",
+            "detected_label",
+            "is_stereo",
+            "duration_sec",
+            "waveform_peaks_json",
+            "status",
+            "created_at"
+          ],
+          "startLine": 71,
+          "endLine": 86
+        },
+        {
+          "name": "track_pairs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "session_id",
+            "track_a_id",
+            "track_b_id",
+            "pair_type",
+            "is_confirmed",
+            "created_at"
+          ],
+          "startLine": 89,
+          "endLine": 99
+        },
+        {
+          "name": "diagnostic_results",
+          "kind": "table",
+          "fields": [
+            "id",
+            "track_id",
+            "phase_correlation",
+            "has_polarity_invert",
+            "has_comb_filtering",
+            "has_fake_stereo",
+            "true_peak_dbfs",
+            "has_clipping",
+            "crest_factor",
+            "has_dc_offset",
+            "has_sub_rumble",
+            "health_status",
+            "raw_metrics",
+            "recommendations",
+            "created_at"
+          ],
+          "startLine": 102,
+          "endLine": 120
+        },
+        {
+          "name": "repair_configs",
+          "kind": "table",
+          "fields": [
+            "id",
+            "session_id",
+            "settings",
+            "is_applied",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 123,
+          "endLine": 132
+        },
+        {
+          "name": "users_email_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 135,
+          "endLine": 135
+        },
+        {
+          "name": "wallets_user_id_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 138,
+          "endLine": 138
+        },
+        {
+          "name": "diagnostic_results_track_id_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 141,
+          "endLine": 141
+        },
+        {
+          "name": "repair_configs_session_id_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 144,
+          "endLine": 144
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 12
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/20261013105428_add_token_orders/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "definitions": [
+        {
+          "name": "token_orders",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "package_id",
+            "token_amount",
+            "price_idr",
+            "status",
+            "snap_token",
+            "snap_redirect_url",
+            "payment_type",
+            "paid_at",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 5,
+          "endLine": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 1
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/20261111104953_add_user_status_and_reason/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/20261129103736_add_email_verification_and_oauth_foundation/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 28,
+      "nonEmptyLines": 22,
+      "definitions": [
+        {
+          "name": "auth_accounts",
+          "kind": "table",
+          "fields": [
+            "id",
+            "user_id",
+            "provider",
+            "provider_account_id",
+            "created_at"
+          ],
+          "startLine": 6,
+          "endLine": 14
+        },
+        {
+          "name": "auth_accounts_user_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "auth_accounts_provider_provider_account_id_key",
+          "kind": "index",
+          "fields": [],
+          "startLine": 20,
+          "endLine": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/20261130065546_add_track_preview_keys/migration.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "backend/prisma/migrations/migration_lock.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "backend/prisma/seed.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 6,
+          "endLine": 43,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 7
+        },
+        {
+          "caller": "main",
+          "callee": "bcrypt.hash",
+          "lineNumber": 11
+        },
+        {
+          "caller": "main",
+          "callee": "prisma.user.upsert",
+          "lineNumber": 14
+        },
+        {
+          "caller": "main",
+          "callee": "prisma.wallet.upsert",
+          "lineNumber": 31
+        },
+        {
+          "caller": "main",
+          "callee": "console.log",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/61_whitebox_server_test_mode.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 20,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/64_whitebox_redis_configuration.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 120,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "setEnvironment",
+          "startLine": 4,
+          "endLine": 14,
+          "params": [
+            "t",
+            "updates"
+          ]
+        },
+        {
+          "name": "observeStreams",
+          "startLine": 16,
+          "endLine": 29,
+          "params": [
+            "t",
+            "redis"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setEnvironment",
+          "callee": "Object.entries",
+          "lineNumber": 5
+        },
+        {
+          "caller": "setEnvironment",
+          "callee": "t.after",
+          "lineNumber": 7
+        },
+        {
+          "caller": "observeStreams",
+          "callee": "t.after",
+          "lineNumber": 19
+        },
+        {
+          "caller": "observeStreams",
+          "callee": "t.mock.fn",
+          "lineNumber": 24
+        },
+        {
+          "caller": "observeStreams",
+          "callee": "t.mock.fn",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

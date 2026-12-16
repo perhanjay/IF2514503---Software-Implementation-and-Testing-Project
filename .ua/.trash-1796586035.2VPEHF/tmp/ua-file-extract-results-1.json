@@ -1,0 +1,4230 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 30,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 30,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 30,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/src/app.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 100,
+      "functions": [
+        {
+          "name": "globalErrorHandler",
+          "startLine": 90,
+          "endLine": 108,
+          "params": [
+            "err",
+            "req",
+            "res",
+            "_next"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "globalErrorHandler",
+          "line": 90,
+          "isDefault": false
+        },
+        {
+          "name": "app",
+          "line": 112,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status(400).json",
+          "lineNumber": 93
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status",
+          "lineNumber": 93
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status(400).json",
+          "lineNumber": 95
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status",
+          "lineNumber": 95
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "console.error",
+          "lineNumber": 101
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status(status).json",
+          "lineNumber": 107
+        },
+        {
+          "caller": "globalErrorHandler",
+          "callee": "res.status",
+          "lineNumber": 107
+        }
+      ],
+      "metrics": {
+        "importCount": 12,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/config/prisma.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/controllers/adminTransactionController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 96,
+      "nonEmptyLines": 88,
+      "classes": [
+        {
+          "name": "AdminTransactionController",
+          "startLine": 3,
+          "endLine": 96,
+          "methods": [
+            "listTransactions"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminTransactionController",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "listTransactions",
+          "callee": "Math.max",
+          "lineNumber": 6
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "parseInt",
+          "lineNumber": 6
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Math.min",
+          "lineNumber": 7
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Math.max",
+          "lineNumber": 7
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "parseInt",
+          "lineNumber": 7
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "['WELCOME_GRANT', 'TOPUP', 'DEDUCTION', 'REFUND'].includes",
+          "lineNumber": 13
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "isNaN",
+          "lineNumber": 19
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "new Date(startDate).getTime",
+          "lineNumber": 19
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "isNaN",
+          "lineNumber": 22
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "new Date(endDate).getTime",
+          "lineNumber": 22
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Object.keys",
+          "lineNumber": 25
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "q.trim",
+          "lineNumber": 30
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "q.trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Promise.all",
+          "lineNumber": 40
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.tokenTransaction.findMany",
+          "lineNumber": 41
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.tokenTransaction.count",
+          "lineNumber": 52
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.wallet.aggregate",
+          "lineNumber": 54
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.tokenTransaction.aggregate",
+          "lineNumber": 59
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.tokenTransaction.aggregate",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "prisma.tokenTransaction.aggregate",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Math.ceil",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "res.json",
+          "lineNumber": 77
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "Math.abs",
+          "lineNumber": 88
+        },
+        {
+          "caller": "listTransactions",
+          "callee": "next",
+          "lineNumber": 93
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/routes/adminTransactionRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/src/services/googleOAuthService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 468,
+      "nonEmptyLines": 414,
+      "functions": [
+        {
+          "name": "nowMs",
+          "startLine": 18,
+          "endLine": 20,
+          "params": []
+        },
+        {
+          "name": "isTestEnv",
+          "startLine": 22,
+          "endLine": 29,
+          "params": []
+        },
+        {
+          "name": "hashToken",
+          "startLine": 31,
+          "endLine": 33,
+          "params": [
+            "rawToken"
+          ]
+        },
+        {
+          "name": "createOAuthError",
+          "startLine": 35,
+          "endLine": 40,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "createEphemeralTokenStore",
+          "startLine": 42,
+          "endLine": 140,
+          "params": []
+        },
+        {
+          "name": "readConfig",
+          "startLine": 154,
+          "endLine": 160,
+          "params": []
+        },
+        {
+          "name": "getOAuthClient",
+          "startLine": 162,
+          "endLine": 174,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "GoogleOAuthService",
+          "startLine": 176,
+          "endLine": 468,
+          "methods": [
+            "isConfigured",
+            "getAppBaseUrl",
+            "createAuthorizationUrl",
+            "verifyCallbackAndExtractProfile",
+            "createExchangeCode",
+            "consumeExchangeCode",
+            "resolveOrProvisionGoogleUser",
+            "clearAll",
+            "_getStoreStatsForTest",
+            "_setNowForTest",
+            "_setOAuthClientForTest"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GoogleOAuthService",
+          "line": 176,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "nowMs",
+          "callee": "nowOverride",
+          "lineNumber": 19
+        },
+        {
+          "caller": "nowMs",
+          "callee": "Date.now",
+          "lineNumber": 19
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.execArgv.includes",
+          "lineNumber": 26
+        },
+        {
+          "caller": "isTestEnv",
+          "callee": "process.argv.includes",
+          "lineNumber": 27
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update(String(rawToken)).digest",
+          "lineNumber": 32
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 32
+        },
+        {
+          "caller": "hashToken",
+          "callee": "crypto.createHash",
+          "lineNumber": 32
+        },
+        {
+          "caller": "hashToken",
+          "callee": "String",
+          "lineNumber": 32
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "nowMs",
+          "lineNumber": 45
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "memoryMap.entries",
+          "lineNumber": 46
+        },
+        {
+          "caller": "pruneExpired",
+          "callee": "memoryMap.delete",
+          "lineNumber": 48
+        },
+        {
+          "caller": "issue",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 55
+        },
+        {
+          "caller": "issue",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 55
+        },
+        {
+          "caller": "issue",
+          "callee": "hashToken",
+          "lineNumber": 56
+        },
+        {
+          "caller": "issue",
+          "callee": "nowMs",
+          "lineNumber": 57
+        },
+        {
+          "caller": "issue",
+          "callee": "isTestEnv",
+          "lineNumber": 62
+        },
+        {
+          "caller": "issue",
+          "callee": "isRedisReady",
+          "lineNumber": 62
+        },
+        {
+          "caller": "issue",
+          "callee": "redis.set",
+          "lineNumber": 63
+        },
+        {
+          "caller": "issue",
+          "callee": "JSON.stringify",
+          "lineNumber": 63
+        },
+        {
+          "caller": "issue",
+          "callee": "pruneExpired",
+          "lineNumber": 71
+        },
+        {
+          "caller": "issue",
+          "callee": "memoryMap.set",
+          "lineNumber": 72
+        },
+        {
+          "caller": "claim",
+          "callee": "rawToken.trim",
+          "lineNumber": 79
+        },
+        {
+          "caller": "claim",
+          "callee": "nowMs",
+          "lineNumber": 83
+        },
+        {
+          "caller": "claim",
+          "callee": "hashToken",
+          "lineNumber": 84
+        },
+        {
+          "caller": "claim",
+          "callee": "rawToken.trim",
+          "lineNumber": 84
+        },
+        {
+          "caller": "claim",
+          "callee": "isTestEnv",
+          "lineNumber": 86
+        },
+        {
+          "caller": "claim",
+          "callee": "isRedisReady",
+          "lineNumber": 88
+        },
+        {
+          "caller": "claim",
+          "callee": "redis.getdel",
+          "lineNumber": 91
+        },
+        {
+          "caller": "claim",
+          "callee": "JSON.parse",
+          "lineNumber": 98
+        },
+        {
+          "caller": "claim",
+          "callee": "memoryMap.get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "claim",
+          "callee": "memoryMap.delete",
+          "lineNumber": 115
+        },
+        {
+          "caller": "clear",
+          "callee": "memoryMap.clear",
+          "lineNumber": 123
+        },
+        {
+          "caller": "clear",
+          "callee": "isTestEnv",
+          "lineNumber": 125
+        },
+        {
+          "caller": "clear",
+          "callee": "isRedisReady",
+          "lineNumber": 125
+        },
+        {
+          "caller": "clear",
+          "callee": "redis.keys",
+          "lineNumber": 126
+        },
+        {
+          "caller": "clear",
+          "callee": "redis.del",
+          "lineNumber": 128
+        },
+        {
+          "caller": "readConfig",
+          "callee": "(process.env.GOOGLE_CLIENT_ID || '').trim",
+          "lineNumber": 156
+        },
+        {
+          "caller": "readConfig",
+          "callee": "(process.env.GOOGLE_CLIENT_SECRET || '').trim",
+          "lineNumber": 157
+        },
+        {
+          "caller": "readConfig",
+          "callee": "(process.env.GOOGLE_REDIRECT_URI || '').trim",
+          "lineNumber": 158
+        },
+        {
+          "caller": "getOAuthClient",
+          "callee": "readConfig",
+          "lineNumber": 163
+        },
+        {
+          "caller": "getOAuthClient",
+          "callee": "createOAuthError",
+          "lineNumber": 165
+        },
+        {
+          "caller": "getOAuthClient",
+          "callee": "oauthClientFactoryOverride",
+          "lineNumber": 171
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "readConfig",
+          "lineNumber": 181
+        },
+        {
+          "caller": "isConfigured",
+          "callee": "Boolean",
+          "lineNumber": 182
+        },
+        {
+          "caller": "getAppBaseUrl",
+          "callee": "(process.env.APP_BASE_URL || process.env.CLIENT_URL || fallback).trim",
+          "lineNumber": 190
+        },
+        {
+          "caller": "getAppBaseUrl",
+          "callee": "`${parsed.origin}${parsed.pathname}`.replace",
+          "lineNumber": 196
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "readConfig",
+          "lineNumber": 206
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "this.isConfigured",
+          "lineNumber": 207
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "createOAuthError",
+          "lineNumber": 208
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "crypto.randomBytes(32).toString",
+          "lineNumber": 214
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 214
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "crypto.createHash('sha256').update(codeVerifier).digest",
+          "lineNumber": 215
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "crypto.createHash('sha256').update",
+          "lineNumber": 215
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "crypto.createHash",
+          "lineNumber": 215
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "stateStore.issue",
+          "lineNumber": 216
+        },
+        {
+          "caller": "createAuthorizationUrl",
+          "callee": "params.toString",
+          "lineNumber": 230
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "this.isConfigured",
+          "lineNumber": 239
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 240
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "code.trim",
+          "lineNumber": 246
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 247
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "stateStore.claim",
+          "lineNumber": 253
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 255
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "readConfig",
+          "lineNumber": 261
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "getOAuthClient",
+          "lineNumber": 262
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "client.getToken",
+          "lineNumber": 263
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "code.trim",
+          "lineNumber": 264
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 271
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "client.verifyIdToken",
+          "lineNumber": 277
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "ticket?.getPayload",
+          "lineNumber": 281
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String(payload?.email || '').trim().toLowerCase",
+          "lineNumber": 282
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String(payload?.email || '').trim",
+          "lineNumber": 282
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String",
+          "lineNumber": 282
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String(payload?.sub || '').trim",
+          "lineNumber": 283
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String",
+          "lineNumber": 283
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "GOOGLE_ISSUERS.has",
+          "lineNumber": 287
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 292
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "isGuestEmail",
+          "lineNumber": 298
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "createOAuthError",
+          "lineNumber": 299
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String(payload.name || normalizedEmail.split('@')[0]).replace(/[<>]/g, '').trim",
+          "lineNumber": 305
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String(payload.name || normalizedEmail.split('@')[0]).replace",
+          "lineNumber": 305
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "String",
+          "lineNumber": 305
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "normalizedEmail.split",
+          "lineNumber": 305
+        },
+        {
+          "caller": "verifyCallbackAndExtractProfile",
+          "callee": "displayName.slice",
+          "lineNumber": 311
+        },
+        {
+          "caller": "createExchangeCode",
+          "callee": "exchangeStore.issue",
+          "lineNumber": 320
+        },
+        {
+          "caller": "consumeExchangeCode",
+          "callee": "exchangeStore.claim",
+          "lineNumber": 327
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "isGuestEmail",
+          "lineNumber": 334
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "createOAuthError",
+          "lineNumber": 335
+        },
+        {
+          "caller": "findLinkedAccount",
+          "callee": "db.authAccount.findUnique",
+          "lineNumber": 342
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "findLinkedAccount",
+          "lineNumber": 356
+        },
+        {
+          "caller": "runResolutionTransaction",
+          "callee": "db.$transaction",
+          "lineNumber": 367
+        },
+        {
+          "caller": "runResolutionTransaction",
+          "callee": "tx.user.findUnique",
+          "lineNumber": 368
+        },
+        {
+          "caller": "runResolutionTransaction",
+          "callee": "tx.authAccount.create",
+          "lineNumber": 383
+        },
+        {
+          "caller": "runResolutionTransaction",
+          "callee": "tx.user.update",
+          "lineNumber": 393
+        },
+        {
+          "caller": "runResolutionTransaction",
+          "callee": "createVerifiedUserWithWelcomeGrant",
+          "lineNumber": 408
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "runResolutionTransaction",
+          "lineNumber": 428
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "findLinkedAccount",
+          "lineNumber": 431
+        },
+        {
+          "caller": "resolveOrProvisionGoogleUser",
+          "callee": "runResolutionTransaction",
+          "lineNumber": 440
+        },
+        {
+          "caller": "clearAll",
+          "callee": "stateStore.clear",
+          "lineNumber": 450
+        },
+        {
+          "caller": "clearAll",
+          "callee": "exchangeStore.clear",
+          "lineNumber": 451
+        },
+        {
+          "caller": "_getStoreStatsForTest",
+          "callee": "stateStore.getMemorySize",
+          "lineNumber": 456
+        },
+        {
+          "caller": "_getStoreStatsForTest",
+          "callee": "exchangeStore.getMemorySize",
+          "lineNumber": 457
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 7,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/src/services/verifiedUserService.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "createVerifiedUserWithWelcomeGrant",
+          "startLine": 8,
+          "endLine": 64,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "createVerifiedUserWithWelcomeGrant",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "execute",
+          "callee": "tx.user.create",
+          "lineNumber": 19
+        },
+        {
+          "caller": "execute",
+          "callee": "tx.wallet.create",
+          "lineNumber": 29
+        },
+        {
+          "caller": "execute",
+          "callee": "tx.tokenTransaction.create",
+          "lineNumber": 36
+        },
+        {
+          "caller": "execute",
+          "callee": "tx.authAccount.create",
+          "lineNumber": 48
+        },
+        {
+          "caller": "createVerifiedUserWithWelcomeGrant",
+          "callee": "clientOrTx.$transaction",
+          "lineNumber": 61
+        },
+        {
+          "caller": "createVerifiedUserWithWelcomeGrant",
+          "callee": "execute",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/01_auth.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 320,
+      "nonEmptyLines": 268,
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/02_wallet.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 385,
+      "nonEmptyLines": 326,
+      "functions": [
+        {
+          "name": "signWebhook",
+          "startLine": 10,
+          "endLine": 16,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "signWebhook",
+          "callee": "crypto\n    .createHash('sha512')\n    .update(`${order_id}${status_code}${gross_amount}${serverKey}`)\n    .digest",
+          "lineNumber": 12
+        },
+        {
+          "caller": "signWebhook",
+          "callee": "crypto\n    .createHash('sha512')\n    .update",
+          "lineNumber": 12
+        },
+        {
+          "caller": "signWebhook",
+          "callee": "crypto\n    .createHash",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/03_ingestion.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 695,
+      "nonEmptyLines": 603,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 15,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "makeAiffBuffer",
+          "startLine": 44,
+          "endLine": 70,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 16
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 49
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 51
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 52
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 53
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 55
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 56
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeInt16BE",
+          "lineNumber": 57
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 58
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeInt16BE",
+          "lineNumber": 59
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "srBytes.forEach",
+          "lineNumber": 62
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt8",
+          "lineNumber": 62
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 64
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 65
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 66
+        },
+        {
+          "caller": "makeAiffBuffer",
+          "callee": "buffer.writeUInt32BE",
+          "lineNumber": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/04_integration_uc12_uc13.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 408,
+      "nonEmptyLines": 341,
+      "functions": [
+        {
+          "name": "makeWavBufferWithTone",
+          "startLine": 9,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "pollSessionJobUntilDone",
+          "startLine": 49,
+          "endLine": 62,
+          "params": [
+            "sessionId",
+            "token"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.floor",
+          "lineNumber": 10
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Buffer.alloc",
+          "lineNumber": 14
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.write",
+          "lineNumber": 17
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 18
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.write",
+          "lineNumber": 19
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.write",
+          "lineNumber": 22
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.write",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.exp",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.sin",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.max",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.min",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "Math.floor",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBufferWithTone",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 42
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 50
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 51
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get(`/api/v1/sessions/${sessionId}/job-status`)\n      .set",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "assert.equal",
+          "lineNumber": 55
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "setTimeout",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/05_repair_uc14_uc15.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 476,
+      "nonEmptyLines": 423,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 20,
+          "endLine": 51,
+          "params": []
+        },
+        {
+          "name": "pollSessionJobUntilDone",
+          "startLine": 53,
+          "endLine": 66,
+          "params": [
+            "sessionId",
+            "token"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 21
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.min",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 47
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 54
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 55
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get(`/api/v1/sessions/${sessionId}/job-status`)\n      .set",
+          "lineNumber": 56
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request",
+          "lineNumber": 56
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "assert.equal",
+          "lineNumber": 59
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "setTimeout",
+          "lineNumber": 63
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "createTestUser",
+          "lineNumber": 306
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "prisma.session.create",
+          "lineNumber": 307
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "makeWavBuffer",
+          "lineNumber": 312
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "prisma.track.create",
+          "lineNumber": 313
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "t.after",
+          "lineNumber": 317
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "SessionService.waitForSessionJob",
+          "lineNumber": 318
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "prisma.user.delete",
+          "lineNumber": 319
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "redis.del",
+          "lineNumber": 320
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "s3Client.send",
+          "lineNumber": 321
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "[rawKey, repairedKey, previewKey].map",
+          "lineNumber": 323
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "prisma.diagnosticResult.create",
+          "lineNumber": 326
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "s3Client.send",
+          "lineNumber": 329
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "jwt.sign",
+          "lineNumber": 333
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "Date.now",
+          "lineNumber": 333
+        },
+        {
+          "caller": "arrangeRepair",
+          "callee": "getJwtSecret",
+          "lineNumber": 333
+        },
+        {
+          "caller": "start",
+          "callee": "request(app).post(`${endpoint}/repair-auto`).set",
+          "lineNumber": 335
+        },
+        {
+          "caller": "start",
+          "callee": "request(app).post",
+          "lineNumber": 335
+        },
+        {
+          "caller": "start",
+          "callee": "request",
+          "lineNumber": 335
+        },
+        {
+          "caller": "getStatus",
+          "callee": "request(app).get(`${endpoint}/job-status`).set",
+          "lineNumber": 336
+        },
+        {
+          "caller": "getStatus",
+          "callee": "request(app).get",
+          "lineNumber": 336
+        },
+        {
+          "caller": "getStatus",
+          "callee": "request",
+          "lineNumber": 336
+        },
+        {
+          "caller": "wallet",
+          "callee": "prisma.wallet.findUniqueOrThrow",
+          "lineNumber": 337
+        },
+        {
+          "caller": "ledger",
+          "callee": "prisma.tokenTransaction.findMany",
+          "lineNumber": 338
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "createServer",
+          "lineNumber": 349
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "chunks.push",
+          "lineNumber": 352
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "receiveRepairRequest",
+          "lineNumber": 353
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "JSON.parse",
+          "lineNumber": 353
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "Buffer.concat(chunks).toString",
+          "lineNumber": 353
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "Buffer.concat",
+          "lineNumber": 353
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "response.destroy",
+          "lineNumber": 355
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "server.listen",
+          "lineNumber": 358
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "once",
+          "lineNumber": 359
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "Object.fromEntries",
+          "lineNumber": 361
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "['PYTHON_WORKER_MODE', 'PYTHON_WORKER_URL', 'PATH']\n      .map",
+          "lineNumber": 361
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "t.after",
+          "lineNumber": 363
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "Object.entries",
+          "lineNumber": 364
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "server.address",
+          "lineNumber": 372
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "mkdtemp",
+          "lineNumber": 374
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "join",
+          "lineNumber": 374
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "tmpdir",
+          "lineNumber": 374
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "writeFile",
+          "lineNumber": 375
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "join",
+          "lineNumber": 375
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "[fakeBin, workerEnv.PATH].filter(Boolean).join",
+          "lineNumber": 376
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "[fakeBin, workerEnv.PATH].filter",
+          "lineNumber": 376
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "fixture.start",
+          "lineNumber": 378
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 379
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 381
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 382
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 383
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 384
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 385
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "fixture.getStatus",
+          "lineNumber": 387
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 388
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 389
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 390
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.equal",
+          "lineNumber": 391
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "fixture.start",
+          "lineNumber": 391
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.deepEqual",
+          "lineNumber": 392
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "fixture.wallet",
+          "lineNumber": 392
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "assert.deepEqual",
+          "lineNumber": 393
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "fixture.ledger",
+          "lineNumber": 393
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "incoming.socket.destroy",
+          "lineNumber": 394
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "SessionService.waitForSessionJob",
+          "lineNumber": 395
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "server.closeAllConnections",
+          "lineNumber": 398
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "server.close",
+          "lineNumber": 399
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "SessionService.waitForSessionJob",
+          "lineNumber": 400
+        },
+        {
+          "caller": "dropRepairConnection",
+          "callee": "rm",
+          "lineNumber": 404
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "fixture.getStatus",
+          "lineNumber": 410
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 411
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 412
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 413
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 414
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 415
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 416
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "prisma.track.findUniqueOrThrow",
+          "lineNumber": 417
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 418
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 419
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 420
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "s3Client.send",
+          "lineNumber": 422
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.deepEqual",
+          "lineNumber": 423
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "Buffer.from",
+          "lineNumber": 423
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "raw.Body.transformToByteArray",
+          "lineNumber": 423
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "s3Client.send",
+          "lineNumber": 424
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "fixed.Body.transformToByteArray",
+          "lineNumber": 425
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "parseBuffer",
+          "lineNumber": 426
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 427
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 428
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 429
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 430
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 431
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "fixture.start",
+          "lineNumber": 433
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 434
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 435
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.equal",
+          "lineNumber": 436
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.deepEqual",
+          "lineNumber": 437
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "fixture.wallet",
+          "lineNumber": 437
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "assert.deepEqual",
+          "lineNumber": 438
+        },
+        {
+          "caller": "assertRepairResult",
+          "callee": "fixture.ledger",
+          "lineNumber": 438
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/06_audition_player_uc16.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 167,
+      "nonEmptyLines": 143,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/07_security_idor_paket1.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 629,
+      "nonEmptyLines": 534,
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/08_input_validation_anti500_paket2.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 408,
+      "nonEmptyLines": 344,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 10,
+          "endLine": 37,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 11
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 15
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 18
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 19
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 34
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/09_business_logic_lifecycle_paket3.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 770,
+      "nonEmptyLines": 654,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 11,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "pollSessionJobUntilDone",
+          "startLine": 49,
+          "endLine": 62,
+          "params": [
+            "sessionId",
+            "token"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 12
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 17
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 21
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 22
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.min",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 42
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 43
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 50
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 51
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get(`/api/v1/sessions/${sessionId}/job-status`)\n      .set",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request",
+          "lineNumber": 52
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "assert.equal",
+          "lineNumber": 55
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "setTimeout",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/10_features_paket4.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 577,
+      "nonEmptyLines": 496,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 14,
+          "endLine": 46,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 15
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 22
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 35
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 36
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.min",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/11_ui_reactivity_paket5.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 231,
+      "nonEmptyLines": 200,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 11,
+          "endLine": 43,
+          "params": []
+        },
+        {
+          "name": "pollSessionJobUntilDone",
+          "startLine": 45,
+          "endLine": 58,
+          "params": [
+            "sessionId",
+            "token"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 12
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 17
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 19
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 20
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 21
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 23
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 24
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 25
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 27
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 38
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 46
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 47
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get(`/api/v1/sessions/${sessionId}/job-status`)\n      .set",
+          "lineNumber": 48
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request(app)\n      .get",
+          "lineNumber": 48
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "request",
+          "lineNumber": 48
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "assert.equal",
+          "lineNumber": 51
+        },
+        {
+          "caller": "pollSessionJobUntilDone",
+          "callee": "setTimeout",
+          "lineNumber": 55
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/12_admin_user_management.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 832,
+      "nonEmptyLines": 706,
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/13_audio_workbench.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 1935,
+      "nonEmptyLines": 1719,
+      "functions": [
+        {
+          "name": "makeWavBuffer",
+          "startLine": 21,
+          "endLine": 69,
+          "params": []
+        },
+        {
+          "name": "makeMultiBurstWavBuffer",
+          "startLine": 71,
+          "endLine": 116,
+          "params": []
+        },
+        {
+          "name": "pollJobUntilDone",
+          "startLine": 118,
+          "endLine": 132,
+          "params": [
+            "token",
+            "jobId"
+          ]
+        },
+        {
+          "name": "binaryParser",
+          "startLine": 134,
+          "endLine": 143,
+          "params": [
+            "res",
+            "callback"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 30
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 31
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 32
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 33
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 37
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 39
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 40
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 41
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 43
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 44
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 45
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 46
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 47
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 48
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 49
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 50
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 52
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 53
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 59
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 61
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.min",
+          "lineNumber": 61
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "Math.round",
+          "lineNumber": 61
+        },
+        {
+          "caller": "makeWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 63
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Math.floor",
+          "lineNumber": 81
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Buffer.alloc",
+          "lineNumber": 85
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 87
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 88
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 89
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 91
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 92
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 93
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 94
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 95
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 96
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 97
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt16LE",
+          "lineNumber": 98
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.write",
+          "lineNumber": 100
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeUInt32LE",
+          "lineNumber": 101
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "bursts.find",
+          "lineNumber": 106
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Math.sin",
+          "lineNumber": 107
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Math.max",
+          "lineNumber": 108
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Math.min",
+          "lineNumber": 108
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "Math.round",
+          "lineNumber": 108
+        },
+        {
+          "caller": "makeMultiBurstWavBuffer",
+          "callee": "buffer.writeInt16LE",
+          "lineNumber": 110
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 119
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "Date.now",
+          "lineNumber": 120
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "request(app)\n      .get(`/api/v1/workbench/jobs/${jobId}`)\n      .set",
+          "lineNumber": 121
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "request(app)\n      .get",
+          "lineNumber": 121
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "request",
+          "lineNumber": 121
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "assert.equal",
+          "lineNumber": 125
+        },
+        {
+          "caller": "pollJobUntilDone",
+          "callee": "setTimeout",
+          "lineNumber": 129
+        },
+        {
+          "caller": "binaryParser",
+          "callee": "res.setEncoding",
+          "lineNumber": 135
+        },
+        {
+          "caller": "binaryParser",
+          "callee": "res.on",
+          "lineNumber": 137
+        },
+        {
+          "caller": "binaryParser",
+          "callee": "res.on",
+          "lineNumber": 140
+        },
+        {
+          "caller": "binaryParser",
+          "callee": "callback",
+          "lineNumber": 141
+        },
+        {
+          "caller": "binaryParser",
+          "callee": "Buffer.from",
+          "lineNumber": 141
+        },
+        {
+          "caller": "authorized",
+          "callee": "req.set",
+          "lineNumber": 1350
+        },
+        {
+          "caller": "poll",
+          "callee": "authorized",
+          "lineNumber": 1392
+        },
+        {
+          "caller": "poll",
+          "callee": "request(app).get",
+          "lineNumber": 1392
+        },
+        {
+          "caller": "poll",
+          "callee": "request",
+          "lineNumber": 1392
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/14_email_delivery_and_verification.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 415,
+      "nonEmptyLines": 354,
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/19_whitebox_admin_transaction_controller.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 95,
+      "nonEmptyLines": 88,
+      "functions": [
+        {
+          "name": "replace",
+          "startLine": 6,
+          "endLine": 10,
+          "params": [
+            "target",
+            "key",
+            "implementation"
+          ]
+        },
+        {
+          "name": "mockPrisma",
+          "startLine": 12,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "responseCapture",
+          "startLine": 27,
+          "endLine": 29,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "mockPrisma",
+          "callee": "replace",
+          "lineNumber": 15
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "replace",
+          "lineNumber": 16
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "replace",
+          "lineNumber": 17
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "replace",
+          "lineNumber": 22
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "restores.reverse().forEach",
+          "lineNumber": 24
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "restores.reverse",
+          "lineNumber": 24
+        },
+        {
+          "caller": "mockPrisma",
+          "callee": "fn",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/28_wallet_transaction_integrity.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 50,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/32_google_oauth.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 705,
+      "nonEmptyLines": 628,
+      "callGraph": [
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 359
+        },
+        {
+          "caller": "get",
+          "callee": "val.bind",
+          "lineNumber": 360
+        },
+        {
+          "caller": "get",
+          "callee": "Reflect.get",
+          "lineNumber": 364
+        },
+        {
+          "caller": "get",
+          "callee": "val.bind",
+          "lineNumber": 365
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/33_cloudflare_turnstile.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 441,
+      "nonEmptyLines": 377,
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/50_whitebox_app_health.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 157,
+      "nonEmptyLines": 148,
+      "functions": [
+        {
+          "name": "useEnvironment",
+          "startLine": 11,
+          "endLine": 18,
+          "params": [
+            "t",
+            "mode"
+          ]
+        },
+        {
+          "name": "mockHealthChecks",
+          "startLine": 20,
+          "endLine": 44,
+          "params": [
+            "t"
+          ]
+        },
+        {
+          "name": "recordError",
+          "startLine": 120,
+          "endLine": 127,
+          "params": [
+            "error"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useEnvironment",
+          "callee": "t.after",
+          "lineNumber": 14
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "assert.ok",
+          "lineNumber": 25
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "assert.equal",
+          "lineNumber": 26
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.mock.fn",
+          "lineNumber": 32
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.after",
+          "lineNumber": 35
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.mock.method",
+          "lineNumber": 39
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.mock.method",
+          "lineNumber": 40
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.mock.method",
+          "lineNumber": 41
+        },
+        {
+          "caller": "mockHealthChecks",
+          "callee": "t.mock.method",
+          "lineNumber": 42
+        },
+        {
+          "caller": "recordError",
+          "callee": "globalErrorHandler",
+          "lineNumber": 125
+        },
+        {
+          "caller": "recordError",
+          "callee": "assert.fail",
+          "lineNumber": 125
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/76_blackbox_auth_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 335,
+      "nonEmptyLines": 291,
+      "functions": [
+        {
+          "name": "newEmail",
+          "startLine": 32,
+          "endLine": 36,
+          "params": []
+        },
+        {
+          "name": "register",
+          "startLine": 38,
+          "endLine": 45,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "verify",
+          "startLine": 47,
+          "endLine": 49,
+          "params": [
+            "fields"
+          ]
+        },
+        {
+          "name": "login",
+          "startLine": 51,
+          "endLine": 53,
+          "params": [
+            "email",
+            "password"
+          ]
+        },
+        {
+          "name": "profile",
+          "startLine": 55,
+          "endLine": 60,
+          "params": [
+            "accessToken",
+            "fields"
+          ]
+        },
+        {
+          "name": "getMe",
+          "startLine": 62,
+          "endLine": 64,
+          "params": [
+            "accessToken"
+          ]
+        },
+        {
+          "name": "reset",
+          "startLine": 66,
+          "endLine": 68,
+          "params": [
+            "fields"
+          ]
+        },
+        {
+          "name": "capturedMessages",
+          "startLine": 70,
+          "endLine": 74,
+          "params": [
+            "email",
+            "type"
+          ]
+        },
+        {
+          "name": "pendingSignup",
+          "startLine": 76,
+          "endLine": 88,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "assertActivatedOnce",
+          "startLine": 90,
+          "endLine": 100,
+          "params": [
+            "email"
+          ]
+        },
+        {
+          "name": "signedInFixture",
+          "startLine": 102,
+          "endLine": 108,
+          "params": []
+        },
+        {
+          "name": "resetFixture",
+          "startLine": 110,
+          "endLine": 119,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "newEmail",
+          "callee": "randomUUID",
+          "lineNumber": 33
+        },
+        {
+          "caller": "newEmail",
+          "callee": "fixtureEmails.add",
+          "lineNumber": 34
+        },
+        {
+          "caller": "register",
+          "callee": "request(app).post(`${api}/register`).send",
+          "lineNumber": 39
+        },
+        {
+          "caller": "register",
+          "callee": "request(app).post",
+          "lineNumber": 39
+        },
+        {
+          "caller": "register",
+          "callee": "request",
+          "lineNumber": 39
+        },
+        {
+          "caller": "verify",
+          "callee": "request(app).post(`${api}/verify-email`).send",
+          "lineNumber": 48
+        },
+        {
+          "caller": "verify",
+          "callee": "request(app).post",
+          "lineNumber": 48
+        },
+        {
+          "caller": "verify",
+          "callee": "request",
+          "lineNumber": 48
+        },
+        {
+          "caller": "login",
+          "callee": "request(app).post(`${api}/login`).send",
+          "lineNumber": 52
+        },
+        {
+          "caller": "login",
+          "callee": "request(app).post",
+          "lineNumber": 52
+        },
+        {
+          "caller": "login",
+          "callee": "request",
+          "lineNumber": 52
+        },
+        {
+          "caller": "profile",
+          "callee": "request(app)\n    .patch(`${api}/profile`)\n    .set('Authorization', `Bearer ${accessToken}`)\n    .send",
+          "lineNumber": 56
+        },
+        {
+          "caller": "profile",
+          "callee": "request(app)\n    .patch(`${api}/profile`)\n    .set",
+          "lineNumber": 56
+        },
+        {
+          "caller": "profile",
+          "callee": "request(app)\n    .patch",
+          "lineNumber": 56
+        },
+        {
+          "caller": "profile",
+          "callee": "request",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getMe",
+          "callee": "request(app).get(`${api}/me`).set",
+          "lineNumber": 63
+        },
+        {
+          "caller": "getMe",
+          "callee": "request(app).get",
+          "lineNumber": 63
+        },
+        {
+          "caller": "getMe",
+          "callee": "request",
+          "lineNumber": 63
+        },
+        {
+          "caller": "reset",
+          "callee": "request(app).post(`${api}/reset-password`).send",
+          "lineNumber": 67
+        },
+        {
+          "caller": "reset",
+          "callee": "request(app).post",
+          "lineNumber": 67
+        },
+        {
+          "caller": "reset",
+          "callee": "request",
+          "lineNumber": 67
+        },
+        {
+          "caller": "capturedMessages",
+          "callee": "request(app).get(`${api}/test-outbox`).query",
+          "lineNumber": 71
+        },
+        {
+          "caller": "capturedMessages",
+          "callee": "request(app).get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "capturedMessages",
+          "callee": "request",
+          "lineNumber": 71
+        },
+        {
+          "caller": "capturedMessages",
+          "callee": "assert.equal",
+          "lineNumber": 72
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "register",
+          "lineNumber": 77
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 78
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 79
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 80
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 81
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 82
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "prisma.user.findUnique",
+          "lineNumber": 82
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "capturedMessages",
+          "lineNumber": 84
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.equal",
+          "lineNumber": 85
+        },
+        {
+          "caller": "pendingSignup",
+          "callee": "assert.ok",
+          "lineNumber": 86
+        },
+        {
+          "caller": "assertActivatedOnce",
+          "callee": "prisma.user.findUniqueOrThrow",
+          "lineNumber": 91
+        },
+        {
+          "caller": "assertActivatedOnce",
+          "callee": "assert.ok",
+          "lineNumber": 95
+        },
+        {
+          "caller": "assertActivatedOnce",
+          "callee": "assert.equal",
+          "lineNumber": 96
+        },
+        {
+          "caller": "assertActivatedOnce",
+          "callee": "assert.deepEqual",
+          "lineNumber": 97
+        },
+        {
+          "caller": "assertActivatedOnce",
+          "callee": "account.transactions.map",
+          "lineNumber": 97
+        },
+        {
+          "caller": "signedInFixture",
+          "callee": "createTestUser",
+          "lineNumber": 103
+        },
+        {
+          "caller": "signedInFixture",
+          "callee": "newEmail",
+          "lineNumber": 103
+        },
+        {
+          "caller": "signedInFixture",
+          "callee": "login",
+          "lineNumber": 104
+        },
+        {
+          "caller": "signedInFixture",
+          "callee": "assert.equal",
+          "lineNumber": 105
+        },
+        {
+          "caller": "signedInFixture",
+          "callee": "assert.ok",
+          "lineNumber": 106
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "signedInFixture",
+          "lineNumber": 111
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "request(app).post(`${api}/forgot-password`).send",
+          "lineNumber": 112
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "request(app).post",
+          "lineNumber": 112
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "request",
+          "lineNumber": 112
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "assert.equal",
+          "lineNumber": 113
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "capturedMessages",
+          "lineNumber": 115
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "assert.equal",
+          "lineNumber": 116
+        },
+        {
+          "caller": "resetFixture",
+          "callee": "assert.ok",
+          "lineNumber": 117
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 12,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/77_blackbox_session_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 371,
+      "nonEmptyLines": 329,
+      "functions": [
+        {
+          "name": "audioFile",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "assertJsonError",
+          "startLine": 23,
+          "endLine": 27,
+          "params": [
+            "response",
+            "expectedStatus",
+            "expectedMessage"
+          ]
+        },
+        {
+          "name": "sessionFixture",
+          "startLine": 29,
+          "endLine": 39,
+          "params": [
+            "userId",
+            "status"
+          ]
+        },
+        {
+          "name": "trackFixture",
+          "startLine": 41,
+          "endLine": 49,
+          "params": [
+            "fileName",
+            "diagnosticResult"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "assertJsonError",
+          "callee": "assert.equal",
+          "lineNumber": 24
+        },
+        {
+          "caller": "assertJsonError",
+          "callee": "assert.match",
+          "lineNumber": 25
+        },
+        {
+          "caller": "assertJsonError",
+          "callee": "assert.match",
+          "lineNumber": 26
+        },
+        {
+          "caller": "sessionFixture",
+          "callee": "prisma.session.create",
+          "lineNumber": 30
+        },
+        {
+          "caller": "trackFixture",
+          "callee": "randomUUID",
+          "lineNumber": 44
+        },
+        {
+          "caller": "engineer",
+          "callee": "createTestUser",
+          "lineNumber": 57
+        },
+        {
+          "caller": "engineer",
+          "callee": "randomUUID",
+          "lineNumber": 57
+        },
+        {
+          "caller": "engineer",
+          "callee": "fixtureUserIds.push",
+          "lineNumber": 58
+        },
+        {
+          "caller": "engineer",
+          "callee": "jwt.sign",
+          "lineNumber": 62
+        },
+        {
+          "caller": "engineer",
+          "callee": "getJwtSecret",
+          "lineNumber": 62
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "ensureBucketExists",
+          "lineNumber": 137
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "request(app)\n        .post(`${SESSION_API}/upload-init`)\n        .set('Authorization', owner.authorization)\n        .send",
+          "lineNumber": 138
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "request(app)\n        .post(`${SESSION_API}/upload-init`)\n        .set",
+          "lineNumber": 138
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "request(app)\n        .post",
+          "lineNumber": 138
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "request",
+          "lineNumber": 138
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "assert.equal",
+          "lineNumber": 142
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "t.after",
+          "lineNumber": 145
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "s3Client.send",
+          "lineNumber": 146
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "Promise.all",
+          "lineNumber": 147
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "Contents.map",
+          "lineNumber": 147
+        },
+        {
+          "caller": "stagingFixture",
+          "callee": "s3Client.send",
+          "lineNumber": 147
+        },
+        {
+          "caller": "complete",
+          "callee": "request(app)\n        .post(`${SESSION_API}/${sessionId}/complete-upload`)\n        .set",
+          "lineNumber": 153
+        },
+        {
+          "caller": "complete",
+          "callee": "request(app)\n        .post",
+          "lineNumber": 153
+        },
+        {
+          "caller": "complete",
+          "callee": "request",
+          "lineNumber": 153
+        },
+        {
+          "caller": "pairRequest",
+          "callee": "request(app)\n        .post(`${SESSION_API}/${sessionId}/pairs`)\n        .set('Authorization', caller.authorization)\n        .send",
+          "lineNumber": 216
+        },
+        {
+          "caller": "pairRequest",
+          "callee": "request(app)\n        .post(`${SESSION_API}/${sessionId}/pairs`)\n        .set",
+          "lineNumber": 216
+        },
+        {
+          "caller": "pairRequest",
+          "callee": "request(app)\n        .post",
+          "lineNumber": 216
+        },
+        {
+          "caller": "pairRequest",
+          "callee": "request",
+          "lineNumber": 216
+        },
+        {
+          "caller": "pairSession",
+          "callee": "sessionFixture",
+          "lineNumber": 223
+        },
+        {
+          "caller": "pairSession",
+          "callee": "trackFixture",
+          "lineNumber": 223
+        },
+        {
+          "caller": "pairSession",
+          "callee": "trackFixture",
+          "lineNumber": 223
+        },
+        {
+          "caller": "assertPairRejected",
+          "callee": "assertJsonError",
+          "lineNumber": 232
+        },
+        {
+          "caller": "assertPairRejected",
+          "callee": "assert.equal",
+          "lineNumber": 233
+        },
+        {
+          "caller": "assertPairRejected",
+          "callee": "assert.equal",
+          "lineNumber": 234
+        },
+        {
+          "caller": "assertPairRejected",
+          "callee": "prisma.trackPair.count",
+          "lineNumber": 234
+        },
+        {
+          "caller": "diagnosedSession",
+          "callee": "sessionFixture",
+          "lineNumber": 295
+        },
+        {
+          "caller": "diagnosedSession",
+          "callee": "trackFixture",
+          "lineNumber": 295
+        },
+        {
+          "caller": "assertNoCharge",
+          "callee": "prisma.wallet.findUniqueOrThrow",
+          "lineNumber": 301
+        },
+        {
+          "caller": "assertNoCharge",
+          "callee": "assert.equal",
+          "lineNumber": 302
+        },
+        {
+          "caller": "assertNoCharge",
+          "callee": "assert.equal",
+          "lineNumber": 303
+        },
+        {
+          "caller": "assertNoCharge",
+          "callee": "prisma.tokenTransaction.count",
+          "lineNumber": 303
+        },
+        {
+          "caller": "assertReportError",
+          "callee": "assertJsonError",
+          "lineNumber": 307
+        },
+        {
+          "caller": "assertReportError",
+          "callee": "assert.equal",
+          "lineNumber": 308
+        },
+        {
+          "caller": "assertReportError",
+          "callee": "assert.equal",
+          "lineNumber": 309
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/78_blackbox_workbench_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 317,
+      "nonEmptyLines": 292,
+      "functions": [
+        {
+          "name": "oneSecondWav24",
+          "startLine": 20,
+          "endLine": 42,
+          "params": []
+        },
+        {
+          "name": "parseBinary",
+          "startLine": 44,
+          "endLine": 49,
+          "params": [
+            "response",
+            "callback"
+          ]
+        },
+        {
+          "name": "expectRejection",
+          "startLine": 51,
+          "endLine": 58,
+          "params": [
+            "call",
+            "status",
+            "message"
+          ]
+        },
+        {
+          "name": "expectWallet",
+          "startLine": 60,
+          "endLine": 67,
+          "params": [
+            "actor"
+          ]
+        },
+        {
+          "name": "storeAudio",
+          "startLine": 69,
+          "endLine": 71,
+          "params": [
+            "key",
+            "bytes"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "oneSecondWav24",
+          "callee": "Buffer.alloc",
+          "lineNumber": 24
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.write",
+          "lineNumber": 25
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 26
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.write",
+          "lineNumber": 27
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 28
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 29
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 30
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 31
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 32
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 33
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt16LE",
+          "lineNumber": 34
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.write",
+          "lineNumber": 35
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeUInt32LE",
+          "lineNumber": 36
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "Math.round",
+          "lineNumber": 38
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "Math.sin",
+          "lineNumber": 38
+        },
+        {
+          "caller": "oneSecondWav24",
+          "callee": "wav.writeIntLE",
+          "lineNumber": 39
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "response.on",
+          "lineNumber": 46
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "chunks.push",
+          "lineNumber": 46
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "response.on",
+          "lineNumber": 47
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "callback",
+          "lineNumber": 47
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "Buffer.concat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "parseBinary",
+          "callee": "response.on",
+          "lineNumber": 48
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "call.expect(status).expect",
+          "lineNumber": 52
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "call.expect",
+          "lineNumber": 52
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "assert.match",
+          "lineNumber": 53
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "assert.equal",
+          "lineNumber": 54
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "assert.equal",
+          "lineNumber": 56
+        },
+        {
+          "caller": "expectRejection",
+          "callee": "Object.hasOwn",
+          "lineNumber": 56
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "request(app).get('/api/v1/wallet/details').auth(actor.token, { type: 'bearer' }).expect",
+          "lineNumber": 61
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "request(app).get('/api/v1/wallet/details').auth",
+          "lineNumber": 61
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "request(app).get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "request",
+          "lineNumber": 61
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "assert.equal",
+          "lineNumber": 62
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "assert.deepEqual",
+          "lineNumber": 63
+        },
+        {
+          "caller": "expectWallet",
+          "callee": "body.transactions.map",
+          "lineNumber": 64
+        },
+        {
+          "caller": "storeAudio",
+          "callee": "s3Client.send",
+          "lineNumber": 70
+        },
+        {
+          "caller": "createActor",
+          "callee": "createTestUser",
+          "lineNumber": 89
+        },
+        {
+          "caller": "createActor",
+          "callee": "actorIds.push",
+          "lineNumber": 90
+        },
+        {
+          "caller": "createActor",
+          "callee": "jwt.sign",
+          "lineNumber": 95
+        },
+        {
+          "caller": "createActor",
+          "callee": "getJwtSecret",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listKeys",
+          "callee": "s3Client.send",
+          "lineNumber": 100
+        },
+        {
+          "caller": "listKeys",
+          "callee": "Contents.map",
+          "lineNumber": 101
+        },
+        {
+          "caller": "seedZipManifest",
+          "callee": "randomUUID",
+          "lineNumber": 105
+        },
+        {
+          "caller": "seedZipManifest",
+          "callee": "manifestKeys.push",
+          "lineNumber": 107
+        },
+        {
+          "caller": "seedZipManifest",
+          "callee": "redis.set",
+          "lineNumber": 108
+        },
+        {
+          "caller": "seedZipManifest",
+          "callee": "JSON.stringify",
+          "lineNumber": 108
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 0,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/79_blackbox_billing_admin_boundaries.test.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 114,
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/tests/helpers/testDb.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "createTestUser",
+          "startLine": 14,
+          "endLine": 47,
+          "params": []
+        },
+        {
+          "name": "cleanupTestData",
+          "startLine": 52,
+          "endLine": 70,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TEST_EMAIL_DOMAIN",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "createTestUser",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "cleanupTestData",
+          "line": 52,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createTestUser",
+          "callee": "Date.now",
+          "lineNumber": 23
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "Math.floor",
+          "lineNumber": 23
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "Math.random",
+          "lineNumber": 23
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "bcrypt.hash",
+          "lineNumber": 24
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "prisma.$transaction",
+          "lineNumber": 26
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "tx.user.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "createTestUser",
+          "callee": "tx.wallet.create",
+          "lineNumber": 38
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "LoginRateLimiter.clearAll",
+          "lineNumber": 54
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "TokenRevocationService.clearAll",
+          "lineNumber": 55
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "PasswordResetService.clearAll",
+          "lineNumber": 56
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "clearAllRateLimitStores",
+          "lineNumber": 57
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "prisma.user.deleteMany",
+          "lineNumber": 58
+        },
+        {
+          "caller": "cleanupTestData",
+          "callee": "console.warn",
+          "lineNumber": 68
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 3,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

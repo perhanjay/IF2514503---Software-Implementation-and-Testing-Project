@@ -1,0 +1,4102 @@
+{
+  "nodes": [
+    {
+      "id": "file:frontend/src/App.vue",
+      "type": "file",
+      "name": "App.vue",
+      "filePath": "frontend/src/App.vue",
+      "summary": "Menjadi komponen akar Vue yang menampilkan halaman sesuai rute aktif.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/components/AppNavbar.vue",
+      "type": "file",
+      "name": "AppNavbar.vue",
+      "filePath": "frontend/src/components/AppNavbar.vue",
+      "summary": "Menyediakan navigasi aplikasi, menu akun, serta formulir untuk memperbarui profil atau mengganti kata sandi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/AppNavbar.vue:openSettingsModal",
+      "type": "function",
+      "name": "openSettingsModal",
+      "filePath": "frontend/src/components/AppNavbar.vue",
+      "summary": "Menjalankan logika openSettingsModal di AppNavbar.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        85,
+        98
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/AppNavbar.vue:handleKeyDown",
+      "type": "function",
+      "name": "handleKeyDown",
+      "filePath": "frontend/src/components/AppNavbar.vue",
+      "summary": "Menjalankan logika handleKeyDown di AppNavbar.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        108,
+        117
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/AppNavbar.vue:handleUpdateProfile",
+      "type": "function",
+      "name": "handleUpdateProfile",
+      "filePath": "frontend/src/components/AppNavbar.vue",
+      "summary": "Menjalankan logika handleUpdateProfile di AppNavbar.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        129,
+        151
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/AppNavbar.vue:handleChangePassword",
+      "type": "function",
+      "name": "handleChangePassword",
+      "filePath": "frontend/src/components/AppNavbar.vue",
+      "summary": "Menjalankan logika handleChangePassword di AppNavbar.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        153,
+        191
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "file",
+      "name": "UserSupportDrawer.vue",
+      "filePath": "frontend/src/components/admin/UserSupportDrawer.vue",
+      "summary": "Menggabungkan informasi pengguna, riwayat token, dan tindakan admin dalam panel samping.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "type": "file",
+      "name": "WaveformSplitterCanvas.vue",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menggambar waveform yang bisa diedit dan menangani pemilihan, penggeseran batas, serta pemotongan region.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRoundedRect",
+      "type": "function",
+      "name": "drawRoundedRect",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika drawRoundedRect di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        137,
+        150
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawHandleTag",
+      "type": "function",
+      "name": "drawHandleTag",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika drawHandleTag di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        152,
+        174
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRegionBadge",
+      "type": "function",
+      "name": "drawRegionBadge",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika drawRegionBadge di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        176,
+        193
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:renderCanvas",
+      "type": "function",
+      "name": "renderCanvas",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika renderCanvas di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        195,
+        448
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:getLocalPoint",
+      "type": "function",
+      "name": "getLocalPoint",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika getLocalPoint di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        458,
+        467
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:hitTestSelectedHandles",
+      "type": "function",
+      "name": "hitTestSelectedHandles",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika hitTestSelectedHandles di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        469,
+        507
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:applyPointerDrag",
+      "type": "function",
+      "name": "applyPointerDrag",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika applyPointerDrag di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        509,
+        551
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerDown",
+      "type": "function",
+      "name": "handlePointerDown",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika handlePointerDown di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        566,
+        612
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerMove",
+      "type": "function",
+      "name": "handlePointerMove",
+      "filePath": "frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "summary": "Menjalankan logika handlePointerMove di WaveformSplitterCanvas.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        614,
+        651
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "file",
+      "name": "ForgotPasswordModal.vue",
+      "filePath": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "summary": "Meminta tautan pemulihan dan menerima kata sandi baru ketika pengguna memiliki token reset.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "akun"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/auth/ForgotPasswordModal.vue:handleRequestReset",
+      "type": "function",
+      "name": "handleRequestReset",
+      "filePath": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "summary": "Menjalankan logika handleRequestReset di ForgotPasswordModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        76,
+        105
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/auth/ForgotPasswordModal.vue:handleExecuteReset",
+      "type": "function",
+      "name": "handleExecuteReset",
+      "filePath": "frontend/src/components/auth/ForgotPasswordModal.vue",
+      "summary": "Menjalankan logika handleExecuteReset di ForgotPasswordModal.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "akun"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        107,
+        138
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "file",
+      "name": "AssetSplitterTab.vue",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Memuat audio, mendeteksi area aktif, dan menyediakan penyunting region dengan waveform sebelum mengekspor potongan.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "function",
+      "name": "getDefaultNamePrefix",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika getDefaultNamePrefix di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        154,
+        163
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:extractPeaks",
+      "type": "function",
+      "name": "extractPeaks",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika extractPeaks di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        183,
+        208
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:detectRegionsFromBuffer",
+      "type": "function",
+      "name": "detectRegionsFromBuffer",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika detectRegionsFromBuffer di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        215,
+        345
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:runAutoDetection",
+      "type": "function",
+      "name": "runAutoDetection",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika runAutoDetection di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        347,
+        372
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:ensureAudioContext",
+      "type": "function",
+      "name": "ensureAudioContext",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika ensureAudioContext di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        385,
+        394
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopResultAudioPreview",
+      "type": "function",
+      "name": "stopResultAudioPreview",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika stopResultAudioPreview di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        403,
+        417
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopActiveSource",
+      "type": "function",
+      "name": "stopActiveSource",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika stopActiveSource di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        419,
+        474
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:disposeAudio",
+      "type": "function",
+      "name": "disposeAudio",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika disposeAudio di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        491,
+        505
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startRafLoop",
+      "type": "function",
+      "name": "startRafLoop",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika startRafLoop di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        507,
+        525
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "type": "function",
+      "name": "startBufferAt",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika startBufferAt di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        527,
+        565
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:togglePlayPause",
+      "type": "function",
+      "name": "togglePlayPause",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika togglePlayPause di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        567,
+        576
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleRegionClipPlay",
+      "type": "function",
+      "name": "toggleRegionClipPlay",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika toggleRegionClipPlay di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        591,
+        603
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleResultAssetPreview",
+      "type": "function",
+      "name": "toggleResultAssetPreview",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika toggleResultAssetPreview di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        605,
+        642
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:loadRawSourceBuffer",
+      "type": "function",
+      "name": "loadRawSourceBuffer",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika loadRawSourceBuffer di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        648,
+        697
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleUpdateRegionBounds",
+      "type": "function",
+      "name": "handleUpdateRegionBounds",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleUpdateRegionBounds di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        741,
+        759
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleSplitRegionAt",
+      "type": "function",
+      "name": "handleSplitRegionAt",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleSplitRegionAt di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        770,
+        810
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:findLargestAvailableGap",
+      "type": "function",
+      "name": "findLargestAvailableGap",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika findLargestAvailableGap di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        818,
+        846
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleAddManualRegion",
+      "type": "function",
+      "name": "handleAddManualRegion",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleAddManualRegion di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        848,
+        866
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleMergeWithNext",
+      "type": "function",
+      "name": "handleMergeWithNext",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleMergeWithNext di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        868,
+        890
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleDeleteRegion",
+      "type": "function",
+      "name": "handleDeleteRegion",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleDeleteRegion di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        892,
+        908
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleApplyBatchPrefix",
+      "type": "function",
+      "name": "handleApplyBatchPrefix",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleApplyBatchPrefix di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        910,
+        922
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:validateLocalFile",
+      "type": "function",
+      "name": "validateLocalFile",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika validateLocalFile di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        928,
+        940
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleLocalFileAssign",
+      "type": "function",
+      "name": "handleLocalFileAssign",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleLocalFileAssign di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        942,
+        951
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleExecuteSplit",
+      "type": "function",
+      "name": "handleExecuteSplit",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleExecuteSplit di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        971,
+        989
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleDownloadSingleAsset",
+      "type": "function",
+      "name": "handleDownloadSingleAsset",
+      "filePath": "frontend/src/components/workbench/AssetSplitterTab.vue",
+      "summary": "Menjalankan logika handleDownloadSingleAsset di AssetSplitterTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        991,
+        1001
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "file",
+      "name": "StemSeparatorTab.vue",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Mengirim audio untuk pemisahan stem, menyajikan hasil dalam pemutar sinkron, serta menyediakan ekspor dan pengiriman ke Studio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:validateFile",
+      "type": "function",
+      "name": "validateFile",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika validateFile di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        95
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:assignSelectedFile",
+      "type": "function",
+      "name": "assignSelectedFile",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika assignSelectedFile di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        97,
+        107
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleStartSeparation",
+      "type": "function",
+      "name": "handleStartSeparation",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika handleStartSeparation di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        132,
+        150
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:ensureAudioContext",
+      "type": "function",
+      "name": "ensureAudioContext",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika ensureAudioContext di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        156,
+        168
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:disconnectActiveNodes",
+      "type": "function",
+      "name": "disconnectActiveNodes",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika disconnectActiveNodes di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        177,
+        197
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:disposeAudio",
+      "type": "function",
+      "name": "disposeAudio",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika disposeAudio di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        209,
+        231
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startRafLoop",
+      "type": "function",
+      "name": "startRafLoop",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika startRafLoop di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        250,
+        263
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "type": "function",
+      "name": "startNodesAt",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika startNodesAt di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        265,
+        296
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:togglePlayPause",
+      "type": "function",
+      "name": "togglePlayPause",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika togglePlayPause di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        298,
+        307
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleSeekInput",
+      "type": "function",
+      "name": "handleSeekInput",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika handleSeekInput di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        313,
+        322
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:loadAllStemBuffers",
+      "type": "function",
+      "name": "loadAllStemBuffers",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika loadAllStemBuffers di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        342,
+        398
+      ]
+    },
+    {
+      "id": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleDownloadSingleStem",
+      "type": "function",
+      "name": "handleDownloadSingleStem",
+      "filePath": "frontend/src/components/workbench/StemSeparatorTab.vue",
+      "summary": "Menjalankan logika handleDownloadSingleStem di StemSeparatorTab.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        431,
+        441
+      ]
+    },
+    {
+      "id": "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+      "type": "file",
+      "name": "DeleteSessionModal.vue",
+      "filePath": "frontend/src/components/workspace/DeleteSessionModal.vue",
+      "summary": "Meminta konfirmasi pengguna sebelum Studio menghapus sesi.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "type": "file",
+      "name": "InsufficientTokenModal.vue",
+      "filePath": "frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "summary": "Menjelaskan saat saldo tidak cukup dan mengarahkan pengguna ke halaman pembelian token atau pendaftaran.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/main.js",
+      "type": "file",
+      "name": "main.js",
+      "filePath": "frontend/src/main.js",
+      "summary": "Memulai aplikasi Vue, memasang Pinia dan router, serta memulihkan header autentikasi dari token yang tersimpan di browser.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:frontend/src/router/index.js",
+      "type": "file",
+      "name": "index.js",
+      "filePath": "frontend/src/router/index.js",
+      "summary": "Mendefinisikan rute halaman dan mengatur pengalihan untuk pengguna yang belum masuk maupun pengguna dengan peran admin.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/stores/auth.js",
+      "type": "file",
+      "name": "auth.js",
+      "filePath": "frontend/src/stores/auth.js",
+      "summary": "Menyimpan identitas dan token sesi di Pinia, menyelaraskan header Axios, dan menyegarkan informasi akun dari API.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "akun"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:frontend/src/stores/workbench.js",
+      "type": "file",
+      "name": "workbench.js",
+      "filePath": "frontend/src/stores/workbench.js",
+      "summary": "Mengoordinasikan unggah audio, pemisahan stem, pemotongan region, pemantauan pekerjaan, unduhan hasil, dan pengiriman stem ke Studio.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "alat-audio"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/stores/workbench.js:extractBlobError",
+      "type": "function",
+      "name": "extractBlobError",
+      "filePath": "frontend/src/stores/workbench.js",
+      "summary": "Membaca respons galat berupa blob agar UI dapat menampilkan pesan yang sesuai.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        34
+      ]
+    },
+    {
+      "id": "function:frontend/src/stores/workbench.js:fetchAndTriggerBlobDownload",
+      "type": "function",
+      "name": "fetchAndTriggerBlobDownload",
+      "filePath": "frontend/src/stores/workbench.js",
+      "summary": "Mengambil berkas dari API dan memicu unduhan melalui browser.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        36,
+        48
+      ]
+    },
+    {
+      "id": "function:frontend/src/stores/workbench.js:createEmptySplitterSource",
+      "type": "function",
+      "name": "createEmptySplitterSource",
+      "filePath": "frontend/src/stores/workbench.js",
+      "summary": "Membuat keadaan awal sumber audio untuk alat pemotong.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        55,
+        64
+      ]
+    },
+    {
+      "id": "function:frontend/src/stores/workbench.js:extractFilenameFromHeader",
+      "type": "function",
+      "name": "extractFilenameFromHeader",
+      "filePath": "frontend/src/stores/workbench.js",
+      "summary": "Mengambil nama berkas dari header Content-Disposition dengan nama pengganti bila diperlukan.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "alat-audio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        72,
+        89
+      ]
+    },
+    {
+      "id": "file:frontend/src/utils/guest.js",
+      "type": "file",
+      "name": "guest.js",
+      "filePath": "frontend/src/utils/guest.js",
+      "summary": "Menentukan apakah data akun yang diterima mewakili pengguna tamu.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:frontend/src/utils/guest.js:isGuestUser",
+      "type": "function",
+      "name": "isGuestUser",
+      "filePath": "frontend/src/utils/guest.js",
+      "summary": "Mengenali akun tamu dari data pengguna.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": "file:frontend/src/utils/presignedUpload.js",
+      "type": "file",
+      "name": "presignedUpload.js",
+      "filePath": "frontend/src/utils/presignedUpload.js",
+      "summary": "Memeriksa jenis serta batas unggahan dan mengirim berkas langsung ke URL penyimpanan bertanda tangan sambil melaporkan progres.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/utils/presignedUpload.js:inferAudioContentType",
+      "type": "function",
+      "name": "inferAudioContentType",
+      "filePath": "frontend/src/utils/presignedUpload.js",
+      "summary": "Menentukan tipe konten audio yang perlu dikirim saat membuat atau memakai URL unggah.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        27
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/presignedUpload.js:classifySelectedSessionFiles",
+      "type": "function",
+      "name": "classifySelectedSessionFiles",
+      "filePath": "frontend/src/utils/presignedUpload.js",
+      "summary": "Menyaring pilihan menjadi kumpulan track audio atau satu arsip ZIP serta memeriksa batas unggah.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        72
+      ]
+    },
+    {
+      "id": "function:frontend/src/utils/presignedUpload.js:uploadFileToPresignedUrl",
+      "type": "function",
+      "name": "uploadFileToPresignedUrl",
+      "filePath": "frontend/src/utils/presignedUpload.js",
+      "summary": "Mengirim berkas lewat permintaan PUT dan meneruskan progres atau galat unggah.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        77,
+        138
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/AdminTransactionsView.vue",
+      "type": "file",
+      "name": "AdminTransactionsView.vue",
+      "filePath": "frontend/src/views/AdminTransactionsView.vue",
+      "summary": "Memuat transaksi admin dari API berdasarkan filter dan halaman, lalu membuka rincian akun dari transaksi yang dipilih.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:frontend/src/views/AdminTransactionsView.vue:fetchTransactions",
+      "type": "function",
+      "name": "fetchTransactions",
+      "filePath": "frontend/src/views/AdminTransactionsView.vue",
+      "summary": "Menjalankan logika fetchTransactions di AdminTransactionsView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        59
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/AdminTransactionsView.vue:clearFilters",
+      "type": "function",
+      "name": "clearFilters",
+      "filePath": "frontend/src/views/AdminTransactionsView.vue",
+      "summary": "Menjalankan logika clearFilters di AdminTransactionsView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        82,
+        91
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/AdminUsersView.vue",
+      "type": "file",
+      "name": "AdminUsersView.vue",
+      "filePath": "frontend/src/views/AdminUsersView.vue",
+      "summary": "Memuat daftar pengguna dari API admin serta membuka panel pengelolaan akun untuk baris yang dipilih.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/AdminUsersView.vue:fetchUsers",
+      "type": "function",
+      "name": "fetchUsers",
+      "filePath": "frontend/src/views/AdminUsersView.vue",
+      "summary": "Menjalankan logika fetchUsers di AdminUsersView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        43,
+        64
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/AdminUsersView.vue:clearFilters",
+      "type": "function",
+      "name": "clearFilters",
+      "filePath": "frontend/src/views/AdminUsersView.vue",
+      "summary": "Menjalankan logika clearFilters di AdminUsersView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        95,
+        105
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "type": "file",
+      "name": "AudioWorkbenchView.vue",
+      "filePath": "frontend/src/views/AudioWorkbenchView.vue",
+      "summary": "Menampilkan dua alat Workbench, yaitu pemisah stem dan pemotong audio, serta membuka akses awal bagi pengguna tamu.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/AudioWorkbenchView.vue:handleTabKeyDown",
+      "type": "function",
+      "name": "handleTabKeyDown",
+      "filePath": "frontend/src/views/AudioWorkbenchView.vue",
+      "summary": "Menjalankan logika handleTabKeyDown di AudioWorkbenchView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        56,
+        77
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/BillingView.vue",
+      "type": "file",
+      "name": "BillingView.vue",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Mengambil saldo, riwayat, dan paket token, menjalankan klaim harian, dan mengelola proses checkout Midtrans.",
+      "tags": [
+        "antarmuka",
+        "kode",
+        "pembayaran"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:startOrderPolling",
+      "type": "function",
+      "name": "startOrderPolling",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika startOrderPolling di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        53,
+        68
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:loadWallet",
+      "type": "function",
+      "name": "loadWallet",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika loadWallet di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        83,
+        96
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:loadPackages",
+      "type": "function",
+      "name": "loadPackages",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika loadPackages di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        98,
+        113
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:handleClaimDaily",
+      "type": "function",
+      "name": "handleClaimDaily",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika handleClaimDaily di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        115,
+        134
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:handleCheckout",
+      "type": "function",
+      "name": "handleCheckout",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika handleCheckout di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        136,
+        160
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/BillingView.vue:handleCheckOrderStatus",
+      "type": "function",
+      "name": "handleCheckOrderStatus",
+      "filePath": "frontend/src/views/BillingView.vue",
+      "summary": "Menjalankan logika handleCheckOrderStatus di BillingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi",
+        "pembayaran"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        162,
+        207
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/DashboardView.vue",
+      "type": "file",
+      "name": "DashboardView.vue",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Mengelola alur Studio dari unggah dan pemeriksaan berkas hingga klasifikasi, diagnosis, perbaikan, perbandingan A/B, serta unduhan.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:ensureStudioSocket",
+      "type": "function",
+      "name": "ensureStudioSocket",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menyambungkan Studio ke Socket.IO dan mendengarkan progres, keberhasilan, atau kegagalan pekerjaan sesi.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        105,
+        144
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:cleanupStudioSocket",
+      "type": "function",
+      "name": "cleanupStudioSocket",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika cleanupStudioSocket di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        146,
+        156
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "function",
+      "name": "waitForSessionCompletion",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menunggu hasil pekerjaan sambil memeriksa status melalui jalur API ketika diperlukan.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        158,
+        204
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:extractApiError",
+      "type": "function",
+      "name": "extractApiError",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika extractApiError di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        247,
+        261
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "function",
+      "name": "handleActionError",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleActionError di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        263,
+        272
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "function",
+      "name": "upsertSessionInList",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika upsertSessionInList di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        303,
+        312
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleClaimDaily",
+      "type": "function",
+      "name": "handleClaimDaily",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleClaimDaily di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        314,
+        333
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleVerify",
+      "type": "function",
+      "name": "handleVerify",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleVerify di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        335,
+        349
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "function",
+      "name": "setActiveStepTab",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika setActiveStepTab di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        393,
+        403
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "type": "function",
+      "name": "handleClassify",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Memicu klasifikasi track melalui API lalu menerapkan hasil ke sesi yang sedang ditampilkan.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        405,
+        431
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleUpdateTrackLabel",
+      "type": "function",
+      "name": "handleUpdateTrackLabel",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleUpdateTrackLabel di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        433,
+        446
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleUnpair",
+      "type": "function",
+      "name": "handleUnpair",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleUnpair di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        448,
+        461
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleCreatePair",
+      "type": "function",
+      "name": "handleCreatePair",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleCreatePair di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        463,
+        492
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleFinalizeClassification",
+      "type": "function",
+      "name": "handleFinalizeClassification",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleFinalizeClassification di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        494,
+        513
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "type": "function",
+      "name": "handleDiagnose",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Memulai diagnosis audio dan memperbarui tampilan dengan hasil pemeriksaan ketika tersedia.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        515,
+        542
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:applyRepairResult",
+      "type": "function",
+      "name": "applyRepairResult",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Memasukkan hasil perbaikan ke state Studio dan memperbarui tampilan sesi serta tautan pemutar.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        544,
+        580
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleRepairAuto",
+      "type": "function",
+      "name": "handleRepairAuto",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Meminta perbaikan otomatis berdasarkan hasil diagnosis sesi.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        582,
+        610
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:openCustomRepairModal",
+      "type": "function",
+      "name": "openCustomRepairModal",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika openCustomRepairModal di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        612,
+        628
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleRepairCustom",
+      "type": "function",
+      "name": "handleRepairCustom",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Mengirim pilihan perbaikan per track dari dialog Studio ke API.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        630,
+        663
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleDownloadZip",
+      "type": "function",
+      "name": "handleDownloadZip",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Meminta arsip audio hasil sesi dalam format yang dipilih pengguna.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        668,
+        700
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleDownloadReport",
+      "type": "function",
+      "name": "handleDownloadReport",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Mengambil laporan diagnosis sesi dan memicunya sebagai unduhan.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        702,
+        733
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:saveRename",
+      "type": "function",
+      "name": "saveRename",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika saveRename di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        775,
+        793
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleDeleteSession",
+      "type": "function",
+      "name": "handleDeleteSession",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleDeleteSession di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        799,
+        814
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:getSessionHealthData",
+      "type": "function",
+      "name": "getSessionHealthData",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika getSessionHealthData di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        816,
+        871
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:handleFolderTabKeyDown",
+      "type": "function",
+      "name": "handleFolderTabKeyDown",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika handleFolderTabKeyDown di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        899,
+        915
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/DashboardView.vue:getSessionStatusPill",
+      "type": "function",
+      "name": "getSessionStatusPill",
+      "filePath": "frontend/src/views/DashboardView.vue",
+      "summary": "Menjalankan logika getSessionStatusPill di DashboardView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        917,
+        951
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/LandingView.vue",
+      "type": "file",
+      "name": "LandingView.vue",
+      "filePath": "frontend/src/views/LandingView.vue",
+      "summary": "Memperkenalkan Studio dan Workbench serta menyediakan akses cepat untuk pengguna tamu.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/LandingView.vue:onPosterPointerUp",
+      "type": "function",
+      "name": "onPosterPointerUp",
+      "filePath": "frontend/src/views/LandingView.vue",
+      "summary": "Menjalankan logika onPosterPointerUp di LandingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        280,
+        290
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/LandingView.vue:getPosterCardStyle",
+      "type": "function",
+      "name": "getPosterCardStyle",
+      "filePath": "frontend/src/views/LandingView.vue",
+      "summary": "Menjalankan logika getPosterCardStyle di LandingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        292,
+        321
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/LandingView.vue:launchStudioInstantly",
+      "type": "function",
+      "name": "launchStudioInstantly",
+      "filePath": "frontend/src/views/LandingView.vue",
+      "summary": "Menjalankan logika launchStudioInstantly di LandingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        323,
+        337
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/LandingView.vue:launchWorkbenchInstantly",
+      "type": "function",
+      "name": "launchWorkbenchInstantly",
+      "filePath": "frontend/src/views/LandingView.vue",
+      "summary": "Menjalankan logika launchWorkbenchInstantly di LandingView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        339,
+        354
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/LoginView.vue",
+      "type": "file",
+      "name": "LoginView.vue",
+      "filePath": "frontend/src/views/LoginView.vue",
+      "summary": "Memproses login dengan email dan kata sandi, menyiapkan verifikasi Turnstile bila aktif, dan menampilkan pilihan pemulihan akun.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:frontend/src/views/LoginView.vue:syncRouteParams",
+      "type": "function",
+      "name": "syncRouteParams",
+      "filePath": "frontend/src/views/LoginView.vue",
+      "summary": "Menjalankan logika syncRouteParams di LoginView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        51,
+        65
+      ]
+    },
+    {
+      "id": "function:frontend/src/views/LoginView.vue:handleLogin",
+      "type": "function",
+      "name": "handleLogin",
+      "filePath": "frontend/src/views/LoginView.vue",
+      "summary": "Menjalankan logika handleLogin di LoginView.vue.",
+      "tags": [
+        "antarmuka",
+        "fungsi"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        80,
+        106
+      ]
+    },
+    {
+      "id": "file:frontend/src/views/PrivacyView.vue",
+      "type": "file",
+      "name": "PrivacyView.vue",
+      "filePath": "frontend/src/views/PrivacyView.vue",
+      "summary": "Menampilkan kebijakan privasi Polaris Audio dalam tata letak dokumen publik.",
+      "tags": [
+        "antarmuka",
+        "kode"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "function:frontend/src/components/AppNavbar.vue:openSettingsModal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "function:frontend/src/components/AppNavbar.vue:handleKeyDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "function:frontend/src/components/AppNavbar.vue:handleUpdateProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/AppNavbar.vue",
+      "target": "function:frontend/src/components/AppNavbar.vue:handleChangePassword",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/composables/useDialogFocus.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/composables/useUserSupportActions.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/components/admin/AdminUserOverviewCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/components/admin/AdminUserLedgerSection.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/components/admin/AdminAccountSecurityCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/src/components/admin/AdminSecurityConfirmModals.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "target": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "file:frontend/tests/waveformSplitterCanvas.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRoundedRect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawHandleTag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRegionBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:renderCanvas",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:getLocalPoint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:hitTestSelectedHandles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:applyPointerDrag",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerMove",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawHandleTag",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRoundedRect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRegionBadge",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRoundedRect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:renderCanvas",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRoundedRect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:renderCanvas",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawRegionBadge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:renderCanvas",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:drawHandleTag",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerDown",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:getLocalPoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerDown",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:hitTestSelectedHandles",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerDown",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:applyPointerDrag",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerMove",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:getLocalPoint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:handlePointerMove",
+      "target": "function:frontend/src/components/audio/WaveformSplitterCanvas.vue:hitTestSelectedHandles",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/src/composables/useDialogFocus.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/src/composables/useAuthProviders.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Dialog meminta tautan reset dan mengirim kata sandi baru melalui API."
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "file:frontend/tests/forgotPasswordModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "function:frontend/src/components/auth/ForgotPasswordModal.vue:handleRequestReset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "target": "function:frontend/src/components/auth/ForgotPasswordModal.vue:handleExecuteReset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "file:frontend/src/components/audio/WaveformSplitterCanvas.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:extractPeaks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:detectRegionsFromBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:runAutoDetection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:ensureAudioContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopResultAudioPreview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopActiveSource",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:disposeAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startRafLoop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:togglePlayPause",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleRegionClipPlay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleResultAssetPreview",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:loadRawSourceBuffer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleUpdateRegionBounds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleSplitRegionAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:findLargestAvailableGap",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleAddManualRegion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleMergeWithNext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleDeleteRegion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleApplyBatchPrefix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:validateLocalFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleLocalFileAssign",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleExecuteSplit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleDownloadSingleAsset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:runAutoDetection",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:detectRegionsFromBuffer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:runAutoDetection",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopResultAudioPreview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:ensureAudioContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopActiveSource",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startRafLoop",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:togglePlayPause",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleRegionClipPlay",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:startBufferAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:toggleResultAssetPreview",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:stopResultAudioPreview",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:loadRawSourceBuffer",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:ensureAudioContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:loadRawSourceBuffer",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:extractPeaks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:loadRawSourceBuffer",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:runAutoDetection",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleAddManualRegion",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:findLargestAvailableGap",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleAddManualRegion",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleApplyBatchPrefix",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleLocalFileAssign",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:validateLocalFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/AssetSplitterTab.vue:handleExecuteSplit",
+      "target": "function:frontend/src/components/workbench/AssetSplitterTab.vue:getDefaultNamePrefix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:validateFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:assignSelectedFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleStartSeparation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:ensureAudioContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:disconnectActiveNodes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:disposeAudio",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startRafLoop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:togglePlayPause",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleSeekInput",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:loadAllStemBuffers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleDownloadSingleStem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:assignSelectedFile",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:validateFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleStartSeparation",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:validateFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:ensureAudioContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:disconnectActiveNodes",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startRafLoop",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:togglePlayPause",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:handleSeekInput",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:startNodesAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/components/workbench/StemSeparatorTab.vue:loadAllStemBuffers",
+      "target": "function:frontend/src/components/workbench/StemSeparatorTab.vue:ensureAudioContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+      "target": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "target": "file:frontend/tests/workspaceDialogControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/main.js",
+      "target": "file:frontend/src/App.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/main.js",
+      "target": "file:frontend/src/router/index.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/main.js",
+      "target": "file:frontend/src/style.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/views/BillingView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/views/DashboardView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/views/LandingView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/views/LoginView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/src/views/RegisterView.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/legalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/router/index.js",
+      "target": "file:frontend/tests/routerGuards.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Store memakai API profil akun untuk menyegarkan identitas dan saldo pengguna."
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/appNavbar.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authStore.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authVerificationFlows.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/userSupportDrawer.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/auth.js",
+      "target": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/src/utils/presignedUpload.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:backend/src/routes/workbenchRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Store menjalankan pemisahan stem atau pemotongan audio dan mengambil hasilnya dari API Workbench."
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "file:frontend/tests/workbenchPolling.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "function:frontend/src/stores/workbench.js:extractBlobError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "function:frontend/src/stores/workbench.js:fetchAndTriggerBlobDownload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "function:frontend/src/stores/workbench.js:createEmptySplitterSource",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/stores/workbench.js",
+      "target": "function:frontend/src/stores/workbench.js:extractFilenameFromHeader",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/stores/workbench.js:fetchAndTriggerBlobDownload",
+      "target": "function:frontend/src/stores/workbench.js:extractFilenameFromHeader",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/guest.js",
+      "target": "function:frontend/src/utils/guest.js:isGuestUser",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/guest.js",
+      "target": "function:frontend/src/utils/guest.js:isGuestUser",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/presignedUpload.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/uploadSessionControls.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "file:frontend/tests/workbenchActions.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:inferAudioContentType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:inferAudioContentType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:classifySelectedSessionFiles",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:classifySelectedSessionFiles",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:uploadFileToPresignedUrl",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/utils/presignedUpload.js",
+      "target": "function:frontend/src/utils/presignedUpload.js:uploadFileToPresignedUrl",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/utils/presignedUpload.js:uploadFileToPresignedUrl",
+      "target": "function:frontend/src/utils/presignedUpload.js:inferAudioContentType",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/src/components/admin/AdminTransactionsDirectory.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:backend/src/routes/adminTransactionRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman mengambil daftar transaksi sesuai filter admin."
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "function:frontend/src/views/AdminTransactionsView.vue:fetchTransactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/AdminTransactionsView.vue",
+      "target": "function:frontend/src/views/AdminTransactionsView.vue:clearFilters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/AdminTransactionsView.vue:clearFilters",
+      "target": "function:frontend/src/views/AdminTransactionsView.vue:fetchTransactions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/src/components/admin/AdminUsersDirectory.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/src/components/admin/UserSupportDrawer.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/src/utils/adminFormatters.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:backend/src/routes/adminUserRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman mengambil daftar akun untuk pengelolaan pengguna."
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "function:frontend/src/views/AdminUsersView.vue:fetchUsers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/AdminUsersView.vue",
+      "target": "function:frontend/src/views/AdminUsersView.vue:clearFilters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/AdminUsersView.vue:clearFilters",
+      "target": "function:frontend/src/views/AdminUsersView.vue:fetchUsers",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/src/components/workbench/StemSeparatorTab.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/src/components/workbench/AssetSplitterTab.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "file:frontend/tests/workbenchComponents.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/AudioWorkbenchView.vue",
+      "target": "function:frontend/src/views/AudioWorkbenchView.vue:handleTabKeyDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/components/billing/WalletBalanceCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/components/billing/TokenPackageSelector.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/components/billing/TokenLedgerCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:backend/src/routes/walletRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman mengambil rincian dompet dan menjalankan klaim token harian."
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:backend/src/routes/paymentRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman membaca daftar paket, memulai checkout, dan memeriksa status pembayaran."
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "file:frontend/tests/criticalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:startOrderPolling",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:loadWallet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:loadPackages",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:handleClaimDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:handleCheckout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/BillingView.vue",
+      "target": "function:frontend/src/views/BillingView.vue:handleCheckOrderStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/BillingView.vue:startOrderPolling",
+      "target": "function:frontend/src/views/BillingView.vue:handleCheckOrderStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/BillingView.vue:handleClaimDaily",
+      "target": "function:frontend/src/views/BillingView.vue:loadWallet",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/BillingView.vue:handleCheckout",
+      "target": "function:frontend/src/views/BillingView.vue:startOrderPolling",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/BillingView.vue:handleCheckOrderStatus",
+      "target": "function:frontend/src/views/BillingView.vue:loadWallet",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/views/UploadSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/TrackClassificationCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/HealthScoreGauge.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/DiagnosticTrackCard.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/audio/MultitrackAuditionPanel.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/workspace/DeleteSessionModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/workspace/CustomRepairModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/workspace/InsufficientTokenModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/components/ui/RetroSelect.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/composables/useStemAudioPlayer.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/src/utils/guest.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:backend/src/routes/sessionRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Studio memanggil API sesi untuk verifikasi, klasifikasi, diagnosis, perbaikan, dan unduhan."
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:backend/src/services/sessionService.js",
+      "type": "subscribes",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Studio menerima progres, keberhasilan, atau kegagalan pekerjaan melalui peristiwa Socket.IO."
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/tests/dashboardView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "file:frontend/tests/insufficientTokenModal.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:ensureStudioSocket",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:cleanupStudioSocket",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:extractApiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleClaimDaily",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleVerify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleUpdateTrackLabel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleUnpair",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleCreatePair",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleFinalizeClassification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:applyRepairResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleRepairAuto",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:openCustomRepairModal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleRepairCustom",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleDownloadZip",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleDownloadReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:saveRename",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleDeleteSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:getSessionHealthData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:handleFolderTabKeyDown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/DashboardView.vue",
+      "target": "function:frontend/src/views/DashboardView.vue:getSessionStatusPill",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "target": "function:frontend/src/views/DashboardView.vue:ensureStudioSocket",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "target": "function:frontend/src/views/DashboardView.vue:extractApiError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleVerify",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "target": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "target": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "target": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleClassify",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleFinalizeClassification",
+      "target": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleFinalizeClassification",
+      "target": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleFinalizeClassification",
+      "target": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "target": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "target": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "target": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDiagnose",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:applyRepairResult",
+      "target": "function:frontend/src/views/DashboardView.vue:upsertSessionInList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairAuto",
+      "target": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairAuto",
+      "target": "function:frontend/src/views/DashboardView.vue:applyRepairResult",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairAuto",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairCustom",
+      "target": "function:frontend/src/views/DashboardView.vue:waitForSessionCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairCustom",
+      "target": "function:frontend/src/views/DashboardView.vue:applyRepairResult",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleRepairCustom",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDownloadZip",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleDownloadReport",
+      "target": "function:frontend/src/views/DashboardView.vue:handleActionError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:handleFolderTabKeyDown",
+      "target": "function:frontend/src/views/DashboardView.vue:setActiveStepTab",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:frontend/src/views/DashboardView.vue:getSessionStatusPill",
+      "target": "function:frontend/src/views/DashboardView.vue:getSessionHealthData",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "file:frontend/src/components/AppNavbar.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "file:frontend/src/stores/workbench.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "file:frontend/tests/landingView.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "function:frontend/src/views/LandingView.vue:onPosterPointerUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "function:frontend/src/views/LandingView.vue:getPosterCardStyle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "function:frontend/src/views/LandingView.vue:launchStudioInstantly",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/LandingView.vue",
+      "target": "function:frontend/src/views/LandingView.vue:launchWorkbenchInstantly",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/src/components/auth/ForgotPasswordModal.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/src/components/auth/GoogleOAuthButton.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/src/components/auth/TurnstileWidget.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/src/composables/useAuthProviders.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/src/stores/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:backend/src/routes/authRoutes.js",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8,
+      "description": "Halaman mengirim kredensial login dan token pemeriksaan saat fitur Turnstile aktif."
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "file:frontend/tests/authViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "function:frontend/src/views/LoginView.vue:syncRouteParams",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/LoginView.vue",
+      "target": "function:frontend/src/views/LoginView.vue:handleLogin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:frontend/src/views/PrivacyView.vue",
+      "target": "file:frontend/src/components/LegalDocumentLayout.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:frontend/src/views/PrivacyView.vue",
+      "target": "file:frontend/tests/legalViews.test.mjs",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

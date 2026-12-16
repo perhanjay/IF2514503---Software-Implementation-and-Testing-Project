@@ -1,0 +1,184 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "frontend/src/components/admin/AdminAccountSecurityCard.vue",
+    "frontend/src/components/admin/AdminTokenAdjustmentForm.vue",
+    "frontend/src/components/admin/AdminUserLedgerSection.vue",
+    "frontend/src/components/admin/AdminUserOverviewCard.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "frontend/tests/adminSupportCards.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 365,
+      "nonEmptyLines": 311,
+      "functions": [
+        {
+          "name": "button",
+          "startLine": 11,
+          "endLine": 15,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        },
+        {
+          "name": "expectSectionHeading",
+          "startLine": 17,
+          "endLine": 22,
+          "params": [
+            "wrapper",
+            "label"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll('button').find",
+          "lineNumber": 12
+        },
+        {
+          "caller": "button",
+          "callee": "wrapper.findAll",
+          "lineNumber": 12
+        },
+        {
+          "caller": "button",
+          "callee": "candidate.text",
+          "lineNumber": 12
+        },
+        {
+          "caller": "button",
+          "callee": "expect(match, `Missing button: ${label}`).toBeDefined",
+          "lineNumber": 13
+        },
+        {
+          "caller": "button",
+          "callee": "expect",
+          "lineNumber": 13
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "wrapper.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "section.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "expect(section.attributes('aria-labelledby')).toBe",
+          "lineNumber": 20
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "expect",
+          "lineNumber": 20
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "section.attributes",
+          "lineNumber": 20
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "heading.attributes",
+          "lineNumber": 20
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "expect(heading.text()).toBe",
+          "lineNumber": 21
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "expect",
+          "lineNumber": 21
+        },
+        {
+          "caller": "expectSectionHeading",
+          "callee": "heading.text",
+          "lineNumber": 21
+        },
+        {
+          "caller": "amountInput",
+          "callee": "wrapper.get",
+          "lineNumber": 113
+        },
+        {
+          "caller": "descriptionInput",
+          "callee": "wrapper.get",
+          "lineNumber": 114
+        },
+        {
+          "caller": "submitButton",
+          "callee": "wrapper.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "expect(wrapper.findAll('button[aria-pressed=\"true\"]').map((control) => control.text()))\n      .toEqual",
+          "lineNumber": 118
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "expect",
+          "lineNumber": 118
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "wrapper.findAll('button[aria-pressed=\"true\"]').map",
+          "lineNumber": 118
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "wrapper.findAll",
+          "lineNumber": 118
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "control.text",
+          "lineNumber": 118
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "expect(wrapper.findAll('button[aria-pressed=\"false\"]')).toHaveLength",
+          "lineNumber": 120
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "expect",
+          "lineNumber": 120
+        },
+        {
+          "caller": "expectSelectedType",
+          "callee": "wrapper.findAll",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

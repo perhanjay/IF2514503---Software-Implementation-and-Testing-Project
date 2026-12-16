@@ -1,0 +1,184 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "docs/knowledge/architecture.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 47,
+      "nonEmptyLines": 37,
+      "sections": [
+        {
+          "heading": "Project architecture",
+          "level": 1,
+          "line": 25
+        },
+        {
+          "heading": "Observed in code",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Boundaries",
+          "level": 2,
+          "line": 35
+        },
+        {
+          "heading": "Open / needs confirmation",
+          "level": 2,
+          "line": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/knowledge/audio-processing.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 40,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "Audio processing capabilities",
+          "level": 1,
+          "line": 28
+        },
+        {
+          "heading": "Observed in code",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Open / needs confirmation",
+          "level": 2,
+          "line": 36
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "docs/knowledge/documentation-inventory.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 47,
+      "nonEmptyLines": 39,
+      "sections": [
+        {
+          "heading": "Existing documentation inventory",
+          "level": 1,
+          "line": 28
+        },
+        {
+          "heading": "Groups found",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Known conflict",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Reconciliation approach",
+          "level": 2,
+          "line": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": "docs/knowledge/index.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 21,
+      "nonEmptyLines": 15,
+      "sections": [
+        {
+          "heading": "Polaris Audio Knowledge",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "Concepts",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Reading this bundle",
+          "level": 2,
+          "line": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    },
+    {
+      "path": "docs/knowledge/workflows.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 51,
+      "nonEmptyLines": 43,
+      "sections": [
+        {
+          "heading": "Current user workflows",
+          "level": 1,
+          "line": 28
+        },
+        {
+          "heading": "Observed in code",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Open / needs confirmation",
+          "level": 2,
+          "line": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}
