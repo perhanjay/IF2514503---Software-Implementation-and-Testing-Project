@@ -5,6 +5,7 @@ const DEV_DEFAULT_ORIGINS = [
   'http://127.0.0.1:5174'
 ];
 
+/** Parse a web origin into a scheme, host, and port that can be compared safely. */
 function tryNormalizeOrigin(raw) {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -38,6 +39,7 @@ export function resolveAllowedOrigins() {
     }
   }
 
+  // Add the local development origins only outside production.
   if (process.env.NODE_ENV !== 'production') {
     for (const devOrigin of DEV_DEFAULT_ORIGINS) {
       allowed.add(devOrigin);
@@ -52,6 +54,7 @@ export function resolveAllowedOrigins() {
  */
 export function createCorsOriginValidator() {
   return (origin, callback) => {
+    // Allow requests without an Origin header, such as server-to-server calls.
     if (!origin) {
       return callback(null, true);
     }
@@ -61,6 +64,7 @@ export function createCorsOriginValidator() {
   };
 }
 
+/** Configure which origins and methods may use the API with credentials. */
 export function createCorsOptions() {
   return {
     origin: createCorsOriginValidator(),

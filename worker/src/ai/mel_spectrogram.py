@@ -25,6 +25,7 @@ def create_mel_filterbank(n_mels, n_fft, sample_rate, f_min=20.0, f_max=None):
     mel_points = np.linspace(mel_min, mel_max, n_mels + 2)
     hz_points = mel_to_hz(mel_points)
 
+    # Map the triangular filter breakpoints to their nearest FFT bins.
     bins = np.floor((n_fft + 1) * hz_points / sample_rate).astype(int)
     n_freqs = n_fft // 2 + 1
     filterbank = np.zeros((n_mels, n_freqs))
@@ -72,6 +73,7 @@ def extract_mel_spectrogram(audio_data, sample_rate, n_mels=128, n_fft=2048, hop
     )
 
     power_spec = np.abs(Zxx) ** 2
+    # Group linear frequency bins into bands that follow perceived pitch spacing.
     mel_fb = create_mel_filterbank(n_mels, n_fft, sample_rate)
     mel_spec = np.dot(mel_fb, power_spec)
 

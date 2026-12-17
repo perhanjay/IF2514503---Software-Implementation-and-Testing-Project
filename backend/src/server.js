@@ -11,6 +11,7 @@ import TokenRevocationService from './services/tokenRevocationService.js';
 import { SessionService } from './services/sessionService.js';
 import { setSocketServer, emitToUser } from './utils/socketEmitter.js';
 
+/** Build the error payload returned when Socket.IO rejects a handshake. */
 function createSocketAuthError(message) {
   return new Error(message);
 }
@@ -31,6 +32,7 @@ export async function authenticateSocket(socket, next) {
         ? authHeader.slice(7).trim()
         : null;
 
+    // | headerToken;|Prefer the Socket.IO auth payload and accept a bearer header for older clients.
     const token = handshakeToken || headerToken;
     if (!token) {
       return next(createSocketAuthError('Unauthorized: Token tidak disertakan'));
@@ -81,6 +83,7 @@ setSocketServer(io);
 io.use(authenticateSocket);
 
 io.on('connection', (socket) => {
+  // Join an authenticated socket to its private user room.
   const userId = socket?.user?.id;
   if (userId) {
     socket.join(`user:${userId}`);
@@ -106,6 +109,7 @@ if (!isTest) {
   getJwtSecret();
   server.listen(PORT, async () => {
     console.log(`[Polaris Audio Backend] Server running on http://localhost:${PORT}`);
+    /** Find and settle interrupted Studio jobs during startup and scheduled checks. */
     const recoverStudioJobs = () => SessionService.recoverInterruptedStudioJobs().catch((err) => {
       console.warn('[Studio Job Recovery]', err.message);
     });

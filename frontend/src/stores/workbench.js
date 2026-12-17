@@ -11,6 +11,10 @@ export const WORKBENCH_TOKEN_COSTS = Object.freeze({
 const POLL_INTERVAL_MS = 1500;
 const MAX_CONSECUTIVE_POLL_ERRORS = 5;
 
+function separationJobStorageKey(ownerId) {
+  return `polaris_workbench_separation:${ownerId}`;
+}
+
 export const WORKBENCH_EXPORT_FORMATS = [
   { value: 'auto', label: 'Sesuai File Asli' },
   { value: 'flac24', label: 'FLAC 24-bit' },
@@ -134,6 +138,28 @@ export const useWorkbenchStore = defineStore('workbench', {
       this.polling = false;
     },
 
+    restoreSeparationJob() {
+      const ownerId = useAuthStore().user?.id;
+      if (this.job && this.job.ownerId !== ownerId) {
+        const tab = this.activeTab;
+        this.reset();
+        this.activeTab = tab;
+      }
+      if (!ownerId || this.isUploading) return;
+
+      if (!this.job) {
+        let jobId;
+        try {
+          jobId = localStorage.getItem(separationJobStorageKey(ownerId));
+        } catch {
+          return;
+        }
+        if (!jobId) return;
+        this.job = { jobId, ownerId };
+      }
+      this.pollJob(this.job.jobId);
+    },
+
     async startSeparation(file) {
       if (!file) {
         const msg = 'Berkas audio wajib dipilih sebelum memulai pemisahan stem';
@@ -146,6 +172,8 @@ export const useWorkbenchStore = defineStore('workbench', {
       this.errorStatus = null;
       this.isUploading = true;
       this.uploadProgress = 0;
+      const authStore = useAuthStore();
+      const ownerId = authStore.user?.id;
 
       try {
         const initRes = await axios.post('/api/v1/workbench/upload-init', {
@@ -173,12 +201,22 @@ export const useWorkbenchStore = defineStore('workbench', {
         });
         const { jobId, status, fileName, walletBalance } = res.data;
 
+        if (ownerId && jobId) {
+          try {
+            localStorage.setItem(separationJobStorageKey(ownerId), jobId);
+          } catch {
+            // A blocked or full browser store should not interrupt the accepted job.
+          }
+        }
+        if (authStore.user?.id !== ownerId) return res.data;
+
         if (walletBalance !== undefined && walletBalance !== null) {
-          useAuthStore().updateBalance(walletBalance);
+          authStore.updateBalance(walletBalance);
         }
 
         this.job = {
           jobId,
+          ownerId,
           fileName: fileName || file.name,
           status: status || 'QUEUED',
           progress: 0,
@@ -215,6 +253,7 @@ export const useWorkbenchStore = defineStore('workbench', {
         const data = res.data;
         this.job = {
           jobId: data.jobId,
+          ownerId: this.job.ownerId,
           fileName: data.fileName || this.job?.fileName || '',
           sourceFormat: data.sourceFormat || this.job?.sourceFormat || null,
           status: data.status,
@@ -243,6 +282,18 @@ export const useWorkbenchStore = defineStore('workbench', {
         }
         consecutivePollErrors += 1;
         const status = err.response?.status;
+        if (status === 403 || status === 404) {
+          const ownerId = this.job.ownerId;
+          if (ownerId) {
+            try {
+              const key = separationJobStorageKey(ownerId);
+              if (localStorage.getItem(key) === jobId) localStorage.removeItem(key);
+            } catch {
+              // The server's rejection still clears the in-memory job.
+            }
+          }
+          this.job = null;
+        }
         if (status === 401 || status === 403 || status === 404 || consecutivePollErrors >= MAX_CONSECUTIVE_POLL_ERRORS) {
           this.error = err.response?.data?.error || 'Gagal memantau status pemisahan stem';
           this.stopPolling();

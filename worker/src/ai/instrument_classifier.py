@@ -37,6 +37,7 @@ FILENAME_PATTERNS = {
     "Keys / Synth": [r'keys', r'piano', r'synth', r'organ', r'pad']
 }
 
+# Use recognizable words in the filename as a hint for the instrument label.
 def compute_filename_prior(file_name):
     clean_name = re.sub(r'[^a-zA-Z0-9]+', ' ', file_name).lower()
     raw_clean = file_name.lower().replace("-", "_").replace(".", "_")
@@ -54,6 +55,7 @@ def compute_filename_prior(file_name):
     total = sum(priors.values())
     return {k: v / total for k, v in priors.items()}, matched
 
+# Score possible instruments using the measured spectral and timing features.
 def compute_acoustic_scores(features):
     scores = {cls: 1.0 for cls in INSTRUMENT_CLASSES}
 
@@ -190,6 +192,7 @@ def classify_track(audio_data, sample_rate, file_name=""):
     probs = exp_scores / np.sum(exp_scores)
     class_probs = {cls: float(round(probs[i], 4)) for i, cls in enumerate(INSTRUMENT_CLASSES)}
 
+    # Select the highest-ranked label after combining acoustic and filename evidence.
     top_class = max(class_probs, key=class_probs.get)
     confidence = class_probs[top_class]
 

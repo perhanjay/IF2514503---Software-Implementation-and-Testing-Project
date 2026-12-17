@@ -23,6 +23,7 @@ def compute_true_peak(audio, sample_rate, oversample=4):
         if len(ch) == 0:
             continue
         # For long files, chunk in 10-second segments to maintain efficient memory usage
+        # Oversample long tracks in smaller pieces to bound temporary memory.
         chunk_size = sample_rate * 10
         if len(ch) > chunk_size:
             for start in range(0, len(ch), chunk_size):
@@ -117,6 +118,7 @@ def detect_dc_offset(audio, threshold=0.005):
     if len(audio) == 0:
         return {"has_dc_offset": False, "dc_offset_val": 0.0, "dc_offset_pct": 0.0}
 
+    # Measure the average bias across the samples supplied by the caller.
     flat = audio.flatten()
     mean_val = float(np.mean(flat))
     abs_mean = abs(mean_val)
@@ -173,6 +175,7 @@ def analyze_track_signals(audio, sample_rate, instrument_label="OTHER"):
     """
     Combined runner for single track signal metrics.
     """
+    # Gather clipping and the related signal metrics for the track diagnosis.
     clip_info = detect_clipping(audio, sample_rate)
     dyn_info = compute_crest_factor_and_dynamics(audio)
     dc_info = detect_dc_offset(audio)

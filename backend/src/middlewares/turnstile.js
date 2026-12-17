@@ -4,6 +4,7 @@ import { TurnstileService } from '../services/turnstileService.js';
  * Express middleware enforcing Cloudflare Turnstile verification for a bound action.
  */
 export function requireTurnstile(expectedAction = '') {
+  // Use the action configured for this route when checking the browser's verification token.
   return async (req, res, next) => {
     try {
       const body =

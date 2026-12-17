@@ -10,14 +10,17 @@ import TokenRevocationService from '../src/services/tokenRevocationService.js';
 const scriptPath = fileURLToPath(import.meta.url);
 const mode = process.argv[2];
 
+/** Close the Redis client used by this verification process. */
 async function closeRedis() {
   if (redis.status === 'ready') await redis.quit();
 }
 
+/** Run one auth-storage check in a separate process and publish its result. */
 async function runChildMode() {
   assert.equal(await isRedisReady(), true, 'child process must connect to Redis');
 
   if (mode === 'verify-reset') {
+    // Accept the parent process's input so this check can read state created by another process.
     const token = process.argv[3];
     const expectedUserId = process.argv[4];
     const entry = await PasswordResetService.verifyResetToken(token);
@@ -54,6 +57,7 @@ async function runChildMode() {
   throw new Error(`Unknown child mode: ${mode}`);
 }
 
+/** Run a selected verification step synchronously and check that it exited successfully. */
 function runChild(args) {
   const result = spawnSync(process.execPath, [scriptPath, ...args], {
     encoding: 'utf8',
@@ -64,6 +68,7 @@ function runChild(args) {
   assert.equal(result.status, 0, `child failed (${result.status}):\n${result.stdout}\n${result.stderr}`);
 }
 
+/** Run a selected verification step without blocking other child checks. */
 function runChildAsync(args) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [scriptPath, ...args], {
@@ -75,8 +80,9 @@ function runChildAsync(args) {
     const timeout = setTimeout(() => child.kill('SIGKILL'), 10_000);
     child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });
     child.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
-    child.on('error', (error) => { clearTimeout(timeout); reject(error); });
+    child.on('error', /* Reject the pending check if the child process cannot start. */ (error) => { clearTimeout(timeout); reject(error); });
     child.on('exit', (code) => {
+      // Read the result only after the child process has finished.
       clearTimeout(timeout);
       if (code !== 0) reject(new Error(`child failed (${code}):\n${stdout}\n${stderr}`));
       else resolve(stdout);
@@ -84,9 +90,11 @@ function runChildAsync(args) {
   });
 }
 
+/** Verify Redis-backed login limits, reset tokens, and session revocation against a live store. */
 async function runIntegration() {
   assert.equal(await isRedisReady(), true, 'Redis must be reachable and ready');
 
+  // Use a fresh namespace so repeated verification runs do not share auth records.
   const suffix = crypto.randomUUID();
   const email = `wb-auth-06-${suffix}@example.invalid`;
   const userId = `wb-auth-06-${suffix}`;
@@ -95,6 +103,7 @@ async function runIntegration() {
   const revokedKey = `user:passwordChangedAt:${userId}`;
   const malformedToken = `wb-auth-06-malformed-${suffix}`;
   const expiredToken = `wb-auth-06-expired-${suffix}`;
+  /** Hash a token before using it to look up its Redis record. */
   const digest = (token) => crypto.createHash('sha256').update(token).digest('hex');
   const malformedResetKey = `auth:reset:${digest(malformedToken)}`;
   const expiredResetKey = `auth:reset:${digest(expiredToken)}`;

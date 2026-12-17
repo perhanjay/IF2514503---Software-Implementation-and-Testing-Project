@@ -15,6 +15,7 @@ from workbench.silence_trimmer import (
     detect_active_regions,
     split_audio_by_regions,
 )
+from worker_tasks import storage
 from workbench.stem_separator import (
     STEM_ORDER,
     _align_sample_length,
@@ -274,8 +275,8 @@ def test_worker_separate_workbench_audio_s3_and_redis(monkeypatch):
             progress_history.append(json.loads(value)["stepMessage"])
 
     monkeypatch.setenv("POLARIS_FAST_STEM_MODE", "1")
-    with patch.object(worker_mod, "get_s3_client", return_value=FakeS3()), \
-         patch.object(worker_mod.redis, "Redis", return_value=FakeRedis()):
+    with patch.object(storage, "get_s3_client", return_value=FakeS3()), \
+         patch.object(storage.redis, "Redis", return_value=FakeRedis()):
         res = worker_mod.separate_workbench_audio({
             "jobId": "job-1",
             "userId": "user-1",
@@ -319,7 +320,7 @@ def test_worker_split_workbench_audio_uploads_assets_to_s3():
         def put_object(self, Bucket, Key, Body, ContentType=None):
             s3_objects[Key] = Body
 
-    with patch.object(worker_mod, "get_s3_client", return_value=FakeS3()):
+    with patch.object(storage, "get_s3_client", return_value=FakeS3()):
         res = worker_mod.split_workbench_audio({
             "splitId": "split-abc",
             "userId": "u1",

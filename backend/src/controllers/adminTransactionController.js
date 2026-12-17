@@ -1,6 +1,7 @@
 import prisma from '../config/prisma.js';
 
 export class AdminTransactionController {
+  /** Return the searchable token ledger and transaction totals for administrators. */
   static async listTransactions(req, res, next) {
     try {
       const page = Math.max(1, parseInt(req.query.page, 10) || 1);
@@ -15,6 +16,7 @@ export class AdminTransactionController {
       }
 
       if (type === 'DEDUCTION') {
+        // Use the admin reference to distinguish manual deductions from ordinary usage.
         const adminReference = { startsWith: 'ADM:' };
         if (source === 'admin') {
           where.referenceId = adminReference;
@@ -48,6 +50,7 @@ export class AdminTransactionController {
         ];
       }
 
+      // Fetch the filtered page alongside the global dashboard totals.
       const [transactions, total, circSum, purchaseSum, burnSum, grantSum] = await Promise.all([
         prisma.tokenTransaction.findMany({
           where,

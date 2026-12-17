@@ -27,6 +27,7 @@ export const s3PublicClient = new S3Client({
 
 export const BUCKET_NAME = process.env.S3_BUCKET_NAME || 'polaris-audio-stems';
 
+/** Ensure the configured audio bucket exists before a caller writes to it. */
 export async function ensureBucketExists() {
   try {
     await s3Client.send(new HeadBucketCommand({ Bucket: BUCKET_NAME }));

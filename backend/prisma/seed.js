@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
+/** Create or update the seed administrator and enforce its zero-token wallet. */
 async function main() {
   console.log('Seeding database...');
 

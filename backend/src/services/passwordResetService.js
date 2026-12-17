@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import redis, { isRedisReady } from '../config/redis.js';
 
+/** Recognize test execution so reset data may use the in-memory test store. */
 const isTestEnv = () => {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -17,6 +18,7 @@ const memoryForgotCooldowns = new Map();
 const TOKEN_EXPIRY_MS = 60 * 60 * 1000; // 1 hour validity
 const FORGOT_COOLDOWN_MS = 60 * 1000; // 60 seconds silent email cooldown
 
+/** Hash the reset token before saving or looking it up. */
 function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
@@ -104,6 +106,7 @@ export class PasswordResetService {
     // cannot both fall through to the in-memory token.
     const memoryEntry = memoryResetTokens.get(tokenHash);
     memoryResetTokens.delete(tokenHash);
+    // Keep Redis-backed tokens separate from fallback tokens when claiming a reset.
     const wasRedisBacked = redisBackedResetTokens.delete(tokenHash);
 
     const memoryEntryIsValid = memoryEntry && !(Date.now() > memoryEntry.expiresAt);
@@ -157,6 +160,7 @@ export class PasswordResetService {
     try {
       if (!isTestEnv() && (await isRedisReady())) {
         const ttlSec = Math.max(1, Math.ceil(cooldownMs / 1000));
+        // Use an atomic set-if-absent so parallel requests cannot both reserve the cooldown.
         const ok = await redis.set(`auth:reset:cooldown:${emailHash}`, '1', 'EX', ttlSec, 'NX');
         return ok === 'OK';
       }
@@ -180,6 +184,7 @@ export class PasswordResetService {
     return true;
   }
 
+  /** Allow a retry after the password recovery email could not be sent. */
   static async clearEmailCooldown(email) {
     const normalized = typeof email === 'string' ? email.trim().toLowerCase() : '';
     if (!normalized) return;

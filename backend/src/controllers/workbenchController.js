@@ -1,6 +1,7 @@
 import { WorkbenchService } from '../services/workbenchService.js';
 import { pipeZipStreamToResponse } from '../utils/zipStream.js';
 
+/** Convert Workbench service errors into the endpoint's JSON error response. */
 function handleError(res, err, fallbackMsg) {
   const status = err.statusCode || 500;
   if (status >= 500) {
@@ -14,6 +15,7 @@ function handleError(res, err, fallbackMsg) {
 }
 
 export class WorkbenchController {
+  /** Issue a presigned URL for a Workbench audio upload. */
   static async initUpload(req, res) {
     try {
       const result = await WorkbenchService.initUpload(req.user.id, req.body || {});
@@ -23,6 +25,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Start an AI stem separation job from an uploaded source. */
   static async separate(req, res) {
     try {
       const result = await WorkbenchService.startSeparation(req.user.id, req.file, req.body || {});
@@ -32,6 +35,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Return separation progress and the resulting stem links when ready. */
   static async getJobStatus(req, res) {
     try {
       const { jobId } = req.params;
@@ -42,6 +46,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Forward the selected source, regions, and fade settings to the Asset Splitter. */
   static async split(req, res) {
     try {
       const { jobId, stemName, regions, fadeMs, sourceStorageKey, fileName } = req.body || {};
@@ -61,6 +66,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Send the split assets together as a ZIP. */
   static async downloadSplitZip(req, res) {
     try {
       const { splitId } = req.params;
@@ -78,6 +84,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Send the separated stems together as a ZIP. */
   static async downloadZip(req, res) {
     try {
       const { jobId } = req.params;
@@ -95,6 +102,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Send one separated stem in the requested format. */
   static async downloadStem(req, res) {
     try {
       const { jobId, stemName } = req.params;
@@ -114,6 +122,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Export a Workbench storage object in the requested format. */
   static async exportObject(req, res) {
     try {
       const { storageKey, format, sourceTargetFormat, sourceBitrateKbps, fileName } = req.query || {};
@@ -133,6 +142,7 @@ export class WorkbenchController {
     }
   }
 
+  /** Send selected separated stems to a new Studio session. */
   static async sendToSession(req, res) {
     try {
       const { jobId } = req.params;

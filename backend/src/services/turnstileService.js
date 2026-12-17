@@ -4,11 +4,13 @@ const CLOUDFLARE_DUMMY_ALWAYS_PASS_SECRET = '1x0000000000000000000000000000000AA
 
 let fetchOverride = null;
 
+/** Read a trimmed configuration value for Turnstile. */
 function readEnv(name) {
   const raw = process.env[name];
   return typeof raw === 'string' ? raw.trim() : '';
 }
 
+/** Build the error returned when a Turnstile check cannot proceed. */
 function createTurnstileError(statusCode, code, message, extra = {}) {
   const err = new Error(message);
   err.statusCode = statusCode;
@@ -17,6 +19,7 @@ function createTurnstileError(statusCode, code, message, extra = {}) {
   return err;
 }
 
+/** Read a single string value from a request header. */
 function readHeaderString(headers, key) {
   if (!headers || typeof headers !== 'object') return '';
   const raw = headers[key] ?? headers[key.toLowerCase()];
@@ -26,6 +29,7 @@ function readHeaderString(headers, key) {
   return typeof raw === 'string' ? raw.trim() : '';
 }
 
+/** Return a normalized IP only if the input is usable. */
 function normalizeIp(raw) {
   if (typeof raw !== 'string') return '';
   const trimmed = raw.trim();
@@ -37,26 +41,32 @@ function normalizeIp(raw) {
  * Env-driven Cloudflare Turnstile verification and public readiness service.
  */
 export class TurnstileService {
+  /** Replace the Turnstile HTTP client for a test. */
   static _setFetchForTest(fn) {
     fetchOverride = typeof fn === 'function' ? fn : null;
   }
 
+  /** Return the public Turnstile site key. */
   static getSiteKey() {
     return readEnv('TURNSTILE_SITE_KEY');
   }
 
+  /** Return the private Turnstile verification key configured on the server. */
   static getSecretKey() {
     return readEnv('TURNSTILE_SECRET_KEY');
   }
 
+  /** Check whether both Turnstile keys are available. */
   static isConfigured() {
     return Boolean(this.getSiteKey() && this.getSecretKey());
   }
 
+  /** Check whether exactly one Turnstile key is set. */
   static isPartiallyConfigured() {
     return Boolean(this.getSiteKey()) !== Boolean(this.getSecretKey());
   }
 
+  /** Expose only the configuration the browser needs to render Turnstile. */
   static getPublicConfig() {
     const enabled = this.isConfigured();
     return {
@@ -65,6 +75,7 @@ export class TurnstileService {
     };
   }
 
+  /** Resolve the client IP to include with server-side verification. */
   static extractClientIp(req) {
     if (!req) return '';
     const cfIp = readHeaderString(req.headers, 'cf-connecting-ip');
@@ -155,6 +166,7 @@ export class TurnstileService {
       );
     }
 
+    // Bind a successful response to the action expected by the calling route.
     const verifiedAction = typeof payload.action === 'string' ? payload.action.trim() : '';
     const isDummySecret = secretKey === CLOUDFLARE_DUMMY_ALWAYS_PASS_SECRET;
     if (expectedAction) {

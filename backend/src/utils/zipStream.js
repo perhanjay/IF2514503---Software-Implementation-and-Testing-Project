@@ -29,6 +29,7 @@ export function createStreamingZip(entries, { level = 1, onCleanup = null } = {}
   const archive = new ZipArchive({ zlib: { level } });
   let cleanedUp = false;
 
+  /** Run the archive cleanup at most once. */
   const runCleanup = async () => {
     if (cleanedUp) return;
     cleanedUp = true;
@@ -57,11 +58,13 @@ export function createStreamingZip(entries, { level = 1, onCleanup = null } = {}
   });
 
   archive.on('warning', (err) => {
+    // Treat serious archiver warnings as failures of the download.
     if (err?.code !== 'ENOENT') {
       output.destroy(err);
     }
   });
   archive.on('error', (err) => {
+    // Forward archive errors to the output stream.
     output.destroy(err);
   });
 
@@ -71,6 +74,7 @@ export function createStreamingZip(entries, { level = 1, onCleanup = null } = {}
     try {
       for (const entry of entries) {
         if (output.destroyed) break;
+        // Load each audio source only when the archive is ready to append it.
         const source = typeof entry.loadSource === 'function'
           ? await entry.loadSource()
           : entry.source;
@@ -81,10 +85,12 @@ export function createStreamingZip(entries, { level = 1, onCleanup = null } = {}
           break;
         }
         await new Promise((resolve, reject) => {
+          /** Resolve once the archiver has consumed the entry. */
           const onEntry = () => {
             archive.off('error', onErr);
             resolve();
           };
+          /** Reject the pending archive entry when its source or archiving fails. */
           const onErr = (err) => {
             archive.off('entry', onEntry);
             reject(err);
@@ -125,6 +131,7 @@ export function pipeZipStreamToResponse(stream, res) {
   return new Promise((resolve, reject) => {
     let settled = false;
 
+    /** Handle a response that closed before the ZIP finished sending. */
     const onClose = () => {
       if (!res.writableEnded && typeof stream.destroy === 'function') {
         stream.destroy();
@@ -135,6 +142,7 @@ export function pipeZipStreamToResponse(stream, res) {
       }
     };
 
+    /** Complete the ZIP response when its output stream finishes. */
     const onFinish = () => {
       res.off('close', onClose);
       if (!settled) {
@@ -143,11 +151,13 @@ export function pipeZipStreamToResponse(stream, res) {
       }
     };
 
+    /** Handle a ZIP stream error while the response is open. */
     const onError = (err) => {
       res.off('close', onClose);
       res.off('finish', onFinish);
       if (!settled) {
         settled = true;
+        // Return a JSON error only before bytes have started streaming to the client.
         if (!res.headersSent) {
           if (typeof res.removeHeader === 'function') {
             res.removeHeader('Content-Type');

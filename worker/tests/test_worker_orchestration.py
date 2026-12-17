@@ -13,6 +13,9 @@ import soundfile as sf
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
 import worker as worker_mod
+from worker_tasks import classification, diagnostics, repair
+from worker_tasks import storage as worker_storage
+from worker_tasks import workbench as workbench_tasks
 
 
 def _make_audio(channels=2, duration_sec=0.1, sample_rate=48000):
@@ -49,8 +52,8 @@ def test_connection_check_handles_success_and_both_dependency_failures(monkeypat
         def ping(self):
             return True
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", GoodRedis)
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: type("S3", (), {
+    monkeypatch.setattr(worker_storage.redis, "Redis", GoodRedis)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: type("S3", (), {
         "list_buckets": lambda self: {"Buckets": [{"Name": "test"}]}
     })())
     assert worker_mod.test_connections() is True
@@ -63,12 +66,12 @@ def test_connection_check_handles_success_and_both_dependency_failures(monkeypat
         def ping(self):
             raise ConnectionError("redis unavailable")
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", BadRedis)
+    monkeypatch.setattr(worker_storage.redis, "Redis", BadRedis)
     assert worker_mod.test_connections() is False
     assert "Redis Connection ERROR" in capsys.readouterr().out
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", GoodRedis)
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: type("S3", (), {
+    monkeypatch.setattr(worker_storage.redis, "Redis", GoodRedis)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: type("S3", (), {
         "list_buckets": lambda self: (_ for _ in ()).throw(ConnectionError("s3 unavailable"))
     })())
     assert worker_mod.test_connections() is False
@@ -78,14 +81,14 @@ def test_connection_check_handles_success_and_both_dependency_failures(monkeypat
 def test_classify_session_skips_missing_keys_and_returns_fallback_for_failed_tracks(monkeypatch, capsys):
     audio = _make_audio()
     s3 = FakeS3({"good.wav": _wav_bytes(audio)})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
-    monkeypatch.setattr(worker_mod, "classify_track", lambda data, sr, file_name: {
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(classification, "classify_track", lambda data, sr, file_name: {
         "detected_label": "Kick",
         "confidence_score": 0.91,
         "needs_review": False,
         "spectral_summary": {"centroid": 220.0},
     })
-    monkeypatch.setattr(worker_mod, "detect_track_pairs", lambda tracks: [{"trackAId": "a", "trackBId": "good"}])
+    monkeypatch.setattr(classification, "detect_track_pairs", lambda tracks: [{"trackAId": "a", "trackBId": "good"}])
 
     result = worker_mod.classify_session_tracks([
         {"id": "missing-key", "fileName": "skip.wav"},
@@ -109,7 +112,7 @@ def test_integrity_scan_reports_original_formats_and_detects_signal_after_leadin
     audible = io.BytesIO()
     sf.write(audible, late_signal, 48000, format="FLAC", subtype="PCM_24")
     storage = FakeS3({"silent.wav": silent.getvalue(), "late.flac": audible.getvalue()})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: storage)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: storage)
 
     assert worker_mod.dispatch_worker_mode("--verify-integrity-stdin", {
         "tracks": [
@@ -128,7 +131,7 @@ def test_integrity_scan_reports_original_formats_and_detects_signal_after_leadin
     _wav_bytes(np.array([0, np.nan], dtype=np.float32)),
 ])
 def test_integrity_scan_rejects_unreadable_or_invalid_samples(monkeypatch, contents):
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: FakeS3({"bad.wav": contents}))
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: FakeS3({"bad.wav": contents}))
     with pytest.raises(ValueError, match=r'bad\.wav.*tidak dapat diperiksa'):
         worker_mod.inspect_session_integrity([{"fileName": "bad.wav", "originalStorageKey": "bad.wav"}])
 
@@ -140,8 +143,8 @@ def test_diagnose_session_covers_mono_stereo_and_pairs(monkeypatch):
         "stereo.wav": _wav_bytes(audio_stereo),
         "mono.wav": _wav_bytes(audio_mono),
     })
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
-    monkeypatch.setattr(worker_mod, "analyze_track_signals", lambda *args, **kwargs: {
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(diagnostics, "analyze_track_signals", lambda *args, **kwargs: {
         "true_peak_dbfs": -2.0,
         "is_clipping": False,
         "clamped_event_count": 0,
@@ -153,13 +156,13 @@ def test_diagnose_session_covers_mono_stereo_and_pairs(monkeypatch):
         "peak_dbfs": -2.0,
         "rms_dbfs": -12.0,
     })
-    monkeypatch.setattr(worker_mod, "compute_stereo_correlation", lambda left, right: 0.99)
-    monkeypatch.setattr(worker_mod, "detect_fake_stereo", lambda *args: {
+    monkeypatch.setattr(diagnostics, "compute_stereo_correlation", lambda left, right: 0.99)
+    monkeypatch.setattr(diagnostics, "detect_fake_stereo", lambda *args: {
         "has_fake_stereo": False,
         "is_haas_effect": False,
         "haas_delay_ms": 0.0,
     })
-    monkeypatch.setattr(worker_mod, "analyze_track_pair_phase", lambda *args, **kwargs: {
+    monkeypatch.setattr(diagnostics, "analyze_track_pair_phase", lambda *args, **kwargs: {
         "correlation": 0.9,
         "peak_correlation": 0.95,
         "has_polarity_invert": False,
@@ -180,8 +183,8 @@ def test_diagnose_session_covers_mono_stereo_and_pairs(monkeypatch):
             "recommendations": [],
         }
 
-    monkeypatch.setattr(worker_mod, "calculate_track_health", track_health)
-    monkeypatch.setattr(worker_mod, "calculate_session_health", lambda health, pairs: {
+    monkeypatch.setattr(diagnostics, "calculate_track_health", track_health)
+    monkeypatch.setattr(diagnostics, "calculate_session_health", lambda health, pairs: {
         "health_score": 92,
         "status": "EXCELLENT",
     })
@@ -211,7 +214,7 @@ def test_diagnose_rejects_a_session_with_an_unreadable_stem(monkeypatch, key, co
     objects = {"good.wav": _wav_bytes(_make_audio(channels=1))}
     if contents is not None:
         objects[key] = contents
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: FakeS3(objects))
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: FakeS3(objects))
 
     with pytest.raises(ValueError, match=r'broken\.wav.*tidak dapat dibaca'):
         worker_mod.diagnose_session_tracks([
@@ -227,14 +230,14 @@ def test_repair_session_auto_options_align_pairs_and_skip_missing_objects(monkey
     inverted = np.zeros_like(reference)
     inverted[delay:] = -reference[:-delay]
     s3 = FakeS3({"a.wav": _wav_bytes(reference), "b.wav": _wav_bytes(inverted)})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
     calls = []
 
     def apply_repairs(track_audio, sample_rate, **kwargs):
         calls.append(kwargs)
         return track_audio, ["gain staging"]
 
-    monkeypatch.setattr(worker_mod, "execute_track_repairs", apply_repairs)
+    monkeypatch.setattr(repair, "execute_track_repairs", apply_repairs)
     result = worker_mod.repair_session_tracks("session-1", [
         {
             "id": "a",
@@ -297,7 +300,7 @@ def test_repair_honors_polarity_and_alignment(monkeypatch, mode, delay, inverted
     reference[300:4_500] = rng.uniform(-0.4, 0.4, 4_200)
     second_audio = np.roll(-reference if inverted else reference, delay)
     s3 = FakeS3({"a.wav": _wav_bytes(reference), "b.wav": _wav_bytes(second_audio)})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
     modules = {
         "flipPolarity": False, "alignDelay": False, "fixFakeStereo": False,
         "removeDcOffset": False, "filterSubRumble": False, "gainStaging": False,
@@ -327,9 +330,9 @@ def test_repair_honors_polarity_and_alignment(monkeypatch, mode, delay, inverted
 def test_repair_session_custom_settings_and_default_custom_options(monkeypatch):
     audio = _make_audio()
     s3 = FakeS3({"one.wav": _wav_bytes(audio), "two.wav": _wav_bytes(audio)})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
     calls = []
-    monkeypatch.setattr(worker_mod, "execute_track_repairs", lambda track_audio, sr, **kwargs: (
+    monkeypatch.setattr(repair, "execute_track_repairs", lambda track_audio, sr, **kwargs: (
         calls.append(kwargs) or (-track_audio, ["Polarity Inverted (180°)"])
     ))
 
@@ -365,10 +368,10 @@ def test_workbench_progress_updates_json_or_hash_and_swallows_redis_failures(mon
             values[key] = value
             sets.append((key, ex))
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", JsonRedis)
-    worker_mod._update_workbench_redis_progress("", 10, "ignored")
-    worker_mod._update_workbench_redis_progress("job:json", 50, "Working", "PROCESSING")
-    worker_mod._update_workbench_redis_progress("job:new", 20, "Queued")
+    monkeypatch.setattr(worker_storage.redis, "Redis", JsonRedis)
+    workbench_tasks._update_workbench_redis_progress("", 10, "ignored")
+    workbench_tasks._update_workbench_redis_progress("job:json", 50, "Working", "PROCESSING")
+    workbench_tasks._update_workbench_redis_progress("job:new", 20, "Queued")
     assert json.loads(values["job:json"]) == {
         "jobId": "job-1", "status": "PROCESSING", "progress": 50, "stepMessage": "Working"
     }
@@ -380,7 +383,7 @@ def test_workbench_progress_updates_json_or_hash_and_swallows_redis_failures(mon
     class ResponseError(Exception):
         pass
 
-    monkeypatch.setattr(worker_mod.redis, "exceptions", SimpleNamespace(ResponseError=ResponseError))
+    monkeypatch.setattr(worker_storage.redis, "exceptions", SimpleNamespace(ResponseError=ResponseError))
     hash_calls = []
 
     class HashRedis:
@@ -393,8 +396,8 @@ def test_workbench_progress_updates_json_or_hash_and_swallows_redis_failures(mon
         def hset(self, key, mapping):
             hash_calls.append((key, mapping))
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", HashRedis)
-    worker_mod._update_workbench_redis_progress("job:hash", 75, "Uploading", "COMPLETED")
+    monkeypatch.setattr(worker_storage.redis, "Redis", HashRedis)
+    workbench_tasks._update_workbench_redis_progress("job:hash", 75, "Uploading", "COMPLETED")
     assert hash_calls == [("job:hash", {
         "status": "COMPLETED", "progress": "75", "stepMessage": "Uploading"
     })]
@@ -403,8 +406,8 @@ def test_workbench_progress_updates_json_or_hash_and_swallows_redis_failures(mon
         def __init__(self, **kwargs):
             raise ConnectionError("offline")
 
-    monkeypatch.setattr(worker_mod.redis, "Redis", BrokenRedis)
-    worker_mod._update_workbench_redis_progress("job:broken", 90, "Finishing")
+    monkeypatch.setattr(worker_storage.redis, "Redis", BrokenRedis)
+    workbench_tasks._update_workbench_redis_progress("job:broken", 90, "Finishing")
     assert "Redis progress update failed" in capsys.readouterr().err
 
 
@@ -431,8 +434,8 @@ def test_sanitize_floats_recurses_and_preserves_finite_and_boolean_values():
 
 def test_export_workbench_audio_validates_items_and_writes_transcoded_files(monkeypatch, tmp_path):
     s3 = FakeS3({"source.wav": b"source"})
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: s3)
-    monkeypatch.setattr(worker_mod, "transcode_audio_bytes", lambda raw, **kwargs: {
+    monkeypatch.setattr(worker_storage, "get_s3_client", lambda: s3)
+    monkeypatch.setattr(workbench_tasks, "transcode_audio_bytes", lambda raw, **kwargs: {
         "bytes": b"converted",
         "ext": ".flac",
         "mime": "audio/flac",
@@ -481,7 +484,7 @@ def test_worker_cli_stdin_modes_emit_json(monkeypatch, capsys, mode, payload, ex
     class EmptyS3:
         pass
 
-    monkeypatch.setattr(worker_mod.boto3, "client", lambda *args, **kwargs: EmptyS3())
+    monkeypatch.setattr(worker_storage.boto3, "client", lambda *args, **kwargs: EmptyS3())
     monkeypatch.setattr(sys, "argv", ["worker.py", mode])
     monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(payload)))
 
@@ -502,7 +505,7 @@ def test_worker_cli_stdin_modes_emit_json(monkeypatch, capsys, mode, payload, ex
 
 @pytest.mark.parametrize("mode", ["--separate-stdin", "--split-stdin", "--export-stdin"])
 def test_worker_cli_workbench_modes_report_invalid_payload(monkeypatch, capsys, mode):
-    monkeypatch.setattr(worker_mod.boto3, "client", lambda *args, **kwargs: FakeS3())
+    monkeypatch.setattr(worker_storage.boto3, "client", lambda *args, **kwargs: FakeS3())
     monkeypatch.setattr(sys, "argv", ["worker.py", mode])
     monkeypatch.setattr(sys, "stdin", io.StringIO("{}"))
 

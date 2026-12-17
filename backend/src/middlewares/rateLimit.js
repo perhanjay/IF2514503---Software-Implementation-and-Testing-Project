@@ -19,6 +19,7 @@ end
 return {current, ttl}
 `;
 
+/** Detect the test runner so tests can choose the local rate-limit store. */
 function isTestRuntime() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -29,6 +30,7 @@ function isTestRuntime() {
 }
 
 class HybridRedisMemoryStore {
+  /** Set up the local counters and the Redis key prefix for a limiter. */
   constructor(prefix) {
     this.prefix = prefix;
     this.windowMs = 15 * 60 * 1000;
@@ -36,10 +38,12 @@ class HybridRedisMemoryStore {
     registeredStores.add(this);
   }
 
+  /** Apply the request window supplied by the rate-limit middleware. */
   init(options) {
     this.windowMs = options.windowMs;
   }
 
+  /** Remove local request counters whose time window has ended. */
   pruneExpired(now = Date.now()) {
     for (const [entryKey, entry] of this.memoryHits.entries()) {
       if (!entry || entry.resetAt <= now) {
@@ -48,6 +52,7 @@ class HybridRedisMemoryStore {
     }
   }
 
+  /** Count a request in Redis or use the local counter when Redis is unavailable. */
   async increment(key) {
     const namespacedKey = `${this.prefix}${key}`;
     const now = Date.now();
@@ -55,6 +60,7 @@ class HybridRedisMemoryStore {
     try {
       if (!isTestRuntime() && (await isRedisReady())) {
         if (typeof redis.eval === 'function') {
+          // Increment the counter and set its expiration in one Redis operation.
           const result = await redis.eval(ATOMIC_INCR_WITH_PEXPIRE_LUA, 1, namespacedKey, String(this.windowMs));
           const totalHits = Number(result?.[0] ?? 1);
           const ttlMs = Number(result?.[1] ?? this.windowMs);
@@ -94,6 +100,7 @@ class HybridRedisMemoryStore {
     return { totalHits: existing.count, resetTime: new Date(existing.resetAt) };
   }
 
+  /** Undo a counted request in the available rate-limit store. */
   async decrement(key) {
     const namespacedKey = `${this.prefix}${key}`;
     const existing = this.memoryHits.get(namespacedKey);
@@ -112,6 +119,7 @@ class HybridRedisMemoryStore {
     }
   }
 
+  /** Clear the local and Redis counters for a single client key. */
   async resetKey(key) {
     const namespacedKey = `${this.prefix}${key}`;
     this.memoryHits.delete(namespacedKey);
@@ -124,17 +132,20 @@ class HybridRedisMemoryStore {
     }
   }
 
+  /** Clear every local counter in this rate-limit store. */
   resetAll() {
     this.memoryHits.clear();
   }
 }
 
+/** Reset the local counters of the registered rate-limit stores. */
 export function clearAllRateLimitStores() {
   for (const store of registeredStores) {
     store.resetAll();
   }
 }
 
+/** Identify the Workbench and payment status reads that use a separate polling limit. */
 export function isStatusPollingRequest(req) {
   if (req?.method !== 'GET') return false;
   const pathStr = req.path || '';
@@ -144,6 +155,7 @@ export function isStatusPollingRequest(req) {
   );
 }
 
+/** Build an Express limiter with shared counter storage and a JSON error response. */
 export function createRateLimiter({ windowMs, max, prefix, message, skipFn = null }) {
   const store = new HybridRedisMemoryStore(prefix);
   return rateLimit({
@@ -152,14 +164,18 @@ export function createRateLimiter({ windowMs, max, prefix, message, skipFn = nul
     standardHeaders: 'draft-7',
     legacyHeaders: true,
     store,
+    /** Build the rate-limit key from the request's resolved client IP. */
     keyGenerator: (req) => ipKeyGenerator(resolveClientIp(req)),
+    /** Decide whether this request should bypass the current limiter. */
     skip: (req) => {
       if (isTestRuntime() && process.env.ENABLE_RATE_LIMIT_IN_TESTS !== '1') {
         return true;
       }
       return typeof skipFn === 'function' ? Boolean(skipFn(req)) : false;
     },
+    /** Respond when the number of requests exceeds the configured window. */
     handler: (req, res) => {
+      // Report the remaining window so callers know when to retry.
       const retryAfterSec = req.rateLimit?.resetTime
         ? Math.max(1, Math.ceil((req.rateLimit.resetTime.getTime() - Date.now()) / 1000))
         : Math.ceil(windowMs / 1000);

@@ -17,12 +17,14 @@ let daemonBootPromise = null;
 let exitHooksRegistered = false;
 
 export class WorkerExecutionError extends Error {
+  /** Carry the worker's HTTP error status with its error message. */
   constructor(message, statusCode = 500) {
     super(message);
     this.statusCode = statusCode;
   }
 }
 
+/** Identify when the Node process is running the test suite. */
 function isTestEnvironment() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -32,6 +34,7 @@ function isTestEnvironment() {
   );
 }
 
+/** Choose persistent worker mode or a one-off Python process from the current settings. */
 function shouldUseDaemon() {
   const explicitMode = (process.env.PYTHON_WORKER_MODE || '').trim().toLowerCase();
   if (explicitMode === 'spawn') return false;
@@ -40,10 +43,12 @@ function shouldUseDaemon() {
   return !isTestEnvironment();
 }
 
+/** Register shutdown hooks for the locally managed Python daemon. */
 function registerExitCleanup() {
   if (exitHooksRegistered) return;
   exitHooksRegistered = true;
 
+  /** Stop the child daemon owned by this API process. */
   const stopManaged = () => {
     if (managedChild && !managedChild.killed) {
       try {
@@ -56,15 +61,18 @@ function registerExitCleanup() {
 
   process.once('exit', stopManaged);
   process.once('SIGINT', () => {
+    // Stop the local daemon before exiting after an interrupt.
     stopManaged();
     process.exit(0);
   });
   process.once('SIGTERM', () => {
+    // Stop the local daemon before exiting after a termination request.
     stopManaged();
     process.exit(0);
   });
 }
 
+/** Map known worker validation errors to a client error and keep unexpected failures distinct. */
 function classifyWorkerStderr(stderr, code) {
   const lines = String(stderr || '')
     .split(/\r?\n/)
@@ -77,8 +85,10 @@ function classifyWorkerStderr(stderr, code) {
   return new Error(`Worker exited with code ${code}: ${String(stderr || '').trim()}`);
 }
 
+/** Run one Python command with a JSON payload and read its JSON response. */
 export function spawnPythonWorker(payload, mode = '--classify-stdin', timeoutMs = DEFAULT_TIMEOUT_MS) {
   return new Promise((resolve, reject) => {
+    // Run the worker module from the repo root so Python resolves the same package in every process.
     const py = spawn('python3', ['-m', 'worker.src.worker', mode], {
       cwd: projectRoot,
       env: process.env
@@ -104,6 +114,7 @@ export function spawnPythonWorker(payload, mode = '--classify-stdin', timeoutMs 
     });
 
     py.on('error', (err) => {
+      // Reject the operation if the Python process cannot be started.
       if (settled) return;
       settled = true;
       clearTimeout(timer);
@@ -111,6 +122,7 @@ export function spawnPythonWorker(payload, mode = '--classify-stdin', timeoutMs 
     });
 
     py.on('close', (code) => {
+      // Handle the worker exit code and parse its completed output.
       if (settled) return;
       settled = true;
       clearTimeout(timer);
@@ -133,6 +145,7 @@ export function spawnPythonWorker(payload, mode = '--classify-stdin', timeoutMs 
   });
 }
 
+/** Reuse a healthy daemon endpoint or wait for one local daemon to start. */
 async function ensureManagedDaemon() {
   const externalUrl = (process.env.PYTHON_WORKER_URL || '').trim().replace(/\/+$/, '');
   if (externalUrl) {
@@ -204,6 +217,7 @@ async function ensureManagedDaemon() {
     });
 
     child.on('error', (err) => {
+      // Reject daemon startup if the child process fails to launch.
       if (!settled) {
         settled = true;
         clearTimeout(timer);
@@ -213,6 +227,7 @@ async function ensureManagedDaemon() {
     });
 
     child.on('exit', (code) => {
+      // Clear daemon state after the managed process exits.
       if (managedChild === child) {
         managedChild = null;
         managedUrl = null;
@@ -230,7 +245,9 @@ async function ensureManagedDaemon() {
   return daemonBootPromise;
 }
 
+/** Submit a worker operation to the HTTP daemon with a request timeout. */
 async function callDaemonEndpoint(url, token, mode, payload, timeoutMs) {
+  // Limit how long the API waits for a daemon response.
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -266,6 +283,7 @@ async function callDaemonEndpoint(url, token, mode, payload, timeoutMs) {
   }
 }
 
+/** Run the operation on the configured worker and fall back to a one-off process when appropriate. */
 export async function runPythonWorker(payload, mode = '--classify-stdin', timeoutMs = DEFAULT_TIMEOUT_MS) {
   if (!shouldUseDaemon()) {
     return spawnPythonWorker(payload, mode, timeoutMs);

@@ -37,6 +37,7 @@ export class AdminUserController {
       }
 
       // Sorting
+      // Map the requested sort order to supported database fields.
       const orderDirection = order === 'asc' ? 'asc' : 'desc';
       let orderBy;
       if (sortBy === 'balance') {
@@ -83,6 +84,7 @@ export class AdminUserController {
 
       const totalPages = Math.ceil(total / limit) || 1;
 
+      // Keep the response shape consistent for accounts without wallets.
       const normalizedUsers = users.map(user => ({
         ...user,
         wallet: user.wallet || { balance: 0 }
@@ -222,6 +224,7 @@ export class AdminUserController {
         return res.status(404).json({ error: 'Pengguna tidak ditemukan' });
       }
 
+      // Invalidate existing sessions when the account is suspended.
       if (status === 'SUSPENDED') {
         await TokenRevocationService.revokeUserTokens(id);
       }
@@ -283,6 +286,7 @@ export class AdminUserController {
         return res.status(404).json({ error: 'Pengguna tidak ditemukan' });
       }
 
+      // Keep the administrator's reason and reference on the audited wallet transaction.
       const trimmedDescription = description.trim();
       const referenceId = `ADM:${req.user.id}`;
 

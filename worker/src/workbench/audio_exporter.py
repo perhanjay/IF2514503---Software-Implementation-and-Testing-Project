@@ -36,6 +36,7 @@ EXPORT_FORMAT_META = {
 def _encode_mp3_bytes(audio_data: np.ndarray, sample_rate: int, bitrate_kbps: int) -> bytes:
     """Encode stereo float32 array to MP3 using ffmpeg libmp3lame."""
     safe_bitrate = max(128, min(320, int(bitrate_kbps or 320)))
+    # Limit the sample range before writing the PCM file passed to the encoder.
     clipped = np.clip(audio_data, -1.0, 1.0)
     in_path = None
     out_path = None
@@ -113,6 +114,7 @@ def transcode_audio_bytes(
     preserve_channels: bool = False,
 ) -> dict:
     """Transcode workbench audio bytes to the requested export format."""
+    # Normalize the requested encoding before selecting an output format.
     fmt = (target_format or "wav24").lower().strip()
     if fmt not in EXPORT_FORMAT_META:
         raise ValueError(f"Format ekspor tidak didukung: {target_format}")

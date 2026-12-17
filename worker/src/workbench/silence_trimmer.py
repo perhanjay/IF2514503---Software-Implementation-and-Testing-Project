@@ -85,6 +85,8 @@ def _decode_with_ffmpeg(raw_bytes: bytes, file_name: str, preserve_mono: bool = 
         if proc.returncode != 0:
             raise ValueError(_CORRUPT_AUDIO_MSG)
 
+        # Read the temporary WAV back as floating-point samples before the temporary directory is
+        # removed.
         audio, sr = sf.read(out_path, dtype="float32", always_2d=True)
         return audio, int(sr)
     except subprocess.TimeoutExpired as exc:
@@ -121,8 +123,10 @@ def _decode_audio_core(
     if audio.size == 0 or sr <= 0:
         raise ValueError(_CORRUPT_AUDIO_MSG)
 
+    # Set the channel layout before resampling to the Workbench sample rate.
     normalized = _normalize_audio_channels(audio, preserve_mono=preserve_mono)
     if sr != TARGET_SAMPLE_RATE:
+        # Reduce the resampling ratio to its smallest integer numerator and denominator.
         divisor = math.gcd(TARGET_SAMPLE_RATE, int(sr))
         up = TARGET_SAMPLE_RATE // divisor
         down = int(sr) // divisor

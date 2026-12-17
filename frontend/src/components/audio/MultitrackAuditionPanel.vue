@@ -146,7 +146,7 @@ onUnmounted(() => {
       <div class="text-center space-y-1.5">
         <div class="flex flex-wrap items-center justify-center gap-2">
           <p class="font-editorial text-sm font-bold text-[#111111]">
-            {{ isFetchingSources ? 'Mengambil lisensi streaming audio...' : 'Mendekode buffer stem multitrack ke memori...' }}
+            {{ isFetchingSources ? 'Mengambil berkas audio...' : 'Mendekode buffer stem multitrack ke memori...' }}
           </p>
           <span class="inline-flex items-center rounded-full bg-[#87d7ff] border-[1.5px] border-[#111111] shadow-[1px_1.5px_0_#111111] px-2.5 py-0.5 font-telemetry text-[11px] font-bold text-[#111111] leading-none">
             {{ player.loadingProgress.value }}%

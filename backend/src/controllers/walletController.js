@@ -2,7 +2,8 @@ import { WalletService } from '../services/walletService.js';
 
 export class WalletController {
   /**
-   * UC-06: Memeriksa Saldo Token & Riwayat Transaksi
+   * Return the user's current token balance and recent ledger entries.
+   * See UC-06.
    */
   static async getDetails(req, res) {
     try {
@@ -15,7 +16,8 @@ export class WalletController {
   }
 
   /**
-   * UC-07: Pembelian Paket Token (Simulasi Payment Gateway / Internal Admin)
+   * Record a direct token top-up for a permitted administrator.
+   * See UC-07.
    */
   static async topup(req, res) {
     try {
@@ -26,14 +28,14 @@ export class WalletController {
         return res.status(400).json({ error: 'Jumlah token tidak valid' });
       }
 
-      // Proteksi Row 80: Endpoint top-up langsung dilarang untuk user biasa
+      // Direct top-ups are restricted to administrators.
       if (req.user?.role !== 'ADMIN') {
         return res.status(403).json({
           error: 'Akses ditolak: Endpoint top-up langsung hanya dapat diakses oleh administrator internal. Silakan lakukan pembayaran resmi via Midtrans.'
         });
       }
 
-      // Simulasi checkout & payment approval berhasil
+      // Record the direct top-up in the wallet ledger.
       const result = await WalletService.creditToken(
         req.user.id,
         tokenAmount,
@@ -54,11 +56,12 @@ export class WalletController {
   }
 
   /**
-   * UC-09: Mengklaim Jatah Token Gratis
+   * Apply the free daily token grant if the user has not claimed it yet.
+   * See UC-09.
    */
   static async claimDaily(req, res) {
     try {
-      // Proteksi Row 78: Pengguna tamu dilarang klaim harian
+      // Guest sessions cannot receive the daily grant.
       if (req.user?.isGuest) {
         return res.status(403).json({ error: 'Akun tamu tidak dapat mengklaim jatah token harian' });
       }

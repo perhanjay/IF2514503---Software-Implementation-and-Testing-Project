@@ -6,6 +6,7 @@ let testResendClient = null;
 let cachedResendClient = null;
 let cachedApiKey = null;
 
+/** Detect when email should be captured for an automated test. */
 function isTestProcess() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -15,6 +16,7 @@ function isTestProcess() {
   );
 }
 
+/** Escape characters that would otherwise be interpreted as HTML in an email. */
 function escapeHtml(value) {
   return String(value || '')
     .replace(/&/g, '&amp;')
@@ -24,15 +26,18 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+/** Resolve the frontend address used to build links in outgoing messages. */
 function getAppBaseUrl() {
   const raw = process.env.APP_BASE_URL || process.env.CLIENT_URL || 'http://localhost:5173';
   return raw.replace(/\/+$/, '');
 }
 
+/** Read the sender address configured for transactional email. */
 function getFromAddress() {
   return process.env.RESEND_FROM_EMAIL || 'Polaris Audio <onboarding@resend.dev>';
 }
 
+/** Decide whether email should go to the local test outbox. */
 function shouldUseCaptureMode() {
   const transport = (process.env.EMAIL_TRANSPORT || '').trim().toLowerCase();
   if (transport === 'capture') return process.env.NODE_ENV !== 'production';
@@ -41,6 +46,7 @@ function shouldUseCaptureMode() {
   return isTestProcess() && !process.env.RESEND_API_KEY;
 }
 
+/** Create or reuse the email provider client for the current configuration. */
 function resolveResendClient() {
   if (testResendClient) return testResendClient;
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
@@ -53,7 +59,9 @@ function resolveResendClient() {
   return cachedResendClient;
 }
 
+/** Capture or send a transactional message using the configured transport. */
 async function dispatchTransactionalEmail({ type, to, name, token, url, subject, html, text }) {
+  // Keep recipient matching consistent across the captured and provider transports.
   const normalizedTo = String(to || '').trim().toLowerCase();
 
   if (shouldUseCaptureMode()) {
@@ -118,6 +126,7 @@ async function dispatchTransactionalEmail({ type, to, name, token, url, subject,
 }
 
 export class EmailDeliveryService {
+  /** Send the new user's email verification link. */
   static async sendVerificationEmail({ to, name, token }) {
     const url = `${getAppBaseUrl()}/verify-email?token=${encodeURIComponent(token)}`;
     const safeName = escapeHtml(name || 'Audio Engineer');
@@ -145,6 +154,7 @@ export class EmailDeliveryService {
     });
   }
 
+  /** Send a password recovery link to the account owner. */
   static async sendPasswordResetEmail({ to, name, token }) {
     const url = `${getAppBaseUrl()}/login?resetToken=${encodeURIComponent(token)}`;
     const safeName = escapeHtml(name || 'Audio Engineer');
@@ -173,10 +183,12 @@ export class EmailDeliveryService {
     });
   }
 
+  /** Report whether the test outbox is enabled. */
   static isCaptureEnabled() {
     return shouldUseCaptureMode();
   }
 
+  /** Read captured email messages, optionally filtered by recipient and type. */
   static getCapturedEmails({ to, type } = {}) {
     const normalizedTo = to ? String(to).trim().toLowerCase() : null;
     return capturedEmails.filter((entry) => {
@@ -186,15 +198,18 @@ export class EmailDeliveryService {
     });
   }
 
+  /** Find the latest captured message matching the requested filters. */
   static getLastCapturedEmail(filter = {}) {
     const matches = this.getCapturedEmails(filter);
     return matches.length > 0 ? matches[matches.length - 1] : null;
   }
 
+  /** Empty the captured email outbox between test cases. */
   static clearCapturedEmails() {
     capturedEmails.length = 0;
   }
 
+  /** Replace the email provider client during a test. */
   static _setResendClientForTest(client) {
     testResendClient = client;
   }

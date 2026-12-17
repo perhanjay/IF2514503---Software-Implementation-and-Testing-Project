@@ -24,16 +24,19 @@ def run_daemon_server(
     class WorkerRequestHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
+        # Keep HTTP access logs off the daemon's structured output.
         def log_message(self, format, *args):
             # Keep stdout clean for structured readiness signals
             return
 
+        # Compare the request token with the token configured for this worker.
         def _is_authorized(self) -> bool:
             if not expected_token:
                 return True
             provided = self.headers.get("X-Polaris-Worker-Token", "")
             return provided == expected_token
 
+        # Send a UTF-8 JSON response with the HTTP status and length.
         def _send_json(self, status_code: int, body: dict) -> None:
             raw = json.dumps(body).encode("utf-8")
             self.send_response(status_code)
@@ -43,6 +46,7 @@ def run_daemon_server(
             self.end_headers()
             self.wfile.write(raw)
 
+        # Handle the health endpoint and return readiness and model state.
         def do_GET(self):
             if self.path != "/health":
                 self._send_json(404, {"error": "Not found"})
@@ -53,6 +57,7 @@ def run_daemon_server(
             info = health_fn() if health_fn else {"status": "ok"}
             self._send_json(200, {"status": "ok", "pid": os.getpid(), **info})
 
+        # Validate a worker request, dispatch its operation, and report the result as JSON.
         def do_POST(self):
             if self.path != "/run":
                 self._send_json(404, {"error": "Not found"})
@@ -72,6 +77,7 @@ def run_daemon_server(
                 return
 
             try:
+                # Read the exact request body size before decoding the operation payload.
                 raw_body = self.rfile.read(content_length)
                 req_json = json.loads(raw_body.decode("utf-8"))
                 mode = req_json.get("mode")
@@ -80,6 +86,7 @@ def run_daemon_server(
                     self._send_json(400, {"error": "Invalid mode or payload"})
                     return
 
+                # Use the same dispatcher as the command-line worker.
                 result = dispatch_fn(mode, payload)
                 self._send_json(200, result)
             except ValueError as err:

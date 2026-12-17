@@ -16,6 +16,7 @@ const workbenchStore = useWorkbenchStore()
 const separatorTabRef = ref(null)
 const splitterTabRef = ref(null)
 const errorBannerRef = ref(null)
+let unmounted = false
 
 watch(
   () => workbenchStore.error,
@@ -91,12 +92,13 @@ onMounted(async () => {
       console.warn('Guest initialization failed', err)
     }
   }
-  if (workbenchStore.isJobRunning && workbenchStore.job?.jobId) {
-    workbenchStore.pollJob(workbenchStore.job.jobId)
+  if (!unmounted) {
+    workbenchStore.restoreSeparationJob()
   }
 })
 
 onUnmounted(() => {
+  unmounted = true
   separatorTabRef.value?.stopPlayback?.()
   splitterTabRef.value?.stopPlayback?.()
   workbenchStore.stopPolling()

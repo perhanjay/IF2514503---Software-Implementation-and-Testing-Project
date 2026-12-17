@@ -13,10 +13,12 @@ const redisBackedHashes = new Set();
 
 let nowOverride = null;
 
+/** Read the current time using the clock supplied by the test when configured. */
 function nowMs() {
   return typeof nowOverride === 'function' ? nowOverride() : Date.now();
 }
 
+/** Detect when verification state may use the in-memory test store. */
 function isTestEnv() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -26,14 +28,17 @@ function isTestEnv() {
   );
 }
 
+/** Hash the one-time verification token before looking up its record. */
 function hashToken(rawToken) {
   return crypto.createHash('sha256').update(String(rawToken)).digest('hex');
 }
 
+/** Normalize an email address for signup and cooldown lookups. */
 function normalizeEmail(email) {
   return String(email || '').trim().toLowerCase();
 }
 
+/** Create a rate-limit error with the remaining resend wait time. */
 function createCooldownError(remainingSec) {
   const sec = Math.max(1, Math.ceil(remainingSec));
   const err = new Error(`Mohon tunggu ${sec} detik sebelum meminta email verifikasi ulang`);
@@ -43,9 +48,11 @@ function createCooldownError(remainingSec) {
   return err;
 }
 
+/** Reject a signup or resend while its email cooldown is active. */
 async function assertNotInCooldown(normalizedEmail, currentNow) {
   try {
     if (!isTestEnv() && (await isRedisReady())) {
+      // Use the same resend cooldown across API processes.
       const cooldownUntilRaw = await redis.get(`auth:verify-cooldown:${normalizedEmail}`);
       if (cooldownUntilRaw) {
         const cooldownUntil = Number(cooldownUntilRaw);
@@ -64,6 +71,7 @@ async function assertNotInCooldown(normalizedEmail, currentNow) {
   }
 }
 
+/** Store a pending signup under a new verification token and maintain the email index. */
 async function storePendingPayload({ name, email, passwordHash }, { resetCooldown = true } = {}) {
   const normalizedEmail = normalizeEmail(email);
   const currentNow = nowMs();
@@ -93,6 +101,7 @@ async function storePendingPayload({ name, email, passwordHash }, { resetCooldow
 
   try {
     if (!isTestEnv() && (await isRedisReady())) {
+      // Remove the previous token so only the latest email link remains usable.
       const oldRedisHash = await redis.get(`auth:verify-latest:${normalizedEmail}`);
       if (oldRedisHash) {
         await redis.del(`auth:verify:${oldRedisHash}`);
@@ -117,12 +126,14 @@ async function storePendingPayload({ name, email, passwordHash }, { resetCooldow
 }
 
 export class EmailVerificationService {
+  /** Create a pending signup and issue its verification token. */
   static async createPendingSignup({ name, email, passwordHash }) {
     const normalizedEmail = normalizeEmail(email);
     await assertNotInCooldown(normalizedEmail, nowMs());
     return storePendingPayload({ name, email: normalizedEmail, passwordHash }, { resetCooldown: true });
   }
 
+  /** Clear the pending signup after verification email delivery fails. */
   static async rollbackPendingSignup(email) {
     const normalizedEmail = normalizeEmail(email);
     const existingHash = memoryLatestHashByEmail.get(normalizedEmail);
@@ -147,6 +158,7 @@ export class EmailVerificationService {
     }
   }
 
+  /** Replace the old verification token for a pending signup. */
   static async rotateVerificationToken(email) {
     const normalizedEmail = normalizeEmail(email);
     const currentNow = nowMs();
@@ -202,6 +214,7 @@ export class EmailVerificationService {
     };
   }
 
+  /** Claim a valid verification token once and return its pending signup. */
   static async consumeVerificationToken(rawToken) {
     if (!rawToken || typeof rawToken !== 'string' || !rawToken.trim()) {
       return null;
@@ -212,6 +225,7 @@ export class EmailVerificationService {
 
     const memoryEntry = memoryPendingByHash.get(tokenHash);
     memoryPendingByHash.delete(tokenHash);
+    // Remember where the token was issued so a Redis failure cannot make it valid twice.
     const wasRedisBacked = redisBackedHashes.delete(tokenHash);
 
     if (memoryEntry) {
@@ -265,6 +279,7 @@ export class EmailVerificationService {
     return memoryEntryValid ? memoryEntry : null;
   }
 
+  /** Remove verification state used by tests. */
   static async clearAll() {
     memoryPendingByHash.clear();
     memoryLatestHashByEmail.clear();
@@ -286,6 +301,7 @@ export class EmailVerificationService {
     }
   }
 
+  /** Replace the verification clock so tests can control expiration. */
   static _setNowForTest(fn) {
     nowOverride = typeof fn === 'function' ? fn : null;
   }

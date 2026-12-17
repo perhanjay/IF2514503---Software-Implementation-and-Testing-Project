@@ -10,12 +10,14 @@ const WAVE_SUBFORMAT_CODECS = new Map([
   ['0300000000001000800000aa00389b71', 'IEEE_FLOAT']
 ]);
 
+/** Build the validation error for audio that cannot be read. */
 function createBadAudioError(message) {
   const err = new Error(message);
   err.statusCode = 400;
   return err;
 }
 
+/** Use an S3 response body to read the source audio metadata. */
 export async function readMetadataFromS3Command(params, knownSize) {
   const s3Res = await s3Client.send(new GetObjectCommand(params));
   const body = s3Res?.Body;
@@ -26,6 +28,7 @@ export async function readMetadataFromS3Command(params, knownSize) {
     body.on('error', () => {});
   }
   try {
+    // Read metadata from the stream when possible to avoid buffering an entire stem.
     if (typeof body.pipe === 'function') {
       return await parseStream(body, { size: knownSize });
     }
@@ -44,6 +47,7 @@ export async function readMetadataFromS3Command(params, knownSize) {
   }
 }
 
+/** Read enough of the object's header to identify its audio format. */
 export async function readS3AudioHeaderFormat(storageKey) {
   const { Body } = await s3Client.send(new GetObjectCommand({
     Bucket: BUCKET_NAME,
@@ -68,6 +72,7 @@ export async function readS3AudioHeaderFormat(storageKey) {
   return format;
 }
 
+/** Read and validate the duration and container of the stored audio. */
 export async function parseS3AudioMetadata(storageKey, knownSize, allowedContainers = ALLOWED_AUDIO_CONTAINERS) {
   if (knownSize > HEADER_INSPECTION_BYTES) {
     try {

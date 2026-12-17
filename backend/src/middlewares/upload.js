@@ -15,6 +15,7 @@ const UPLOAD_PATHS_SYM = Symbol('polarisUploadPaths');
  */
 export async function cleanupUploadedFiles(target) {
   if (!target) return;
+  // Normalize the file input before scheduling temporary file deletions.
   const files = [];
   if (Array.isArray(target)) {
     files.push(...target);
@@ -48,6 +49,7 @@ export async function cleanupUploadedFiles(target) {
  */
 function createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage) {
   return {
+    /** Stream a multipart file to disk while applying per-request size limits. */
     _handleFile(req, file, cb) {
       try {
         fsSync.mkdirSync(UPLOAD_TEMP_DIR, { recursive: true });
@@ -69,6 +71,7 @@ function createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage) {
       let fileSize = 0;
       let aborted = false;
 
+      /** Remove a partial upload before reporting the stream error to Multer. */
       const failAndCleanup = (err) => {
         if (aborted) return;
         aborted = true;
@@ -80,6 +83,7 @@ function createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage) {
       };
 
       const byteLimiter = new Transform({
+        /** Count incoming bytes and pass accepted chunks to the temporary file. */
         transform(chunk, _encoding, done) {
           fileSize += chunk.length;
           req[UPLOAD_BYTES_SYM] += chunk.length;
@@ -107,9 +111,12 @@ function createBoundedDiskStorage(maxTotalSizeBytes, totalSizeErrorMessage) {
         });
       });
 
+      // Count the bytes before they reach disk so the aggregate upload limit is applied while
+      // streaming.
       file.stream.pipe(byteLimiter).pipe(outStream);
     },
 
+    /** Remove a file from temporary upload storage and clear its metadata. */
     _removeFile(_req, file, cb) {
       const targetPath = file?.path;
       if (!targetPath) return cb(null);
@@ -155,6 +162,7 @@ export function createDiskUploadMiddleware({
     }
 
     let cleaned = false;
+    /** Remove request-owned upload files when the response ends. */
     const runCleanup = () => {
       if (cleaned) return;
       cleaned = true;

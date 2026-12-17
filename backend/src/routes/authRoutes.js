@@ -14,6 +14,7 @@ import { EmailDeliveryService } from '../services/emailDeliveryService.js';
 
 const router = Router();
 
+/** Expose the captured email outbox only in the configured test transport. */
 function ensureTestOutboxEnabled(req, res, next) {
   const transport = (process.env.EMAIL_TRANSPORT || '').trim().toLowerCase();
   if (process.env.NODE_ENV === 'production' || transport !== 'capture') {
@@ -39,6 +40,7 @@ router.patch('/profile', authenticate, AuthController.updateProfile);
 router.put('/change-password', authenticate, AuthController.changePassword);
 router.post('/change-password', authenticate, AuthController.changePassword);
 
+/** Return captured test emails filtered by recipient or message type. */
 router.get('/test-outbox', ensureTestOutboxEnabled, (req, res) => {
   const to = typeof req.query.to === 'string' ? req.query.to : undefined;
   const type = typeof req.query.type === 'string' ? req.query.type : undefined;
@@ -49,6 +51,7 @@ router.get('/test-outbox', ensureTestOutboxEnabled, (req, res) => {
   });
 });
 
+/** Clear the captured email outbox between test scenarios. */
 router.delete('/test-outbox', ensureTestOutboxEnabled, (_req, res) => {
   EmailDeliveryService.clearCapturedEmails();
   return res.json({ cleared: true });

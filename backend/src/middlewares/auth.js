@@ -4,6 +4,7 @@ import { getJwtSecret } from '../config/jwt.js';
 import { isGuestEmail } from '../config/guest.js';
 import TokenRevocationService from '../services/tokenRevocationService.js';
 
+/** Validate the session token and attach the active user to the request. */
 export const authenticate = async (req, res, next) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -15,6 +16,7 @@ export const authenticate = async (req, res, next) => {
     const JWT_SECRET = getJwtSecret();
     const decoded = jwt.verify(token, JWT_SECRET);
 
+    // | decoded.id;|Accept identifiers from both current and older token payloads.
     const userId = decoded.userId || decoded.id;
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -29,7 +31,7 @@ export const authenticate = async (req, res, next) => {
       return res.status(403).json({ error: 'Akses ditolak: Akun Anda telah ditangguhkan oleh administrator' });
     }
 
-    // Revokasi Token JWT Saat Kata Sandi Diperbarui (Row 54 / UC-05)
+    // Reject sessions revoked after a password change or an administrative action.
     const isRevoked = await TokenRevocationService.isTokenRevoked(
       user.id,
       decoded.iat,
@@ -42,6 +44,7 @@ export const authenticate = async (req, res, next) => {
       });
     }
 
+    // Make the current account state available to later middleware and route handlers.
     req.user = user;
     req.user.isGuest = Boolean(decoded.isGuest || isGuestEmail(user.email));
     next();
@@ -56,6 +59,7 @@ export const authenticate = async (req, res, next) => {
   }
 };
 
+/** Allow the request to proceed only for an administrator. */
 export const requireAdmin = (req, res, next) => {
   if (!req.user || req.user.role !== 'ADMIN') {
     return res.status(403).json({ error: 'Akses ditolak: Memerlukan hak akses Administrator' });
@@ -63,6 +67,7 @@ export const requireAdmin = (req, res, next) => {
   next();
 };
 
+/** Block administrator accounts from creating or processing Studio audio. */
 export const requireAudioEngineer = (req, res, next) => {
   if (req.user && req.user.role === 'ADMIN') {
     return res.status(403).json({

@@ -144,6 +144,7 @@ def prepare_audio_signal_for_hf(audio_data, sample_rate, target_sr=16000, max_du
     total_samples = len(signal)
     slice_samples = int(max_duration_sec * sample_rate)
 
+    # Select an energetic part of a long track rather than always taking its introduction.
     if total_samples > slice_samples:
         # Check energy in 3 sections (20%, 40%, 60%) to pick active music
         offsets = [
@@ -199,6 +200,7 @@ def get_local_ast_pipeline(model_id=None):
     """
     global _LOCAL_PIPELINE, _LOCAL_PIPELINE_ATTEMPTED
     if _LOCAL_PIPELINE is not None:
+        # Reuse the loaded classifier across worker calls.
         return _LOCAL_PIPELINE
     if _LOCAL_PIPELINE_ATTEMPTED:
         return None

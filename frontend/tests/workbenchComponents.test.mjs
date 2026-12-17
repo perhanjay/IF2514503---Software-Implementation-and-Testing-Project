@@ -141,7 +141,7 @@ describe('Audio Workbench view', () => {
     const stopPolling = vi.spyOn(store, 'stopPolling')
     const stopPlayback = vi.fn()
     const tab = { template: '<div />', methods: { stopPlayback } }
-    store.job = { jobId: 'job-1', status: 'PROCESSING' }
+    store.job = { jobId: 'job-1', ownerId: auth.user.id, status: 'PROCESSING' }
     await router.push('/workbench?tab=splitter')
 
     const view = mountWorkbench(AudioWorkbenchView, { AppNavbar: true, StemSeparatorTab: tab, AssetSplitterTab: tab })

@@ -15,10 +15,12 @@ const EXCHANGE_TTL_SEC = 120;
 let nowOverride = null;
 let oauthClientFactoryOverride = null;
 
+/** Read the OAuth clock, including a test override when present. */
 function nowMs() {
   return typeof nowOverride === 'function' ? nowOverride() : Date.now();
 }
 
+/** Detect when OAuth may fall back to its test storage. */
 function isTestEnv() {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -28,10 +30,12 @@ function isTestEnv() {
   );
 }
 
+/** Hash a short-lived OAuth token before storing or looking it up. */
 function hashToken(rawToken) {
   return crypto.createHash('sha256').update(String(rawToken)).digest('hex');
 }
 
+/** Build an OAuth error with an HTTP status and a public error code. */
 function createOAuthError(message, { statusCode = 400, code = 'oauth_failed' } = {}) {
   const err = new Error(message);
   err.statusCode = statusCode;
@@ -39,9 +43,11 @@ function createOAuthError(message, { statusCode = 400, code = 'oauth_failed' } =
   return err;
 }
 
+/** Create a store for short-lived, single-use OAuth values. */
 function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
   const memoryMap = new Map();
 
+  /** Remove expired tokens from the in-memory store. */
   function pruneExpired(currentNow = nowMs()) {
     for (const [key, entry] of memoryMap.entries()) {
       if (!entry || currentNow > entry.expiresAt) {
@@ -51,6 +57,7 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
   }
 
   return {
+    /** Create a one-time token and store its payload under the token hash. */
     async issue(payload) {
       const rawToken = crypto.randomBytes(32).toString('hex');
       const tokenHash = hashToken(rawToken);
@@ -75,6 +82,7 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
       return rawToken;
     },
 
+    /** Read and consume a one-time token so it cannot be redeemed twice. */
     async claim(rawToken) {
       if (!rawToken || typeof rawToken !== 'string' || !rawToken.trim()) {
         return null;
@@ -119,6 +127,7 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
       return memoryEntry;
     },
 
+    /** Empty the ephemeral store for cleanup. */
     async clear() {
       memoryMap.clear();
       try {
@@ -133,6 +142,7 @@ function createEphemeralTokenStore({ redisPrefix, ttlMs, ttlSec }) {
       }
     },
 
+    /** Count the token records currently in memory. */
     getMemorySize() {
       return memoryMap.size;
     }
@@ -151,6 +161,7 @@ const exchangeStore = createEphemeralTokenStore({
   ttlSec: EXCHANGE_TTL_SEC
 });
 
+/** Read the configured Google credentials and callback URL. */
 function readConfig() {
   return {
     clientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
@@ -159,6 +170,7 @@ function readConfig() {
   };
 }
 
+/** Build the Google client used to authorize and validate login attempts. */
 function getOAuthClient() {
   const { clientId, clientSecret, redirectUri } = readConfig();
   if (!clientId || !clientSecret || !redirectUri) {
@@ -203,6 +215,7 @@ export class GoogleOAuthService {
    * Generates a Google OAuth 2.0 authorization URL bound to a 10-minute CSRF state and S256 PKCE verifier.
    */
   static async createAuthorizationUrl() {
+    // Load the provider settings used to bind the next callback to this sign-in request.
     const { clientId, redirectUri } = readConfig();
     if (!this.isConfigured()) {
       throw createOAuthError('Autentikasi Google OAuth belum dikonfigurasi pada server.', {
@@ -250,6 +263,7 @@ export class GoogleOAuthService {
       });
     }
 
+    // Claim the one-time state before using its verifier to exchange the Google code.
     const claimedState = await stateStore.claim(state);
     if (!claimedState?.codeVerifier) {
       throw createOAuthError('Sesi otorisasi Google tidak valid atau telah kedaluwarsa.', {
@@ -274,6 +288,7 @@ export class GoogleOAuthService {
       });
     }
 
+    // Validate the returned identity token for this application.
     const ticket = await client.verifyIdToken({
       idToken,
       audience: clientId
@@ -338,6 +353,7 @@ export class GoogleOAuthService {
       });
     }
     const provider = 'google';
+    /** Look up the user already associated with the Google identity. */
     const findLinkedAccount = () =>
       db.authAccount.findUnique({
         where: {
@@ -363,6 +379,7 @@ export class GoogleOAuthService {
       };
     }
 
+    /** Resolve an existing account, link a verified email, or create a user in one transaction. */
     const runResolutionTransaction = () =>
       db.$transaction(async (tx) => {
         const existingUser = await tx.user.findUnique({
@@ -405,6 +422,7 @@ export class GoogleOAuthService {
           };
         }
 
+        // Create a new verified user and welcome grant within the account resolution transaction.
         const created = await createVerifiedUserWithWelcomeGrant(tx, {
           name: profile.name,
           email: profile.email,
@@ -451,6 +469,7 @@ export class GoogleOAuthService {
     await exchangeStore.clear();
   }
 
+  /** Return the in-memory store sizes for cleanup and expiry checks. */
   static _getStoreStatsForTest() {
     return {
       stateMemorySize: stateStore.getMemorySize(),
@@ -458,10 +477,12 @@ export class GoogleOAuthService {
     };
   }
 
+  /** Replace the OAuth clock for tests. */
   static _setNowForTest(fn) {
     nowOverride = typeof fn === 'function' ? fn : null;
   }
 
+  /** Replace the OAuth client factory for tests. */
   static _setOAuthClientForTest(factory) {
     oauthClientFactoryOverride = typeof factory === 'function' ? factory : null;
   }

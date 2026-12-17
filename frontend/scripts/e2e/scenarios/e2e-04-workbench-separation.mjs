@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { ChromiumSession } from '../chromium.mjs';
@@ -112,19 +112,31 @@ await prisma.$disconnect();
 console.log('RESULT '+JSON.stringify({balance:result.wallet.balance,amount:result.transaction.amount,type:result.transaction.type}));`, email);
 }
 
+function createSignupFixture() {
+  return backendResult(`import bcrypt from 'bcryptjs';
+import redis from './src/config/redis.js';
+import { EmailVerificationService } from './src/services/emailVerificationService.js';
+const passwordHash=await bcrypt.hash(process.argv[2],10);
+const {token}=await EmailVerificationService.createPendingSignup({name:'E2E Real Separation',email:process.argv[1],passwordHash});
+await redis.quit();
+console.log('RESULT '+JSON.stringify(token));`, email, password);
+}
+
 function cleanup() {
   return backendResult(`import { DeleteObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
 import prisma from './src/config/prisma.js';
 import redis from './src/config/redis.js';
 import { s3Client, BUCKET_NAME } from './src/config/s3.js';
+import { EmailVerificationService } from './src/services/emailVerificationService.js';
 const email=process.argv[1], preferredJobId=process.argv[2];
 const user=await prisma.user.findUnique({where:{email},include:{sessions:{include:{tracks:true}}}});
 const jobIds=preferredJobId?[preferredJobId]:[];
 if(user&&!preferredJobId){const keys=await redis.keys('workbench:job:*');for(const key of keys){const raw=await redis.get(key);if(raw&&JSON.parse(raw).userId===user.id)jobIds.push(key.slice('workbench:job:'.length));}}
-const keys=new Set((user?.sessions||[]).flatMap((session)=>session.tracks.map((track)=>track.originalStorageKey)));
-for(const id of jobIds){const raw=await redis.get('workbench:job:'+id);if(raw){const job=JSON.parse(raw);if(job.sourceStorageKey)keys.add(job.sourceStorageKey);for(const stem of job.stems||[])if(stem.storageKey)keys.add(stem.storageKey);}}
+const keys=new Set((user?.sessions||[]).flatMap((session)=>session.tracks.flatMap((track)=>[track.originalStorageKey,track.rawPreviewKey])).filter(Boolean));
+for(const id of jobIds){const raw=await redis.get('workbench:job:'+id);if(raw){const job=JSON.parse(raw);if(job.sourceStorageKey)keys.add(job.sourceStorageKey);for(const stem of job.stems||[]){if(stem.storageKey)keys.add(stem.storageKey);if(stem.previewStorageKey)keys.add(stem.previewStorageKey);}}}
 for(const Key of keys) await s3Client.send(new DeleteObjectCommand({Bucket:BUCKET_NAME,Key}));
 if(user) await prisma.user.delete({where:{id:user.id}});
+await EmailVerificationService.rollbackPendingSignup(email);
 for(const id of jobIds) await redis.del('workbench:job:'+id);
 const remaining=await prisma.user.findUnique({where:{email}});
 const absent=[];
@@ -152,15 +164,12 @@ try {
   const wav = makeSyntheticWav();
   await writeFile(wavPath, wav);
   assert.equal((await stat(wavPath)).size, wav.length);
-  browser = await ChromiumSession.launch(`${frontendUrl}/register`);
-  await browser.waitFor("Boolean(document.querySelector('#register-name'))", 'registration form');
-  await browser.setValue('#register-name', 'E2E Real Separation');
-  await browser.setValue('#register-email', email);
-  await browser.setValue('#register-password', password);
-  assert.equal(await browser.clickButton('Daftar & Klaim 5 Token'), true);
-  await browser.waitFor("location.pathname==='/dashboard'&&document.body.innerText.includes('Studio Workspace')", 'dashboard after registration');
+  const verificationToken = createSignupFixture();
+  browser = await ChromiumSession.launch(`${frontendUrl}/verify-email?token=${encodeURIComponent(verificationToken)}`);
+  await browser.command('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: workDir });
+  await browser.waitFor("location.pathname==='/dashboard'&&document.body.innerText.includes('Studio Workspace')", 'dashboard after email verification');
   assert.deepEqual(seedWallet(), { balance: 8, amount: 3, type: 'TOPUP' });
-  results.push({ case: 'registration_and_test_wallet', passed: true, startingBalance: 8 });
+  results.push({ case: 'verified_fixture_and_test_wallet', passed: true, startingBalance: 8 });
 
   await browser.navigate(`${frontendUrl}/workbench`);
   await browser.waitFor("location.pathname==='/workbench'&&document.body.innerText.includes('Pemisah Stem Audio AI')", 'workbench separator');
@@ -181,6 +190,18 @@ try {
   assert.ok(jobId, 'separation response returns a job ID');
   results.push({ case: 'separation_submission', passed: true, status: response.status, jobId, charged: started.tokensCharged, responseBalance: started.walletBalance });
 
+  await browser.waitFor("/Dalam Antrean|Sedang Diproses/.test(document.body.innerText)", 'visible separation progress before reload');
+  const runningPage = await browser.evaluate('performance.timeOrigin');
+  await browser.reload();
+  const statusPath = `/api/v1/workbench/jobs/${jobId}`;
+  await browser.waitFor(
+    `performance.timeOrigin !== ${runningPage} && performance.getEntriesByType('resource').some(
+      (entry) => new URL(entry.name).pathname === ${JSON.stringify(statusPath)}
+    )`,
+    'the new document polls the same separation job after reload'
+  );
+  results.push({ case: 'running_job_resumes_after_reload', passed: true, jobId });
+
   const processingDeadline = Date.now() + 600_000;
   let state;
   while (Date.now() < processingDeadline) {
@@ -198,6 +219,13 @@ try {
   assert.equal(renderedStemCount, 4);
   results.push({ case: 'real_demucs_output_and_alignment', passed: true, stems: state.job.stems.map(({name,durationSec})=>({name,durationSec})), deductionCount: 1, balance: state.balance });
 
+  const completedPage = await browser.evaluate('performance.timeOrigin');
+  await browser.reload();
+  await browser.waitFor(
+    `performance.timeOrigin !== ${completedPage} && document.querySelectorAll('#workbench-tabpanel article').length === 4`,
+    'original four stems restored after reloading a completed job'
+  );
+
   await browser.waitFor("[...document.querySelectorAll('button')].some((button)=>button.innerText.trim()==='Putar Semua'&&!button.disabled)", 'decoded stem buffers', 120_000);
   assert.equal(await browser.clickButton('Putar Semua'), true);
   await browser.waitFor("[...document.querySelectorAll('button')].some((button)=>button.innerText.trim()==='Jeda')", 'synchronized preview playback started');
@@ -207,15 +235,35 @@ try {
   await browser.evaluate(`(()=>[...document.querySelectorAll('button')].find((button)=>button.getAttribute('aria-label')==='Hentikan pemutaran')?.click())()`);
   results.push({ case: 'four_stem_audio_preview', passed: true, decodedStemCount: previewDurations.length, durations: previewDurations });
 
-  const zipResponse = await captureResponse('/download-zip?format=auto', async () => {
+  const zipResponse = await captureResponse(`${statusPath}/download-zip?format=auto`, async () => {
     assert.equal(await browser.clickButton('Unduh Semua Stem (ZIP)'), true, 'ZIP export action available');
   });
   assert.equal(zipResponse.status, 200);
   assert.match(zipResponse.mimeType, /application\/zip/);
   assert.equal(zipResponse.body.subarray(0,2).toString(), 'PK');
   const entries = zipEntryNames(zipResponse.body).sort();
-  assert.deepEqual(entries, ['bass.wav','drums.wav','other.wav','vocals.wav']);
-  results.push({ case: 'default_wav_zip_export', passed: true, status: zipResponse.status, contentType: zipResponse.mimeType, bytes: zipResponse.body.length, entries });
+  assert.deepEqual(entries, ['bass.flac','drums.flac','other.flac','vocals.flac']);
+  const downloadPath = path.join(workDir, 'Polaris_Workbench_e2e04_synthetic_mix_Stems.zip');
+  const downloadDeadline = Date.now() + 10_000;
+  let downloaded;
+  while (Date.now() < downloadDeadline) {
+    try {
+      downloaded = await readFile(downloadPath);
+      break;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      await delay(150);
+    }
+  }
+  assert.deepEqual(downloaded, zipResponse.body, 'Chromium saved the complete ZIP');
+  const afterDownload = inspectWorkbench();
+  assert.equal(afterDownload.balance, 3);
+  assert.deepEqual(
+    afterDownload.transactions.filter(({ type }) => type === 'DEDUCTION').map(({ amount, referenceId }) => ({ amount, referenceId })),
+    [{ amount: -5, referenceId: jobId }],
+    'both reloads and the reloaded download preserve the single separation debit'
+  );
+  results.push({ case: 'zip_export_after_reload_with_single_debit', passed: true, status: zipResponse.status, contentType: zipResponse.mimeType, bytes: zipResponse.body.length, entries, deductionCount: 1, balance: afterDownload.balance });
 
   const invalidRequest = await browser.evaluate(`(async()=>{
     const token=localStorage.getItem('polaris_token');

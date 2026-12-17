@@ -12,11 +12,13 @@ export const redis = new Redis({
 
 // Suppress unhandled error crash if Redis is unavailable or connecting in background
 redis.on('error', (err) => {
+  // Record Redis client errors while keeping the connection lifecycle with the client.
   if (process.env.NODE_ENV !== 'test') {
     console.warn('[Redis Warning]', err.message);
   }
 });
 
+/** Recognize a test process so Redis can connect lazily. */
 const isTestProcess = () => {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -27,6 +29,7 @@ const isTestProcess = () => {
 };
 
 redis.on('ready', () => {
+  // Report when the Redis client is ready for requests.
   if (isTestProcess()) {
     redis.stream?.unref();
     redis.connector?.stream?.unref();

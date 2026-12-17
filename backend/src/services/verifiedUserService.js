@@ -15,6 +15,7 @@ export async function createVerifiedUserWithWelcomeGrant(
     authAccount = null
   }
 ) {
+  /** Create the user, wallet, welcome ledger entry, and optional provider link together. */
   const execute = async (tx) => {
     const user = await tx.user.create({
       data: {
@@ -26,6 +27,7 @@ export async function createVerifiedUserWithWelcomeGrant(
       }
     });
 
+    // Keep the starter wallet and welcome ledger entry in the identity transaction.
     const wallet = await tx.wallet.create({
       data: {
         userId: user.id,

@@ -43,6 +43,7 @@ app.use('/api/v1/workbench', workbenchRoutes);
 
 // Health Check API
 app.get('/api/health', async (req, res) => {
+  // Send the basic API readiness response.
   const isProd = process.env.NODE_ENV === 'production';
   const status = {
     uptime: process.uptime(),
@@ -72,6 +73,7 @@ app.get('/api/health', async (req, res) => {
   }
 
   try {
+    // Probe storage separately so the status identifies which dependency is unavailable.
     await ensureBucketExists();
     status.storage = 'CONNECTED';
   } catch (err) {
@@ -87,7 +89,9 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Global Error Handler to prevent HTTP 500 HTML/stack leaks
+/** Turn unhandled request errors into consistent JSON responses. */
 export function globalErrorHandler(err, req, res, _next) {
+  // Translate upload middleware errors before handling generic server errors.
   if (err?.name === 'MulterError') {
     if (err.code === 'LIMIT_UNEXPECTED_FILE' || err.code === 'LIMIT_FILE_COUNT') {
       return res.status(400).json({ error: 'Maksimal 50 berkas audio per sesi' });

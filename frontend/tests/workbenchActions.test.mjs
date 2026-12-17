@@ -26,6 +26,7 @@ describe('workbench store actions', () => {
 
   beforeEach(() => {
     vi.useFakeTimers()
+    localStorage.clear()
     setActivePinia(createPinia())
     store = useWorkbenchStore()
     auth = useAuthStore()
@@ -37,6 +38,8 @@ describe('workbench store actions', () => {
 
   afterEach(() => {
     store.reset()
+    auth.logout()
+    localStorage.clear()
     vi.restoreAllMocks()
     vi.useRealTimers()
   })
@@ -95,6 +98,60 @@ describe('workbench store actions', () => {
     expect(store.errorStatus).toBe(413)
     expect(store.isUploading).toBe(false)
     expect(store.uploadProgress).toBe(0)
+  })
+
+  it('polls a running job after a new store is created for the same account', async () => {
+    auth.setAuth({ id: 'engineer-1' }, 'test-token', 12)
+    axios.post
+      .mockResolvedValueOnce({ data: { storageKey: 'workbench/engineer-1/staging/mix.wav', uploadUrl: 'https://r2.example.test/put' } })
+      .mockResolvedValueOnce({ data: { jobId: 'job-1', status: 'QUEUED', fileName: 'mix.wav', walletBalance: 7 } })
+    await store.startSeparation(new File(['audio'], 'mix.wav'))
+    await vi.advanceTimersByTimeAsync(0)
+    store.stopPolling()
+
+    setActivePinia(createPinia())
+    store = useWorkbenchStore()
+    auth = useAuthStore()
+    axios.get
+      .mockResolvedValueOnce({ data: { jobId: 'job-1', status: 'PROCESSING', progress: 50 } })
+      .mockResolvedValueOnce({ data: { jobId: 'job-1', status: 'COMPLETED', progress: 100, stems: [{ name: 'vocals' }] } })
+    store.restoreSeparationJob()
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(store.job).toMatchObject({ jobId: 'job-1', status: 'PROCESSING', progress: 50 })
+    expect(store.polling).toBe(true)
+    await vi.advanceTimersByTimeAsync(1500)
+    expect(store.hasCompletedJob).toBe(true)
+    expect(store.polling).toBe(false)
+    expect(axios.post.mock.calls.filter(([url]) => url.endsWith('/separate'))).toHaveLength(1)
+    expect(auth.walletBalance).toBe(7)
+  })
+
+  it('keeps recovered jobs scoped to their owner and forgets expired jobs', async () => {
+    auth.setAuth({ id: 'engineer-1' }, 'test-token', 12)
+    axios.post
+      .mockResolvedValueOnce({ data: { storageKey: 'workbench/engineer-1/staging/mix.wav', uploadUrl: 'https://r2.example.test/put' } })
+      .mockResolvedValueOnce({ data: { jobId: 'job-1', status: 'QUEUED', fileName: 'mix.wav', walletBalance: 7 } })
+    await store.startSeparation(new File(['audio'], 'mix.wav'))
+    await vi.advanceTimersByTimeAsync(0)
+    axios.get.mockClear()
+
+    auth.setAuth({ id: 'engineer-2' }, 'another-token', 12)
+    store.restoreSeparationJob()
+    expect(store.job).toBeNull()
+    expect(axios.get).not.toHaveBeenCalled()
+
+    auth.setAuth({ id: 'engineer-1' }, 'test-token', 7)
+    axios.get.mockRejectedValueOnce({ response: { status: 404, data: { error: 'Pekerjaan workbench tidak ditemukan' } } })
+    store.restoreSeparationJob()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(axios.get).toHaveBeenCalledWith('/api/v1/workbench/jobs/job-1')
+    expect(store.job).toBeNull()
+    expect(store.error).toBe('Pekerjaan workbench tidak ditemukan')
+
+    store.restoreSeparationJob()
+    await vi.advanceTimersByTimeAsync(1500)
+    expect(axios.get).toHaveBeenCalledTimes(1)
   })
 
   it('keeps progress and wallet stable when upload progress has no total and the server omits metadata', async () => {

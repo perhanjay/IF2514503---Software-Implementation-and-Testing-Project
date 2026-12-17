@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 
 import daemon as daemon_mod
 import worker as worker_mod
+from worker_tasks import storage
 
 
 def test_dispatch_worker_mode_rejects_unknown_mode():
@@ -132,7 +133,7 @@ def test_mono_preservation_repair_and_generate_session_previews(monkeypatch):
         def put_object(self, Bucket, Key, Body, ContentType=None):
             uploads[Key] = {"body": Body, "content_type": ContentType}
 
-    monkeypatch.setattr(worker_mod, "get_s3_client", lambda: FakeS3())
+    monkeypatch.setattr(storage, "get_s3_client", lambda: FakeS3())
 
     rep = worker_mod.repair_session_tracks(
         "sess-mono",

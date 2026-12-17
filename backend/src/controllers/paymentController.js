@@ -10,6 +10,7 @@ import {
 
 const SHA512_HEX_REGEX = /^[a-f0-9]{128}$/i;
 
+/** Compare the webhook signature with the expected SHA-512 digest using equal-length buffers. */
 function verifyConstantTimeSha512(expectedHex, providedHex) {
   if (typeof providedHex !== 'string') return false;
   const trimmed = providedHex.trim().toLowerCase();
@@ -23,6 +24,7 @@ function verifyConstantTimeSha512(expectedHex, providedHex) {
 
 const TERMINAL_FAILURE_STATUSES = new Set(['expire', 'cancel', 'deny']);
 
+/** Check whether a pending locally tracked order can be refreshed from Midtrans. */
 function canSyncMidtransOrder(order) {
   if (!order || order.status !== 'PENDING') return false;
   if (typeof order.snapToken === 'string' && order.snapToken.startsWith('DEMO-SNAP-TOKEN-')) {
@@ -34,6 +36,7 @@ function canSyncMidtransOrder(order) {
   return Boolean(serverKey && serverKey !== MIDTRANS_DEMO_PLACEHOLDER_SERVER_KEY);
 }
 
+/** Apply the provider's payment status and credit a paid order only once. */
 async function applyMidtransTransactionStatus(order, { transaction_status, fraud_status, payment_type }) {
   const isCaptureSuccess =
     transaction_status === 'capture' && (!fraud_status || fraud_status === 'accept');
@@ -41,6 +44,7 @@ async function applyMidtransTransactionStatus(order, { transaction_status, fraud
 
   if (isSuccess) {
     const result = await prisma.$transaction(async (tx) => {
+      // Only the request that changes the pending order may credit the wallet.
       const claimed = await tx.tokenOrder.updateMany({
         where: { id: order.id, status: 'PENDING' },
         data: {
@@ -97,7 +101,9 @@ async function applyMidtransTransactionStatus(order, { transaction_status, fraud
   return 'pending';
 }
 
+/** Refresh a pending order from the payment provider when reconciliation is available. */
 async function syncPendingOrderFromMidtrans(order) {
+  // Keep local demo orders and completed orders out of remote reconciliation.
   if (!canSyncMidtransOrder(order)) return order;
 
   let gatewayStatus;
@@ -132,9 +138,7 @@ async function syncPendingOrderFromMidtrans(order) {
 }
 
 export class PaymentController {
-  /**
-   * Mengambil daftar paket token yang tersedia
-   */
+  /** Return the token packages that users can purchase. */
   static async getPackages(req, res) {
     return res.json({
       packages: TOKEN_PACKAGES
@@ -142,7 +146,8 @@ export class PaymentController {
   }
 
   /**
-   * Checkout Order & Penerbitan Midtrans Snap Token (UC-07)
+   * Create a local order and request its Midtrans checkout token.
+   * See UC-07.
    */
   static async checkout(req, res) {
     try {
@@ -158,7 +163,7 @@ export class PaymentController {
 
       const orderId = `POLARIS-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
 
-      // 1. Simpan order ke database status PENDING
+      // Save the local order before requesting a checkout token from Midtrans.
       const order = await prisma.tokenOrder.create({
         data: {
           id: orderId,
@@ -241,7 +246,8 @@ export class PaymentController {
   }
 
   /**
-   * Webhook Listener Midtrans (FR-7.4 & UC-07 Fase 3)
+   * Validate a Midtrans notification and apply its payment status to the order.
+   * See FR-7.4, UC-07.
    */
   static async handleWebhook(req, res) {
     try {
@@ -300,6 +306,7 @@ export class PaymentController {
         return res.status(404).json({ error: 'Order tidak ditemukan' });
       }
 
+      // Compare the provider amount with the original order before settling it.
       const parsedAmount = Number(grossAmountStr);
       if (!Number.isFinite(parsedAmount) || parsedAmount !== order.priceIdr) {
         return res.status(400).json({ error: 'Nominal pembayaran tidak sesuai dengan total tagihan order' });
@@ -332,9 +339,7 @@ export class PaymentController {
     }
   }
 
-  /**
-   * Cek Status Order Terkini (Polling / Callback)
-   */
+  /** Return the caller's order status after refreshing it when allowed. */
   static async getOrderStatus(req, res) {
     try {
       const { id } = req.params;
@@ -350,6 +355,7 @@ export class PaymentController {
         return res.status(403).json({ error: 'Akses ditolak' });
       }
 
+      // Reconcile against the provider only after checking who may view this order.
       const syncedOrder = await syncPendingOrderFromMidtrans(order);
       return res.json(syncedOrder);
     } catch (err) {

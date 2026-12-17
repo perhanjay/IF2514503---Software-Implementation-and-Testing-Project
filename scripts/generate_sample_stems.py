@@ -11,6 +11,7 @@ import zipfile
 import numpy as np
 import soundfile as sf
 
+# Create calibrated audio stems and ZIP files for repeatable Studio checks.
 def generate_samples(output_dir="sample-stems"):
     os.makedirs(output_dir, exist_ok=True)
     sr = 48000
@@ -53,7 +54,7 @@ def generate_samples(output_dir="sample-stems"):
     sf.write(snare_top_path, snare_top.astype(np.float32), sr)
     print("  [✓] 03_Snare_Top.wav")
 
-    # 4. Snare Bottom - Polarity Inverted 180 deg (Out-of-phase untuk menguji deteksi anomali DSP TC-DSP-04)
+    # 4. Invert the bottom snare to exercise polarity detection (TC-DSP-04).
     snare_btm = -1.0 * snare_top * 0.85
     snare_btm_path = os.path.join(output_dir, "04_Snare_Btm.wav")
     sf.write(snare_btm_path, snare_btm.astype(np.float32), sr)
@@ -71,7 +72,7 @@ def generate_samples(output_dir="sample-stems"):
     sf.write(bass_amp_path, bass_amp.astype(np.float32), sr)
     print("  [✓] 06_Bass_Amp.wav (Pasangan Bass DI -> BASS_DI_MIC)")
 
-    # 7. Vocal Lead with Sub-Rumble (20Hz rumble untuk menguji filter sub-rumble TC-DSP-04)
+    # 7. Add an 18 Hz tone to the lead vocal to exercise the rumble filter (TC-DSP-04).
     vocal = np.sin(2 * np.pi * 440 * t) * 0.4 + np.sin(2 * np.pi * 880 * t) * 0.2
     vocal_with_rumble = vocal + 0.35 * np.sin(2 * np.pi * 18 * t)  # Sub 18Hz rumble
     vox_path = os.path.join(output_dir, "07_Vocal_Lead.wav")
@@ -88,21 +89,21 @@ def generate_samples(output_dir="sample-stems"):
     sf.write(gtr_path, gtr_stereo.astype(np.float32), sr)
     print("  [✓] 08_Guitar_Elec.wav (Stereo dengan Haas Effect 12ms)")
 
-    # 9. Track Desync (Durasi 4.5s vs 3.0s untuk menguji TC-INGEST-04 Warning)
+    # 9. Use a 4.5-second stem with the 3-second stems to trigger an alignment warning (TC-INGEST-04).
     t_long = np.linspace(0, 4.5, int(sr * 4.5), endpoint=False)
     desync_audio = np.sin(2 * np.pi * 440 * t_long) * 0.3
     desync_path = os.path.join(output_dir, "09_Desync_Synth.wav")
     sf.write(desync_path, desync_audio.astype(np.float32), sr)
     print("  [✓] 09_Desync_Synth.wav (Durasi 4.5 detik -> Untuk uji TC-INGEST-04 Duration Drift)")
 
-    # 10. Buat arsip ZIP multitrack zero-aligned (TC-INGEST-02 & TC-INGEST-03 PASSED)
+    # 10. Package the aligned stems in a ZIP (TC-INGEST-02 and TC-INGEST-03).
     zip_passed_path = os.path.join(output_dir, "polaris_multitrack_session_passed.zip")
     with zipfile.ZipFile(zip_passed_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for fname in ["01_Kick_In.wav", "02_Kick_Sub.wav", "03_Snare_Top.wav", "04_Snare_Btm.wav", "05_Bass_DI.wav", "06_Bass_Amp.wav", "07_Vocal_Lead.wav", "08_Guitar_Elec.wav"]:
             zipf.write(os.path.join(output_dir, fname), arcname=fname)
     print(f"  [✓] {zip_passed_path} (Arsip ZIP Zero-Aligned Siap Uji)")
 
-    # 11. Buat arsip ZIP desync (TC-INGEST-04 WARNING)
+    # 11. Package the longer stem with the aligned stems for the duration warning (TC-INGEST-04).
     zip_warning_path = os.path.join(output_dir, "polaris_multitrack_session_drift_warning.zip")
     with zipfile.ZipFile(zip_warning_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for fname in ["01_Kick_In.wav", "03_Snare_Top.wav", "09_Desync_Synth.wav"]:

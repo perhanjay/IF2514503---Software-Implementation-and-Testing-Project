@@ -1,5 +1,6 @@
 import redis, { isRedisReady } from '../config/redis.js';
 
+/** Detect when the login limiter can use its in-memory test state. */
 const isTestEnv = () => {
   if (process.env.NODE_ENV === 'production') return false;
   return (
@@ -17,10 +18,12 @@ const LOCK_DURATION_SEC = 900;
 const MAX_FAILED_ATTEMPTS = 5;
 
 export class LoginRateLimiter {
+  /** Normalize an email address so login attempts share the same counter. */
   static normalizeEmail(email) {
     return (email || '').toLowerCase().trim();
   }
 
+  /** Build the counter key for one email and client IP. */
   static buildKey(email, clientIp = null) {
     const normalizedEmail = this.normalizeEmail(email);
     if (!normalizedEmail) return '';

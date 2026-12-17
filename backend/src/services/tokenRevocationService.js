@@ -1,5 +1,6 @@
 import redis, { isRedisReady } from '../config/redis.js';
 
+/** Detect when token revocation can use the in-memory test store. */
 const isTestEnv = () => {
   if (process.env.NODE_ENV === 'production') return false;
   return (

@@ -15,6 +15,7 @@ STEM_ORDER = ("vocals", "drums", "bass", "other")
 _DEMUCS_MODEL = None
 
 
+# Send a progress update when the caller supplied a callback.
 def _notify_progress(callback: Callable[[int, str], None] | None, progress: int, message: str) -> None:
     if callback is not None:
         callback(progress, message)
@@ -39,6 +40,7 @@ def _fast_crossover_separate(audio_data: np.ndarray, sample_rate: int) -> dict[s
     bass = sosfiltfilt(sos_low, audio_data, axis=0).astype(np.float32)
     vocals = sosfiltfilt(sos_mid, audio_data, axis=0).astype(np.float32)
     drums = sosfiltfilt(sos_high, audio_data, axis=0).astype(np.float32)
+    # Keep the remainder of the mix in the fallback other stem.
     other = (audio_data - (bass + vocals + drums)).astype(np.float32)
 
     return {
@@ -76,6 +78,7 @@ def _demucs_separate(
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if _DEMUCS_MODEL is None:
+        # Load Demucs once so later separation requests can reuse it.
         model = get_model("htdemucs")
         model.eval()
         model.to(device)

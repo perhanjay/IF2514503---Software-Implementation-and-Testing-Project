@@ -17,6 +17,7 @@ def eliminate_dc_offset(audio_data, sample_rate=44100):
         return audio_data
 
     if audio_data.ndim == 1:
+        # Center the waveform by removing the constant offset.
         mean_val = np.mean(audio_data)
         return audio_data - mean_val
     elif audio_data.ndim == 2:
@@ -52,6 +53,7 @@ def filter_sub_rumble(audio_data, sample_rate, cutoff_hz=35.0):
     if sample_rate <= 0:
         sample_rate = 44100
         
+    # Express the cutoff relative to the highest frequency this sample rate can represent.
     nyquist = 0.5 * sample_rate
     normalized_cutoff = min(cutoff_hz / nyquist, 0.99)
     if normalized_cutoff <= 0.001:
